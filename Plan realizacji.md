@@ -1,3 +1,10 @@
+---
+tags:
+  - projekt
+  - studio-projektowe
+  - plan
+data: 2026-10-06
+---
 # Szczegółowy plan realizacji projektu
 
 Plan jest ułożony wokół wystąpień (harmonogram, potem trzy raporty i oddanie). Każdy etap ma zadania i kryterium „gotowe", czyli co musicie mieć na wystąpienie. Tygodnie są orientacyjne.
