@@ -116,7 +116,3 @@ Konkretnie:
 - Jak sformułować w dokumentacji różnicę między ważnością reprezentacji pośrednich a ważnością słów wejściowych (poziomy interpretowalności u Serrano i Smith vs Jain i Wallace)?
 - Do przeczytania: Wiegreffe i Pinter 2019 (odpowiedź na Jain i Wallace), Brunner i in. 2020, Jacovi i Goldberg 2020 (definicja wierności), Li i in. 2016 (representation erasure), Feng i in. 2018 (pathologies).
 - Zweryfikować: konferencja (ACL 2019), numer strony cytatu, oraz czy w wersji ACL tabele i wnioski nie różnią się od v1 z arXiv.
-
-Sources: [Serrano i Smith, arXiv 1906.03731](https://arxiv.org/pdf/1906.03731)
-
-Jeśli chcesz, napiszę teraz akapit syntezy dla grupy „attention" w Waszym szablonie (Abnar i Zuidema, Jain i Wallace, Serrano i Smith, Bastings i Filippova), z zaznaczeniem, że brakuje jeszcze odpowiedzi Wiegreffe i Pinter.

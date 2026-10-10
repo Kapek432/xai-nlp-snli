@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\title{Wyjaśnialność sieci neuronowych przetwarzających język naturalny:\\
+porównanie metod XAI i wykrywanie artefaktów w zbiorze SNLI\\[2pt]
+\large Cel, zakres i harmonogram projektu}
+\author{Kacper Lipiec \and Bartosz Lech}
+\date{Studio Projektowe 1, semestr zimowy 2026}
+
+\begin{document}
+\maketitle
+
+\section{Temat i cel projektu}
+
+Projekt realizuje temat nr~4 z listy zagadnień: \emph{Tłumaczenie działania sieci neuronowych o innych zastosowaniach niż przetwarzanie obrazów}. Celem jest przegląd, implementacja i porównanie metod wyjaśnialności (XAI) dla modeli przetwarzających język naturalny, wraz z ilościową oceną jakości generowanych wyjaśnień. Projekt ma wskazać, które metody najlepiej sprawdzają się dla poszczególnych modeli i zadań oraz jakie są ich założenia, możliwości i ograniczenia.
+
+Projekt obejmuje także sprawdzenie, czy wyjaśnienia potrafią ujawnić, na czym model faktycznie opiera decyzję. Przypadkiem testowym są artefakty hipotezy w zbiorze SNLI: model wnioskowania z języka naturalnego może klasyfikować częściowo na podstawie samej hipotezy, bez analizy przesłanki. Zjawisko to mierzymy ważnościami z wyjaśnień i weryfikujemy niezależnym testem interwencyjnym.
+
+\section{Pytania badawcze}
+
+\begin{enumerate}[leftmargin=*]
+  \item Która metoda XAI jest najbardziej wierna dla którego modelu i zadania, i jak bardzo wynik zależy od sposobu usuwania słów w metryce wierności?
+  \item Czy implementacje metod są poprawne? Weryfikujemy to na modelu liniowym o znanych atrybucjach, testem zupełności własnej implementacji Integrated Gradients oraz zgodnością z biblioteką Captum.
+  \item Czy udział hipotezy w wyjaśnieniach NLI przewiduje, że model ignoruje przesłankę?
+\end{enumerate}
+
+\section{Zakres projektu}
+
+\begin{itemize}
+  \item \textbf{Zadania:} analiza sentymentu (klasyfikacja pojedynczego tekstu) oraz wnioskowanie z języka naturalnego, NLI (klasyfikacja pary zdań: wynikanie, sprzeczność, neutralność).
+  \item \textbf{Zbiory danych:} SST-2 (sentyment) oraz SNLI wraz z e-SNLI (NLI). Stały, niewielki podzbiór testowy do wyjaśnień (rzędu 500--1000 przykładów) oraz mniejszy podzbiór dla wolnych metod (SHAP).
+  \item \textbf{Modele:} trzy poziomy złożoności: baseline interpretowalny (TF-IDF z regresją logistyczną), BiLSTM (lub CNN) na embeddingach oraz transformer (DistilBERT, ewentualnie BERT-base). Dla NLI dodatkowo diagnostyczny baseline wykorzystujący wyłącznie hipotezę.
+  \item \textbf{Metody wyjaśnialności:} Integrated Gradients (własna implementacja oraz Captum), LIME, SHAP oraz attention rollout (tylko transformer). Punkty odniesienia: ważności losowe, occlusion, gradient $\times$ wejście oraz wagi baseline'u, które dla modelu liniowego dają dokładne atrybucje.
+  \item \textbf{Ocena wyjaśnień:} rdzeń stanowi wierność względem modelu (\emph{comprehensiveness} i \emph{sufficiency}) przy dwóch strategiach usuwania słów, z przedziałami ufności. Ponadto analiza artefaktów hipotezy w SNLI. Jako dodatek jedno z dwóch: stabilność wyjaśnień albo zgodność z ludzkimi adnotacjami (e-SNLI), zależnie od dostępności zaznaczonych słów.
+  \item \textbf{Ablacje:} agregacja ważności z podsłów do słów, baseline w Integrated Gradients, wyjście modelu (logit lub prawdopodobieństwo), liczba kroków całkowania.
+  \item \textbf{Rezultat końcowy:} kod źródłowy implementacji, dokumentacja w \LaTeX{} w formie zbliżonej do artykułu naukowego oraz uruchomione demo.
+\end{itemize}
+
+\section{Ocena wyjaśnień}
+
+Dla $k$ najważniejszych słów $r_k$ wskazanych przez wyjaśnienie oraz przewidywanej klasy $\hat{y}$:
+\begin{equation}
+  \mathrm{comp}_k = p(\hat{y} \mid x) - p(\hat{y} \mid x \setminus r_k), \qquad
+  \mathrm{suff}_k = p(\hat{y} \mid x) - p(\hat{y} \mid r_k).
+\end{equation}
+Wyniki uśredniamy po kilku wartościach $k$ (np.\ 1, 5, 10, 20, 50\% słów) i porównujemy z ważnościami losowymi. Usunięcie słów tworzy teksty spoza rozkładu treningowego, dlatego stosujemy dwie strategie usuwania (usunięcie tokenu oraz zastąpienie znacznikiem maski).
+
+Udział hipotezy $H$ w wyjaśnieniu pary (przesłanka $P$, hipoteza $H$) z ważnościami słów $a_i$ (z wykluczeniem tokenów specjalnych):
+\begin{equation}
+  M_H = \frac{\sum_{i \in H} |a_i|}{\sum_{i \in H \cup P} |a_i|}.
+\end{equation}
+Ponieważ hipoteza jest zwykle krótsza od przesłanki, raportujemy także średnią ważność na słowo osobno dla $H$ i $P$. Niezależny test interwencyjny polega na podmianie przesłanki na losową i porównaniu predykcji. Analizujemy go osobno dla każdej etykiety, ponieważ losowa przesłanka opisuje zwykle inną scenę, a w SNLI oznacza to sprzeczność lub neutralność: dla wynikania dobry model powinien zmienić predykcję, a dla sprzeczności i neutralności brak zmiany bywa poprawny. Dodatkowo mierzymy wrażliwość na przesłankę, uśrednioną po $R$ losowych przesłankach, $\Delta_{\mathrm{prem}} = p(\hat{y} \mid P, H) - \frac{1}{R}\sum_{r=1}^{R} p(\hat{y} \mid P'_r, H)$, a AUROC mierzy, na ile $M_H$ przewiduje niską wrażliwość.
+
+\section{Harmonogram}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+\hline
+\textbf{Etap} & \textbf{Zadania} & \textbf{Rezultat na wystąpienie} \\
+\hline
+\endhead
+1. Harmonogram &
+Opracowanie celu, zakresu i harmonogramu projektu. &
+Niniejszy dokument. \\
+\hline
+2. Fundament &
+Przegląd literatury XAI w NLP oraz artefaktów w zbiorach NLI, przygotowanie środowiska i zbiorów danych, trening baseline'u (w tym wersji tylko na hipotezie) oraz BiLSTM/CNN dla obu zadań, decyzje metodologiczne (obsługa pary zdań, baseline w IG, strategie usuwania słów). &
+Przegląd literatury, działające modele bazowe, pierwsze proste wyjaśnienie (wagi baseline'u jako atrybucje dokładne). \\
+\hline
+3. Metody XAI &
+Fine-tuning transformera, własna implementacja Integrated Gradients z testem zupełności i porównaniem z Captum, LIME, SHAP, attention rollout, punkty odniesienia (occlusion, gradient $\times$ wejście), testy poprawności na modelu liniowym, metryki wierności z dwiema strategiami usuwania i przedziałami ufności. &
+Metody działające na wszystkich modelach, przechodzące testy poprawności, pierwsze wyniki metryk. \\
+\hline
+4. Wyniki &
+Pełne eksperymenty (modele $\times$ metody $\times$ zadania), analiza artefaktów hipotezy w SNLI (udział hipotezy, test interwencyjny, podział na przykłady łatwe i trudne), ablacje, dodatek (stabilność lub zgodność z e-SNLI), analiza i wnioski, szkielet dokumentacji. &
+Zestawienie wyników i wnioski, szkielet dokumentacji w \LaTeX{}. \\
+\hline
+5. Oddanie projektu &
+Dokończenie dokumentacji, uporządkowanie kodu i skryptów odtwarzających wyniki, przygotowanie demo, prezentacja końcowa. &
+Kompletny projekt: kod, dokumentacja, demo. \\
+\hline
+\end{longtable}
+
+\end{document}
