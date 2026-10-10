@@ -1,0 +1,147 @@
+\section{Stan wiedzy}\label{sec:stan-wiedzy}
+
+Przegląd uporządkowano według problemów, a nie chronologicznie. Najpierw wprowadzamy pojęcia i wyznaczamy zakres (rozdz.~\ref{sec:pojecia}), potem opisujemy cztery metody atrybucji, które porównujemy (rozdz.~\ref{sec:metody}), spór o rolę attention (rozdz.~\ref{sec:attention}), sposoby oceny wyjaśnień wraz z ich ograniczeniami (rozdz.~\ref{sec:ocena}) oraz artefakty w zbiorach wnioskowania z języka naturalnego (rozdz.~\ref{sec:nli}). Całość kończy zestawienie dotychczasowych porównań i luki, którą wypełnia projekt (rozdz.~\ref{sec:luka}).
+
+Przez cały przegląd przewija się jedna obserwacja: wyjaśnienie nie jest cechą samej metody, lecz całego łańcucha, na który składają się metoda, jej parametry (np.\ punkt odniesienia), sposób agregacji ważności do słów, sposób usuwania słów w teście oraz metryka. Każde z tych ogniw potrafi zmienić wynik, a wiele prac pomija je przy formułowaniu wniosków. Dlatego w projekcie traktujemy je jako jawne decyzje metodologiczne, a nie ustawienia domyślne.
+
+\subsection{Pojęcia, taksonomia i zakres}\label{sec:pojecia}
+
+Wyjaśnienia post-hoc objaśniają działanie już wytrenowanego modelu, natomiast modele wewnętrznie interpretowalne, jak regresja logistyczna na cechach TF-IDF, są przejrzyste z konstrukcji \cite{madsen2022,saleem2022}. Wyjaśnienia dzielą się też na lokalne, dotyczące pojedynczej predykcji, oraz globalne, opisujące model jako całość \cite{saleem2022}. Przegląd metod globalnych \cite{saleem2022} stwierdza, że jego zdaniem dla tekstu brakuje metody globalnej, a przyjęta w nim ,,ilościowa ewaluacja'' oznacza, na ile wyjaśniacz naśladuje czarną skrzynkę, a nie wierność w sensie rozdz.~\ref{sec:ocena}. Nasz projekt dotyczy wyłącznie metod lokalnych.
+
+Wśród metod lokalnych dla tekstu dominują atrybucje cech wejścia: każdemu słowu przypisuje się ważność względem wybranej klasy \cite{madsen2022,calderon2025}. Metody różnią się dostępem do modelu. LIME i SHAP traktują go jako czarną skrzynkę, natomiast Integrated Gradients (IG) i attention rollout wymagają dostępu do gradientów lub wag attention \cite{madsen2022,calderon2025}.
+
+Drugi podział dotyczy tego, czego od wyjaśnienia oczekujemy. Wyjaśnienie wierne wiernie odzwierciedla rozumowanie modelu, a wiarygodne (\emph{plausible}) jest przekonujące dla człowieka, i jedno nie implikuje drugiego \cite{jacovi2020,wiegreffe2019}. Bastings i~Filippova \cite{bastings2020} postulują, by autorzy jawnie podawali cel wyjaśnienia i jego odbiorcę, a Calderon i~Reichart \cite{calderon2025} wyróżniają cztery perspektywy interesariuszy.
+
+\paragraph{Wnioski dla projektu.} Naszym odbiorcą jest badacz lub twórca modelu, który wybiera metodę wyjaśniania, więc rdzeniem oceny jest wierność. Wiarygodność (zgodność z podświetleniami ludzi w e-SNLI) traktujemy jako osobną oś i nie mieszamy jej z wiernością w tabelach wyników. Demo z podświetleniami obok siebie ma drugi cel, czytelność dla człowieka.
+
+\subsection{Metody atrybucji}\label{sec:metody}
+
+Cztery metody z naszego planu mają wspólny cel: wskazać słowa, które najbardziej wpłynęły na predykcję klasy $c$. Różnią się tym, jak to robią i jakie wybory zostawiają użytkownikowi (tab.~\ref{tab:metody}).
+
+\paragraph{LIME.} Ribeiro i~in.\ \cite{ribeiro2016} aproksymują model $f$ w otoczeniu instancji $x$ prostym modelem liniowym $g$. W zapisie przyjętym w \cite{slack2020}:
+\begin{equation}
+  \xi(x) = \arg\min_{g \in G}\ \mathcal{L}(f, g, \pi_x) + \Omega(g), \qquad
+  \mathcal{L}(f, g, \pi_x) = \sum_{x' \in X'} \pi_x(x')\,\bigl[f(x') - g(x')\bigr]^2 ,
+\end{equation}
+gdzie \(\xi(x)\) oznacza wyjaśnienie lokalne modelu \(f\) dla instancji \(x\), reprezentowane przez optymalny model \(g\), natomiast \(X'\) to zbiór perturbacji wokół \(x\), \(\pi_x\) — miara bliskości perturbacji do oryginalnej instancji, a \(\Omega\) — kara za złożoność wyjaśnienia. Dla tekstu reprezentacją interpretowalną jest obecność lub brak słowa, a perturbacje powstają przez usuwanie słów. Dwie konsekwencje mają znaczenie dla nas. Po pierwsze, wyjaśnienie jest rzadkie: słowa spoza $K$ wybranych cech mają wagę zero, więc ranking top-$k$\% bywa niepełny i trzeba zdecydować, jak rozstrzygać remisy. Po drugie, wyjaśnienie dotyczy reprezentacji interpretowalnej (słów), a nie cech, z których korzysta model \cite{ribeiro2016}.
+
+\paragraph{SHAP.} Lundberg i~Lee \cite{lundberg2017} sprowadzają wiele metod do wspólnej postaci addytywnej $g(z') = \phi_0 + \sum_{j=1}^{M} \phi_j z'_j$, gdzie $z' \in \{0,1\}^M$ wskazuje obecne cechy, a $\phi_j$ to wartości Shapleya. Wynikająca stąd własność dokładności lokalnej oznacza, że suma wkładów odtwarza różnicę między predykcją a wartością oczekiwaną. Kernel SHAP można rozumieć jako LIME z jądrem Shapleya i bez regularyzacji \cite{lundberg2017}, co tłumaczy, dlaczego obie metody mogą dawać różne rankingi słów. Modele zwykle nie obsługują brakujących wartości, więc ,,brak słowa'' trzeba aproksymować \cite{lundberg2017}. U nas to wybór maskera. Szczegóły estymatora z biblioteki \texttt{shap} z maskerem tekstowym nie wynikają z tej pracy i opisujemy je na podstawie dokumentacji.
+
+\paragraph{Integrated Gradients.} Sundararajan i~in.\ \cite{sundararajan2017} definiują ważność cechy $i$ względem punktu odniesienia (\emph{baseline}) $x'$ jako
+\begin{equation}
+  \mathrm{IG}_i(x) = (x_i - x'_i) \int_0^1 \frac{\partial F\bigl(x' + \alpha (x - x')\bigr)}{\partial x_i}\, d\alpha ,
+\end{equation}
+co w praktyce liczy się sumą po $m$ krokach. Metoda spełnia aksjomat zupełności (\emph{completeness}): $\sum_i \mathrm{IG}_i(x) = F(x) - F(x')$, co daje sprawdzalny warunek poprawności implementacji i wykorzystujemy go w testach. Dla tekstu atrybucje liczy się na warstwie embeddingów, a ważność tokenu uzyskuje się, agregując wymiary embeddingu. Suma zachowuje zupełność na poziomie tokenów, natomiast norma gubi znak. Wybór punktu odniesienia nie jest drobiazgiem: Enguehard \cite{enguehard2023} pokazuje dla tej samej metody na SST-2 \cite{socher2013} i BERT-cie wyraźnie różne wartości \emph{comprehensiveness} w zależności od baseline'u (0{,}235 dla \texttt{[PAD]} wobec 0{,}345 dla \texttt{[MASK]}). Implementacja w bibliotece Captum \cite{kokhlikyan2020} pozostawia baseline decyzji użytkownika.
+
+\paragraph{Attention rollout.} Abnar i~Zuidema \cite{abnar2020} zauważają, że w wyższych warstwach transformera informacja z wielu tokenów jest już wymieszana, więc surowe wagi attention słabo wskazują, co wpłynęło na wynik. Rollout łączy warstwy, dodając połączenie rezydualne i mnożąc macierze:
+\begin{equation}
+  \tilde{A}^{(l)} = 0{,}5\,A^{(l)} + 0{,}5\,I, \qquad R^{(l)} = \tilde{A}^{(l)} R^{(l-1)} ,
+\end{equation}
+gdzie $A^{(l)}$ to attention uśrednione po głowach, a ważności tokenów odczytuje się z wiersza $R^{(L)}$ odpowiadającego tokenowi \texttt{[CLS]}. W tej postaci wyniki są nieujemne i nie zależą od klasy, a tokeny specjalne zajmują znaczną część masy i trzeba je wyłączyć z rankingu (to nasz wniosek z definicji, nie teza pracy). Wariant z gradientem \cite{chefer2021}, $\bar{A} = \mathrm{E}_h\bigl[(\nabla A \odot A)^+\bigr]$, jest zależny od klasy i stanowi opcjonalne rozszerzenie. Praca \cite{abnar2020} nie ocenia wierności, a korelacje rollout z innymi atrybucjami zależą od modelu i zadania. Dla DistilBERT \cite{sanh2019} na SST-2 ich zgodność jest w eksperymencie autorów ograniczona, co traktujemy jako hipotezę do sprawdzenia, a nie wynik.
+
+\begin{table}[H]
+\centering
+\caption{Porównywane metody atrybucji. Ostatnia kolumna wyznacza decyzje metodologiczne, które zapisujemy w dokumencie decyzji projektowych.}
+\label{tab:metody}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Metoda & Sygnał i dostęp do modelu & Znak i klasa & Koszt & Parametry krytyczne \\
+\midrule
+LIME \cite{ribeiro2016} & losowe usuwanie słów, lokalny surogat liniowy; czarna skrzynka & ze znakiem, względem wskazanej klasy & wiele wywołań modelu & liczba próbek, liczba cech $K$, jądro, ziarno \\
+SHAP \cite{lundberg2017} & maskowanie słów, wartości Shapleya; czarna skrzynka & ze znakiem, względem wskazanej klasy & wiele wywołań modelu & masker, liczba ewaluacji, rozkład tła \\
+IG \cite{sundararajan2017} & gradient wzdłuż ścieżki od baseline'u; wymaga gradientów & ze znakiem po sumowaniu wymiarów, względem klasy & $m$ przebiegów w przód i w tył & baseline, liczba kroków $m$, agregacja (suma lub norma) \\
+Attention rollout \cite{abnar2020} & wagi attention z połączeniem rezydualnym; tylko transformer & nieujemne, jedna mapa bez klasy & jeden przebieg w przód & waga połączenia rezydualnego, wiersz \texttt{[CLS]}, tokeny specjalne \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Zależności między metodami.} Samek i~in.\ \cite{samek2021} pokazują, że dla jednorodnego modelu liniowego occlusion, rozwinięcie Taylora i wartości Shapleya (z cechami spoza koalicji ustawionymi na zero) prowadzą do tych samych wyjaśnień, a atrybucje oparte na wartościach Shapleya można traktować jako rozszerzenie occlusion o znacznie szerszy zestaw wzorców usuwania cech. Kernel SHAP jest praktycznym algorytmem przybliżającym te wartości. Dla naszego baseline'u (TF-IDF z regresją logistyczną) znamy więc dokładne atrybucje, czyli współczynnik razy wartość cechy. Dotyczy to skali logitu, a nie prawdopodobieństwa, bo sigmoida jest nieliniowa. Oczekujemy, że IG, LIME i SHAP je odtworzą. Z kolei SHAP i IG mają własność sumowania do różnicy wyników, odpowiednio względem rozkładu tła i pojedynczego baseline'u, więc to właśnie tło i baseline odróżniają te metody.
+
+\paragraph{Wnioski dla projektu.} Każda metoda ma parametry, które zmieniają wynik (tab.~\ref{tab:metody}), więc każdy z nich opisujemy jako decyzję i, tam gdzie to możliwe, mierzymy wrażliwość na niego (baseline IG, agregacja, liczba kroków). Implementacje opieramy na bibliotekach \texttt{lime}, \texttt{shap} i Captum, a IG dodatkowo implementujemy sami.
+
+\subsection{Czy attention jest wyjaśnieniem?}\label{sec:attention}
+
+Spór o status attention dobrze ilustruje, jak wnioski zależą od definicji. Jain i~Wallace \cite{jain2019} pokazali dla BiLSTM z attention, że wagi attention słabo korelują z ważnościami z gradientów i z usuwania pojedynczych słów oraz że istnieją alternatywne rozkłady attention dające tę samą predykcję, więc attention nie jest wyjaśnieniem. Serrano i~Smith \cite{serrano2019} doszli do podobnego wniosku inną drogą, oceniając ważność przez to, ile elementów trzeba usunąć w kolejności wag, by zmienić decyzję. Wiegreffe i~Pinter \cite{wiegreffe2019} odpowiadają, że wniosek zależy od tego, co uznajemy za wyjaśnienie, i podkreślają potrzebę punktów odniesienia (uniform, wariancja między ziarnami) oraz rozróżnienie między wiernością a wiarygodnością. Jacovi i~Goldberg \cite{jacovi2020} rozróżniają założenia, na których opiera się ocena wierności (m.in.\ założenie o modelu i założenie o predykcji). W naszym zestawieniu pozwala to odczytać spór jako różnicę definicji wierności, a nie sprzeczność wyników. Bastings i~Filippova \cite{bastings2020} idą dalej: jeśli celem jest wskazanie tokenów najważniejszych dla predykcji i odbiorcą jest twórca modelu, to lepiej dopasowane są metody saliency, a pytanie ,,czy attention jest wyjaśnieniem'' warto zastąpić pytaniem, jak attention wypada na tle saliency przy tym samym celu. Przywołują też obserwację, że attention bywa ważniejsze w zadaniach z dwiema sekwencjami (jak NLI) niż w klasyfikacji pojedynczego tekstu.
+
+Ograniczenie jest istotne: powyższe prace dotyczą przede wszystkim BiLSTM z jednym modułem attention, a nie transformerów. Ostrożność wobec surowego attention nie przesądza więc, jak wypadnie rollout w DistilBERT.
+
+\paragraph{Wnioski dla projektu.} Attention rollout traktujemy jako jedną z ocenianych metod, a nie jako założone wyjaśnienie, i dodajemy surowe attention jako dodatkowy punkt odniesienia. Wynik rollout interpretujemy osobno dla SST-2 i dla NLI, bo zadania z dwiema sekwencjami mogą się różnić.
+
+\subsection{Ocena wyjaśnień}\label{sec:ocena}
+
+\paragraph{Dwie osie.} Ocena wiarygodności porównuje wyjaśnienie z oceną człowieka, a ocena wierności sprawdza, czy wyjaśnienie odzwierciedla zachowanie modelu. Atanasova i~in.\ \cite{atanasova2020} podkreślają, że zgodność z adnotacjami człowieka nie jest oceną wierności, a w ich wynikach wysoka wierność nie pociąga wysokiej zgodności i odwrotnie. Podświetlenia e-SNLI \cite{camburu2018} służą więc ocenie wiarygodności.
+
+\paragraph{Wierność przez usuwanie słów.} W benchmarku ERASER DeYoung i~in.\ \cite{deyoung2020} definiują dwie miary. Dla $k$ najważniejszych słów $r_k$ i klasy $\hat{y}$ przewidzianej dla oryginału:
+\begin{equation}
+  \mathrm{comp}_k = p(\hat{y} \mid x) - p(\hat{y} \mid x \setminus r_k), \qquad
+  \mathrm{suff}_k = p(\hat{y} \mid x) - p(\hat{y} \mid r_k).
+\end{equation}
+Wysoka \emph{comprehensiveness} i niska \emph{sufficiency} oznaczają lepsze wyjaśnienie. Wyniki uśrednia się po kilku wartościach $k$ i porównuje z losowym rankingiem. Koncepcyjnym przodkiem jest \emph{pixel-flipping} opisany przez Samka i~in.\ \cite{samek2021}. Atanasova i~in.\ \cite{atanasova2020} stosują pokrewną miarę, maskując 0--100\% tokenów w kolejności malejącej ważności i porównując pole pod krzywą z losową mapą ważności. W projekcie opieramy się na definicjach ERASER.
+
+\paragraph{Ograniczenia testów usuwania.} Po pierwsze, usunięcie słów tworzy teksty spoza rozkładu treningowego, więc spadek pewności może wynikać z nienaturalnego wejścia, a nie z ważności słów. Hooker i~in.\ \cite{hooker2019} pokazali na obrazach, że ocena bez retrenowania modelu może przeceniać estymatory ważności: po retrenowaniu (ROAR) estymatory takie jak IG nie przewyższały losowego rankingu, a lepiej wypadały warianty oparte na wariancji gradientu po szumie. Bastings i~Filippova \cite{bastings2020} przenoszą to zastrzeżenie na NLP, a Slack i~in.\ \cite{slack2020} wykazują na danych tabelarycznych, że perturbacje LIME i~SHAP łatwo odróżnić od danych rzeczywistych, co pozwala zbudować klasyfikator oszukujący obie metody. Po drugie, istnieje ryzyko okrężności, które jest naszym rozumowaniem, a nie wynikiem cytowanych prac: LIME, SHAP i occlusion wyznaczają ważność przez maskowanie słów, więc metryka usuwająca słowa jest im bliska, a IG z baseline'em \texttt{[MASK]} oceniane przez maskowanie \texttt{[MASK]} może być z metryką ,,zgrane'' \cite{enguehard2023}. Po trzecie, testy usuwania zakładają niezależność wkładów cech (\emph{Linearity Assumption}), i jak zaznaczają Jacovi i~Goldberg \cite{jacovi2020}, nie dowodzą wierności, lecz sprawdzają obietnicę wyjaśnienia.
+
+\paragraph{Wrażliwość na agregację i punkt odniesienia.} Atanasova i~in.\ \cite{atanasova2020} pokazują, że ta sama metoda gradientowa dostaje skrajnie różne oceny zależnie od sposobu agregacji wymiarów embeddingu (średnia lub norma $L_2$), a niektóre warianty wypadają gorzej od losowej mapy. Ranking po sumie i po średniej jest identyczny, bo różnią się stałą $1/d$, więc ostrzeżenie dotyczące wariantów ze średnią może dotyczyć także naszej sumy ze znakiem. To hipoteza do sprawdzenia, nie wynik.
+
+\paragraph{Wnioski dla projektu.} Raportujemy wierność z dwiema strategiami usuwania (usunięcie tokenu i \texttt{[MASK]}), zawsze razem z linią losowego rankingu, z przedziałami ufności z bootstrapu. Wnioski formułujemy ostrożnie (np.\ ,,metoda X wypada lepiej niż losowa wg ERASER'', a nie ,,metoda X jest wierna''), a ranking po wartości ze znakiem lub po module zapisujemy jako decyzję.
+
+\subsection{Wnioskowanie z języka naturalnego i artefakty zbioru}\label{sec:nli}
+
+SNLI liczy ok.\ 550\,tys.\ par przesłanka--hipoteza z etykietami wynikanie, sprzeczność i neutralność \cite{bowman2015}. Zbiór e-SNLI \cite{camburu2018} uzupełnia go o ludzkie wyjaśnienia: w częściach walidacyjnej i testowej są trzy adnotacje na parę, w treningowej jedna, a reguły zależą od etykiety (dla neutralności podświetlenia tylko w hipotezie, dla wynikania wymagana jest przesłanka, dla sprzeczności oba zdania). Adnotatorom polecono nie podświetlać słów powtórzonych w obu zdaniach, co może zaniżać zgodność metod, które słusznie wskazują takie słowa.
+
+Poliak i~in.\ \cite{poliak2018} wykazują, że model widzący wyłącznie hipotezę osiąga na teście SNLI 69{,}00\% dokładności przy 34{,}28\% dla klasy większościowej. Jako słowa zdradzające etykietę podają m.in.\ \emph{sleeping} (sprzeczność, $p(l \mid w) = 0{,}88$ przy 108 wystąpieniach) i \emph{nobody} (sprzeczność, 1{,}00 przy 52 wystąpieniach). Pokrewne wyniki podają równolegle Gururangan i~in.\ \cite{gururangan2018}. To jednak korelacja słów z etykietą, bez ablacji pokazującej, że model faktycznie z nich korzysta, i dotyczy BiLSTM z GloVe, a nie modeli pretrenowanych \cite{poliak2018}. Belinkov i~in.\ \cite{belinkov2019} próbują usunąć to obciążenie uczeniem adversarialnym i kończą ostrożnie: reprezentacje bywają mniej obciążone, ale zależy to od techniki, a sama utrata dokładności nie dowodzi, że obciążenie zniknęło.
+
+Dla wyjaśnień ma to dwie konsekwencje. Po pierwsze, wierne wyjaśnienie modelu, który nauczył się skrótu, powinno podkreślać słowa takie jak \emph{no} czy \emph{nobody}, choć dla człowieka nie wygląda to sensownie: wierność i wiarygodność mogą się rozchodzić (por.\ rozdz.~\ref{sec:pojecia}). Po drugie, wysoka zgodność z e-SNLI nie musi świadczyć o jakości wyjaśnienia. Thorne i~in.\ \cite{thorne2019}, stosując LIME, Anchors i progowane attention do e-SNLI (osobno dla przesłanki i hipotezy), zauważają, że nadzorowany baseline uczy się częstych słów, a w ok.\ 60\% ręcznie przejrzanej próbki 250 par z SNLI cała fraza podmiotowa lub jej część jest wspólna dla przesłanki i hipotezy. Madsen i~in.\ \cite{madsen2022} wskazują dodatkowo heurystyki znane z HANS \cite{mccoy2019}, w tym nakładanie się słów. Wreszcie atrybucje na poziomie słów nie opisują relacji między słowami przesłanki i hipotezy, np.\ kierunku \emph{woman}~$\to$~\emph{person} \cite{camburu2018}, a wyjaśnienia drugiego rzędu uwzględniają interakcje cech \cite{samek2021}.
+
+\paragraph{Wnioski dla projektu.} Dla NLI wprowadzamy diagnostyczny baseline wyłącznie na hipotezie oraz analizujemy udział hipotezy w wyjaśnieniach, z niezależnym testem interwencyjnym (podmiana przesłanki), bo sam udział nie dowodzi używania skrótu. Wyniki dla przesłanki i hipotezy raportujemy osobno, a zgodność z e-SNLI liczymy z uwzględnieniem etykiety.
+
+\subsection{Dotychczasowe porównania i luka badawcza}\label{sec:luka}
+
+Najbliższe naszemu projektowi są trzy prace porównawcze (tab.~\ref{tab:prace}). Ich wnioski nie są zgodne. W ERASER \cite{deyoung2020} LIME wypada najlepiej pod względem wierności, a prosty gradient często niewiele lepiej niż losowy ranking. Atanasova i~in.\ \cite{atanasova2020} stwierdzają natomiast, że metody gradientowe z agregacją $L_2$ wypadają najlepiej, a LIME jest najlepszy tylko w 2 z 9 konfiguracji model--zbiór, przy czym ocena obejmuje pięć właściwości diagnostycznych, a nie samą \emph{comprehensiveness} i \emph{sufficiency}. Różnice w modelach, zbiorach, agregacji i metrykach nie pozwalają rozstrzygnąć, skąd wynika rozbieżność, i żadna z prac tego nie bada. Mersha i~in.\ \cite{mersha2024} zostawiają jako kierunek dalszych badań m.in.\ transformery, Integrated Gradients i porównanie metod.
+
+\begin{table}[H]
+\centering
+\caption{Zestawienie najbliższych prac porównawczych i projektu.}
+\label{tab:prace}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Praca & Zadania i modele & Metody & Ocena & Czego brakuje \\
+\midrule
+ERASER \cite{deyoung2020} & benchmark z adnotacjami (m.in.\ e-SNLI); BERT i LSTM z attention & m.in.\ attention, gradient, LIME & \emph{comprehensiveness}, \emph{sufficiency}, zgodność z człowiekiem & IG, SHAP, rollout \\
+Atanasova i~in.\ \cite{atanasova2020} & e-SNLI, Movie Reviews, TSE; CNN, BiLSTM, BERT & Saliency, InputXGrad, GuidedBP, occlusion, Shapley sampling, LIME & pięć właściwości diagnostycznych & IG, SHAP z biblioteki, attention; analiza artefaktów \\
+Thorne i~in.\ \cite{thorne2019} & e-SNLI; LSTM z attention & LIME, Anchors, progowane attention & zgodność z e-SNLI (precyzja, pełność, F1) & wierność, transformery \\
+Ten projekt & SST-2, SNLI; TF-IDF z regresją, BiLSTM lub CNN, DistilBERT & IG (własny i Captum), LIME, SHAP, rollout oraz punkty odniesienia & wierność z dwiema strategiami usuwania, testy poprawności, analiza artefaktów & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Z zestawienia wynika luka, którą formułujemy ostrożnie, na podstawie przeczytanych prac (tab.~\ref{tab:luka}).
+
+\begin{table}[H]
+\centering
+\caption{Luki badawcze, pytania badawcze i decyzje projektowe.}
+\label{tab:luka}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Luka & RQ & Decyzja projektowa \\
+\midrule
+W przeczytanych pracach nie znaleźliśmy porównania IG, SHAP i rollout obok LIME i metod gradientowych w jednej konfiguracji, na trzech poziomach modeli i dwóch zadaniach & RQ1 & wspólny interfejs, agregacja ważności do słów, jeden zestaw metryk dla wszystkich metod \\
+Wynik zależy od punktu odniesienia, agregacji i sposobu usuwania słów, a wnioski bywają formułowane bez uwzględnienia tych wyborów & RQ1 & dwie strategie usuwania, ablacje (baseline IG, agregacja, liczba kroków), bootstrap, linia losowa \\
+W przeczytanych pracach nie znaleźliśmy testów implementacji na modelu o znanych atrybucjach & RQ2 & baseline liniowy jako punkt odniesienia, test zupełności własnego IG, zgodność z Captum \\
+Artefakty hipotezy w SNLI są dokumentowane modelami tylko na hipotezie, a nie sprawdzano, czy wyjaśnienia je ujawniają & RQ3 & udział hipotezy w wyjaśnieniu, baseline tylko na hipotezie, test interwencyjny \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Hipotezy robocze.} Przegląd prowadzi do czterech hipotez, które sprawdzamy w eksperymentach i które nie są założeniami:
+\begin{enumerate}
+  \item[\textbf{H1}] Wyniki IG zależą wyraźnie od baseline'u i od agregacji po wymiarze embeddingu \cite{enguehard2023,atanasova2020}, także dla DistilBERT i dla NLI.
+  \item[\textbf{H2}] Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention \cite{abnar2020}.
+  \item[\textbf{H3}] Rankingi metod z metryk usuwania częściowo odzwierciedlają bliskość metody i metryki (okrężność), więc zmieniają się przy zmianie strategii usuwania \cite{hooker2019,slack2020}.
+  \item[\textbf{H4}] W NLI udział hipotezy w wyjaśnieniach jest tym wyższy, im mniej model korzysta z przesłanki \cite{poliak2018,belinkov2019}.
+\end{enumerate}
