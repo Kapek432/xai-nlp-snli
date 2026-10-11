@@ -44,7 +44,7 @@ Projekt obejmuje także sprawdzenie, czy wyjaśnienia potrafią ujawnić, na czy
   \item \textbf{Zbiory danych:} SST-2 (sentyment) oraz SNLI wraz z e-SNLI (NLI). Stały, niewielki podzbiór testowy do wyjaśnień (rzędu 500--1000 przykładów) oraz mniejszy podzbiór dla wolnych metod (SHAP).
   \item \textbf{Modele:} trzy poziomy złożoności: baseline interpretowalny (TF-IDF z regresją logistyczną), BiLSTM (lub CNN) na embeddingach oraz transformer (DistilBERT, ewentualnie BERT-base). Dla NLI dodatkowo diagnostyczny baseline wykorzystujący wyłącznie hipotezę.
   \item \textbf{Metody wyjaśnialności:} Integrated Gradients (własna implementacja oraz Captum), LIME, SHAP oraz attention rollout (tylko transformer). Punkty odniesienia: ważności losowe, occlusion, gradient $\times$ wejście oraz wagi baseline'u, które dla modelu liniowego dają dokładne atrybucje.
-  \item \textbf{Ocena wyjaśnień:} rdzeń stanowi wierność względem modelu (\emph{comprehensiveness} i \emph{sufficiency}) przy dwóch strategiach usuwania słów, z przedziałami ufności. Ponadto analiza artefaktów hipotezy w SNLI. Jako dodatek jedno z dwóch: stabilność wyjaśnień albo zgodność z ludzkimi adnotacjami (e-SNLI), zależnie od dostępności zaznaczonych słów.
+  \item \textbf{Ocena wyjaśnień:} rdzeń stanowi wierność względem modelu (\emph{comprehensiveness} i \emph{sufficiency}) przy dwóch strategiach usuwania słów, z przedziałami ufności. Ponadto analiza artefaktów hipotezy w SNLI oraz zgodność z ludzkimi adnotacjami (e-SNLI) na podstawie zaznaczonych słów.
   \item \textbf{Ablacje:} agregacja ważności z podsłów do słów, baseline w Integrated Gradients, wyjście modelu (logit lub prawdopodobieństwo), liczba kroków całkowania.
   \item \textbf{Rezultat końcowy:} kod źródłowy implementacji, dokumentacja w \LaTeX{} w formie zbliżonej do artykułu naukowego oraz uruchomione demo.
 \end{itemize}
@@ -77,14 +77,14 @@ Niniejszy dokument. \\
 \hline
 2. Fundament &
 Przegląd literatury XAI w NLP oraz artefaktów w zbiorach NLI, przygotowanie środowiska i zbiorów danych, trening baseline'u (w tym wersji tylko na hipotezie) oraz BiLSTM/CNN dla obu zadań, decyzje metodologiczne (obsługa pary zdań, baseline w IG, strategie usuwania słów). &
-Przegląd literatury, działające modele bazowe, pierwsze proste wyjaśnienie (wagi baseline'u jako atrybucje dokładne). \\
+Przegląd literatury, działające modele bazowe, pierwsze proste wyjaśnienie (wagi baseline'u bez normalizacji cech jako atrybucje dokładne). \\
 \hline
 3. Metody XAI &
 Fine-tuning transformera, własna implementacja Integrated Gradients z testem zupełności i porównaniem z Captum, LIME, SHAP, attention rollout, punkty odniesienia (occlusion, gradient $\times$ wejście), testy poprawności na modelu liniowym, metryki wierności z dwiema strategiami usuwania i przedziałami ufności. &
 Metody działające na wszystkich modelach, przechodzące testy poprawności, pierwsze wyniki metryk. \\
 \hline
 4. Wyniki &
-Pełne eksperymenty (modele $\times$ metody $\times$ zadania), analiza artefaktów hipotezy w SNLI (udział hipotezy, test interwencyjny, podział na przykłady łatwe i trudne), ablacje, dodatek (stabilność lub zgodność z e-SNLI), analiza i wnioski, szkielet dokumentacji. &
+Pełne eksperymenty (modele $\times$ metody $\times$ zadania), analiza artefaktów hipotezy w SNLI (udział hipotezy, test interwencyjny, podział na przykłady łatwe i trudne), ablacje, zgodność z e-SNLI, analiza i wnioski, szkielet dokumentacji. &
 Zestawienie wyników i wnioski, szkielet dokumentacji w \LaTeX{}. \\
 \hline
 5. Oddanie projektu &
