@@ -2,6 +2,21 @@
 
 \subsection{Cel}
 
-\subsection{Pytania badawcze}
+\subsection{Pytania badawcze}\label{sec:rq}
+
+\begin{enumerate}[leftmargin=*, label=\textbf{RQ\arabic*}.]
+  \item Która metoda XAI jest najbardziej wierna dla którego modelu i zadania, i jak bardzo wynik zależy od sposobu usuwania słów w metryce wierności?
+  \item Czy implementacje metod są poprawne? Weryfikujemy to na modelu liniowym o znanych atrybucjach, testem zupełności własnej implementacji Integrated Gradients oraz zgodnością z biblioteką Captum.
+  \item Czy udział hipotezy w wyjaśnieniach NLI przewiduje, że model ignoruje przesłankę?
+\end{enumerate}
+
+\paragraph{Hipotezy robocze.}
+Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez, które sprawdzamy w eksperymentach i które nie są założeniami:
+\begin{enumerate}[label=\textbf{H\arabic*.}, widest=H4., leftmargin=*]
+  \item (RQ1) Wyniki IG zależą wyraźnie od baseline'u i od agregacji po wymiarze embeddingu \cite{enguehard2023,atanasova2020,bastings2022}, także dla DistilBERT i dla NLI.
+  \item (RQ1) Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention \cite{abnar2020}.
+  \item (RQ1) Rankingi metod z metryk usuwania częściowo odzwierciedlają bliskość metody i metryki (okrężność), więc zmieniają się przy zmianie strategii usuwania \cite{hooker2019,slack2020}.
+  \item (RQ3) W NLI udział hipotezy w wyjaśnieniach jest tym wyższy, im mniej model korzysta z przesłanki \cite{poliak2018,belinkov2019}.
+\end{enumerate}
 
 \subsection{Zakres i założenia}
