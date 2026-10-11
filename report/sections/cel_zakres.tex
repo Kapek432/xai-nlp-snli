@@ -13,10 +13,10 @@
 \paragraph{Hipotezy robocze.}
 Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez, które sprawdzamy w eksperymentach i które nie są założeniami:
 \begin{enumerate}[label=\textbf{H\arabic*.}, widest=H4., leftmargin=*]
-  \item (RQ1) Wyniki IG zależą wyraźnie od baseline'u i od agregacji po wymiarze embeddingu \cite{enguehard2023,atanasova2020,bastings2022}, także dla DistilBERT i dla NLI.
-  \item (RQ1) Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention \cite{abnar2020}.
-  \item (RQ1) Rankingi metod z metryk usuwania częściowo odzwierciedlają bliskość metody i metryki (okrężność), więc zmieniają się przy zmianie strategii usuwania \cite{hooker2019,slack2020}.
-  \item (RQ3) W NLI udział hipotezy w wyjaśnieniach jest tym wyższy, im mniej model korzysta z przesłanki \cite{poliak2018,belinkov2019}.
+  \item (RQ1) Wyniki IG zależą wyraźnie od baseline'u \cite{enguehard2023,bastings2022}, a przez analogię do metod gradientowych \cite{atanasova2020,bastings2022} także od agregacji po wymiarze embeddingu. Wcześniejsze wyniki dotyczą klasyfikacji pojedynczych tekstów, więc sprawdzamy, czy utrzymuje się to dla DistilBERT i dla NLI.
+  \item (RQ1) Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention. Abnar i~Zuidema \cite{abnar2020} raportują to dla zgodności z gradientami wejścia (DistilBERT na SST-2), a my sprawdzamy to dla IG i dla NLI.
+  \item (RQ1) Rankingi metod z metryk usuwania zależą od sposobu usuwania słów, bo usunięcie lub zamaskowanie słów daje wejścia spoza rozkładu treningowego \cite{hooker2019,bastings2020}, a perturbacje LIME i SHAP bywają rozpoznawalne jako takie \cite{slack2020}.
+  \item (RQ3) W NLI udział hipotezy w wyjaśnieniach (liczony osobno w każdej klasie) jest tym wyższy, im mniej model korzysta z przesłanki. Artefakty hipotezy w danych dokumentują \cite{poliak2018,gururangan2018}, a wpływ na model bywa mniejszy, niż wynika z korelacji w danych \cite{belinkov2019}.
 \end{enumerate}
 
 \subsection{Zakres i założenia}
