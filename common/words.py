@@ -67,9 +67,7 @@ def aggregate_subwords_to_words(
             f"tokens and importances length mismatch: {len(tokens)} != {len(importances)}"
         )
     if segments is not None and len(segments) != len(tokens):
-        raise ValueError(
-            f"segments length mismatch: {len(segments)} != {len(tokens)}"
-        )
+        raise ValueError(f"segments length mismatch: {len(segments)} != {len(tokens)}")
 
     words: list[TokenAttribution] = []
     current_pieces: list[str] = []
@@ -89,9 +87,7 @@ def aggregate_subwords_to_words(
             score = float(max(current_scores, key=abs))
         else:
             raise ValueError(f"Unknown aggregation: {aggregation}")
-        words.append(
-            TokenAttribution(word=word, importance=score, segment=current_segment)
-        )
+        words.append(TokenAttribution(word=word, importance=score, segment=current_segment))
         current_pieces = []
         current_scores = []
         current_segment = None
@@ -103,9 +99,7 @@ def aggregate_subwords_to_words(
         if _is_special(token):
             flush()
             if not exclude_special:
-                words.append(
-                    TokenAttribution(word=token, importance=score, segment=segment)
-                )
+                words.append(TokenAttribution(word=token, importance=score, segment=segment))
             continue
 
         if _is_wordpiece_continuation(token):

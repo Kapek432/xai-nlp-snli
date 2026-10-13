@@ -44,9 +44,7 @@ def test_segments_propagate_to_words() -> None:
     importances = [0.1, 0.2, 0.0, 0.3, 0.4]
     segments = ["premise", "premise", None, "hypothesis", "hypothesis"]
 
-    words = aggregate_subwords_to_words(
-        tokens, importances, aggregation="sum", segments=segments
-    )
+    words = aggregate_subwords_to_words(tokens, importances, aggregation="sum", segments=segments)
 
     assert [(item.word, item.segment) for item in words] == [
         ("A", "premise"),
