@@ -225,7 +225,7 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 ## Status (checklist)
 
 - [x] Spotkanie 1: harmonogram / pomysł (2026-10-13)
-- [ ] Sprint 0: setup + prototyp
+- [x] Sprint 0: setup + prototyp (2026-10-13)
 - [ ] Sprint 1 + spotkanie 2: fundament
 - [ ] Sprint 2: modele neuralne
 - [ ] Sprint 3 + spotkanie 3: XAI + wierność
@@ -265,4 +265,4 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 ## Następny krok
 
-Zaczynamy od **Sprintu 0** (S0-1 … S0-7). Po domknięciu S0 odhaczamy checklistę i ruszamy S1 pod spotkanie 2.
+Sprint 0 zamknięty. Kolejka: **Sprint 1** (S1-1 … S1-8) pod spotkanie 2.

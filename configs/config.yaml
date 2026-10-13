@@ -1,0 +1,40 @@
+# Non-secret project defaults. Secrets go in .env only.
+
+seed: 42
+
+data:
+  sst2:
+    val_fraction_from_train: 0.1
+    # GLUE SST-2 test labels are hidden; use official validation as test.
+    use_validation_as_test: true
+  snli:
+    drop_unlabeled: true
+    explain_subset_size: 1000
+    shap_subset_size: 250
+
+model:
+  distilbert_checkpoint: distilbert-base-uncased-finetuned-sst-2-english
+
+explain:
+  ig:
+    backend: captum  # own | captum
+    n_steps: 50
+    baseline: pad
+  lime:
+    num_samples: 500
+  shap:
+    max_evals: 200
+
+eval:
+  faithfulness:
+    removal: delete  # delete | mask
+    k_percents: [1, 5, 10, 20, 50]
+  bootstrap:
+    n_resamples: 1000
+    confidence: 0.95
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  models: models
+  results: results

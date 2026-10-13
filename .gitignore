@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model artifacts (large / regenerable)
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+models/**
+!models/.gitkeep
+results/large/
+results/figures/
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# LaTeX build
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/main.pdf
