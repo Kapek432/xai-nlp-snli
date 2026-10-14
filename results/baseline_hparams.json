@@ -1,0 +1,30 @@
+{
+  "sst2_tfidf_lr": {
+    "C": 2.0,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "max_features": 20000,
+    "min_df": 2
+  },
+  "snli_tfidf_lr": {
+    "C": 0.5,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 30000,
+    "min_df": 2
+  },
+  "snli_hypothesis_only_tfidf_lr": {
+    "C": 1.0,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 30000,
+    "min_df": 2
+  },
+  "source": "tuning"
+}

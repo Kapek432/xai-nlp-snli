@@ -3,8 +3,11 @@
 ## tags:
 data: 2026-10-13
 ostatnia_aktualizacja: 2026-10-13
+wersja_planu: 3.1
 
-# Plan realizacji projektu (wersja 3 — sprinty)
+---
+
+# Plan realizacji projektu (wersja 3.1 — sprinty ↔ harmonogram)
 
 Plan ułożony wokół **sprintów ~1,5–2 tygodniowych** i czterech spotkań przedmiotu. Taski są w kolejce bez przypisań do osób — bierze kto ma czas. Środowisko: Colab (trening i ciężkie runy) + lokalnie (dev, testy, debug).
 
@@ -54,22 +57,32 @@ Dwie warstwy:
 | Metody XAI         | IG (własna + Captum), LIME, SHAP, attention rollout (tylko transformer)                                          |
 | Punkty odniesienia | losowe ważności, occlusion, gradient × input, wagi baseline'u                                                    |
 | Ocena              | comp/suff + dwie strategie usuwania + bootstrap; wkład: artefakty SNLI; jeden dodatek: stabilność **lub** e-SNLI |
-| Para zdań w NLI    | domyślnie perturbacje w obu zdaniach; ablacja: sama hipoteza (potwierdzić w S1)                                  |
+| Para zdań w NLI    | perturbacje w obu zdaniach (potwierdzone); ablacja: sama hipoteza                                                 |
 
 
 Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
+## Mapowanie na harmonogram (LaTeX)
+
+| Harmonogram | Sprinty | Spotkanie |
+| --- | --- | --- |
+| Etap 1 — Harmonogram | (przed S0) | #1 ✓ |
+| Etap 2 — Fundament | **S0 + S1** (w tym BiLSTM/CNN) | **#2** |
+| Etap 3 — Metody XAI | **S2** (DistilBERT) + **S3** (metody + wierność) | **#3** |
+| Etap 4 — Wyniki | **S4** | (w trakcie / przed #4) |
+| Etap 5 — Oddanie | **S5** | **#4** |
+
 ## Mapa sprintów
 
 
-| Sprint | Okno (orientacyjnie) | Cel                     | Produkt                                                                    |
-| ------ | -------------------- | ----------------------- | -------------------------------------------------------------------------- |
-| **S0** | teraz → ~1 tyg.      | Setup + prototyp        | Prototyp DistilBERT HF + IG Captum + LIME; testy `words`; README           |
-| **S1** | do **spotkania 2**   | Dane + baseline’y + lit | Pipeline danych, TF-IDF (+ hyp-only), przykład wag, decyzje, **slajdy #2** |
-| **S2** | po #2 → środek cyklu | Modele neuralne         | BiLSTM/CNN + DistilBERT (oba zadania), wspólny interfejs                   |
-| **S3** | do **spotkania 3**   | XAI + wierność          | Metody, testy RQ2, pierwsze comp/suff, **slajdy #3**                       |
-| **S4** | po #3 → środek cyklu | Pełne eksperymenty      | Macierz wyników, bootstrap, czasy, artefakty ($M_H$, interwencja)          |
-| **S5** | do **spotkania 4**   | Oddanie                 | Ablacje, dodatek, raport, demo, **prezentacja końcowa**                    |
+| Sprint | Okno (orientacyjnie) | Cel | Produkt |
+| --- | --- | --- | --- |
+| **S0** | zrobione | Setup + prototyp | Prototyp DistilBERT HF + IG Captum + LIME; testy `words`; README |
+| **S1** | do **spotkania 2** | **Etap 2 komplet:** dane, lit, TF-IDF (+ hyp-only), **BiLSTM/CNN**, decyzje | Modele bazowe działają, wagi LR, **slajdy #2** |
+| **S2** | po #2 → środek cyklu | Start Etapu 3: DistilBERT | Fine-tune DistilBERT (oba zadania), wrapper `predict_proba` |
+| **S3** | do **spotkania 3** | Etap 3: XAI + wierność | Metody, testy RQ2, pierwsze comp/suff, **slajdy #3** |
+| **S4** | po #3 → środek cyklu | Etap 4: pełne eksperymenty | Macierz, bootstrap, czasy, artefakty ($M_H$, interwencja) |
+| **S5** | do **spotkania 4** | Etap 5: oddanie | Ablacje, dodatek, raport, demo, **prezentacja końcowa** |
 
 
 
@@ -109,45 +122,58 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 
 
-## Sprint 1 — do spotkania 2 (~1 tyg.)
+## Sprint 1 — do spotkania 2 (= Harmonogram Etap 2)
 
-**Cel:** fundament danych, baseline’ów i literatury na wystąpienie 2.
+**Cel:** komplet fundamentu z harmonogramu: lit + dane + baseline’y + **BiLSTM/CNN** + decyzje.
 
-
-| ID   | Task                                                                                                                                                          | Done gdy                                     |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| S1-1 | Loader SST-2: val z części train GLUE, test = dev (872); kontrola klas                                                                                        | Podziały zapisane / odtwarzalne              |
-| S1-2 | Loader SNLI (+ e-SNLI): drop `label=-1`, stały podzbiór train + test wyjaśnień (np. 1000, stratyfikacja); sprawdzenie highlights e-SNLI w HF → `decisions.md` | Decyzja: dodatek = stabilność **lub** e-SNLI |
-| S1-3 | TF-IDF + LR: SST-2 i SNLI (cechy P i H osobno); accuracy/F1                                                                                                   | Wyniki w `results/`                          |
-| S1-4 | Baseline tylko hipoteza (NLI)                                                                                                                                 | Trafność + top współczynniki                 |
-| S1-5 | Wyjaśnienie z wag: współczynnik × TF-IDF (ground truth pod RQ2)                                                                                               | 3–5 przykładów na slajdy                     |
-| S1-6 | Literatura pod #2 (przeglądy, artefakty NLI, ERASER / faithfulness) + synteza                                                                                 | Notatki w `report/notes/`                    |
-| S1-7 | Decyzje: para zdań w NLI, baseline IG, strategie usuwania, BiLSTM vs CNN                                                                                      | Wpisy z datą w `decisions.md`                |
-| S1-8 | Materiał na **spotkanie 2**                                                                                                                                   | Lit + baseline’y + przykład wag              |
+### S1a — dane, baseline’y, lit (zrobione)
 
 
-**Gotowe na #2:** przegląd literatury, wyniki modeli bazowych (w tym hyp-only), przykład wyjaśnienia, decyzje metodologiczne.
+| ID | Task | Done gdy | Status |
+| --- | --- | --- | --- |
+| S1-1 | Loader SST-2 | Podziały zapisane | ✓ |
+| S1-2 | Loader SNLI + highlights e-SNLI | Decyzja dodatku | ✓ (e-SNLI) |
+| S1-3 | TF-IDF + LR: SST-2 i SNLI | Wyniki w `results/` | ✓ |
+| S1-4 | Baseline tylko hipoteza | Trafność + top współczynniki | ✓ |
+| S1-5 | Wyjaśnienie z wag | Przykłady na slajdy | ✓ |
+| S1-6 | Literatura + synteza | `docs/Synteza - spotkanie 2.md` | ✓ |
+| S1-7 | Decyzje metodologiczne | `docs/decisions.md` | ✓ |
+
+### S1b — BiLSTM/CNN (przed #2)
+
+
+| ID | Task | Done gdy | Status |
+| --- | --- | --- | --- |
+| S1-9 | BiLSTM scratch: SST-2 — trening, checkpoint | Accuracy/F1 w `results/bilstm_metrics.csv`; `models/bilstm/sst2.pt` | ✓ |
+| S1-10 | BiLSTM SNLI wariant **A** (`<sep>`) | j.w. (`snli.pt`) | ✓ |
+| S1-11 | Wrapper `predict_proba` dla BiLSTM | `neural/bilstm.py` → `PredictProbaModel` | ✓ |
+| S1-12 | Porównanie TF-IDF vs BiLSTM + outline #2 | `docs/Spotkanie2 - outline.md` | ✓ |
+| S1-13 | Materiał na **spotkanie 2** | Lit + baseline’y + BiLSTM + wagi + decyzje | ✓ (slajdy do złożenia) |
+
+
+**Gotowe na #2 (zgodnie z harmonogramem):** przegląd literatury, działające modele bazowe (**TF-IDF + hyp-only + BiLSTM/CNN**), pierwsze proste wyjaśnienie (wagi baseline’u), decyzje metodologiczne.
 
 ---
 
 
 
-## Sprint 2 — modele neuralne (po #2 → środek cyklu)
+## Sprint 2 — DistilBERT (po #2; start Etapu 3)
 
-**Cel:** trzy rodziny modeli na obu zadaniach przez wspólny interfejs.
-
-
-| ID   | Task                                                                                  | Done gdy                              |
-| ---- | ------------------------------------------------------------------------------------- | ------------------------------------- |
-| S2-1 | BiLSTM lub CNN (wg S1-7): SST-2 + SNLI                                                | Checkpoint + accuracy/F1 w `results/` |
-| S2-2 | Wrappery pod `predict_proba` (baseline, LSTM/CNN)                                     | Ten sam interfejs co S0-2             |
-| S2-3 | Fine-tune DistilBERT: SST-2                                                           | Trafność wyraźnie > baseline          |
-| S2-4 | Fine-tune DistilBERT: SNLI (podzbiór jeśli trzeba; awaryjnie checkpoint HF + notatka) | j.w.                                  |
-| S2-5 | `configs/config.yaml`: ziarna, ścieżki, rozmiary, hiperparametry                      | Powtarzalny run z configu             |
-| S2-6 | Uzupełnienie raportu: dane + modele                                                   | LaTeX z faktami, nie placeholderami   |
+**Cel:** transformer na obu zadaniach przez wspólny interfejs (BiLSTM już z S1b).
 
 
-**Gotowe:** modele działają; bez pełnego porównania XAI.
+| ID | Task | Done gdy |
+| --- | --- | --- |
+| S2-1 | Fine-tune DistilBERT: SST-2 | Trafność wyraźnie > baseline i BiLSTM (lub uzasadniony wyjątek) |
+| S2-2 | Fine-tune DistilBERT: SNLI (podzbiór jeśli trzeba; awaryjnie checkpoint HF + notatka) | j.w. |
+| S2-3 | Wrapper `predict_proba` dla DistilBERT | Ten sam interfejs co baseline/BiLSTM |
+| S2-4 | Config: hiperparametry fine-tune’u, ziarna, ścieżki | Powtarzalny run z `configs/config.yaml` |
+| S2-5 | Uzupełnienie raportu: sekcja modeli | LaTeX z faktami |
+| S2-6 | BiLSTM: GloVe/fastText + fine-tune (porównanie ze scratch z S1b) | Tabela embedów w `results/` |
+| S2-7 | BiLSTM NLI wariant **B** (dwa enkodery) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
+
+
+**Gotowe:** trzy rodziny modeli działają; metody XAI w S3.
 
 ---
 
@@ -226,8 +252,10 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 - [x] Spotkanie 1: harmonogram / pomysł (2026-10-13)
 - [x] Sprint 0: setup + prototyp (2026-10-13)
-- [ ] Sprint 1 + spotkanie 2: fundament
-- [ ] Sprint 2: modele neuralne
+- [x] Sprint 1a: dane + TF-IDF (+ hyp-only) + lit + decyzje (2026-10-13)
+- [x] Sprint 1b: **BiLSTM** A + scratch (SST-2 + SNLI) — Etap 2 przed #2
+- [ ] Spotkanie 2: prezentacja (outline: `docs/Spotkanie2 - outline.md`)
+- [ ] Sprint 2: DistilBERT (start Etapu 3)
 - [ ] Sprint 3 + spotkanie 3: XAI + wierność
 - [ ] Sprint 4: pełne eksperymenty + artefakty
 - [ ] Sprint 5 + spotkanie 4: oddanie
@@ -248,21 +276,21 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 
 
-## Zmiany względem wersji 2
+## Zmiany względem wersji 2 / 3.0
 
 
-| Obszar             | Wersja 2                    | Wersja 3                                              |
-| ------------------ | --------------------------- | ----------------------------------------------------- |
-| Organizacja        | Etapy 0–4 pod wystąpienia   | Sprinty S0–S5 z taskami i DoD                         |
-| Podział pracy      | Osoba A / Osoba B           | Wspólna kolejka, bez przypisań                        |
-| Kalendarz          | Tygodnie 5–12 orientacyjnie | 4 spotkania (~co 3 tyg.), #2 za ~2 tyg.               |
-| Zakres             | Pełny                       | Pełny, sekwencyjnie (bez cięć z góry)                 |
-| Setup              | `requirements.txt` / pip    | uv + `pyproject.toml` (zgodnie z konwencją projektów) |
-| Merytoryka RQ1–RQ3 | Bez zmian w rdzeniu         | Bez zmian w rdzeniu                                   |
+| Obszar | Wcześniej | Teraz (3.1) |
+| --- | --- | --- |
+| Organizacja | Etapy → sprinty | Sprinty **zmapowane 1:1 na etapy harmonogramu** |
+| Etap 2 / #2 | S1 bez BiLSTM (błąd) | **S1a + S1b** = baseline’y **i** BiLSTM/CNN przed #2 |
+| Etap 3 | BiLSTM+DistilBERT w S2 | S2 = DistilBERT; S3 = metody XAI |
+| Podział pracy | A/B → kolejka | Bez zmian (kolejka) |
+| Setup | pip → uv | Bez zmian |
 
 
 
 
 ## Następny krok
 
-Sprint 0 zamknięty. Kolejka: **Sprint 1** (S1-1 … S1-8) pod spotkanie 2.
+**Następne:** złożyć slajdy #2 z outline; po #2 → S2 (DistilBERT + GloVe + bi-encoder B).  
+Dopiero po spotkaniu 2: **Sprint 2** (DistilBERT).

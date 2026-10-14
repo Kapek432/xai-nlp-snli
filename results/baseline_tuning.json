@@ -1,0 +1,453 @@
+{
+  "seed": 42,
+  "selection_metric": "val_accuracy",
+  "models": {
+    "sst2_tfidf_lr": {
+      "best": {
+        "params": {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2
+        },
+        "val_accuracy": 0.9017074981440237,
+        "val_f1_macro": 0.900120351015282
+      },
+      "grid_results": [
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.8798812175204157,
+          "val_f1_macro": 0.8774844955443726
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.8798812175204157,
+          "val_f1_macro": 0.8774844955443726
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.8773570898292502,
+          "val_f1_macro": 0.8746765037170534
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.8840386043058649,
+          "val_f1_macro": 0.8815615505777562
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.8910170749814402,
+          "val_f1_macro": 0.8890934102125714
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.8910170749814402,
+          "val_f1_macro": 0.8890934102125714
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.8867112100965108,
+          "val_f1_macro": 0.8845091029226104
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.8942835931700074,
+          "val_f1_macro": 0.8923221352234152
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.9017074981440237,
+          "val_f1_macro": 0.900120351015282
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.9017074981440237,
+          "val_f1_macro": 0.900120351015282
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.8930957683741648,
+          "val_f1_macro": 0.8910855063674954
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.8993318485523385,
+          "val_f1_macro": 0.8976035215026035
+        }
+      ]
+    },
+    "snli_tfidf_lr": {
+      "best": {
+        "params": {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2
+        },
+        "val_accuracy": 0.6247713879292827,
+        "val_f1_macro": 0.6246311736409872
+      },
+      "grid_results": [
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6182686445844341,
+          "val_f1_macro": 0.6181155205555401
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6182686445844341,
+          "val_f1_macro": 0.6181155205555401
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.622942491363544,
+          "val_f1_macro": 0.6228460424030913
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6247713879292827,
+          "val_f1_macro": 0.6246311736409872
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6160333265596424,
+          "val_f1_macro": 0.6158555205913795
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6160333265596424,
+          "val_f1_macro": 0.6158555205913795
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6183702499491973,
+          "val_f1_macro": 0.6182998895493684
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6208087787035156,
+          "val_f1_macro": 0.6207177758159484
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.615525299735826,
+          "val_f1_macro": 0.6153551172887336
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.615525299735826,
+          "val_f1_macro": 0.6153551172887336
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6130867709815079,
+          "val_f1_macro": 0.6130562377434429
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6132899817110343,
+          "val_f1_macro": 0.6132487038383323
+        }
+      ]
+    },
+    "snli_hypothesis_only_tfidf_lr": {
+      "best": {
+        "params": {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2
+        },
+        "val_accuracy": 0.6275147327778907,
+        "val_f1_macro": 0.6273664160907297
+      },
+      "grid_results": [
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6162365372891688,
+          "val_f1_macro": 0.6160820650150125
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6162365372891688,
+          "val_f1_macro": 0.6160820650150125
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.626498679130258,
+          "val_f1_macro": 0.6263949800166317
+        },
+        {
+          "C": 0.5,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6269051005893111,
+          "val_f1_macro": 0.6267877123704626
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6173541963015647,
+          "val_f1_macro": 0.6171769762091273
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6173541963015647,
+          "val_f1_macro": 0.6171769762091273
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.626498679130258,
+          "val_f1_macro": 0.6263823216801655
+        },
+        {
+          "C": 1.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6275147327778907,
+          "val_f1_macro": 0.6273664160907297
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.61471245681772,
+          "val_f1_macro": 0.6145241382456733
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            1
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.61471245681772,
+          "val_f1_macro": 0.6145241382456733
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 20000,
+          "min_df": 2,
+          "val_accuracy": 0.6219264377159114,
+          "val_f1_macro": 0.6218217002869068
+        },
+        {
+          "C": 2.0,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "max_features": 30000,
+          "min_df": 2,
+          "val_accuracy": 0.6239585450111765,
+          "val_f1_macro": 0.6238103162995842
+        }
+      ]
+    }
+  }
+}

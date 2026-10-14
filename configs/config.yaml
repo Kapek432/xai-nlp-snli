@@ -11,9 +11,72 @@ data:
     drop_unlabeled: true
     explain_subset_size: 1000
     shap_subset_size: 250
+    # Stratified subset of SNLI/e-SNLI train for fast baselines; null = full train.
+    train_subset_size: 50000
+
+baselines:
+  defaults:
+    sst2:
+      max_features: 50000
+      ngram_range: [1, 2]
+      min_df: 2
+      C: 1.0
+    snli_pair:
+      max_features: 30000
+      ngram_range: [1, 2]
+      min_df: 2
+      C: 1.0
+    snli_hypothesis:
+      max_features: 30000
+      ngram_range: [1, 2]
+      min_df: 2
+      C: 1.0
+  tuning:
+    # Light grid (Sprint 1). Selection metric: validation accuracy.
+    enabled: true
+    C: [0.5, 1.0, 2.0]
+    ngram_range: [[1, 1], [1, 2]]
+    # Keep modest for SNLI FeatureUnion on CPU; raise later if needed.
+    max_features: [20000, 30000]
+  examples:
+    top_k_features: 12
+    sst2:
+      curated:
+        - "This movie was absolutely wonderful and full of heart."
+        - "A dull, predictable mess that wastes every minute."
+        - "Not a bad film, but it never quite takes off."
+      from_test:
+        n: 5
+        seed: 42
+        split: test
+    snli:
+      curated: []
+      from_test:
+        n: 5
+        seed: 42
+        split: test_explain
 
 model:
   distilbert_checkpoint: distilbert-base-uncased-finetuned-sst-2-english
+
+# Scratch-embedding BiLSTM (Sprint 1b). GloVe / bi-encoder deferred to next sprint.
+bilstm:
+  defaults:
+    embed_dim: 100
+    hidden_size: 128
+    num_layers: 1
+    dropout: 0.3
+    min_freq: 2
+    batch_size: 64
+    lr: 0.001
+    epochs: 6
+    patience: 2
+  sst2:
+    max_len: 64
+  snli:
+    max_len: 128
+    # SNLI sequences are longer; slightly smaller batch helps CPU/MPS memory.
+    batch_size: 48
 
 explain:
   ig:

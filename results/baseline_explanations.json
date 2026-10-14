@@ -1,0 +1,1330 @@
+{
+  "label_names": {
+    "sst2": {
+      "0": "negative",
+      "1": "positive"
+    },
+    "snli": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    }
+  },
+  "examples": [
+    {
+      "task": "sst2",
+      "source": "curated",
+      "predicted_label": "positive",
+      "gold_label": null,
+      "top_features": [
+        {
+          "feature": "wonderful",
+          "importance": 2.315154485616755,
+          "segment": "text"
+        },
+        {
+          "feature": "heart",
+          "importance": 1.7681576371565648,
+          "segment": "text"
+        },
+        {
+          "feature": "absolutely",
+          "importance": 0.9195929234654321,
+          "segment": "text"
+        },
+        {
+          "feature": "was",
+          "importance": -0.783854208548161,
+          "segment": "text"
+        },
+        {
+          "feature": "full",
+          "importance": 0.5423787411631088,
+          "segment": "text"
+        },
+        {
+          "feature": "and",
+          "importance": 0.19521420561865624,
+          "segment": "text"
+        },
+        {
+          "feature": "movie",
+          "importance": -0.12464213642728712,
+          "segment": "text"
+        },
+        {
+          "feature": "of",
+          "importance": -0.10317860040095939,
+          "segment": "text"
+        },
+        {
+          "feature": "this",
+          "importance": -0.04694337092387015,
+          "segment": "text"
+        }
+      ],
+      "text": "This movie was absolutely wonderful and full of heart."
+    },
+    {
+      "task": "sst2",
+      "source": "curated",
+      "predicted_label": "negative",
+      "gold_label": null,
+      "top_features": [
+        {
+          "feature": "mess",
+          "importance": 2.1884828278220056,
+          "segment": "text"
+        },
+        {
+          "feature": "dull",
+          "importance": 1.706484419740359,
+          "segment": "text"
+        },
+        {
+          "feature": "wastes",
+          "importance": 1.6514799391027766,
+          "segment": "text"
+        },
+        {
+          "feature": "predictable",
+          "importance": 1.509959776618322,
+          "segment": "text"
+        },
+        {
+          "feature": "minute",
+          "importance": 0.23894393702868702,
+          "segment": "text"
+        },
+        {
+          "feature": "every",
+          "importance": 0.1521106952454305,
+          "segment": "text"
+        },
+        {
+          "feature": "that",
+          "importance": 0.0376652796098009,
+          "segment": "text"
+        }
+      ],
+      "text": "A dull, predictable mess that wastes every minute."
+    },
+    {
+      "task": "sst2",
+      "source": "curated",
+      "predicted_label": "negative",
+      "gold_label": null,
+      "top_features": [
+        {
+          "feature": "bad",
+          "importance": 2.093102208843642,
+          "segment": "text"
+        },
+        {
+          "feature": "not",
+          "importance": 1.5876853714038885,
+          "segment": "text"
+        },
+        {
+          "feature": "off",
+          "importance": 0.9364912232508462,
+          "segment": "text"
+        },
+        {
+          "feature": "film",
+          "importance": -0.4477281443834983,
+          "segment": "text"
+        },
+        {
+          "feature": "never",
+          "importance": 0.26081641183009513,
+          "segment": "text"
+        },
+        {
+          "feature": "takes",
+          "importance": -0.2605369776884359,
+          "segment": "text"
+        },
+        {
+          "feature": "quite",
+          "importance": 0.0549461659767511,
+          "segment": "text"
+        },
+        {
+          "feature": "it",
+          "importance": -0.043487892296808175,
+          "segment": "text"
+        },
+        {
+          "feature": "but",
+          "importance": 0.0030474704446778727,
+          "segment": "text"
+        }
+      ],
+      "text": "Not a bad film, but it never quite takes off."
+    },
+    {
+      "task": "sst2",
+      "source": "test_sample",
+      "predicted_label": "positive",
+      "gold_label": "positive",
+      "top_features": [
+        {
+          "feature": "fincher",
+          "importance": -0.377412828264143,
+          "segment": "text"
+        },
+        {
+          "feature": "artfully",
+          "importance": 0.36941724286546035,
+          "segment": "text"
+        },
+        {
+          "feature": "status",
+          "importance": 0.3315531218536237,
+          "segment": "text"
+        },
+        {
+          "feature": "know",
+          "importance": -0.3094237217172927,
+          "segment": "text"
+        },
+        {
+          "feature": "maker",
+          "importance": -0.23694941598264968,
+          "segment": "text"
+        },
+        {
+          "feature": "film",
+          "importance": 0.23016791501870454,
+          "segment": "text"
+        },
+        {
+          "feature": "as",
+          "importance": -0.20746816278949892,
+          "segment": "text"
+        },
+        {
+          "feature": "service",
+          "importance": 0.20152942264831697,
+          "segment": "text"
+        },
+        {
+          "feature": "how",
+          "importance": -0.18201389465198964,
+          "segment": "text"
+        },
+        {
+          "feature": "technical",
+          "importance": 0.16877624669212066,
+          "segment": "text"
+        },
+        {
+          "feature": "psychological",
+          "importance": 0.11274795765871104,
+          "segment": "text"
+        },
+        {
+          "feature": "to",
+          "importance": -0.07098301933221852,
+          "segment": "text"
+        }
+      ],
+      "text": "it confirms fincher 's status as a film maker who artfully bends technical know-how to the service of psychological insight . "
+    },
+    {
+      "task": "sst2",
+      "source": "test_sample",
+      "predicted_label": "negative",
+      "gold_label": "negative",
+      "top_features": [
+        {
+          "feature": "too",
+          "importance": 1.7377586766286668,
+          "segment": "text"
+        },
+        {
+          "feature": "unfocused",
+          "importance": 1.4113534470656348,
+          "segment": "text"
+        },
+        {
+          "feature": "feels",
+          "importance": 1.1557128421219256,
+          "segment": "text"
+        },
+        {
+          "feature": "underdeveloped",
+          "importance": 0.7314603148177194,
+          "segment": "text"
+        },
+        {
+          "feature": "much",
+          "importance": 0.2726978646002775,
+          "segment": "text"
+        },
+        {
+          "feature": "and",
+          "importance": -0.18299387317312943,
+          "segment": "text"
+        },
+        {
+          "feature": "of",
+          "importance": 0.09671966062161277,
+          "segment": "text"
+        },
+        {
+          "feature": "it",
+          "importance": -0.039151008644559095,
+          "segment": "text"
+        }
+      ],
+      "text": "too much of it feels unfocused and underdeveloped . "
+    },
+    {
+      "task": "sst2",
+      "source": "test_sample",
+      "predicted_label": "positive",
+      "gold_label": "negative",
+      "top_features": [
+        {
+          "feature": "heartfelt",
+          "importance": 1.0155329688990031,
+          "segment": "text"
+        },
+        {
+          "feature": "great",
+          "importance": 0.9316935369237224,
+          "segment": "text"
+        },
+        {
+          "feature": "lift",
+          "importance": 0.564243347636759,
+          "segment": "text"
+        },
+        {
+          "feature": "ca",
+          "importance": -0.5487965340116131,
+          "segment": "text"
+        },
+        {
+          "feature": "ensemble",
+          "importance": 0.5099188966559883,
+          "segment": "text"
+        },
+        {
+          "feature": "cast",
+          "importance": 0.4183382906776668,
+          "segment": "text"
+        },
+        {
+          "feature": "out",
+          "importance": -0.26161126334235596,
+          "segment": "text"
+        },
+        {
+          "feature": "of",
+          "importance": -0.0752522915771118,
+          "segment": "text"
+        },
+        {
+          "feature": "familiar",
+          "importance": 0.04568430008084131,
+          "segment": "text"
+        },
+        {
+          "feature": "this",
+          "importance": -0.03423768322741022,
+          "segment": "text"
+        },
+        {
+          "feature": "enterprise",
+          "importance": -0.02707018465082008,
+          "segment": "text"
+        },
+        {
+          "feature": "the",
+          "importance": 0.0100852881588866,
+          "segment": "text"
+        }
+      ],
+      "text": "a great ensemble cast ca n't lift this heartfelt enterprise out of the familiar . "
+    },
+    {
+      "task": "sst2",
+      "source": "test_sample",
+      "predicted_label": "positive",
+      "gold_label": "negative",
+      "top_features": [
+        {
+          "feature": "love",
+          "importance": 1.1289754356949013,
+          "segment": "text"
+        },
+        {
+          "feature": "little",
+          "importance": -0.7087629561522697,
+          "segment": "text"
+        },
+        {
+          "feature": "english",
+          "importance": 0.5923913628297834,
+          "segment": "text"
+        },
+        {
+          "feature": "trifle",
+          "importance": -0.2901638769951494,
+          "segment": "text"
+        },
+        {
+          "feature": "prurient",
+          "importance": -0.28892749661265643,
+          "segment": "text"
+        },
+        {
+          "feature": "there",
+          "importance": -0.2352780845199779,
+          "segment": "text"
+        },
+        {
+          "feature": "to",
+          "importance": -0.09909411039360323,
+          "segment": "text"
+        },
+        {
+          "feature": "aside",
+          "importance": -0.05350442432701647,
+          "segment": "text"
+        },
+        {
+          "feature": "this",
+          "importance": -0.035079110400593194,
+          "segment": "text"
+        },
+        {
+          "feature": "about",
+          "importance": -0.013987488107414216,
+          "segment": "text"
+        }
+      ],
+      "text": "prurient playthings aside , there 's little to love about this english trifle . "
+    },
+    {
+      "task": "sst2",
+      "source": "test_sample",
+      "predicted_label": "negative",
+      "gold_label": "positive",
+      "top_features": [
+        {
+          "feature": "cold",
+          "importance": 1.0271126738946348,
+          "segment": "text"
+        },
+        {
+          "feature": "quickly",
+          "importance": 0.5417153594117621,
+          "segment": "text"
+        },
+        {
+          "feature": "does",
+          "importance": 0.5296836069894465,
+          "segment": "text"
+        },
+        {
+          "feature": "reflect",
+          "importance": -0.4518599802039419,
+          "segment": "text"
+        },
+        {
+          "feature": "you",
+          "importance": -0.4396715208383327,
+          "segment": "text"
+        },
+        {
+          "feature": "premise",
+          "importance": 0.2975133529237716,
+          "segment": "text"
+        },
+        {
+          "feature": "fuss",
+          "importance": -0.26830858103639915,
+          "segment": "text"
+        },
+        {
+          "feature": "and",
+          "importance": -0.2274883315437183,
+          "segment": "text"
+        },
+        {
+          "feature": "moves",
+          "importance": 0.18413518360325992,
+          "segment": "text"
+        },
+        {
+          "feature": "war",
+          "importance": 0.13624179534446212,
+          "segment": "text"
+        },
+        {
+          "feature": "give",
+          "importance": -0.1087870148447408,
+          "segment": "text"
+        },
+        {
+          "feature": "on",
+          "importance": 0.09220615908327309,
+          "segment": "text"
+        }
+      ],
+      "text": "it moves quickly , adroitly , and without fuss ; it does n't give you time to reflect on the inanity -- and the cold war datedness -- of its premise . "
+    },
+    {
+      "task": "snli_pair",
+      "source": "test_sample",
+      "predicted_label": "entailment",
+      "gold_label": "entailment",
+      "top_features": [
+        {
+          "feature": "has",
+          "importance": 0.46925726725845474,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the",
+          "importance": -0.3816291949228018,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girl",
+          "importance": 0.2664012734152826,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "beverage",
+          "importance": 0.1333534110584834,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "beverage",
+          "importance": -0.12794500246264626,
+          "segment": "premise"
+        },
+        {
+          "feature": "holding",
+          "importance": -0.08820195469962121,
+          "segment": "premise"
+        },
+        {
+          "feature": "girl has",
+          "importance": 0.08645299074947414,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "points",
+          "importance": -0.08165569439846458,
+          "segment": "premise"
+        },
+        {
+          "feature": "points at",
+          "importance": -0.07157658105908438,
+          "segment": "premise"
+        },
+        {
+          "feature": "at",
+          "importance": 0.031621327144792356,
+          "segment": "premise"
+        },
+        {
+          "feature": "at painting",
+          "importance": 0.026553321988143825,
+          "segment": "premise"
+        },
+        {
+          "feature": "painting",
+          "importance": -0.01797986468251343,
+          "segment": "premise"
+        }
+      ],
+      "premise": "A girl holding a beverage points at a painting.",
+      "hypothesis": "The girl has a beverage."
+    },
+    {
+      "task": "snli_hypothesis_only",
+      "source": "test_sample",
+      "predicted_label": "entailment",
+      "gold_label": "entailment",
+      "top_features": [
+        {
+          "feature": "has",
+          "importance": 0.5127839748297843,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the",
+          "importance": -0.4125387010377891,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girl",
+          "importance": 0.32334861790745123,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "beverage",
+          "importance": 0.24885786729157658,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the girl",
+          "importance": 0.030143843656652892,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girl has",
+          "importance": -0.029107198855975392,
+          "segment": "hypothesis"
+        }
+      ],
+      "premise": "A girl holding a beverage points at a painting.",
+      "hypothesis": "The girl has a beverage."
+    },
+    {
+      "task": "snli_pair",
+      "source": "test_sample",
+      "predicted_label": "entailment",
+      "gold_label": "entailment",
+      "top_features": [
+        {
+          "feature": "to",
+          "importance": -0.3391978350598453,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "next to",
+          "importance": 0.23649497088193888,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "standing",
+          "importance": 0.16643495209662865,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "next",
+          "importance": 0.1635945248516018,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girl",
+          "importance": 0.1506158450081816,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "sitting",
+          "importance": 0.12235213613077824,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girl with",
+          "importance": 0.09872985937183096,
+          "segment": "premise"
+        },
+        {
+          "feature": "girls",
+          "importance": 0.07505972169146855,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "are standing",
+          "importance": 0.06691125233211498,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "two",
+          "importance": 0.04915561059894315,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "to",
+          "importance": 0.04828470453429123,
+          "segment": "premise"
+        },
+        {
+          "feature": "shirt sitting",
+          "importance": -0.03996046748772549,
+          "segment": "premise"
+        }
+      ],
+      "premise": "A girl with a blue shirt and a girl with a striped shirt stand next to a girl with a green shirt sitting in a chair.",
+      "hypothesis": "Two girls are standing next to a girl who is sitting."
+    },
+    {
+      "task": "snli_hypothesis_only",
+      "source": "test_sample",
+      "predicted_label": "entailment",
+      "gold_label": "entailment",
+      "top_features": [
+        {
+          "feature": "to",
+          "importance": -0.3871308852024693,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "next to",
+          "importance": 0.2727138806114728,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girl",
+          "importance": 0.18281228424325005,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "standing",
+          "importance": 0.1667453815103236,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "girls",
+          "importance": 0.15075785355974372,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "next",
+          "importance": 0.14780266381437995,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "sitting",
+          "importance": 0.14673508798252263,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "are standing",
+          "importance": 0.07343213178010882,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "standing next",
+          "importance": -0.06159307501161541,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "who is",
+          "importance": -0.055991555563095444,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "is sitting",
+          "importance": 0.048113727131361576,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "two",
+          "importance": 0.025253500275251094,
+          "segment": "hypothesis"
+        }
+      ],
+      "premise": "A girl with a blue shirt and a girl with a striped shirt stand next to a girl with a green shirt sitting in a chair.",
+      "hypothesis": "Two girls are standing next to a girl who is sitting."
+    },
+    {
+      "task": "snli_pair",
+      "source": "test_sample",
+      "predicted_label": "neutral",
+      "gold_label": "neutral",
+      "top_features": [
+        {
+          "feature": "son",
+          "importance": 0.29076704305837864,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the",
+          "importance": 0.2599160178667487,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "stand",
+          "importance": -0.18770963697184348,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "his",
+          "importance": 0.17871879123009204,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "his son",
+          "importance": 0.17074530516937678,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "at",
+          "importance": 0.14867183134439316,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "man",
+          "importance": -0.12499797534470214,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "pond",
+          "importance": 0.12049667728216236,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "and",
+          "importance": 0.10174608499350349,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "and his",
+          "importance": 0.07272578220871408,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "young boy",
+          "importance": 0.06934165882941801,
+          "segment": "premise"
+        },
+        {
+          "feature": "of",
+          "importance": 0.06882346415999605,
+          "segment": "hypothesis"
+        }
+      ],
+      "premise": "A young boy and an adult man looking at ducks in a pond.",
+      "hypothesis": "The man and his son stand at the edge of a pond."
+    },
+    {
+      "task": "snli_hypothesis_only",
+      "source": "test_sample",
+      "predicted_label": "neutral",
+      "gold_label": "neutral",
+      "top_features": [
+        {
+          "feature": "son",
+          "importance": 0.367600580464154,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the",
+          "importance": 0.2824019806287162,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "pond",
+          "importance": 0.21805150336450915,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "stand",
+          "importance": -0.215074567788997,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "his son",
+          "importance": 0.2042119589461596,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "at",
+          "importance": 0.20338691630137615,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "his",
+          "importance": 0.18233646697264563,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "edge",
+          "importance": 0.11539828961718199,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "stand at",
+          "importance": 0.11524594989352621,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "and",
+          "importance": 0.1099334095725084,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "man",
+          "importance": -0.102926427751818,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "at the",
+          "importance": -0.10224251082328317,
+          "segment": "hypothesis"
+        }
+      ],
+      "premise": "A young boy and an adult man looking at ducks in a pond.",
+      "hypothesis": "The man and his son stand at the edge of a pond."
+    },
+    {
+      "task": "snli_pair",
+      "source": "test_sample",
+      "predicted_label": "neutral",
+      "gold_label": "neutral",
+      "top_features": [
+        {
+          "feature": "for",
+          "importance": 0.6493685232045395,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "team",
+          "importance": 0.2923403164591805,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "his",
+          "importance": 0.1675182907583138,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "for his",
+          "importance": 0.1344086402434157,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "lacrosse",
+          "importance": 0.12900590909011062,
+          "segment": "premise"
+        },
+        {
+          "feature": "the",
+          "importance": 0.1218133995705256,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the boys",
+          "importance": 0.11795252243044485,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "sports team",
+          "importance": 0.10756518927846044,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "one of",
+          "importance": 0.10422199788707678,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "one",
+          "importance": -0.09436254052655879,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "are running",
+          "importance": 0.08339301421801111,
+          "segment": "premise"
+        },
+        {
+          "feature": "players are",
+          "importance": -0.08207922892679727,
+          "segment": "premise"
+        }
+      ],
+      "premise": "Two lacrosse players are running on the sports-field.",
+      "hypothesis": "One of the boys scored a goal for his sports team today."
+    },
+    {
+      "task": "snli_hypothesis_only",
+      "source": "test_sample",
+      "predicted_label": "neutral",
+      "gold_label": "neutral",
+      "top_features": [
+        {
+          "feature": "for",
+          "importance": 0.670132671512529,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "team",
+          "importance": 0.24895246967595322,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "sports team",
+          "importance": 0.17178499124252875,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "his",
+          "importance": 0.17090924283861383,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the boys",
+          "importance": 0.16930706844474316,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "for his",
+          "importance": 0.16753049574613454,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "the",
+          "importance": 0.1323517711150441,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "one of",
+          "importance": 0.11822631290162575,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "boys",
+          "importance": -0.1179237674833801,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "one",
+          "importance": -0.09472960076175259,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "today",
+          "importance": 0.08577773149021713,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "of",
+          "importance": 0.08229246076157273,
+          "segment": "hypothesis"
+        }
+      ],
+      "premise": "Two lacrosse players are running on the sports-field.",
+      "hypothesis": "One of the boys scored a goal for his sports team today."
+    },
+    {
+      "task": "snli_pair",
+      "source": "test_sample",
+      "predicted_label": "entailment",
+      "gold_label": "contradiction",
+      "top_features": [
+        {
+          "feature": "yellow",
+          "importance": -0.2821444774998484,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "body",
+          "importance": 0.16261880126072573,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "woman",
+          "importance": 0.16228830188767238,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "is painted",
+          "importance": 0.15033296354625947,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "with yellow",
+          "importance": -0.08565647663435237,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "her",
+          "importance": 0.0736191103941497,
+          "segment": "premise"
+        },
+        {
+          "feature": "while her",
+          "importance": 0.0726080765364817,
+          "segment": "premise"
+        },
+        {
+          "feature": "paint",
+          "importance": 0.06988075446837325,
+          "segment": "premise"
+        },
+        {
+          "feature": "and",
+          "importance": 0.06315852274122226,
+          "segment": "premise"
+        },
+        {
+          "feature": "friend",
+          "importance": 0.06231071531393611,
+          "segment": "premise"
+        },
+        {
+          "feature": "woman is",
+          "importance": -0.060796062171414166,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "holding",
+          "importance": -0.05432031568787898,
+          "segment": "premise"
+        }
+      ],
+      "premise": "A woman with green body paint is holding a green and blue hula hoop while her friend (also in blue and green) watches.",
+      "hypothesis": "A woman is painted with yellow body paint."
+    },
+    {
+      "task": "snli_hypothesis_only",
+      "source": "test_sample",
+      "predicted_label": "neutral",
+      "gold_label": "contradiction",
+      "top_features": [
+        {
+          "feature": "with yellow",
+          "importance": 0.3553905807634571,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "yellow",
+          "importance": 0.2822169619457036,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "woman",
+          "importance": -0.22847209496370724,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "with",
+          "importance": 0.15243870892787764,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "body",
+          "importance": -0.13468389076205584,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "woman is",
+          "importance": 0.10433515150494446,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "is",
+          "importance": 0.06266478332365259,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "is painted",
+          "importance": 0.05551493064525642,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "painted",
+          "importance": 0.022601251975234167,
+          "segment": "hypothesis"
+        },
+        {
+          "feature": "paint",
+          "importance": 0.004654614424473865,
+          "segment": "hypothesis"
+        }
+      ],
+      "premise": "A woman with green body paint is holding a green and blue hula hoop while her friend (also in blue and green) watches.",
+      "hypothesis": "A woman is painted with yellow body paint."
+    }
+  ],
+  "hypothesis_only_top_coefficients": {
+    "entailment": [
+      {
+        "feature": "tall",
+        "weight": -3.5741298140799778
+      },
+      {
+        "feature": "for",
+        "weight": -3.56440424651698
+      },
+      {
+        "feature": "the",
+        "weight": -3.3946682114472306
+      },
+      {
+        "feature": "person",
+        "weight": 3.05116377214141
+      },
+      {
+        "feature": "people",
+        "weight": 2.9745296143680853
+      },
+      {
+        "feature": "to",
+        "weight": -2.936316133590485
+      },
+      {
+        "feature": "something",
+        "weight": 2.911653198246114
+      },
+      {
+        "feature": "no",
+        "weight": -2.808665562954244
+      },
+      {
+        "feature": "outdoors",
+        "weight": 2.6066369195615673
+      },
+      {
+        "feature": "cat",
+        "weight": -2.5692556475681303
+      },
+      {
+        "feature": "human",
+        "weight": 2.5577595442226704
+      },
+      {
+        "feature": "humans",
+        "weight": 2.5294367498060657
+      },
+      {
+        "feature": "because",
+        "weight": -2.2519754123141396
+      },
+      {
+        "feature": "near",
+        "weight": 2.234545599396536
+      },
+      {
+        "feature": "nobody",
+        "weight": -2.1552791367569935
+      }
+    ],
+    "neutral": [
+      {
+        "feature": "for",
+        "weight": 4.6563084155161185
+      },
+      {
+        "feature": "tall",
+        "weight": 4.1835808170579565
+      },
+      {
+        "feature": "to",
+        "weight": 3.7408369520311404
+      },
+      {
+        "feature": "sad",
+        "weight": 3.3064836942784237
+      },
+      {
+        "feature": "new",
+        "weight": 2.886669574372733
+      },
+      {
+        "feature": "after",
+        "weight": 2.422675921065684
+      },
+      {
+        "feature": "happily",
+        "weight": 2.39491194507843
+      },
+      {
+        "feature": "date",
+        "weight": 2.312880237607437
+      },
+      {
+        "feature": "friends",
+        "weight": 2.2415122570378534
+      },
+      {
+        "feature": "vacation",
+        "weight": 2.2203094018091316
+      },
+      {
+        "feature": "winning",
+        "weight": 2.2198343326024843
+      },
+      {
+        "feature": "funny",
+        "weight": 2.212496532899636
+      },
+      {
+        "feature": "at home",
+        "weight": -2.186872982310632
+      },
+      {
+        "feature": "birthday",
+        "weight": 2.151226420755656
+      },
+      {
+        "feature": "sleeping",
+        "weight": -2.151012039901074
+      }
+    ],
+    "contradiction": [
+      {
+        "feature": "no",
+        "weight": 4.637234484828582
+      },
+      {
+        "feature": "cat",
+        "weight": 4.076114937218153
+      },
+      {
+        "feature": "nobody",
+        "weight": 3.926161479944177
+      },
+      {
+        "feature": "alone",
+        "weight": 3.2707885869430613
+      },
+      {
+        "feature": "sleeping",
+        "weight": 3.1696366531684843
+      },
+      {
+        "feature": "cats",
+        "weight": 3.0524919104557586
+      },
+      {
+        "feature": "at home",
+        "weight": 2.968438084672352
+      },
+      {
+        "feature": "naked",
+        "weight": 2.921716333136083
+      },
+      {
+        "feature": "nothing",
+        "weight": 2.8797360241052283
+      },
+      {
+        "feature": "outdoors",
+        "weight": -2.664534521531435
+      },
+      {
+        "feature": "empty",
+        "weight": 2.663165012319085
+      },
+      {
+        "feature": "something",
+        "weight": -2.6109669437334557
+      },
+      {
+        "feature": "eats",
+        "weight": 2.441667067387605
+      },
+      {
+        "feature": "outside",
+        "weight": -2.4391628054052616
+      },
+      {
+        "feature": "never",
+        "weight": 2.3924830283316805
+      }
+    ]
+  }
+}

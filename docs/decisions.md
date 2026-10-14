@@ -15,3 +15,17 @@
 | 2026-10-13 | Python 3.12 (uv), zakres `>=3.11,<3.14` | Lepsze wheel’e Torch/Captum niż na 3.14 |
 | 2026-10-13 | Lokalny cache DistilBERT SST-2 w `models/hf/distilbert-sst2` | HF Xet/timeouty; prototyp nie zależy od Hub przy offline |
 | 2026-10-13 | Raport: `tectonic main.tex` | Brak pełnego TeX Live lokalnie; PDF się buduje |
+| 2026-10-13 | SST-2 z `nyu-mll/glue` (nie legacy `glue`) | Aktualne ID na HF Hub |
+| 2026-10-13 | SNLI z `stanfordnlp/snli`; train subset 50k | Szybkie baseline’y; pełny train później opcjonalnie |
+| 2026-10-13 | **Dodatek = e-SNLI highlights** (`niurl/eraser_esnli`) | `premise_evidence_span` / `hypothesis_evidence_span` dostępne; legacy `esnli` nieładowny |
+| 2026-10-13 | NLI: perturbacje obu zdań (potwierdzone) | Potrzebne do $M_H$; ablacja: sama hipoteza |
+| 2026-10-13 | IG baseline: `[PAD]` na tokenach treści | Standard Captum; specjalne tokeny bez zmian |
+| 2026-10-13 | Faithfulness removal: `delete` **i** `mask` | Raportujemy obie strategie |
+| 2026-10-13 | Model średni: **BiLSTM** (CNN awaryjnie) | CNN tylko jeśli IG/cuDNN zablokuje LSTM |
+| 2026-10-13 | Lekki grid TF-IDF+LR (`C`, n-gramy, `max_features`) na val | Baseline v1 dostrojony; wynik w `baseline_tuning.json` |
+| 2026-10-13 | Przykłady wyjaśnień w `config.yaml` (curated + sample z testu) | Bez hardcode w skryptach |
+| 2026-10-13 | Demo UI: Streamlit, na start tylko TF-IDF+LR | Minimalna wersja teraz; pełne XAI w Sprint 5 |
+| 2026-10-13 | Plan 3.1: BiLSTM w S1b **przed #2** (Etap 2); DistilBERT w S2 (Etap 3) | Zgodność z `Harmonogram.tex` |
+| 2026-10-13 | NLI BiLSTM: wariant **A** (jedna sekwencja + `<sep>`) | Zgodnie z harmonogramem; prostszy IG/LIME |
+| 2026-10-13 | BiLSTM embeddingi w S1b: **scratch**; GloVe/fastText w kolejnym sprincie | Domknięcie Etapu 2; porównanie embedów później |
+| 2026-10-13 | BiLSTM bi-encoder (**B**) odłożony do kolejnego sprintu | Porównanie z A po #2; nie blokuje spotkania |

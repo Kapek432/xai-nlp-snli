@@ -24,6 +24,8 @@ Python: **3.11–3.13** (pin w `pyproject.toml`; rekomendowane 3.12).
 ```
 configs/          # config.yaml (ziarna, ścieżki, hiperparametry)
 common/           # interfejs modelu, agregacja podsłów, seed
+baselines/        # TF-IDF + LR
+neural/           # BiLSTM (scratch; GloVe/B później)
 explain/          # metody XAI (szkielety → pełna logika w Sprint 3)
 eval/             # wierność, zgoda, stabilność, artefakty
 data/             # raw/ i processed/ (poza gitem poza .gitkeep)
@@ -43,6 +45,25 @@ cd report
 tectonic main.tex
 # albo: latexmk -pdf main.tex
 ```
+
+## Dane i baseline’y (Sprint 1)
+
+Pełna instrukcja od zera: [`docs/Sprint1 - uruchomienie.md`](docs/Sprint1%20-%20uruchomienie.md).
+
+```bash
+export HF_HUB_DISABLE_XET=1   # gdy pobieranie z Hub wisi
+uv run python scripts/prepare_data.py
+uv run python scripts/tune_baselines.py    # lekki grid na val
+uv run python scripts/train_baselines.py
+uv run python scripts/train_bilstm.py      # S1b: BiLSTM (scratch + SEP)
+uv run jupyter notebook notebooks/01_sprint1_presentation.ipynb
+
+# Minimalne UI (TF-IDF + LR): task / model / tekst → predykcja + podświetlenia
+uv run streamlit run demo/streamlit_baselines.py
+```
+
+Wyniki: `results/baseline_metrics.csv`, `bilstm_metrics.csv`, `baseline_explanations.json`.  
+Outline: [`docs/Spotkanie2 - outline.md`](docs/Spotkanie2%20-%20outline.md).
 
 ## Plan
 
