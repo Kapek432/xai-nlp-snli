@@ -1,0 +1,393 @@
+{
+  "seed": 42,
+  "selection_metric": "val_accuracy",
+  "device": "cuda",
+  "models": {
+    "sst2_bilstm": {
+      "best": {
+        "params": {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2
+        },
+        "val_accuracy": 0.9220489977728286,
+        "val_f1_macro": 0.9209947567576953
+      },
+      "grid_results": [
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.916406829992576,
+          "val_f1_macro": 0.9153515209973069
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9220489977728286,
+          "val_f1_macro": 0.9209947567576953
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9141796585003712,
+          "val_f1_macro": 0.9132234201514495
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9204157386785449,
+          "val_f1_macro": 0.9193700267953568
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9018559762435041,
+          "val_f1_macro": 0.9008270930463693
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9146250927988122,
+          "val_f1_macro": 0.9133277362054046
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9024498886414254,
+          "val_f1_macro": 0.9013660601007241
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9132887899034893,
+          "val_f1_macro": 0.9119678779577256
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9168522642910171,
+          "val_f1_macro": 0.9156104472995343
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9172976985894581,
+          "val_f1_macro": 0.9159138883010653
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9116555308092057,
+          "val_f1_macro": 0.9103719031748833
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.91818856718634,
+          "val_f1_macro": 0.9169269100480006
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9033407572383073,
+          "val_f1_macro": 0.9020129792069467
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9126948775055679,
+          "val_f1_macro": 0.9112580137542035
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.9033407572383073,
+          "val_f1_macro": 0.9020605988854594
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.910467706013363,
+          "val_f1_macro": 0.9089696133672216
+        }
+      ]
+    },
+    "snli_bilstm": {
+      "best": {
+        "params": {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2
+        },
+        "val_accuracy": 0.6372688477951636,
+        "val_f1_macro": 0.6356925390551821
+      },
+      "grid_results": [
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6251778093883357,
+          "val_f1_macro": 0.6239063313674221
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6249745986588092,
+          "val_f1_macro": 0.624832486898193
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6230440967283073,
+          "val_f1_macro": 0.6219515988119678
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6237553342816501,
+          "val_f1_macro": 0.6238688908971419
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6169477748425117,
+          "val_f1_macro": 0.6154173115092472
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6211135947978054,
+          "val_f1_macro": 0.621130500451384
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6176590123958545,
+          "val_f1_macro": 0.6167158209580571
+        },
+        {
+          "hidden_size": 128,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.61471245681772,
+          "val_f1_macro": 0.6147234854946503
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6317821580979476,
+          "val_f1_macro": 0.6302140032549494
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.637065637065637,
+          "val_f1_macro": 0.6346003990743828
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6299532615322089,
+          "val_f1_macro": 0.6295916847993427
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.001,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6372688477951636,
+          "val_f1_macro": 0.6356925390551821
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6180654338549075,
+          "val_f1_macro": 0.617798798107279
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.2,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6255842308473888,
+          "val_f1_macro": 0.6255731144623976
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 100,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.6180654338549075,
+          "val_f1_macro": 0.617798204565693
+        },
+        {
+          "hidden_size": 256,
+          "lr": 0.0005,
+          "dropout": 0.5,
+          "embed_dim": 200,
+          "num_layers": 1,
+          "epochs": 4,
+          "patience": 2,
+          "val_accuracy": 0.625685836212152,
+          "val_f1_macro": 0.6257781885029096
+        }
+      ]
+    }
+  }
+}

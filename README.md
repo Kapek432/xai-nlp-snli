@@ -55,7 +55,8 @@ export HF_HUB_DISABLE_XET=1   # gdy pobieranie z Hub wisi
 uv run python scripts/prepare_data.py
 uv run python scripts/tune_baselines.py    # lekki grid na val
 uv run python scripts/train_baselines.py
-uv run python scripts/train_bilstm.py      # S1b: BiLSTM (scratch + SEP)
+uv run python scripts/tune_bilstm.py       # lekki grid (lepiej na Colab GPU)
+uv run python scripts/train_bilstm.py      # S1b: BiLSTM (scratch + SEP; czyta tuning)
 uv run jupyter notebook notebooks/01_sprint1_presentation.ipynb
 
 # Minimalne UI (TF-IDF + LR): task / model / tekst → predykcja + podświetlenia

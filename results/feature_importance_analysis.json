@@ -1,0 +1,2338 @@
+{
+  "top_k": 15,
+  "method": "logistic_regression_coefficients",
+  "sst2_tfidf_lr": {
+    "mode": "sst2",
+    "label_names": {
+      "0": "negative",
+      "1": "positive"
+    },
+    "classes": {
+      "negative": {
+        "class_index": 0,
+        "supports_class": [
+          {
+            "feature": "worst",
+            "weight": 7.333270978249148
+          },
+          {
+            "feature": "lacks",
+            "weight": 7.11184043193253
+          },
+          {
+            "feature": "lacking",
+            "weight": 6.457700628770062
+          },
+          {
+            "feature": "bad",
+            "weight": 6.081516121417186
+          },
+          {
+            "feature": "too",
+            "weight": 5.927994101233836
+          },
+          {
+            "feature": "lack",
+            "weight": 5.764468726194107
+          },
+          {
+            "feature": "none",
+            "weight": 5.759497303206373
+          },
+          {
+            "feature": "stupid",
+            "weight": 5.529979569867135
+          },
+          {
+            "feature": "devoid",
+            "weight": 5.475191939482669
+          },
+          {
+            "feature": "mess",
+            "weight": 5.463720974938642
+          },
+          {
+            "feature": "failure",
+            "weight": 5.439612983810488
+          },
+          {
+            "feature": "not",
+            "weight": 5.3798006058103836
+          },
+          {
+            "feature": "less",
+            "weight": 5.36952732831216
+          },
+          {
+            "feature": "no",
+            "weight": 5.346919403259973
+          },
+          {
+            "feature": "loses",
+            "weight": 5.07300370023544
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "powerful",
+            "weight": -5.7034378169702356
+          },
+          {
+            "feature": "remarkable",
+            "weight": -5.656797828532033
+          },
+          {
+            "feature": "best",
+            "weight": -5.555153490203495
+          },
+          {
+            "feature": "hilarious",
+            "weight": -5.555059337836925
+          },
+          {
+            "feature": "wonderful",
+            "weight": -5.375339302861269
+          },
+          {
+            "feature": "beautiful",
+            "weight": -5.367473172088981
+          },
+          {
+            "feature": "enjoyable",
+            "weight": -5.2289075070993976
+          },
+          {
+            "feature": "fascinating",
+            "weight": -5.119034922333325
+          },
+          {
+            "feature": "refreshing",
+            "weight": -5.047089346068047
+          },
+          {
+            "feature": "good",
+            "weight": -4.970434170777417
+          },
+          {
+            "feature": "entertaining",
+            "weight": -4.810478319992455
+          },
+          {
+            "feature": "charming",
+            "weight": -4.783772269317535
+          },
+          {
+            "feature": "heart",
+            "weight": -4.781972914619719
+          },
+          {
+            "feature": "fun",
+            "weight": -4.6767998822420145
+          },
+          {
+            "feature": "intriguing",
+            "weight": -4.629060167243191
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "worst",
+            "weight": 7.333270978249148
+          },
+          {
+            "feature": "lacks",
+            "weight": 7.11184043193253
+          },
+          {
+            "feature": "lacking",
+            "weight": 6.457700628770062
+          },
+          {
+            "feature": "bad",
+            "weight": 6.081516121417186
+          },
+          {
+            "feature": "too",
+            "weight": 5.927994101233836
+          },
+          {
+            "feature": "lack",
+            "weight": 5.764468726194107
+          },
+          {
+            "feature": "none",
+            "weight": 5.759497303206373
+          },
+          {
+            "feature": "powerful",
+            "weight": -5.7034378169702356
+          },
+          {
+            "feature": "remarkable",
+            "weight": -5.656797828532033
+          },
+          {
+            "feature": "best",
+            "weight": -5.555153490203495
+          },
+          {
+            "feature": "hilarious",
+            "weight": -5.555059337836925
+          },
+          {
+            "feature": "stupid",
+            "weight": 5.529979569867135
+          },
+          {
+            "feature": "devoid",
+            "weight": 5.475191939482669
+          },
+          {
+            "feature": "mess",
+            "weight": 5.463720974938642
+          },
+          {
+            "feature": "failure",
+            "weight": 5.439612983810488
+          }
+        ]
+      },
+      "positive": {
+        "class_index": 1,
+        "supports_class": [
+          {
+            "feature": "powerful",
+            "weight": 5.7034378169702356
+          },
+          {
+            "feature": "remarkable",
+            "weight": 5.656797828532033
+          },
+          {
+            "feature": "best",
+            "weight": 5.555153490203495
+          },
+          {
+            "feature": "hilarious",
+            "weight": 5.555059337836925
+          },
+          {
+            "feature": "wonderful",
+            "weight": 5.375339302861269
+          },
+          {
+            "feature": "beautiful",
+            "weight": 5.367473172088981
+          },
+          {
+            "feature": "enjoyable",
+            "weight": 5.2289075070993976
+          },
+          {
+            "feature": "fascinating",
+            "weight": 5.119034922333325
+          },
+          {
+            "feature": "refreshing",
+            "weight": 5.047089346068047
+          },
+          {
+            "feature": "good",
+            "weight": 4.970434170777417
+          },
+          {
+            "feature": "entertaining",
+            "weight": 4.810478319992455
+          },
+          {
+            "feature": "charming",
+            "weight": 4.783772269317535
+          },
+          {
+            "feature": "heart",
+            "weight": 4.781972914619719
+          },
+          {
+            "feature": "fun",
+            "weight": 4.6767998822420145
+          },
+          {
+            "feature": "intriguing",
+            "weight": 4.629060167243191
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "worst",
+            "weight": -7.333270978249148
+          },
+          {
+            "feature": "lacks",
+            "weight": -7.11184043193253
+          },
+          {
+            "feature": "lacking",
+            "weight": -6.457700628770062
+          },
+          {
+            "feature": "bad",
+            "weight": -6.081516121417186
+          },
+          {
+            "feature": "too",
+            "weight": -5.927994101233836
+          },
+          {
+            "feature": "lack",
+            "weight": -5.764468726194107
+          },
+          {
+            "feature": "none",
+            "weight": -5.759497303206373
+          },
+          {
+            "feature": "stupid",
+            "weight": -5.529979569867135
+          },
+          {
+            "feature": "devoid",
+            "weight": -5.475191939482669
+          },
+          {
+            "feature": "mess",
+            "weight": -5.463720974938642
+          },
+          {
+            "feature": "failure",
+            "weight": -5.439612983810488
+          },
+          {
+            "feature": "not",
+            "weight": -5.3798006058103836
+          },
+          {
+            "feature": "less",
+            "weight": -5.36952732831216
+          },
+          {
+            "feature": "no",
+            "weight": -5.346919403259973
+          },
+          {
+            "feature": "loses",
+            "weight": -5.07300370023544
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "worst",
+            "weight": -7.333270978249148
+          },
+          {
+            "feature": "lacks",
+            "weight": -7.11184043193253
+          },
+          {
+            "feature": "lacking",
+            "weight": -6.457700628770062
+          },
+          {
+            "feature": "bad",
+            "weight": -6.081516121417186
+          },
+          {
+            "feature": "too",
+            "weight": -5.927994101233836
+          },
+          {
+            "feature": "lack",
+            "weight": -5.764468726194107
+          },
+          {
+            "feature": "none",
+            "weight": -5.759497303206373
+          },
+          {
+            "feature": "powerful",
+            "weight": 5.7034378169702356
+          },
+          {
+            "feature": "remarkable",
+            "weight": 5.656797828532033
+          },
+          {
+            "feature": "best",
+            "weight": 5.555153490203495
+          },
+          {
+            "feature": "hilarious",
+            "weight": 5.555059337836925
+          },
+          {
+            "feature": "stupid",
+            "weight": -5.529979569867135
+          },
+          {
+            "feature": "devoid",
+            "weight": -5.475191939482669
+          },
+          {
+            "feature": "mess",
+            "weight": -5.463720974938642
+          },
+          {
+            "feature": "failure",
+            "weight": -5.439612983810488
+          }
+        ]
+      }
+    }
+  },
+  "snli_tfidf_lr": {
+    "mode": "snli_pair",
+    "label_names": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "classes": {
+      "entailment": {
+        "class_index": 0,
+        "supports_class": [
+          {
+            "feature": "hypothesis__people",
+            "weight": 3.145444516916294
+          },
+          {
+            "feature": "hypothesis__person",
+            "weight": 3.066777330111819
+          },
+          {
+            "feature": "hypothesis__something",
+            "weight": 2.6953351319962464
+          },
+          {
+            "feature": "hypothesis__outdoors",
+            "weight": 2.5252894081850927
+          },
+          {
+            "feature": "hypothesis__outside",
+            "weight": 2.42801027437082
+          },
+          {
+            "feature": "hypothesis__near",
+            "weight": 2.296495448932631
+          },
+          {
+            "feature": "hypothesis__human",
+            "weight": 2.272719272845617
+          },
+          {
+            "feature": "hypothesis__humans",
+            "weight": 2.148855663634412
+          },
+          {
+            "feature": "hypothesis__man",
+            "weight": 2.131268174071903
+          },
+          {
+            "feature": "hypothesis__there",
+            "weight": 1.906240602644812
+          },
+          {
+            "feature": "hypothesis__are outdoors",
+            "weight": 1.6815845922055643
+          },
+          {
+            "feature": "hypothesis__is near",
+            "weight": 1.6328316956531213
+          },
+          {
+            "feature": "hypothesis__instrument",
+            "weight": 1.6294431019996847
+          },
+          {
+            "feature": "hypothesis__water",
+            "weight": 1.6019983072968564
+          },
+          {
+            "feature": "hypothesis__an animal",
+            "weight": 1.5868177661835476
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "hypothesis__for",
+            "weight": -3.1675249983257663
+          },
+          {
+            "feature": "hypothesis__the",
+            "weight": -3.1403223341365107
+          },
+          {
+            "feature": "hypothesis__tall",
+            "weight": -2.8241460583456997
+          },
+          {
+            "feature": "hypothesis__to",
+            "weight": -2.5727528172914558
+          },
+          {
+            "feature": "hypothesis__no",
+            "weight": -2.331703440840965
+          },
+          {
+            "feature": "hypothesis__cat",
+            "weight": -2.165423391351798
+          },
+          {
+            "feature": "hypothesis__her",
+            "weight": -1.8775317693881826
+          },
+          {
+            "feature": "hypothesis__his",
+            "weight": -1.8270156435265523
+          },
+          {
+            "feature": "hypothesis__nobody",
+            "weight": -1.7539820682647893
+          },
+          {
+            "feature": "hypothesis__alone",
+            "weight": -1.7142763317960423
+          },
+          {
+            "feature": "hypothesis__after",
+            "weight": -1.7072304478027913
+          },
+          {
+            "feature": "hypothesis__new",
+            "weight": -1.696726809094895
+          },
+          {
+            "feature": "hypothesis__home",
+            "weight": -1.694030915920127
+          },
+          {
+            "feature": "hypothesis__just",
+            "weight": -1.680157836970627
+          },
+          {
+            "feature": "hypothesis__sad",
+            "weight": -1.6485394109500116
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "hypothesis__for",
+            "weight": -3.1675249983257663
+          },
+          {
+            "feature": "hypothesis__people",
+            "weight": 3.145444516916294
+          },
+          {
+            "feature": "hypothesis__the",
+            "weight": -3.1403223341365107
+          },
+          {
+            "feature": "hypothesis__person",
+            "weight": 3.066777330111819
+          },
+          {
+            "feature": "hypothesis__tall",
+            "weight": -2.8241460583456997
+          },
+          {
+            "feature": "hypothesis__something",
+            "weight": 2.6953351319962464
+          },
+          {
+            "feature": "hypothesis__to",
+            "weight": -2.5727528172914558
+          },
+          {
+            "feature": "hypothesis__outdoors",
+            "weight": 2.5252894081850927
+          },
+          {
+            "feature": "hypothesis__outside",
+            "weight": 2.42801027437082
+          },
+          {
+            "feature": "hypothesis__no",
+            "weight": -2.331703440840965
+          },
+          {
+            "feature": "hypothesis__near",
+            "weight": 2.296495448932631
+          },
+          {
+            "feature": "hypothesis__human",
+            "weight": 2.272719272845617
+          },
+          {
+            "feature": "hypothesis__cat",
+            "weight": -2.165423391351798
+          },
+          {
+            "feature": "hypothesis__humans",
+            "weight": 2.148855663634412
+          },
+          {
+            "feature": "hypothesis__man",
+            "weight": 2.131268174071903
+          }
+        ],
+        "segment_abs_share_top50": {
+          "premise": 0.0,
+          "hypothesis": 1.0,
+          "other": 0.0
+        },
+        "segment_abs_share_all": {
+          "premise": 0.44469068517811877,
+          "hypothesis": 0.5553093148218813,
+          "other": 0.0
+        },
+        "premise_supports": [
+          {
+            "feature": "asleep",
+            "weight": 1.0736378946431397
+          },
+          {
+            "feature": "sleeping",
+            "weight": 0.8593632548773168
+          },
+          {
+            "feature": "team",
+            "weight": 0.8019193713549643
+          },
+          {
+            "feature": "at park",
+            "weight": 0.793919995719364
+          },
+          {
+            "feature": "restaurant",
+            "weight": 0.7725239962493357
+          },
+          {
+            "feature": "family",
+            "weight": 0.7713741434283875
+          },
+          {
+            "feature": "happy",
+            "weight": 0.761041818732566
+          },
+          {
+            "feature": "home",
+            "weight": 0.732138316235783
+          },
+          {
+            "feature": "at work",
+            "weight": 0.7283570125697817
+          },
+          {
+            "feature": "party",
+            "weight": 0.7211682462024727
+          },
+          {
+            "feature": "cuts",
+            "weight": 0.7109384226585083
+          },
+          {
+            "feature": "match",
+            "weight": 0.6856621159888115
+          },
+          {
+            "feature": "her",
+            "weight": 0.6845254661928389
+          },
+          {
+            "feature": "hat is",
+            "weight": 0.6838918679107446
+          },
+          {
+            "feature": "smoke",
+            "weight": 0.6809536590291394
+          }
+        ],
+        "premise_against": [
+          {
+            "feature": "person",
+            "weight": -1.185560832606919
+          },
+          {
+            "feature": "people",
+            "weight": -1.0840268221780933
+          },
+          {
+            "feature": "child with",
+            "weight": -0.8278860061790168
+          },
+          {
+            "feature": "is wearing",
+            "weight": -0.8124612844581892
+          },
+          {
+            "feature": "man",
+            "weight": -0.7764932097283158
+          },
+          {
+            "feature": "boots",
+            "weight": -0.6693102897167036
+          },
+          {
+            "feature": "of snow",
+            "weight": -0.6311499316859576
+          },
+          {
+            "feature": "work on",
+            "weight": -0.6308252117119586
+          },
+          {
+            "feature": "woman holding",
+            "weight": -0.6301611528390543
+          },
+          {
+            "feature": "her mouth",
+            "weight": -0.629229711344087
+          },
+          {
+            "feature": "violin",
+            "weight": -0.6211277702169674
+          },
+          {
+            "feature": "kid in",
+            "weight": -0.6105313828918327
+          },
+          {
+            "feature": "are posing",
+            "weight": -0.6054571913996908
+          },
+          {
+            "feature": "outside",
+            "weight": -0.6022328311523869
+          },
+          {
+            "feature": "hand",
+            "weight": -0.6020458536661859
+          }
+        ],
+        "hypothesis_supports": [
+          {
+            "feature": "people",
+            "weight": 3.145444516916294
+          },
+          {
+            "feature": "person",
+            "weight": 3.066777330111819
+          },
+          {
+            "feature": "something",
+            "weight": 2.6953351319962464
+          },
+          {
+            "feature": "outdoors",
+            "weight": 2.5252894081850927
+          },
+          {
+            "feature": "outside",
+            "weight": 2.42801027437082
+          },
+          {
+            "feature": "near",
+            "weight": 2.296495448932631
+          },
+          {
+            "feature": "human",
+            "weight": 2.272719272845617
+          },
+          {
+            "feature": "humans",
+            "weight": 2.148855663634412
+          },
+          {
+            "feature": "man",
+            "weight": 2.131268174071903
+          },
+          {
+            "feature": "there",
+            "weight": 1.906240602644812
+          },
+          {
+            "feature": "are outdoors",
+            "weight": 1.6815845922055643
+          },
+          {
+            "feature": "is near",
+            "weight": 1.6328316956531213
+          },
+          {
+            "feature": "instrument",
+            "weight": 1.6294431019996847
+          },
+          {
+            "feature": "water",
+            "weight": 1.6019983072968564
+          },
+          {
+            "feature": "an animal",
+            "weight": 1.5868177661835476
+          }
+        ],
+        "hypothesis_against": [
+          {
+            "feature": "for",
+            "weight": -3.1675249983257663
+          },
+          {
+            "feature": "the",
+            "weight": -3.1403223341365107
+          },
+          {
+            "feature": "tall",
+            "weight": -2.8241460583456997
+          },
+          {
+            "feature": "to",
+            "weight": -2.5727528172914558
+          },
+          {
+            "feature": "no",
+            "weight": -2.331703440840965
+          },
+          {
+            "feature": "cat",
+            "weight": -2.165423391351798
+          },
+          {
+            "feature": "her",
+            "weight": -1.8775317693881826
+          },
+          {
+            "feature": "his",
+            "weight": -1.8270156435265523
+          },
+          {
+            "feature": "nobody",
+            "weight": -1.7539820682647893
+          },
+          {
+            "feature": "alone",
+            "weight": -1.7142763317960423
+          },
+          {
+            "feature": "after",
+            "weight": -1.7072304478027913
+          },
+          {
+            "feature": "new",
+            "weight": -1.696726809094895
+          },
+          {
+            "feature": "home",
+            "weight": -1.694030915920127
+          },
+          {
+            "feature": "just",
+            "weight": -1.680157836970627
+          },
+          {
+            "feature": "sad",
+            "weight": -1.6485394109500116
+          }
+        ]
+      },
+      "neutral": {
+        "class_index": 1,
+        "supports_class": [
+          {
+            "feature": "hypothesis__for",
+            "weight": 4.512032091412573
+          },
+          {
+            "feature": "hypothesis__to",
+            "weight": 3.637280515576112
+          },
+          {
+            "feature": "hypothesis__tall",
+            "weight": 3.618337257891758
+          },
+          {
+            "feature": "hypothesis__sad",
+            "weight": 2.656808761724073
+          },
+          {
+            "feature": "hypothesis__new",
+            "weight": 2.368567410901188
+          },
+          {
+            "feature": "hypothesis__friends",
+            "weight": 2.1281395450928193
+          },
+          {
+            "feature": "hypothesis__after",
+            "weight": 2.065431592117345
+          },
+          {
+            "feature": "hypothesis__the",
+            "weight": 1.931370452139237
+          },
+          {
+            "feature": "hypothesis__competition",
+            "weight": 1.8290530680740633
+          },
+          {
+            "feature": "hypothesis__about",
+            "weight": 1.7899865158507955
+          },
+          {
+            "feature": "hypothesis__he",
+            "weight": 1.783523319943646
+          },
+          {
+            "feature": "hypothesis__happily",
+            "weight": 1.777305545169647
+          },
+          {
+            "feature": "hypothesis__vacation",
+            "weight": 1.7767164965550917
+          },
+          {
+            "feature": "hypothesis__winning",
+            "weight": 1.7540887128627496
+          },
+          {
+            "feature": "hypothesis__date",
+            "weight": 1.739145750959672
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "hypothesis__sleeping",
+            "weight": -1.955975623795051
+          },
+          {
+            "feature": "hypothesis__sitting",
+            "weight": -1.8451950694534627
+          },
+          {
+            "feature": "hypothesis__not",
+            "weight": -1.7910215598560655
+          },
+          {
+            "feature": "hypothesis__woman",
+            "weight": -1.6903131454344684
+          },
+          {
+            "feature": "hypothesis__at home",
+            "weight": -1.6418594815734178
+          },
+          {
+            "feature": "hypothesis__cat",
+            "weight": -1.5672679782457517
+          },
+          {
+            "feature": "hypothesis__no",
+            "weight": -1.5344407668480462
+          },
+          {
+            "feature": "hypothesis__inside",
+            "weight": -1.5184346714755022
+          },
+          {
+            "feature": "hypothesis__nobody",
+            "weight": -1.4830534017645445
+          },
+          {
+            "feature": "hypothesis__indoors",
+            "weight": -1.4325255279967388
+          },
+          {
+            "feature": "hypothesis__people",
+            "weight": -1.4303508330048849
+          },
+          {
+            "feature": "hypothesis__bed",
+            "weight": -1.4080623713709335
+          },
+          {
+            "feature": "hypothesis__standing",
+            "weight": -1.391186605242005
+          },
+          {
+            "feature": "hypothesis__asleep",
+            "weight": -1.346905017953014
+          },
+          {
+            "feature": "hypothesis__man",
+            "weight": -1.3079344442870386
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "hypothesis__for",
+            "weight": 4.512032091412573
+          },
+          {
+            "feature": "hypothesis__to",
+            "weight": 3.637280515576112
+          },
+          {
+            "feature": "hypothesis__tall",
+            "weight": 3.618337257891758
+          },
+          {
+            "feature": "hypothesis__sad",
+            "weight": 2.656808761724073
+          },
+          {
+            "feature": "hypothesis__new",
+            "weight": 2.368567410901188
+          },
+          {
+            "feature": "hypothesis__friends",
+            "weight": 2.1281395450928193
+          },
+          {
+            "feature": "hypothesis__after",
+            "weight": 2.065431592117345
+          },
+          {
+            "feature": "hypothesis__sleeping",
+            "weight": -1.955975623795051
+          },
+          {
+            "feature": "hypothesis__the",
+            "weight": 1.931370452139237
+          },
+          {
+            "feature": "hypothesis__sitting",
+            "weight": -1.8451950694534627
+          },
+          {
+            "feature": "hypothesis__competition",
+            "weight": 1.8290530680740633
+          },
+          {
+            "feature": "hypothesis__not",
+            "weight": -1.7910215598560655
+          },
+          {
+            "feature": "hypothesis__about",
+            "weight": 1.7899865158507955
+          },
+          {
+            "feature": "hypothesis__he",
+            "weight": 1.783523319943646
+          },
+          {
+            "feature": "hypothesis__happily",
+            "weight": 1.777305545169647
+          }
+        ],
+        "segment_abs_share_top50": {
+          "premise": 0.0,
+          "hypothesis": 1.0,
+          "other": 0.0
+        },
+        "segment_abs_share_all": {
+          "premise": 0.4440712249124128,
+          "hypothesis": 0.5559287750875872,
+          "other": 0.0
+        },
+        "premise_supports": [
+          {
+            "feature": "riding bicycle",
+            "weight": 1.0266617545051417
+          },
+          {
+            "feature": "is smiling",
+            "weight": 0.8473362119711687
+          },
+          {
+            "feature": "club",
+            "weight": 0.8450448119053489
+          },
+          {
+            "feature": "sleeping",
+            "weight": 0.8106035893633545
+          },
+          {
+            "feature": "men playing",
+            "weight": 0.7907545187170589
+          },
+          {
+            "feature": "splashing",
+            "weight": 0.7670772387161351
+          },
+          {
+            "feature": "of yellow",
+            "weight": 0.7384245536626083
+          },
+          {
+            "feature": "in their",
+            "weight": 0.7288134884903589
+          },
+          {
+            "feature": "couch",
+            "weight": 0.7271946716691774
+          },
+          {
+            "feature": "person",
+            "weight": 0.7245649562833449
+          },
+          {
+            "feature": "woman holding",
+            "weight": 0.7071325544154452
+          },
+          {
+            "feature": "woman",
+            "weight": 0.6948732974419314
+          },
+          {
+            "feature": "are eating",
+            "weight": 0.6890220882592234
+          },
+          {
+            "feature": "using",
+            "weight": 0.6782719057468264
+          },
+          {
+            "feature": "going on",
+            "weight": 0.6611892726577874
+          }
+        ],
+        "premise_against": [
+          {
+            "feature": "to",
+            "weight": -1.1543862844854935
+          },
+          {
+            "feature": "fans",
+            "weight": -1.0656502136010901
+          },
+          {
+            "feature": "racing",
+            "weight": -0.9234731175159749
+          },
+          {
+            "feature": "happy",
+            "weight": -0.8409404688386208
+          },
+          {
+            "feature": "stands with",
+            "weight": -0.7903406251309877
+          },
+          {
+            "feature": "for",
+            "weight": -0.7535045823493793
+          },
+          {
+            "feature": "subway",
+            "weight": -0.7282288210255738
+          },
+          {
+            "feature": "beer",
+            "weight": -0.7165868357057859
+          },
+          {
+            "feature": "playing game",
+            "weight": -0.7023153730345949
+          },
+          {
+            "feature": "friends",
+            "weight": -0.6899315788634893
+          },
+          {
+            "feature": "giving",
+            "weight": -0.6827563776483135
+          },
+          {
+            "feature": "soldiers",
+            "weight": -0.6815084193777207
+          },
+          {
+            "feature": "tie",
+            "weight": -0.6726023158262665
+          },
+          {
+            "feature": "her dog",
+            "weight": -0.659190512550864
+          },
+          {
+            "feature": "school",
+            "weight": -0.6587528160475884
+          }
+        ],
+        "hypothesis_supports": [
+          {
+            "feature": "for",
+            "weight": 4.512032091412573
+          },
+          {
+            "feature": "to",
+            "weight": 3.637280515576112
+          },
+          {
+            "feature": "tall",
+            "weight": 3.618337257891758
+          },
+          {
+            "feature": "sad",
+            "weight": 2.656808761724073
+          },
+          {
+            "feature": "new",
+            "weight": 2.368567410901188
+          },
+          {
+            "feature": "friends",
+            "weight": 2.1281395450928193
+          },
+          {
+            "feature": "after",
+            "weight": 2.065431592117345
+          },
+          {
+            "feature": "the",
+            "weight": 1.931370452139237
+          },
+          {
+            "feature": "competition",
+            "weight": 1.8290530680740633
+          },
+          {
+            "feature": "about",
+            "weight": 1.7899865158507955
+          },
+          {
+            "feature": "he",
+            "weight": 1.783523319943646
+          },
+          {
+            "feature": "happily",
+            "weight": 1.777305545169647
+          },
+          {
+            "feature": "vacation",
+            "weight": 1.7767164965550917
+          },
+          {
+            "feature": "winning",
+            "weight": 1.7540887128627496
+          },
+          {
+            "feature": "date",
+            "weight": 1.739145750959672
+          }
+        ],
+        "hypothesis_against": [
+          {
+            "feature": "sleeping",
+            "weight": -1.955975623795051
+          },
+          {
+            "feature": "sitting",
+            "weight": -1.8451950694534627
+          },
+          {
+            "feature": "not",
+            "weight": -1.7910215598560655
+          },
+          {
+            "feature": "woman",
+            "weight": -1.6903131454344684
+          },
+          {
+            "feature": "at home",
+            "weight": -1.6418594815734178
+          },
+          {
+            "feature": "cat",
+            "weight": -1.5672679782457517
+          },
+          {
+            "feature": "no",
+            "weight": -1.5344407668480462
+          },
+          {
+            "feature": "inside",
+            "weight": -1.5184346714755022
+          },
+          {
+            "feature": "nobody",
+            "weight": -1.4830534017645445
+          },
+          {
+            "feature": "indoors",
+            "weight": -1.4325255279967388
+          },
+          {
+            "feature": "people",
+            "weight": -1.4303508330048849
+          },
+          {
+            "feature": "bed",
+            "weight": -1.4080623713709335
+          },
+          {
+            "feature": "standing",
+            "weight": -1.391186605242005
+          },
+          {
+            "feature": "asleep",
+            "weight": -1.346905017953014
+          },
+          {
+            "feature": "man",
+            "weight": -1.3079344442870386
+          }
+        ]
+      },
+      "contradiction": {
+        "class_index": 2,
+        "supports_class": [
+          {
+            "feature": "hypothesis__no",
+            "weight": 3.866144207689041
+          },
+          {
+            "feature": "hypothesis__cat",
+            "weight": 3.7326913695975534
+          },
+          {
+            "feature": "hypothesis__nobody",
+            "weight": 3.23703547002928
+          },
+          {
+            "feature": "hypothesis__sleeping",
+            "weight": 3.21048000017719
+          },
+          {
+            "feature": "hypothesis__alone",
+            "weight": 2.7039384229369636
+          },
+          {
+            "feature": "hypothesis__cats",
+            "weight": 2.4374041719454596
+          },
+          {
+            "feature": "hypothesis__at home",
+            "weight": 2.4196004587863067
+          },
+          {
+            "feature": "hypothesis__naked",
+            "weight": 2.408499544535545
+          },
+          {
+            "feature": "hypothesis__empty",
+            "weight": 2.342804602855532
+          },
+          {
+            "feature": "hypothesis__eats",
+            "weight": 2.295898963857329
+          },
+          {
+            "feature": "hypothesis__asleep",
+            "weight": 2.224107861474628
+          },
+          {
+            "feature": "hypothesis__nothing",
+            "weight": 2.206747591953637
+          },
+          {
+            "feature": "hypothesis__eating",
+            "weight": 2.0842069631947635
+          },
+          {
+            "feature": "hypothesis__bed",
+            "weight": 1.9147831866184257
+          },
+          {
+            "feature": "hypothesis__nobody is",
+            "weight": 1.8916508911869578
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "hypothesis__outside",
+            "weight": -2.2892167845929055
+          },
+          {
+            "feature": "hypothesis__outdoors",
+            "weight": -2.276324727310626
+          },
+          {
+            "feature": "hypothesis__something",
+            "weight": -2.2373509920592447
+          },
+          {
+            "feature": "hypothesis__human",
+            "weight": -1.907636936793386
+          },
+          {
+            "feature": "hypothesis__person",
+            "weight": -1.8473976651335564
+          },
+          {
+            "feature": "hypothesis__people",
+            "weight": -1.7150936839114064
+          },
+          {
+            "feature": "premise__sleeping",
+            "weight": -1.6699668442406834
+          },
+          {
+            "feature": "hypothesis__humans",
+            "weight": -1.597830992631074
+          },
+          {
+            "feature": "hypothesis__near",
+            "weight": -1.5971116226740083
+          },
+          {
+            "feature": "hypothesis__someone",
+            "weight": -1.5085952085405931
+          },
+          {
+            "feature": "hypothesis__music",
+            "weight": -1.4701362566682104
+          },
+          {
+            "feature": "hypothesis__has",
+            "weight": -1.3605665469239268
+          },
+          {
+            "feature": "hypothesis__for",
+            "weight": -1.3445070930867593
+          },
+          {
+            "feature": "hypothesis__picture",
+            "weight": -1.3320413901536923
+          },
+          {
+            "feature": "premise__asleep",
+            "weight": -1.2530392485560142
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "hypothesis__no",
+            "weight": 3.866144207689041
+          },
+          {
+            "feature": "hypothesis__cat",
+            "weight": 3.7326913695975534
+          },
+          {
+            "feature": "hypothesis__nobody",
+            "weight": 3.23703547002928
+          },
+          {
+            "feature": "hypothesis__sleeping",
+            "weight": 3.21048000017719
+          },
+          {
+            "feature": "hypothesis__alone",
+            "weight": 2.7039384229369636
+          },
+          {
+            "feature": "hypothesis__cats",
+            "weight": 2.4374041719454596
+          },
+          {
+            "feature": "hypothesis__at home",
+            "weight": 2.4196004587863067
+          },
+          {
+            "feature": "hypothesis__naked",
+            "weight": 2.408499544535545
+          },
+          {
+            "feature": "hypothesis__empty",
+            "weight": 2.342804602855532
+          },
+          {
+            "feature": "hypothesis__eats",
+            "weight": 2.295898963857329
+          },
+          {
+            "feature": "hypothesis__outside",
+            "weight": -2.2892167845929055
+          },
+          {
+            "feature": "hypothesis__outdoors",
+            "weight": -2.276324727310626
+          },
+          {
+            "feature": "hypothesis__something",
+            "weight": -2.2373509920592447
+          },
+          {
+            "feature": "hypothesis__asleep",
+            "weight": 2.224107861474628
+          },
+          {
+            "feature": "hypothesis__nothing",
+            "weight": 2.206747591953637
+          }
+        ],
+        "segment_abs_share_top50": {
+          "premise": 0.017215909809166523,
+          "hypothesis": 0.9827840901908335,
+          "other": 0.0
+        },
+        "segment_abs_share_all": {
+          "premise": 0.44030765674753664,
+          "hypothesis": 0.5596923432524634,
+          "other": 0.0
+        },
+        "premise_supports": [
+          {
+            "feature": "work on",
+            "weight": 1.0588573421347827
+          },
+          {
+            "feature": "in brown",
+            "weight": 1.0033140212093359
+          },
+          {
+            "feature": "tall",
+            "weight": 0.839220952367492
+          },
+          {
+            "feature": "platform",
+            "weight": 0.7342492861171036
+          },
+          {
+            "feature": "and dog",
+            "weight": 0.7334476625003278
+          },
+          {
+            "feature": "people sit",
+            "weight": 0.7238977566563511
+          },
+          {
+            "feature": "lady in",
+            "weight": 0.6905258295675426
+          },
+          {
+            "feature": "surfs",
+            "weight": 0.6893845404049204
+          },
+          {
+            "feature": "bench reading",
+            "weight": 0.6777451053714597
+          },
+          {
+            "feature": "people",
+            "weight": 0.6762606489974708
+          },
+          {
+            "feature": "are posing",
+            "weight": 0.6563113058797557
+          },
+          {
+            "feature": "the white",
+            "weight": 0.6550264190954087
+          },
+          {
+            "feature": "during race",
+            "weight": 0.6541164536580462
+          },
+          {
+            "feature": "event",
+            "weight": 0.6479589287374672
+          },
+          {
+            "feature": "goal",
+            "weight": 0.6400340190848456
+          }
+        ],
+        "premise_against": [
+          {
+            "feature": "sleeping",
+            "weight": -1.6699668442406834
+          },
+          {
+            "feature": "asleep",
+            "weight": -1.2530392485560142
+          },
+          {
+            "feature": "couch",
+            "weight": -1.0816680600967943
+          },
+          {
+            "feature": "eating",
+            "weight": -0.8499359792362591
+          },
+          {
+            "feature": "cat",
+            "weight": -0.8224019411617304
+          },
+          {
+            "feature": "dogs",
+            "weight": -0.8198339279676148
+          },
+          {
+            "feature": "black dogs",
+            "weight": -0.8120318254365361
+          },
+          {
+            "feature": "runs",
+            "weight": -0.8047619745969211
+          },
+          {
+            "feature": "sleeps",
+            "weight": -0.795528308590504
+          },
+          {
+            "feature": "are eating",
+            "weight": -0.7599606561392558
+          },
+          {
+            "feature": "riding on",
+            "weight": -0.7314525649219545
+          },
+          {
+            "feature": "reading",
+            "weight": -0.7154172671708219
+          },
+          {
+            "feature": "black hat",
+            "weight": -0.7027381516169247
+          },
+          {
+            "feature": "at park",
+            "weight": -0.7024674140926678
+          },
+          {
+            "feature": "throwing",
+            "weight": -0.6833736209268795
+          }
+        ],
+        "hypothesis_supports": [
+          {
+            "feature": "no",
+            "weight": 3.866144207689041
+          },
+          {
+            "feature": "cat",
+            "weight": 3.7326913695975534
+          },
+          {
+            "feature": "nobody",
+            "weight": 3.23703547002928
+          },
+          {
+            "feature": "sleeping",
+            "weight": 3.21048000017719
+          },
+          {
+            "feature": "alone",
+            "weight": 2.7039384229369636
+          },
+          {
+            "feature": "cats",
+            "weight": 2.4374041719454596
+          },
+          {
+            "feature": "at home",
+            "weight": 2.4196004587863067
+          },
+          {
+            "feature": "naked",
+            "weight": 2.408499544535545
+          },
+          {
+            "feature": "empty",
+            "weight": 2.342804602855532
+          },
+          {
+            "feature": "eats",
+            "weight": 2.295898963857329
+          },
+          {
+            "feature": "asleep",
+            "weight": 2.224107861474628
+          },
+          {
+            "feature": "nothing",
+            "weight": 2.206747591953637
+          },
+          {
+            "feature": "eating",
+            "weight": 2.0842069631947635
+          },
+          {
+            "feature": "bed",
+            "weight": 1.9147831866184257
+          },
+          {
+            "feature": "nobody is",
+            "weight": 1.8916508911869578
+          }
+        ],
+        "hypothesis_against": [
+          {
+            "feature": "outside",
+            "weight": -2.2892167845929055
+          },
+          {
+            "feature": "outdoors",
+            "weight": -2.276324727310626
+          },
+          {
+            "feature": "something",
+            "weight": -2.2373509920592447
+          },
+          {
+            "feature": "human",
+            "weight": -1.907636936793386
+          },
+          {
+            "feature": "person",
+            "weight": -1.8473976651335564
+          },
+          {
+            "feature": "people",
+            "weight": -1.7150936839114064
+          },
+          {
+            "feature": "humans",
+            "weight": -1.597830992631074
+          },
+          {
+            "feature": "near",
+            "weight": -1.5971116226740083
+          },
+          {
+            "feature": "someone",
+            "weight": -1.5085952085405931
+          },
+          {
+            "feature": "music",
+            "weight": -1.4701362566682104
+          },
+          {
+            "feature": "has",
+            "weight": -1.3605665469239268
+          },
+          {
+            "feature": "for",
+            "weight": -1.3445070930867593
+          },
+          {
+            "feature": "picture",
+            "weight": -1.3320413901536923
+          },
+          {
+            "feature": "while",
+            "weight": -1.2422513455536823
+          },
+          {
+            "feature": "work",
+            "weight": -1.193111913929304
+          }
+        ]
+      }
+    }
+  },
+  "snli_hypothesis_only_tfidf_lr": {
+    "mode": "snli_hypothesis",
+    "label_names": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "classes": {
+      "entailment": {
+        "class_index": 0,
+        "supports_class": [
+          {
+            "feature": "person",
+            "weight": 3.05116377214141
+          },
+          {
+            "feature": "people",
+            "weight": 2.9745296143680853
+          },
+          {
+            "feature": "something",
+            "weight": 2.911653198246114
+          },
+          {
+            "feature": "outdoors",
+            "weight": 2.6066369195615673
+          },
+          {
+            "feature": "human",
+            "weight": 2.5577595442226704
+          },
+          {
+            "feature": "humans",
+            "weight": 2.5294367498060657
+          },
+          {
+            "feature": "near",
+            "weight": 2.234545599396536
+          },
+          {
+            "feature": "outside",
+            "weight": 2.1401010067942288
+          },
+          {
+            "feature": "are outdoors",
+            "weight": 2.0394245889537834
+          },
+          {
+            "feature": "is near",
+            "weight": 1.9926483171075196
+          },
+          {
+            "feature": "is with",
+            "weight": 1.9815053720684324
+          },
+          {
+            "feature": "an animal",
+            "weight": 1.9491404794890432
+          },
+          {
+            "feature": "man",
+            "weight": 1.9141012992782986
+          },
+          {
+            "feature": "there",
+            "weight": 1.8861181182400744
+          },
+          {
+            "feature": "are outside",
+            "weight": 1.846950279045215
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "tall",
+            "weight": -3.5741298140799778
+          },
+          {
+            "feature": "for",
+            "weight": -3.56440424651698
+          },
+          {
+            "feature": "the",
+            "weight": -3.3946682114472306
+          },
+          {
+            "feature": "to",
+            "weight": -2.936316133590485
+          },
+          {
+            "feature": "no",
+            "weight": -2.808665562954244
+          },
+          {
+            "feature": "cat",
+            "weight": -2.5692556475681303
+          },
+          {
+            "feature": "because",
+            "weight": -2.2519754123141396
+          },
+          {
+            "feature": "nobody",
+            "weight": -2.1552791367569935
+          },
+          {
+            "feature": "new",
+            "weight": -2.1551240845379893
+          },
+          {
+            "feature": "just",
+            "weight": -2.120466773016602
+          },
+          {
+            "feature": "sad",
+            "weight": -2.1127318376009137
+          },
+          {
+            "feature": "at",
+            "weight": -2.1123056749423172
+          },
+          {
+            "feature": "alone",
+            "weight": -2.104352273036077
+          },
+          {
+            "feature": "in",
+            "weight": -2.088915479561303
+          },
+          {
+            "feature": "his",
+            "weight": -2.0716858223382206
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "tall",
+            "weight": -3.5741298140799778
+          },
+          {
+            "feature": "for",
+            "weight": -3.56440424651698
+          },
+          {
+            "feature": "the",
+            "weight": -3.3946682114472306
+          },
+          {
+            "feature": "person",
+            "weight": 3.05116377214141
+          },
+          {
+            "feature": "people",
+            "weight": 2.9745296143680853
+          },
+          {
+            "feature": "to",
+            "weight": -2.936316133590485
+          },
+          {
+            "feature": "something",
+            "weight": 2.911653198246114
+          },
+          {
+            "feature": "no",
+            "weight": -2.808665562954244
+          },
+          {
+            "feature": "outdoors",
+            "weight": 2.6066369195615673
+          },
+          {
+            "feature": "cat",
+            "weight": -2.5692556475681303
+          },
+          {
+            "feature": "human",
+            "weight": 2.5577595442226704
+          },
+          {
+            "feature": "humans",
+            "weight": 2.5294367498060657
+          },
+          {
+            "feature": "because",
+            "weight": -2.2519754123141396
+          },
+          {
+            "feature": "near",
+            "weight": 2.234545599396536
+          },
+          {
+            "feature": "nobody",
+            "weight": -2.1552791367569935
+          }
+        ]
+      },
+      "neutral": {
+        "class_index": 1,
+        "supports_class": [
+          {
+            "feature": "for",
+            "weight": 4.6563084155161185
+          },
+          {
+            "feature": "tall",
+            "weight": 4.1835808170579565
+          },
+          {
+            "feature": "to",
+            "weight": 3.7408369520311404
+          },
+          {
+            "feature": "sad",
+            "weight": 3.3064836942784237
+          },
+          {
+            "feature": "new",
+            "weight": 2.886669574372733
+          },
+          {
+            "feature": "after",
+            "weight": 2.422675921065684
+          },
+          {
+            "feature": "happily",
+            "weight": 2.39491194507843
+          },
+          {
+            "feature": "date",
+            "weight": 2.312880237607437
+          },
+          {
+            "feature": "friends",
+            "weight": 2.2415122570378534
+          },
+          {
+            "feature": "vacation",
+            "weight": 2.2203094018091316
+          },
+          {
+            "feature": "winning",
+            "weight": 2.2198343326024843
+          },
+          {
+            "feature": "funny",
+            "weight": 2.212496532899636
+          },
+          {
+            "feature": "birthday",
+            "weight": 2.151226420755656
+          },
+          {
+            "feature": "siblings",
+            "weight": 2.1113669022437547
+          },
+          {
+            "feature": "professional",
+            "weight": 2.0996567192024203
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "at home",
+            "weight": -2.186872982310632
+          },
+          {
+            "feature": "sleeping",
+            "weight": -2.151012039901074
+          },
+          {
+            "feature": "not",
+            "weight": -2.0707893125727193
+          },
+          {
+            "feature": "no",
+            "weight": -1.8285689218743266
+          },
+          {
+            "feature": "nobody",
+            "weight": -1.7708823431870884
+          },
+          {
+            "feature": "sitting",
+            "weight": -1.7461136324478637
+          },
+          {
+            "feature": "bed",
+            "weight": -1.6891190897026616
+          },
+          {
+            "feature": "indoors",
+            "weight": -1.674797461524488
+          },
+          {
+            "feature": "are swimming",
+            "weight": -1.6146685193462884
+          },
+          {
+            "feature": "inside",
+            "weight": -1.5909823834239105
+          },
+          {
+            "feature": "are outdoors",
+            "weight": -1.580854688901336
+          },
+          {
+            "feature": "nothing",
+            "weight": -1.5793980740448827
+          },
+          {
+            "feature": "is with",
+            "weight": -1.552225030793337
+          },
+          {
+            "feature": "cat",
+            "weight": -1.5068592896499895
+          },
+          {
+            "feature": "woman",
+            "weight": -1.4870972324873293
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "for",
+            "weight": 4.6563084155161185
+          },
+          {
+            "feature": "tall",
+            "weight": 4.1835808170579565
+          },
+          {
+            "feature": "to",
+            "weight": 3.7408369520311404
+          },
+          {
+            "feature": "sad",
+            "weight": 3.3064836942784237
+          },
+          {
+            "feature": "new",
+            "weight": 2.886669574372733
+          },
+          {
+            "feature": "after",
+            "weight": 2.422675921065684
+          },
+          {
+            "feature": "happily",
+            "weight": 2.39491194507843
+          },
+          {
+            "feature": "date",
+            "weight": 2.312880237607437
+          },
+          {
+            "feature": "friends",
+            "weight": 2.2415122570378534
+          },
+          {
+            "feature": "vacation",
+            "weight": 2.2203094018091316
+          },
+          {
+            "feature": "winning",
+            "weight": 2.2198343326024843
+          },
+          {
+            "feature": "funny",
+            "weight": 2.212496532899636
+          },
+          {
+            "feature": "at home",
+            "weight": -2.186872982310632
+          },
+          {
+            "feature": "birthday",
+            "weight": 2.151226420755656
+          },
+          {
+            "feature": "sleeping",
+            "weight": -2.151012039901074
+          }
+        ]
+      },
+      "contradiction": {
+        "class_index": 2,
+        "supports_class": [
+          {
+            "feature": "no",
+            "weight": 4.637234484828582
+          },
+          {
+            "feature": "cat",
+            "weight": 4.076114937218153
+          },
+          {
+            "feature": "nobody",
+            "weight": 3.926161479944177
+          },
+          {
+            "feature": "alone",
+            "weight": 3.2707885869430613
+          },
+          {
+            "feature": "sleeping",
+            "weight": 3.1696366531684843
+          },
+          {
+            "feature": "cats",
+            "weight": 3.0524919104557586
+          },
+          {
+            "feature": "at home",
+            "weight": 2.968438084672352
+          },
+          {
+            "feature": "naked",
+            "weight": 2.921716333136083
+          },
+          {
+            "feature": "nothing",
+            "weight": 2.8797360241052283
+          },
+          {
+            "feature": "empty",
+            "weight": 2.663165012319085
+          },
+          {
+            "feature": "eats",
+            "weight": 2.441667067387605
+          },
+          {
+            "feature": "never",
+            "weight": 2.3924830283316805
+          },
+          {
+            "feature": "only",
+            "weight": 2.2405944533016062
+          },
+          {
+            "feature": "any",
+            "weight": 2.2359436403107202
+          },
+          {
+            "feature": "single",
+            "weight": 2.215244957818577
+          }
+        ],
+        "against_class": [
+          {
+            "feature": "outdoors",
+            "weight": -2.664534521531435
+          },
+          {
+            "feature": "something",
+            "weight": -2.6109669437334557
+          },
+          {
+            "feature": "outside",
+            "weight": -2.4391628054052616
+          },
+          {
+            "feature": "human",
+            "weight": -2.21087471045756
+          },
+          {
+            "feature": "person",
+            "weight": -2.0455781609510457
+          },
+          {
+            "feature": "near",
+            "weight": -1.8477218359012137
+          },
+          {
+            "feature": "humans",
+            "weight": -1.8093419261712749
+          },
+          {
+            "feature": "dog runs",
+            "weight": -1.724267531428938
+          },
+          {
+            "feature": "people",
+            "weight": -1.6854510628151258
+          },
+          {
+            "feature": "has",
+            "weight": -1.6653371487659767
+          },
+          {
+            "feature": "married",
+            "weight": -1.654658223827571
+          },
+          {
+            "feature": "someone",
+            "weight": -1.645164400023585
+          },
+          {
+            "feature": "one of",
+            "weight": -1.5609829548191332
+          },
+          {
+            "feature": "music",
+            "weight": -1.5121318239703405
+          },
+          {
+            "feature": "competing",
+            "weight": -1.4717582323421268
+          }
+        ],
+        "top_abs": [
+          {
+            "feature": "no",
+            "weight": 4.637234484828582
+          },
+          {
+            "feature": "cat",
+            "weight": 4.076114937218153
+          },
+          {
+            "feature": "nobody",
+            "weight": 3.926161479944177
+          },
+          {
+            "feature": "alone",
+            "weight": 3.2707885869430613
+          },
+          {
+            "feature": "sleeping",
+            "weight": 3.1696366531684843
+          },
+          {
+            "feature": "cats",
+            "weight": 3.0524919104557586
+          },
+          {
+            "feature": "at home",
+            "weight": 2.968438084672352
+          },
+          {
+            "feature": "naked",
+            "weight": 2.921716333136083
+          },
+          {
+            "feature": "nothing",
+            "weight": 2.8797360241052283
+          },
+          {
+            "feature": "outdoors",
+            "weight": -2.664534521531435
+          },
+          {
+            "feature": "empty",
+            "weight": 2.663165012319085
+          },
+          {
+            "feature": "something",
+            "weight": -2.6109669437334557
+          },
+          {
+            "feature": "eats",
+            "weight": 2.441667067387605
+          },
+          {
+            "feature": "outside",
+            "weight": -2.4391628054052616
+          },
+          {
+            "feature": "never",
+            "weight": 2.3924830283316805
+          }
+        ]
+      }
+    }
+  },
+  "slide_notes": {
+    "sst2": [
+      "Klasa positive — top wsparcia: powerful, remarkable, best, hilarious, wonderful.",
+      "Klasa negative — top wsparcia: worst, lacks, lacking, bad, too.",
+      "Współczynniki LR × TF-IDF dają dokładną ważność cechy (punkt odniesienia RQ2)."
+    ],
+    "snli_hypothesis_only": [
+      "entailment: person, people, something, outdoors, human, humans",
+      "neutral: for, tall, to, sad, new, after",
+      "contradiction: no, cat, nobody, alone, sleeping, cats",
+      "Sama hipoteza wystarcza do ~62% — te leksemy to kandydaci na artefakty adnotacji."
+    ],
+    "snli_pair": [
+      "entailment: top-50 → H=1.00 / P=0.00; cały słownik → H=0.56 / P=0.44.",
+      "neutral: top-50 → H=1.00 / P=0.00; cały słownik → H=0.56 / P=0.44.",
+      "contradiction: top-50 → H=0.98 / P=0.02; cały słownik → H=0.56 / P=0.44.",
+      "Najsilniejsze wagi siedzą niemal wyłącznie w hipotezie — para TF-IDF też „patrzy” głównie na H."
+    ]
+  }
+}

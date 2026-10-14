@@ -1,7 +1,8 @@
 # Spotkanie 2 — zarys prezentacji (brudno)
 
-**Format docelowy:** LaTeX, szablon AGH.  
-**Ten plik:** roboczy spis slajdów + bullet’y (nie finalny tekst).  
+**Format docelowy:** LaTeX Beamer, motyw AGH.  
+**Szkielet `.tex`:** `report/prezentacje/spotkanie2/spotkanie2.tex` (bez logo z `img/` szablonu).  
+**Ten plik:** roboczy spis slajdów + bullet’y.  
 **Źródła liczb/figur:** `notebooks/01_sprint1_presentation.ipynb`, `results/figures/`, `docs/Synteza - spotkanie 2.md`.
 
 Orientacyjnie **~22–26 slajdów** (Etap 2: lit + dane + TF-IDF + BiLSTM + demo + plan).  
@@ -112,7 +113,27 @@ Figura: `results/figures/` — stacked bars rozkładu klas (z notebooka).
 ### 15. Importance = współczynnik × TF-IDF
 - Wzór / schemat: $\mathrm{imp}_j = w_{c,j}\cdot x_j$ dla przewidzianej klasy $c$
 - Zielony / czerwony = wspiera / przeciw
-- Figura z notebooka: przykład SST-2 lub hyp-only top coeffs
+- Figura: lokalny przykład + globalne rankingi z §15b
+
+### 15b. Analiza cech per klasa (porządna)
+Źródło: `results/feature_importance_analysis.json` (+ PNG).
+
+**SST-2 (2 slajdy lub 1 z dwoma panelami)**
+- Positive — top wsparcia: powerful, remarkable, best, hilarious, wonderful…
+- Negative — top wsparcia: worst, lacks, lacking, bad, too…
+- Figury: `sst2_class_features_{positive,negative}.png`
+
+**SNLI hyp-only (1–2 slajdy) — artefakty**
+- entailment: person, people, something, outdoors, human…
+- neutral: for, tall, to, sad, new…
+- contradiction: no, cat, nobody, alone, sleeping…
+- Figury: `snli_hyponly_class_features_*.png`
+
+**SNLI para (1 slajd) — skąd wagi?**
+- Top-50 najsilniejszych |w|: prawie **100% hipoteza**
+- Cały słownik |w|: H≈0.55 / P≈0.45 (bardziej zrównoważone)
+- Wniosek: nawet model „na parze” uczy się skrótów z H
+- Figura: `snli_pair_segment_weight_share.png`
 
 ### 16. Wyniki TF-IDF+LR (+ hyp-only)
 | Model | Test acc |
@@ -121,7 +142,7 @@ Figura: `results/figures/` — stacked bars rozkładu klas (z notebooka).
 | SNLI para | **0.620** |
 | SNLI hyp-only | **0.627** |
 
-Wniosek na slajdzie: **hyp-only ≈ para** → sygnał artefaktów już na fundamencie.  
+Wniosek na slajdzie: **hyp-only ≈ para** + dominacja wag H w modelu pary → sygnał artefaktów już na fundamencie.  
 Figura: `baseline_test_accuracy.png`, `snli_pair_vs_hypothesis.png`.
 
 ---
@@ -142,13 +163,13 @@ Figura: `baseline_test_accuracy.png`, `snli_pair_vs_hypothesis.png`.
 - **Rozszerzenie później:** GloVe/fastText + fine-tune
 - Hparams w skrócie: dim 100, hidden 128, 1 warstwa, early stopping
 
-### 20. Wyniki BiLSTM (same liczby, bez big porównania)
-| Task | Val | Test |
-| --- | --- | --- |
-| SST-2 | 0.919 | 0.826 |
-| SNLI | 0.630 | 0.622 |
+### 20. Wyniki BiLSTM (po tuningu)
+| Task | Val | Test | Best (skrót) |
+| --- | --- | --- | --- |
+| SST-2 | 0.926 | 0.836 | emb200 / h128 / drop0.2 |
+| SNLI | 0.637 | 0.626 | emb200 / h256 / drop0.5 |
 
-Figura: `bilstm_splits_bars.png` (widać overfitting na train SST-2 — warto 1 zdanie komentarza).
+Figura: `bilstm_splits_bars.png` (overfit train SST-2 — 1 zdanie komentarza).
 
 ---
 
@@ -158,8 +179,8 @@ Figura: `bilstm_splits_bars.png` (widać overfitting na train SST-2 — warto 1 
 Figura główna: `tfidf_vs_bilstm_accuracy.png` (+ ewentualnie `bilstm_vs_tfidf_delta.png`).
 
 ### 22. Wnioski z fundamentu
-- SST-2: BiLSTM lekko > TF-IDF na teście; wyraźniej na val
-- SNLI: remis przy scratch + 50k — oczekiwane; poprawa przez GloVe / B / DistilBERT
+- SST-2: BiLSTM **0.836** vs TF-IDF **0.821** (+1.5 pp) po tuningu
+- SNLI: BiLSTM **0.626** vs TF-IDF **0.620** — lekki zysk przy scratch + 50k; GloVe / B / DistilBERT później
 - Hyp-only: artefakty widać **bez** głębokiego modelu
 - Etap 2 domknięty: lit + dane + 2 rodziny modeli + proste wyjaśnienie liniowe
 

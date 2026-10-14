@@ -29,3 +29,4 @@
 | 2026-10-13 | NLI BiLSTM: wariant **A** (jedna sekwencja + `<sep>`) | Zgodnie z harmonogramem; prostszy IG/LIME |
 | 2026-10-13 | BiLSTM embeddingi w S1b: **scratch**; GloVe/fastText w kolejnym sprincie | Domknięcie Etapu 2; porównanie embedów później |
 | 2026-10-13 | BiLSTM bi-encoder (**B**) odłożony do kolejnego sprintu | Porównanie z A po #2; nie blokuje spotkania |
+| 2026-10-14 | Lekki grid BiLSTM (`embed_dim`, `hidden`, `lr`, `dropout`) na val; Colab GPU | 16 trialów/task; full epochs przy retrain; `bilstm_tuning.json` |

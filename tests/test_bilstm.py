@@ -52,6 +52,43 @@ def test_bilstm_forward_and_predict_proba_shapes() -> None:
     assert abs(float(probs.sum(axis=1).mean()) - 1.0) < 1e-5
 
 
+def test_tune_grid_builds_expected_size() -> None:
+    import importlib.util
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "scripts" / "tune_bilstm.py"
+    spec = importlib.util.spec_from_file_location("tune_bilstm", script)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    base = {
+        "embed_dim": 100,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.3,
+        "lr": 0.001,
+        "epochs": 8,
+        "patience": 2,
+        "max_len": 32,
+        "batch_size": 8,
+        "min_freq": 1,
+    }
+    tuning = {
+        "epochs": 4,
+        "patience": 2,
+        "embed_dim": [100, 200],
+        "hidden_size": [128, 256],
+        "lr": [0.001, 0.0005],
+        "dropout": [0.2, 0.5],
+    }
+    grid = module._grid(tuning, base)
+    assert len(grid) == 16
+    assert all(item["epochs"] == 4 for item in grid)
+    assert {item["hidden_size"] for item in grid} == {128, 256}
+    assert {item["embed_dim"] for item in grid} == {100, 200}
+
+
 def test_snli_sep_encoding_and_tiny_train() -> None:
     train = pd.DataFrame(
         {

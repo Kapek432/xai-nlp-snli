@@ -174,7 +174,8 @@ class TfidfLogRegBaseline:
             metadata={"target": target},
         )
 
-    def top_coefficients(self, *, class_index: int, top_k: int = 20) -> list[tuple[str, float]]:
+    def class_weights(self, *, class_index: int) -> list[tuple[str, float]]:
+        """Return all (feature, weight) pairs for one class logit."""
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
         classifier: LogisticRegression = self.pipeline.named_steps["clf"]
@@ -184,9 +185,37 @@ class TfidfLogRegBaseline:
         else:
             weights = coef[class_index]
         names = self._feature_names()
-        pairs = list(zip(names, weights.tolist(), strict=True))
+        return [(name, float(score)) for name, score in zip(names, weights.tolist(), strict=True)]
+
+    def top_coefficients(self, *, class_index: int, top_k: int = 20) -> list[tuple[str, float]]:
+        """Top-|weight| features for a class (mixed signs)."""
+        pairs = self.class_weights(class_index=class_index)
         pairs.sort(key=lambda item: abs(item[1]), reverse=True)
-        return [(name, float(score)) for name, score in pairs[:top_k]]
+        return pairs[:top_k]
+
+    def signed_top_coefficients(
+        self,
+        *,
+        class_index: int,
+        top_k: int = 15,
+    ) -> dict[str, list[tuple[str, float]]]:
+        """Top features that push toward / against a class.
+
+        Returns:
+            Mapping with ``positive`` (largest weights) and ``negative``
+            (most negative weights) lists of ``(feature, weight)``.
+        """
+        pairs = self.class_weights(class_index=class_index)
+        positive = sorted(
+            [(name, weight) for name, weight in pairs if weight > 0],
+            key=lambda item: item[1],
+            reverse=True,
+        )[:top_k]
+        negative = sorted(
+            [(name, weight) for name, weight in pairs if weight < 0],
+            key=lambda item: item[1],
+        )[:top_k]
+        return {"positive": positive, "negative": negative}
 
     def save(self, path: Path | str) -> None:
         path = Path(path)

@@ -55,6 +55,30 @@ def _task_hparams(config: dict[str, Any], task: str) -> dict[str, Any]:
     return shared
 
 
+def _load_tuned_params(results_dir: Path) -> dict[str, dict[str, Any]]:
+    path = results_dir / "bilstm_tuning.json"
+    if not path.exists():
+        logger.info("No tuning file at %s; using config defaults", path)
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    tuned: dict[str, dict[str, Any]] = {}
+    for model_name, block in payload.get("models", {}).items():
+        tuned[model_name] = dict(block["best"]["params"])
+    logger.info("Loaded tuned params for: %s", ", ".join(sorted(tuned)))
+    return tuned
+
+
+def _merge_hparams(base: dict[str, Any], tuned: dict[str, Any] | None) -> dict[str, Any]:
+    """Apply tuned searchable keys; keep full-train epochs/patience from config base."""
+    merged = dict(base)
+    if not tuned:
+        return merged
+    for key in ("hidden_size", "lr", "dropout", "embed_dim", "num_layers"):
+        if key in tuned:
+            merged[key] = tuned[key]
+    return merged
+
+
 def main() -> None:
     config = load_config()
     seed = int(config["seed"])
@@ -66,8 +90,9 @@ def main() -> None:
     models_dir.mkdir(parents=True, exist_ok=True)
     results_dir.mkdir(parents=True, exist_ok=True)
 
-    sst2_hparams = _task_hparams(config, "sst2")
-    snli_hparams = _task_hparams(config, "snli")
+    tuned = _load_tuned_params(results_dir)
+    sst2_hparams = _merge_hparams(_task_hparams(config, "sst2"), tuned.get("sst2_bilstm"))
+    snli_hparams = _merge_hparams(_task_hparams(config, "snli"), tuned.get("snli_bilstm"))
 
     rows: list[dict[str, object]] = []
     hparams_out: dict[str, Any] = {
@@ -75,6 +100,7 @@ def main() -> None:
         "snli_bilstm": snli_hparams,
         "embedding": "scratch",
         "nli_encoding": "single_sequence_sep",
+        "source": "tuning" if tuned else "config_defaults",
     }
 
     sst2_splits = _load_parquet_splits(processed / "sst2")

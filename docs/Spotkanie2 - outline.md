@@ -38,20 +38,30 @@ Wniosek: hyp-only ≈ para TF-IDF → mocny sygnał artefaktów.
 
 ## 5. BiLSTM (Etap 2 — S1b)
 
-Scratch embeddings, NLI = jedna sekwencja z `<sep>` (wariant A). Checkpointy: `models/bilstm/`.
+Scratch embeddings, NLI = jedna sekwencja z `<sep>` (wariant A). Po lekkim gridzie (Colab GPU) + retrain 12 epok. Checkpointy: `models/bilstm/`.
+
+Best hparams (`results/bilstm_tuning.json` / `bilstm_hparams.json`):
+
+| Task | embed | hidden | lr | dropout |
+| --- | --- | --- | --- | --- |
+| SST-2 | 200 | 128 | 0.001 | 0.2 |
+| SNLI | 200 | 256 | 0.001 | 0.5 |
 
 | Model | Task | Val acc | Test acc | vs TF-IDF test |
 | --- | --- | --- | --- | --- |
-| BiLSTM | SST-2 | **0.919** | **0.826** | +0.5 pp (TF-IDF 0.821) |
-| BiLSTM | SNLI | **0.630** | **0.622** | ≈ TF-IDF 0.620 |
+| BiLSTM | SST-2 | **0.926** | **0.836** | +1.5 pp (TF-IDF 0.821) |
+| BiLSTM | SNLI | **0.637** | **0.626** | +0.6 pp (TF-IDF 0.620) |
 
-Uwagi na slajd: SST-2 — wyraźny skok na val, lekki na test; SNLI — remis z TF-IDF przy 50k + scratch (GloVe / bi-encoder B w kolejnym sprincie).
+Uwagi: SST-2 wyraźnie > TF-IDF; SNLI lekko powyżej TF-IDF przy scratch + 50k (GloVe / bi-encoder B później).
 
-## 6. Wyjaśnienie z wag (RQ2 ground truth)
+## 6. Wyjaśnienie z wag + analiza cech per klasa (RQ2)
 
-- Atrybucja = współczynnik × TF-IDF
-- Przykłady + top współczynniki hyp-only
-- Demo: Streamlit (baseline) / notebook
+- Atrybucja lokalna = współczynnik × TF-IDF
+- **Globalnie:** top cechy wspierające / osłabiające każdą klasę (`feature_importance_analysis.json`)
+  - SST-2: positive ← powerful/best/wonderful; negative ← worst/lacks/bad
+  - SNLI hyp-only: entailment ← person/people; contradiction ← no/nobody/cat; neutral ← for/tall/sad
+  - SNLI para: **najsilniejsze wagi ≈ same z hipotezy** (top-50)
+- Demo: Streamlit (baseline) / notebook §6
 
 ## 7. Decyzje metodologiczne
 

@@ -1,28 +1,29 @@
 {
   "sst2_bilstm": {
-    "embed_dim": 100,
+    "embed_dim": 200,
     "hidden_size": 128,
     "num_layers": 1,
-    "dropout": 0.3,
+    "dropout": 0.2,
     "min_freq": 2,
     "batch_size": 64,
     "lr": 0.001,
-    "epochs": 6,
-    "patience": 2,
+    "epochs": 12,
+    "patience": 3,
     "max_len": 64
   },
   "snli_bilstm": {
-    "embed_dim": 100,
-    "hidden_size": 128,
+    "embed_dim": 200,
+    "hidden_size": 256,
     "num_layers": 1,
-    "dropout": 0.3,
+    "dropout": 0.5,
     "min_freq": 2,
     "batch_size": 48,
     "lr": 0.001,
-    "epochs": 6,
-    "patience": 2,
+    "epochs": 12,
+    "patience": 3,
     "max_len": 128
   },
   "embedding": "scratch",
-  "nli_encoding": "single_sequence_sep"
+  "nli_encoding": "single_sequence_sep",
+  "source": "tuning"
 }

@@ -143,6 +143,7 @@ def train_bilstm(
     hparams: dict[str, Any],
     seed: int,
     device: torch.device | None = None,
+    eval_splits: list[str] | None = None,
 ) -> tuple[BiLSTMPredictProba, dict[str, Metrics]]:
     """Train BiLSTM on the given splits and return wrapper + metrics.
 
@@ -153,6 +154,8 @@ def train_bilstm(
         hparams: Model/optim hyperparameters from config.
         seed: RNG seed.
         device: Torch device; auto-detected when omitted.
+        eval_splits: Which splits to score after training. Defaults to all keys
+            present in ``splits``. Use ``["val"]`` during grid search.
 
     Returns:
         Fitted ``BiLSTMPredictProba`` and per-split metrics.
@@ -253,8 +256,10 @@ def train_bilstm(
         device=device,
     )
 
+    split_names = eval_splits if eval_splits is not None else list(splits.keys())
     metrics: dict[str, Metrics] = {}
-    for split_name, frame in splits.items():
+    for split_name in split_names:
+        frame = splits.get(split_name)
         if frame is None or len(frame) == 0:
             continue
         loader = make_loader(frame, shuffle=False)

@@ -60,9 +60,32 @@ Powstaje:
 
 Przykłady do wyjaśnień: sekcja `baselines.examples` w `configs/config.yaml`.
 
+### Analiza cech per klasa (slajdy)
+
+```bash
+uv run python scripts/analyze_baseline_features.py
+```
+
+Zapis: `results/feature_importance_analysis.json`, `feature_importance_top.csv`,  
+figury `results/figures/sst2_class_features_*.png`, `snli_hyponly_class_features_*.png`, `snli_pair_segment_weight_share.png`.
+
 ## 4b. Trening BiLSTM (S1b)
 
 Scratch embeddings; SNLI = jedna sekwencja z `<sep>`. Hiperparametry: `bilstm:` w configu.
+
+### (Zalecane) lekki tuning na Colabie / GPU
+
+Grid: `embed_dim × hidden_size × lr × dropout` (16 trialów / task, 4 epoki w searchu) — `bilstm.tuning` w configu.
+
+```bash
+# lokalnie z GPU albo w Colabie (notebook poniżej):
+uv run python scripts/tune_bilstm.py --tasks sst2,snli
+```
+
+Notebook Colab: `notebooks/02_colab_tune_bilstm.ipynb`  
+Zapis: `results/bilstm_tuning.json`.
+
+### Pełny trening (po tuningu wczyta best params)
 
 ```bash
 uv run python scripts/train_bilstm.py
@@ -72,9 +95,9 @@ Powstaje:
 
 - `models/bilstm/{sst2,snli}.pt`
 - `results/bilstm_metrics.csv`
-- `results/bilstm_hparams.json`
+- `results/bilstm_hparams.json` (`source: tuning` jeśli był JSON)
 
-Orientacyjnie ~20–30 min na CPU/MPS (SST-2 + SNLI 50k, 6 epok).
+Orientacyjnie: tuning na T4 — rzędu godzinę na obie taski; sam retrain lokalnie CPU/MPS ~20–30 min.
 
 ## 5. Notebook na prezentację
 

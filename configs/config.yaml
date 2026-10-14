@@ -69,14 +69,25 @@ bilstm:
     min_freq: 2
     batch_size: 64
     lr: 0.001
-    epochs: 6
-    patience: 2
+    # Full retrain after tuning: more epochs than the search budget (tuning.epochs).
+    epochs: 12
+    patience: 3
   sst2:
     max_len: 64
   snli:
     max_len: 128
     # SNLI sequences are longer; slightly smaller batch helps CPU/MPS memory.
     batch_size: 48
+  tuning:
+    # Light grid (prefer Colab GPU). Selection metric: validation accuracy.
+    # 2×2×2×2 = 16 trials per task; num_layers fixed from defaults.
+    enabled: true
+    epochs: 4
+    patience: 2
+    embed_dim: [100, 200]
+    hidden_size: [128, 256]
+    lr: [0.001, 0.0005]
+    dropout: [0.2, 0.5]
 
 explain:
   ig:

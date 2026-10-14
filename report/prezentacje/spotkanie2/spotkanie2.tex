@@ -1,0 +1,540 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Spotkanie 2 / Etap 2 — Fundament
+% Motyw: AGH Beamer (bez grafik z folderu img szablonu — inny wydział).
+% Figury: ../../../results/figures/
+% Kompilacja (z tego katalogu):
+%   tectonic spotkanie2.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[aspectratio=169, polish]{beamer}
+
+% Motyw AGH leży w report/Beamer_theme_AGH__3_/
+\makeatletter
+\providecommand*{\input@path}{}
+\g@addto@macro\input@path{{../../Beamer_theme_AGH__3_/}}
+\makeatother
+
+\usetheme[nosidebar, margins=1.2em]{AGH}
+
+\mode<all>{
+  \usepackage{babel}
+  \usepackage{polski}
+  \usepackage{booktabs}
+  \usepackage{tabularx}
+  \usepackage{graphicx}
+  \usepackage{tikz}
+  \usepackage{amsmath}
+}
+\mode<beamer>{
+  \hypersetup{pdfpagemode=FullScreen}
+}
+
+\graphicspath{{../../../results/figures/}{figures/}}
+
+% Bez logo / titlegraphic z img/ (WI) — motyw i tak rysuje znak AGH TikZ-em.
+\titlegraphic{}
+\logo{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Metadane
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\author[Zespół]{Kacper Lipiec \and Barosz Lech}
+\title[XAI NLP / Etap~2]{Wyjaśnialność sieci neuronowych w NLP:\\
+  porównanie metod XAI i artefakty w SNLI}
+\institute[AGH]{Akademia Górniczo-Hutnicza im.\ Stanisława Staszica w Krakowie\\[0.3em]
+  Studio Projektowe}
+\date[2026]{Spotkanie 2 · Etap 2 — Fundament}
+
+\newcommand{\figornote}[2]{%
+  \IfFileExists{../../../results/figures/#1}{%
+    \includegraphics[width=#2\linewidth]{#1}%
+  }{%
+    \begin{alertblock}{Brak figury}
+      Plik \texttt{results/figures/#1} — wygeneruj z notebooka /
+      \texttt{analyze\_baseline\_features.py}.
+    \end{alertblock}%
+  }%
+}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 1. Tytuł
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 2. Spis treści
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Plan prezentacji}
+  \tableofcontents
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Cel i pytania badawcze}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Cel projektu}
+  \begin{itemize}
+    \item Porównanie \textbf{lokalnych} metod XAI na SST-2 i SNLI
+    \item Ocena \textbf{wierności} (comprehensiveness / sufficiency)
+    \item Wykrywanie \textbf{artefaktów hipotezy} w NLI
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{Pytania badawcze}
+    \begin{description}
+      \item[RQ1] Która metoda XAI jest najbardziej wierna (model × zadanie × usuwanie)?
+      \item[RQ2] Czy implementacje są poprawne? (model liniowy, IG, Captum)
+      \item[RQ3] Czy udział hipotezy w wyjaśnieniach przewiduje ignorowanie przesłanki?
+    \end{description}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Dzisiaj = Etap 2 (Fundament)}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \textbf{Mamy:}
+    \begin{itemize}
+      \item Przegląd literatury → decyzje
+      \item Dane SST-2 + SNLI (+ e-SNLI)
+      \item TF-IDF + LR (w tym hyp-only)
+      \item BiLSTM (scratch, SEP) + tuning
+      \item Analiza cech per klasa
+    \end{itemize}
+    \column{0.45\textwidth}
+    \textbf{Następne etapy:}
+    \begin{itemize}
+      \item DistilBERT
+      \item GloVe / bi-encoder B
+      \item Pełne metody XAI + wierność
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Literatura $\rightarrow$ decyzje}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{XAI: lokalne vs globalne --- definicje}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Globalne}
+      Jak model działa \emph{ogólnie}?\\[0.3em]
+      Ważność cech / reguł na całym zbiorze.
+      \vspace{0.4em}
+      \footnotesize\emph{Przykład:} średnia waga słowa
+      ``wonderful'' w LR na całym SST-2;
+      reguła ``jeśli negacja $\to$ contradiction''.
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Lokalne}
+      Dlaczego model tak zdecydował
+      \emph{dla tego jednego przykładu}?\\[0.3em]
+      Ranking słów / tokenów dla jednej predykcji.
+      \vspace{0.4em}
+      \footnotesize\emph{Przykład:} dla zdania
+      ``a dull, predictable mess'' --- które słowa
+      pociągnęły klasę \textit{negative}?
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Dlaczego u nas lokalne?}
+  \begin{itemize}
+    \item Przeglądy typu Saleem et al.\ (2022) --- głównie \textbf{globalna} interpretacja\\
+      \footnotesize(inny cel niż nasz)
+    \item Madsen / Atanasova: rama porównania metod + ostrzeżenie przed niespójną ewaluacją
+    \item My wybieramy metody \textbf{lokalne}: IG, LIME, SHAP, attention rollout
+  \end{itemize}
+  \begin{exampleblock}{Powód}
+    Wyjaśniamy \emph{pojedynczą} decyzję i możemy mierzyć
+    \textbf{wierność} na przykładach (ERASER: comp / suff).
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Jak oceniać wyjaśnienia --- ERASER}
+  \begin{itemize}
+    \item DeYoung et al.\ (ERASER): benchmark ewaluacji wyjaśnień w NLP
+    \item Dwie metryki wierności (\emph{faithfulness}):
+  \end{itemize}
+  \begin{description}
+    \item[Comprehensiveness]
+      usuwamy słowa uznane za ważne $\to$ jak bardzo spada $P(\hat y)$?
+    \item[Sufficiency]
+      zostawiamy \emph{tylko} ważne słowa $\to$ czy model nadal przewiduje $\hat y$?
+  \end{description}
+\end{frame}
+
+\begin{frame}{ERASER --- pułapki (dlaczego dwie strategie)}
+  \begin{itemize}
+    \item Usuwanie słów tworzy teksty \textbf{spoza rozkładu} treningu
+    \item Metody oparte na maskowaniu (LIME / SHAP) mogą być
+      \emph{faworyzowane}, jeśli ewaluacja też maskuje
+    \item Madsen i in.: niespójna ewaluacja $\Rightarrow$ trudno porównać prace
+  \end{itemize}
+  \begin{alertblock}{Nasza odpowiedź (Etap 3)}
+    Raportujemy \texttt{delete} \textbf{i} \texttt{mask}
+    + punkty odniesienia: random, occlusion, grad$\times$input.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Artefakty hipotezy w NLI}
+  \begin{itemize}
+    \item \textbf{Gururangan et al.\ (2018)}, \textbf{Poliak et al.\ (2018)}
+    \item Klasyfikator widzący \emph{tylko hipotezę} bije losowość na SNLI
+      ($\sim$67--69\% w literaturze)
+    \item Przyczyna: schematy adnotacji w hipotezach
+      \begin{itemize}
+        \item negacje / ``nobody'', ``no'' $\to$ contradiction
+        \item ogólniejsze słowa (``person'', ``outdoors'') $\to$ entailment
+      \end{itemize}
+  \end{itemize}
+  \begin{exampleblock}{U nas (RQ3)}
+    Już teraz: baseline hyp-only.\\
+    Później: $M_H$ z wyjaśnień + test interwencyjny (podmiana przesłanki).\\
+    \footnotesize Wnioskujemy ostrożnie: ``zależność od H'', nie ``oszukiwanie''.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Attention is not Explanation (Jain \& Wallace, 2019)}
+  \footnotesize
+  \begin{itemize}
+    \item Pytanie: czy wagi attention są \textbf{wiernym} wyjaśnieniem decyzji?
+    \item Testy na BiLSTM (+ attention) m.in.\ SST, IMDb, \textbf{SNLI}
+    \item Wyniki:
+      \begin{itemize}
+        \item słaba korelacja attention z gradientami / leave-one-out
+        \item losowa permutacja wag często \emph{nie zmienia} predykcji
+        \item da się znaleźć ``adversarial'' attention daleki od oryginału,
+          a wyjście prawie to samo
+      \end{itemize}
+    \item \textbf{Wniosek autorów:} standardowego attention nie traktować jako wyjaśnienia
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Attention is not \emph{not} Explanation (Wiegreffe \& Pinter, 2019)}
+  \footnotesize
+  \begin{itemize}
+    \item Odpowiedź na Jain \& Wallace --- zgadzają się przy korelacji,
+      krytykują kontrfakty
+    \item Argument: attention nie jest ``przykręcane'' osobno;
+      jest \textbf{wyuczone} razem z modelem
+    \item Alternatywne wyjaśnienie $\neq$ oryginał jest fałszywy
+      (``jedno z wielu'', nie ``jedyne'')
+    \item Ich testy: uniform attention, wariancja ziaren, MLP diagnostyczny\ldots
+    \item \textbf{Wniosek:} attention niesie sygnał, ale
+      \emph{nie wolno} go traktować jako jedynej, wiernej interpretacji
+  \end{itemize}
+  \vspace{0.3em}
+  \begin{block}{U nas}
+    Attention rollout = tani punkt odniesienia (transformer);
+    spodziewamy się \textbf{słabszej} wierności niż IG / LIME / SHAP.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Literatura $\rightarrow$ decyzje --- dlaczego tak?}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{0.45em}
+    \item \textbf{Lokalne XAI + ERASER}
+      $\Rightarrow$ mierzymy wierność na przykładach (SST-2 i SNLI);
+      pełne comp/suff w Etapie~3
+    \item \textbf{Gururangan / Poliak}
+      $\Rightarrow$ obowiązkowy baseline \emph{tylko hipoteza} + później RQ3
+    \item \textbf{Model liniowy}
+      $\Rightarrow$ TF-IDF+LR: znamy \emph{dokładny} wkład każdej cechy
+      ($w\cdot x$); to punkt odniesienia przy testowaniu IG/LIME (RQ2)
+    \item \textbf{Jain / Wiegreffe}
+      $\Rightarrow$ attention nie jest ``złotym standardem'';
+      tylko tani baseline obok gradientów i perturbacji
+    \item \textbf{e-SNLI}
+      $\Rightarrow$ mamy zaznaczenia słów; dodatek = zgodność z highlights
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Decyzje metodologiczne --- co i dlaczego}
+  \footnotesize
+  \begin{description}[\texttt{delete}+\texttt{mask}]
+    \item[Perturbacje P+H]
+      RQ3 wymaga udziału hipotezy $M_H$;
+      perturbując tylko H nie zobaczymy roli przesłanki.\\
+      \footnotesize Ablacja: sama H --- osobno.
+    \item[IG: \texttt{[PAD]}]
+      Standard Captum / praktyka NLP:
+      baseline = ``puste'' tokeny treści; specjalne bez zmian.
+    \item[\texttt{delete}+\texttt{mask}]
+      Dwie strategie, bo ewaluacja nie ma faworyzować jednej rodziny metod.
+    \item[BiLSTM (CNN?)]
+      Model średni; CNN tylko gdy IG/cuDNN zablokuje LSTM.
+    \item[NLI: SEP teraz]
+      Jedna sekwencja z \texttt{<sep>} (prostsze pod XAI);
+      dwa enkodery + GloVe --- porównanie później.
+  \end{description}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Dane}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Zadania i zbiory --- po co dwa?}
+  \begin{itemize}
+    \item \textbf{SST-2} --- sentyment (2 klasy), \emph{jedno} zdanie
+    \item \textbf{SNLI} --- wnioskowanie (3 klasy), \emph{para} zdań
+    \item (+ e-SNLI: te same przykłady z zaznaczeniami słów --- dodatek)
+  \end{itemize}
+  \vspace{0.5em}
+  Porównanie XAI $\times$ typ wejścia (1 zdanie vs premisa+hipoteza).
+\end{frame}
+
+\begin{frame}{SST-2 --- przykłady}
+  \begin{exampleblock}{positive}
+    \textit{it's a charming and often affecting journey.}
+  \end{exampleblock}
+  \begin{alertblock}{negative}
+    \textit{unflinchingly bleak and desperate}
+  \end{alertblock}
+  \vspace{0.3em}
+  \footnotesize GLUE SST-2: oficjalny test bez etykiet ---
+  u nas ``test'' = GLUE validation (872 zdań).
+\end{frame}
+
+\begin{frame}{SNLI --- przykłady (ta sama premisa)}
+  \footnotesize
+  \textbf{Premisa:} \textit{A woman with a green headscarf, blue shirt and a very big grin.}
+  \vspace{0.5em}
+  \begin{description}
+    \item[entailment]
+      H: \textit{The woman is very happy.}
+    \item[neutral]
+      H: \textit{The woman is young.}
+    \item[contradiction]
+      H: \textit{The woman has been shot.}
+  \end{description}
+  \vspace{0.4em}
+  e-SNLI dodaje \emph{highlights} słów uzasadniających etykietę
+  --- wykorzystamy w dodatku.
+\end{frame}
+
+\begin{frame}{Podziały}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrp{0.32\linewidth}@{}}
+    \toprule
+    Zbiór & Train & Val & Test & Uwagi \\
+    \midrule
+    SST-2 & 60\,614 & 6\,735 & 872 & test = GLUE val \\
+    SNLI & 50\,000 & 9\,842 & 9\,824 & subset train; + explain 1\,000 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \figornote{sst2_class_distribution.png}{0.95}
+    \column{0.48\textwidth}
+      \figornote{snli_class_distribution.png}{0.95}
+  \end{columns}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{TF-IDF + regresja logistyczna}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{TF-IDF + LR --- przypomnienie}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{TF-IDF}
+    \begin{itemize}
+      \item n-gramy (u nas 1--2)
+      \item waga: częstość $\times$ rzadkość w korpusie
+    \end{itemize}
+    \column{0.48\textwidth}
+    \textbf{Regresja logistyczna}
+    \begin{itemize}
+      \item $P(y\mid x)=\sigma(w^\top x+b)$
+      \item decyzja = suma wkładów cech
+    \end{itemize}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{block}{Importance (dokładna, nie przybliżona)}
+    $\displaystyle \mathrm{imp}_j = w_{c,j}\cdot x_j$
+    \quad dla przewidzianej klasy $c$\\[0.3em]
+    \footnotesize
+    To \textbf{nie} jest heurystyka XAI --- to algebra modelu.\\
+    Dlatego używamy LR jako \emph{punkt odniesienia} przy RQ2:
+    IG / LIME / SHAP powinny odtwarzać ten ranking na prostym modelu.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Wyniki TF-IDF + LR}
+  \centering
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Model & Test accuracy \\
+    \midrule
+    SST-2 & \textbf{0.821} \\
+    SNLI para (P+H) & \textbf{0.620} \\
+    SNLI \textbf{tylko hipoteza} & \textbf{0.627} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{alertblock}{Wniosek}
+    Hyp-only $\approx$ para $\Rightarrow$ silny sygnał artefaktów już na fundamencie.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Metryki baseline — test}
+  \centering
+  \figornote{baseline_test_accuracy.png}{0.85}
+\end{frame}
+
+\begin{frame}{SNLI: para vs hyp-only}
+  \centering
+  \figornote{snli_pair_vs_hypothesis.png}{0.85}
+\end{frame}
+
+\begin{frame}{SST-2 — cechy per klasa}
+  \begin{columns}[c]
+    \column{0.48\textwidth}
+      \centering\footnotesize positive\\
+      \figornote{sst2_class_features_positive.png}{0.92}
+    \column{0.48\textwidth}
+      \centering\footnotesize negative\\
+      \figornote{sst2_class_features_negative.png}{0.92}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{SNLI hyp-only — artefakty leksykalne}
+  \begin{itemize}\setlength\itemsep{0.2em}
+    \item \textbf{entailment:} person, people, something, outdoors, human\ldots
+    \item \textbf{neutral:} for, tall, to, sad, new\ldots
+    \item \textbf{contradiction:} no, cat, nobody, alone, sleeping\ldots
+  \end{itemize}
+  \vspace{0.2em}
+  \centering
+  \figornote{snli_hyponly_class_features_contradiction.png}{0.42}
+\end{frame}
+
+\begin{frame}{SNLI para: skąd biorą się silne wagi?}
+  \centering
+  \figornote{snli_pair_segment_weight_share.png}{0.88}
+  \vspace{0.3em}
+  \begin{alertblock}{Wniosek}
+    Top-50 najsilniejszych $|w|$ $\approx$ same z \textbf{hipotezy} ---
+    nawet model „na parze” uczy się skrótów.
+  \end{alertblock}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{BiLSTM}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Architektura BiLSTM}
+  \begin{itemize}
+    \item Embedding $\to$ BiLSTM $\to$ masked mean pool $\to$ Linear
+    \item Poziom średni: między bag-of-words a DistilBERT
+  \end{itemize}
+  \vspace{0.5em}
+  \begin{block}{SNLI — wariant A}
+    Jedna sekwencja: \texttt{premise <sep> hypothesis}\\
+    \footnotesize Rozszerzenie później: wariant B (dwa enkodery)
+  \end{block}
+\end{frame}
+
+\begin{frame}{Embeddingi i trening}
+  \begin{itemize}
+    \item Embeddingi: \textbf{scratch} (\texttt{nn.Embedding} od zera; GloVe później)
+    \item Lekki grid (Colab GPU):
+      \texttt{embed\_dim}$\times$\texttt{hidden}$\times$\texttt{lr}$\times$\texttt{dropout}
+    \item Finalny trening: 12 epok, early stopping (patience 3)
+  \end{itemize}
+  \vspace{0.6em}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Task & emb & hidden & lr & dropout \\
+    \midrule
+    SST-2 & 200 & 128 & 0.001 & 0.2 \\
+    SNLI & 200 & 256 & 0.001 & 0.5 \\
+    \bottomrule
+  \end{tabular}\\[0.3em]
+  {\scriptsize najlepsza konfiguracja z grida (wybór po accuracy na val)}
+\end{frame}
+
+\begin{frame}{Wyniki BiLSTM (po tuningu)}
+  \centering
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Task & Val & Test \\
+    \midrule
+    SST-2 & 0.926 & \textbf{0.836} \\
+    SNLI & 0.637 & \textbf{0.626} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.4em}
+  \figornote{bilstm_splits_bars.png}{0.82}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Porównanie i wnioski}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{TF-IDF vs BiLSTM}
+  \centering
+  \figornote{tfidf_vs_bilstm_accuracy.png}{0.95}
+\end{frame}
+
+\begin{frame}{$\Delta$ accuracy na teście}
+  \centering
+  \figornote{bilstm_vs_tfidf_delta.png}{0.52}
+  \vspace{0.2em}
+  \begin{itemize}\setlength\itemsep{0.15em}
+    \item SST-2: \textbf{+1.5\,pp} (0.821 $\to$ 0.836)
+    \item SNLI: \textbf{+0.6\,pp} (0.620 $\to$ 0.626) --- scratch, train 50k
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Wnioski z fundamentu}
+  \begin{enumerate}
+    \item SST-2: BiLSTM wyraźnie $>\!$ TF-IDF po tuningu
+    \item SNLI: lekki zysk; dalej GloVe / B / DistilBERT
+    \item Hyp-only + wagi H w modelu pary $\Rightarrow$ artefakty widać \textbf{bez} deep modelu
+    \item Etap~2 domknięty: lit + dane + 2 rodziny modeli + wyjaśnienie liniowe
+  \end{enumerate}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Demo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Demo UI (Streamlit)}
+  \begin{itemize}
+    \item SST-2: zdanie $\to$ predykcja + top cechy
+    \item SNLI: para vs hyp-only — ta sama para
+  \end{itemize}
+  \vspace{0.6em}
+  \texttt{uv run streamlit run demo/streamlit\_baselines.py}
+  \vspace{0.6em}
+  \begin{exampleblock}{Uwaga}
+    Demo = TF-IDF+LR; BiLSTM w UI później.
+  \end{exampleblock}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Plan na kolejny etap}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Po Spotkaniu 2 (= start Etapu 3)}
+  \begin{enumerate}
+    \item Fine-tune \textbf{DistilBERT} (SST-2 + SNLI) + \texttt{predict\_proba}
+    \item BiLSTM: \textbf{GloVe/fastText} + wariant \textbf{B} (dwa enkodery)
+    \item Metody XAI: IG (own+Captum), LIME, SHAP, attention + pierwsze comp/suff
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Podsumowanie}
+  \begin{itemize}
+    \item Fundament Etapu~2: dane, baseline'y, BiLSTM, decyzje
+    \item Artefakty SNLI widoczne już w TF-IDF (hyp-only + wagi H)
+    \item BiLSTM po tuningu poprawia SST-2; SNLI — punkt startowy pod transformer
+  \end{itemize}
+  \vspace{1.2em}
+  \begin{center}
+    {\Large\textbf{Pytania?}}
+  \end{center}
+\end{frame}
+
+\end{document}
