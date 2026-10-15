@@ -1,0 +1,156 @@
+export type FeatureStatus = "live" | "locked"
+export type Task = "sst2" | "snli"
+export type Segment = "text" | "premise" | "hypothesis" | null
+
+export interface Stage {
+  id: number
+  title: string
+  meeting: string
+  status: "done" | "current" | "planned"
+}
+
+export interface Feature {
+  id: string
+  stage: number
+  status: FeatureStatus
+  title: string
+  description: string
+}
+
+export interface Capabilities {
+  stages: Stage[]
+  features: Feature[]
+}
+
+export interface ModelInfo {
+  id: string
+  task: Task
+  family: string
+  title: string
+  feature: string
+  stage: number
+  status: FeatureStatus
+  available: boolean
+  hypothesis_only: boolean
+  train_hint: string
+}
+
+export interface MethodInfo {
+  id: string
+  title: string
+  description: string
+  feature: string
+  stage: number
+  status: FeatureStatus
+  families: string[]
+}
+
+export interface SnliExample {
+  premise: string
+  hypothesis: string
+}
+
+export interface Examples {
+  sst2: string[]
+  snli: SnliExample[]
+}
+
+export interface ModelInput {
+  text?: string
+  premise?: string
+  hypothesis?: string
+}
+
+export interface Prediction {
+  model_id: string
+  task: Task
+  labels: string[]
+  probabilities: number[]
+  predicted_index: number
+  predicted_label: string
+}
+
+export interface Attribution {
+  word: string
+  importance: number
+  segment: Segment
+}
+
+export interface ExplanationOut {
+  model_id: string
+  method: string
+  predicted_label: string
+  attributions: Attribution[]
+}
+
+export interface MetricRow {
+  model: string
+  task: Task
+  family: string
+  hypothesis_only: boolean
+  split: string
+  accuracy: number
+  f1_macro: number
+  f1_weighted: number
+  n: number
+}
+
+export interface Figure {
+  name: string
+  title: string
+  url: string
+}
+
+export class ApiError extends Error {
+  readonly status: number
+
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+function errorMessage(detail: unknown): string {
+  if (typeof detail === "string") return detail
+  if (detail && typeof detail === "object" && "message" in detail) {
+    return String((detail as { message: unknown }).message)
+  }
+  if (Array.isArray(detail)) return "Niepoprawne dane wejściowe."
+  return "Nieznany błąd API."
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(path, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init?.headers },
+    })
+  } catch {
+    throw new ApiError(0, "Brak połączenia z API. Uruchom: uv run uvicorn api.main:app --reload")
+  }
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}))
+    throw new ApiError(response.status, errorMessage(body.detail))
+  }
+  return response.json() as Promise<T>
+}
+
+export const api = {
+  capabilities: () => request<Capabilities>("/api/capabilities"),
+  models: () => request<ModelInfo[]>("/api/models"),
+  methods: () => request<MethodInfo[]>("/api/methods"),
+  examples: () => request<Examples>("/api/examples"),
+  metrics: () => request<MetricRow[]>("/api/metrics"),
+  figures: () => request<Figure[]>("/api/figures"),
+  predict: (modelId: string, input: ModelInput) =>
+    request<Prediction>("/api/predict", {
+      method: "POST",
+      body: JSON.stringify({ model_id: modelId, ...input }),
+    }),
+  explain: (modelId: string, method: string, input: ModelInput, topK: number) =>
+    request<ExplanationOut>("/api/explain", {
+      method: "POST",
+      body: JSON.stringify({ model_id: modelId, method, top_k: topK, ...input }),
+    }),
+}

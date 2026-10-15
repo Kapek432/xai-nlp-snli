@@ -107,6 +107,157 @@ eval:
     n_resamples: 1000
     confidence: 0.95
 
+# Web app (api/ + web/). Unlocking a feature = implement it, then set status: live.
+app:
+  stages:
+    - {id: 1, title: Harmonogram, meeting: "Spotkanie 1", status: done}
+    - {id: 2, title: Fundament, meeting: "Spotkanie 2", status: current}
+    - {id: 3, title: Metody XAI, meeting: "Spotkanie 3", status: planned}
+    - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: planned}
+    - {id: 5, title: Oddanie, meeting: "Spotkanie 4", status: planned}
+  features:
+    - id: explorer
+      stage: 2
+      status: live
+      title: Eksplorator
+      description: Predykcja i wyjaśnienie dla własnego zdania lub pary NLI.
+    - id: results
+      stage: 2
+      status: live
+      title: Wyniki modeli
+      description: Trafność i F1 modeli bazowych oraz wykresy z results/.
+    - id: progress
+      stage: 2
+      status: live
+      title: Postęp
+      description: Mapa etapów projektu i funkcji odblokowanych na spotkaniach.
+    - id: pair_vs_hyponly
+      stage: 2
+      status: live
+      title: Para vs tylko hipoteza
+      description: Ta sama para SNLI w modelu pełnym i w modelu widzącym tylko hipotezę.
+    - id: model_tfidf
+      stage: 2
+      status: live
+      title: TF-IDF + LR
+      description: Interpretowalny baseline liniowy.
+    - id: model_bilstm
+      stage: 2
+      status: live
+      title: BiLSTM
+      description: Model pośredniej złożoności (embeddingi trenowane od zera).
+    - id: model_distilbert
+      stage: 3
+      status: locked
+      title: DistilBERT
+      description: Transformer po fine-tuningu na SST-2 i SNLI.
+    - id: method_linear_weights
+      stage: 2
+      status: live
+      title: Wagi LR (współczynnik x TF-IDF)
+      description: Dokładne atrybucje modelu liniowego.
+    - id: method_ig
+      stage: 3
+      status: locked
+      title: Integrated Gradients
+      description: Całkowanie gradientów po embeddingach (własna implementacja + Captum).
+    - id: method_lime
+      stage: 3
+      status: locked
+      title: LIME
+      description: Lokalny model zastępczy na perturbacjach słów.
+    - id: method_shap
+      stage: 3
+      status: locked
+      title: SHAP
+      description: Wartości Shapleya dla słów (aproksymacja).
+    - id: method_attention_rollout
+      stage: 3
+      status: locked
+      title: Attention rollout
+      description: Przepływ uwagi przez warstwy transformera.
+    - id: method_occlusion
+      stage: 3
+      status: locked
+      title: Occlusion
+      description: Spadek predykcji po zasłonięciu słowa.
+    - id: method_grad_x_input
+      stage: 3
+      status: locked
+      title: Gradient x wejście
+      description: Iloczyn embeddingu i gradientu.
+    - id: method_random
+      stage: 3
+      status: locked
+      title: Losowe ważności
+      description: Dolna granica w metrykach wierności.
+    - id: method_comparison
+      stage: 3
+      status: locked
+      title: Porównanie metod
+      description: Heatmapy wszystkich metod dla jednego przykładu obok siebie.
+    - id: faithfulness_preview
+      stage: 3
+      status: locked
+      title: Comp/suff dla przykładu
+      description: Comprehensiveness i sufficiency liczone na żywo dla wybranego przykładu.
+    - id: faithfulness
+      stage: 4
+      status: locked
+      title: Wierność
+      description: Krzywe comp/suff vs k z 95% CI, obie strategie usuwania, czasy metod.
+    - id: artifacts
+      stage: 4
+      status: locked
+      title: Artefakty SNLI
+      description: Udział hipotezy M_H, test podmiany przesłanki, przykłady łatwe vs trudne.
+    - id: esnli_agreement
+      stage: 5
+      status: locked
+      title: Zgodność z e-SNLI
+      description: Precision/recall/IoU wyjaśnień względem ludzkich zaznaczeń.
+    - id: ablations
+      stage: 5
+      status: locked
+      title: Ablacje
+      description: Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG.
+  models:
+    - {id: tfidf_sst2, task: sst2, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR", path: models/baselines/sst2_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
+    - {id: tfidf_snli_pair, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (para)", path: models/baselines/snli_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
+    - {id: tfidf_snli_hypothesis, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/snli_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
+    - {id: bilstm_sst2, task: sst2, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/sst2.pt, train_hint: "uv run python scripts/train_bilstm.py"}
+    - {id: bilstm_snli, task: snli, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/snli.pt, train_hint: "uv run python scripts/train_bilstm.py"}
+    - {id: distilbert_sst2, task: sst2, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
+    - {id: distilbert_snli, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
+  # Which explanation method applies to which model family.
+  methods:
+    - {id: linear_weights, feature: method_linear_weights, families: [tfidf]}
+    - {id: ig, feature: method_ig, families: [bilstm, distilbert]}
+    - {id: lime, feature: method_lime, families: [tfidf, bilstm, distilbert]}
+    - {id: shap, feature: method_shap, families: [tfidf, bilstm, distilbert]}
+    - {id: attention_rollout, feature: method_attention_rollout, families: [distilbert]}
+    - {id: occlusion, feature: method_occlusion, families: [tfidf, bilstm, distilbert]}
+    - {id: grad_x_input, feature: method_grad_x_input, families: [bilstm, distilbert]}
+    - {id: random, feature: method_random, families: [tfidf, bilstm, distilbert]}
+  examples:
+    sst2:
+      - "This movie was absolutely wonderful and full of heart."
+      - "A dull, predictable mess that wastes every minute."
+      - "Not a bad film, but it never quite takes off."
+    snli:
+      - {premise: "A man plays guitar on stage.", hypothesis: "Someone is performing music."}
+      - {premise: "A man plays guitar on stage.", hypothesis: "A man is sleeping in his bed."}
+      - {premise: "Two dogs run through a snowy field.", hypothesis: "Nobody is outside."}
+  figures:
+    - {name: tfidf_vs_bilstm_accuracy.png, title: "Trafność: TF-IDF vs BiLSTM"}
+    - {name: bilstm_vs_tfidf_delta.png, title: "Różnica trafności BiLSTM - TF-IDF"}
+    - {name: baseline_test_accuracy.png, title: "Trafność baseline'ów na teście"}
+    - {name: snli_pair_vs_hypothesis.png, title: "SNLI: para vs tylko hipoteza"}
+    - {name: snli_hyponly_top_coefficients.png, title: "Top współczynniki modelu tylko hipoteza"}
+    - {name: snli_pair_segment_weight_share.png, title: "Udział wag premisy i hipotezy"}
+    - {name: sst2_class_features_positive.png, title: "SST-2: cechy klasy pozytywnej"}
+    - {name: sst2_class_features_negative.png, title: "SST-2: cechy klasy negatywnej"}
+
 paths:
   data_raw: data/raw
   data_processed: data/processed

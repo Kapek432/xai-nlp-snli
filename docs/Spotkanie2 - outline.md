@@ -3,7 +3,7 @@
 Zgodnie z **Harmonogram Etap 2 (Fundament)**.
 
 Źródła: `results/baseline_*.csv/json`, `results/bilstm_*.csv/json`, `data/processed/*/summary.json`.  
-Notebook: `notebooks/01_sprint1_presentation.ipynb` · Demo UI: `demo/streamlit_baselines.py`.
+Notebook: `notebooks/01_sprint1_presentation.ipynb` · Aplikacja: `api/` (FastAPI) + `web/` (React).
 
 ## 1. Cel projektu (przypomnienie, 1 slajd)
 
@@ -61,7 +61,7 @@ Uwagi: SST-2 wyraźnie > TF-IDF; SNLI lekko powyżej TF-IDF przy scratch + 50k (
   - SST-2: positive ← powerful/best/wonderful; negative ← worst/lacks/bad
   - SNLI hyp-only: entailment ← person/people; contradiction ← no/nobody/cat; neutral ← for/tall/sad
   - SNLI para: **najsilniejsze wagi ≈ same z hipotezy** (top-50)
-- Demo: Streamlit (baseline) / notebook §6
+- Aplikacja: Eksplorator (wyjaśnienie z wag) i Artefakty SNLI (para vs hyp-only) / notebook §6
 
 ## 7. Decyzje metodologiczne
 
@@ -77,3 +77,4 @@ Uwagi: SST-2 wyraźnie > TF-IDF; SNLI lekko powyżej TF-IDF przy scratch + 50k (
 - Fine-tune DistilBERT
 - BiLSTM: GloVe/fastText + wariant B (dwa enkodery) — porównanie
 - Metody XAI (IG own+Captum, LIME, SHAP, attention) + wierność
+- Aplikacja: odblokowanie DistilBERT, metod XAI i porównania metod (funkcje Etapu 3)

@@ -638,17 +638,33 @@
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Demo}
+\section{Aplikacja}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{Demo UI (Streamlit)}
-  \begin{itemize}
-    \item SST-2: zdanie $\to$ predykcja + top cechy
-    \item SNLI: para vs hyp-only --- ta sama para
+\begin{frame}{Aplikacja: stan na Etap~2}
+  \centering
+  \includegraphics[height=0.62\textheight,keepaspectratio]{app_explorer.png}
+  \begin{itemize}\setlength\itemsep{0.05em}\small
+    \item React + FastAPI: docelowy kształt aplikacji już na Etapie~2
+    \item Działa: TF-IDF + LR z wyjaśnieniem z wag, BiLSTM (predykcja), para vs tylko hipoteza, wyniki
   \end{itemize}
-  \vspace{0.6em}
-  \begin{exampleblock}{Uwaga}
-    Demo = TF-IDF+LR; BiLSTM w UI później.
-  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Aplikacja: mapa postępu}
+  \begin{columns}[T]
+    \begin{column}{0.5\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{app_progress.png}
+    \end{column}
+    \begin{column}{0.5\linewidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{app_locked.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \begin{itemize}\setlength\itemsep{0.05em}\small
+    \item Kolejne etapy widoczne z nakładką ,,Dostępne w Etapie~X''
+    \item Etap~3: metody XAI $\cdot$ Etap~4: wierność, artefakty $\cdot$ Etap~5: e-SNLI
+  \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -659,6 +675,7 @@
     \item Fine-tune \textbf{DistilBERT} (SST-2 + SNLI) + \texttt{predict\_proba}
     \item BiLSTM: \textbf{GloVe/fastText} + wariant \textbf{B} (dwa enkodery)
     \item Metody XAI: IG (own+Captum), LIME, SHAP, attention + pierwsze comp/suff
+    \item W aplikacji odblokowanie: DistilBERT, metody XAI, porównanie metod
   \end{enumerate}
 \end{frame}
 

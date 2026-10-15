@@ -190,15 +190,19 @@ Figura główna: `tfidf_vs_bilstm_accuracy.png` (+ ewentualnie `bilstm_vs_tfidf_
 
 ---
 
-## Blok G — demo (slajd 24)
+## Blok G — aplikacja (slajdy 24a–24b)
 
-### 24. Demo UI (Streamlit)
-- Live lub 1–2 screenshoty + „przejdziemy na żywo”
+### 24a. Aplikacja: stan na Etap 2
+- Zrzut Eksploratora (`figures/app_explorer.png`) + na żywo, jeśli sala pozwala
 - Co pokazać (90 s):
-  1. SST-2: zdanie → predykcja + top cechy
-  2. SNLI para vs hyp-only: ta sama para → porównać decyzje
-- Komenda: `uv run streamlit run demo/streamlit_baselines.py`
-- Uwaga na slajdzie: demo = **TF-IDF**; BiLSTM w UI później
+  1. SST-2: zdanie → predykcja + podświetlenie słów z wag TF-IDF + LR
+  2. Artefakty SNLI: ta sama para w modelu z parą, tylko z hipotezą i w BiLSTM → porównać decyzje
+- Komendy: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
+- Na żywo: TF-IDF (z wyjaśnieniem), BiLSTM (predykcja), para vs hyp-only, wyniki modeli
+
+### 24b. Aplikacja: mapa postępu
+- Zrzuty strony Postęp (`figures/app_progress.png`) i zablokowanego Porównania metod (`figures/app_locked.png`)
+- Funkcje kolejnych etapów widoczne z nakładką „Dostępne w Etapie X”; na każdym spotkaniu odblokowujemy kolejne
 
 ---
 
@@ -228,14 +232,15 @@ Zgodnie z planem 3.1 / Etap 3 start:
 | `bilstm_splits_bars.png` | 20 |
 | `tfidf_vs_bilstm_accuracy.png` | 21 |
 | `bilstm_vs_tfidf_delta.png` | 21 |
-| screenshot Streamlit | 24 |
+| `app_explorer.png` | 24a |
+| `app_progress.png`, `app_locked.png` | 24b |
 
 ---
 
 ## Otwarte do ustalenia (przed LaTeX)
 
 1. **Czas:** ścisnąć lit do 4 slajdów (3–6) czy zostawić 6 (3–8)?
-2. **Demo:** na żywo vs tylko screenshoty (zależnie od sali / Wi‑Fi)?
+2. **Aplikacja:** na żywo vs tylko zrzuty (zależnie od sali / Wi‑Fi)?
 3. **Język slajdów:** PL (jak ten zarys) czy mix PL+EN terminy?
 4. Czy slajd „Cel / RQ” osobno po spisie, czy RQ tylko w tytule + takeaway?
 

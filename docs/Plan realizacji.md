@@ -2,12 +2,12 @@
 
 ## tags:
 data: 2026-10-13
-ostatnia_aktualizacja: 2026-10-13
-wersja_planu: 3.1
+ostatnia_aktualizacja: 2026-10-15
+wersja_planu: 3.2
 
 ---
 
-# Plan realizacji projektu (wersja 3.1 — sprinty ↔ harmonogram)
+# Plan realizacji projektu (wersja 3.2 — sprinty ↔ harmonogram ↔ aplikacja)
 
 Plan ułożony wokół **sprintów ~1,5–2 tygodniowych** i czterech spotkań przedmiotu. Taski są w kolejce bez przypisań do osób — bierze kto ma czas. Środowisko: Colab (trening i ciężkie runy) + lokalnie (dev, testy, debug).
 
@@ -64,13 +64,30 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 ## Mapowanie na harmonogram (LaTeX)
 
-| Harmonogram | Sprinty | Spotkanie |
-| --- | --- | --- |
-| Etap 1 — Harmonogram | (przed S0) | #1 ✓ |
-| Etap 2 — Fundament | **S0 + S1** (w tym BiLSTM/CNN) | **#2** |
-| Etap 3 — Metody XAI | **S2** (DistilBERT) + **S3** (metody + wierność) | **#3** |
-| Etap 4 — Wyniki | **S4** | (w trakcie / przed #4) |
-| Etap 5 — Oddanie | **S5** | **#4** |
+| Harmonogram | Sprinty | Spotkanie | Odblokowane w aplikacji |
+| --- | --- | --- | --- |
+| Etap 1 — Harmonogram | (przed S0) | #1 ✓ | — |
+| Etap 2 — Fundament | **S0 + S1** (w tym BiLSTM/CNN i aplikacja S1c) | **#2** | Eksplorator TF-IDF + BiLSTM, Wyniki, Postęp |
+| Etap 3 — Metody XAI | **S2** (DistilBERT) + **S3** (metody + wierność) | **#3** | DistilBERT, metody XAI, Porównanie metod |
+| Etap 4 — Wyniki | **S4** | (w trakcie / przed #4) | Wierność, Artefakty SNLI |
+| Etap 5 — Oddanie | **S5** | **#4** | e-SNLI, ablacje, dopracowanie |
+
+## Aplikacja i odblokowywanie etapów
+
+Zamiast prostego demo na końcu: **pełna aplikacja od spotkania 2** (React + FastAPI). Każda funkcja ma przypisany etap i status `live` / `locked` w sekcji `app.features` w `configs/config.yaml`. Zablokowane widoki pokazują atrapę z danymi przykładowymi, rozmytą, z nakładką „Dostępne w Etapie X”. Na każdym spotkaniu odblokowujemy kolejną część, więc postęp widać w samej aplikacji i na stronie „Postęp”.
+
+- **Backend** `api/` (FastAPI): `/api/capabilities`, `/api/models`, `/api/predict`, `/api/explain`, `/api/metrics`, `/api/figures/{name}`. Modele przez wspólny `PredictProbaModel`.
+- **Frontend** `web/` (Vite + React + TypeScript + Tailwind + shadcn/ui + Recharts): Eksplorator, Porównanie metod, Wierność, Artefakty SNLI, Wyniki, Postęp.
+- **Odblokowanie** = implementacja + zmiana `status: locked` → `live` w configu. Modele i metody w Eksploratorze odblokowują się bez zmian we frontendzie (wystarczy backend w `api/`); w widokach-atrapach (`web/src/mocks/`) podmienia się dane przykładowe na prawdziwe z `results/`.
+
+| Etap | Funkcje w aplikacji |
+| --- | --- |
+| 2 (#2, na żywo) | Eksplorator: TF-IDF + LR (SST-2, SNLI para, hyp-only) z wyjaśnieniem z wag i podświetleniem; BiLSTM: predykcja + prawdopodobieństwa; Wyniki (metryki + wykresy z `results/`); para vs hyp-only; Postęp |
+| 3 (#3) | DistilBERT; IG / LIME / SHAP / attention rollout; occlusion / grad × input / random; wyjaśnienia BiLSTM; Porównanie metod (heatmapy obok siebie); pierwsze comp/suff |
+| 4 | Wierność (comp/suff vs $k$, 95% CI, czasy metod); Artefakty SNLI ($M_H$, podmiana przesłanki, łatwe vs trudne) |
+| 5 (#4) | Zgodność z e-SNLI highlights; ablacje; dopracowanie |
+
+Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`.
 
 ## Mapa sprintów
 
@@ -78,11 +95,11 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 | Sprint | Okno (orientacyjnie) | Cel | Produkt |
 | --- | --- | --- | --- |
 | **S0** | zrobione | Setup + prototyp | Prototyp DistilBERT HF + IG Captum + LIME; testy `words`; README |
-| **S1** | do **spotkania 2** | **Etap 2 komplet:** dane, lit, TF-IDF (+ hyp-only), **BiLSTM/CNN**, decyzje | Modele bazowe działają, wagi LR, **slajdy #2** |
-| **S2** | po #2 → środek cyklu | Start Etapu 3: DistilBERT | Fine-tune DistilBERT (oba zadania), wrapper `predict_proba` |
-| **S3** | do **spotkania 3** | Etap 3: XAI + wierność | Metody, testy RQ2, pierwsze comp/suff, **slajdy #3** |
-| **S4** | po #3 → środek cyklu | Etap 4: pełne eksperymenty | Macierz, bootstrap, czasy, artefakty ($M_H$, interwencja) |
-| **S5** | do **spotkania 4** | Etap 5: oddanie | Ablacje, dodatek, raport, demo, **prezentacja końcowa** |
+| **S1** | do **spotkania 2** | **Etap 2 komplet:** dane, lit, TF-IDF (+ hyp-only), **BiLSTM/CNN**, decyzje, **aplikacja (S1c)** | Modele bazowe działają, wagi LR, aplikacja z mapą etapów, **slajdy #2** |
+| **S2** | po #2 → środek cyklu | Start Etapu 3: DistilBERT | Fine-tune DistilBERT (oba zadania), wrapper `predict_proba`, DistilBERT w aplikacji |
+| **S3** | do **spotkania 3** | Etap 3: XAI + wierność | Metody, testy RQ2, pierwsze comp/suff, odblokowane metody w aplikacji, **slajdy #3** |
+| **S4** | po #3 → środek cyklu | Etap 4: pełne eksperymenty | Macierz, bootstrap, czasy, artefakty ($M_H$, interwencja), Wierność + Artefakty w aplikacji |
+| **S5** | do **spotkania 4** | Etap 5: oddanie | Ablacje, dodatek, raport, e-SNLI w aplikacji, **prezentacja końcowa** |
 
 
 
@@ -151,7 +168,18 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 | S1-13 | Materiał na **spotkanie 2** | Lit + baseline’y + BiLSTM + wagi + decyzje | ✓ (slajdy do złożenia) |
 
 
-**Gotowe na #2 (zgodnie z harmonogramem):** przegląd literatury, działające modele bazowe (**TF-IDF + hyp-only + BiLSTM/CNN**), pierwsze proste wyjaśnienie (wagi baseline’u), decyzje metodologiczne.
+### S1c — aplikacja React + FastAPI (przed #2)
+
+| ID | Task | Done gdy | Status |
+| --- | --- | --- | --- |
+| APP-1 | Szkielet API (`api/`) + `/api/capabilities` z `app.features` w configu | `uv run pytest tests/test_api.py` | ✓ |
+| APP-2 | Szkielet `web/` (Vite, React, TS, Tailwind, shadcn/ui, Recharts) + nawigacja + `LockedOverlay` | `npm run build` | ✓ |
+| APP-3 | Eksplorator: TF-IDF + LR z wyjaśnieniem i podświetleniem; BiLSTM predict | SST-2 i para SNLI vs hyp-only działają w przeglądarce | ✓ |
+| APP-4 | Strony Wyniki (metryki + wykresy) i Postęp (oś etapów) | Dane z `results/` | ✓ |
+| APP-5 | Atrapy widoków Etapów 3–5 z nakładką „Dostępne w Etapie X” | Nakładki widoczne | ✓ |
+| APP-6 | Usunięcie Streamlit + README / instrukcja uruchomienia | Brak `demo/`; README aktualne | ✓ |
+
+**Gotowe na #2 (zgodnie z harmonogramem):** przegląd literatury, działające modele bazowe (**TF-IDF + hyp-only + BiLSTM/CNN**), pierwsze proste wyjaśnienie (wagi baseline’u), decyzje metodologiczne, **aplikacja z widocznym planem kolejnych etapów**.
 
 ---
 
@@ -171,6 +199,7 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 | S2-5 | Uzupełnienie raportu: sekcja modeli | LaTeX z faktami |
 | S2-6 | BiLSTM: GloVe/fastText + fine-tune (porównanie ze scratch z S1b) | Tabela embedów w `results/` |
 | S2-7 | BiLSTM NLI wariant **B** (dwa enkodery) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
+| S2-8 | Aplikacja: DistilBERT w rejestrze modeli API; `model_distilbert` → `live` | Predykcja DistilBERT w Eksploratorze |
 
 
 **Gotowe:** trzy rodziny modeli działają; metody XAI w S3.
@@ -195,6 +224,7 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 | S3-7 | Faithfulness: comp/suff, kilka $k$, dwie strategie usuwania, bootstrap                          | Pierwsze tabele (min. DistilBERT × SST-2 komplet) |
 | S3-8 | Agregacja podsłów → słowa podpięta przed porównaniem                                            | Jedna granularność                                |
 | S3-9 | Materiał na **spotkanie 3**                                                                     | Metody + RQ2 + pierwsze liczby                    |
+| S3-10 | Aplikacja: metody w `/api/explain`, wyjaśnienia BiLSTM, Porównanie metod → `live`             | Heatmapy metod obok siebie w przeglądarce         |
 
 
 **Gotowe na #3:** pipeline XAI, dowód poprawności IG, pierwsze wyniki ilościowe.
@@ -218,6 +248,7 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 | S4-6 | Test interwencyjny: podmiana $P$; per etykieta; $\Delta_{\text{prem}}$; AUROC | Ostrożne wnioski („zależność od H”) |
 | S4-7 | Łatwe vs trudne (pewność hyp-only)                                            | Trafność i $M_H$ w obu grupach      |
 | S4-8 | Sekcja wyników w LaTeX                                                        | `wyniki.tex` z liczbami             |
+| S4-9 | Aplikacja: strony Wierność i Artefakty SNLI na danych z `results/` → `live`   | Krzywe comp/suff, $M_H$, podmiana P |
 
 
 **Gotowe:** pełne wyniki + rdzeń RQ3; ablacje i packing na S5.
@@ -228,7 +259,7 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 ## Sprint 5 — oddanie → spotkanie 4
 
-**Cel:** ablacje, jeden dodatek, raport, demo, prezentacja.
+**Cel:** ablacje, jeden dodatek, raport, dopracowana aplikacja, prezentacja.
 
 
 | ID   | Task                                                         | Done gdy                    |
@@ -237,12 +268,12 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 | S5-2 | Jeden dodatek (decyzja S1-2): stabilność **albo** e-SNLI     | Wyniki + akapit w raporcie  |
 | S5-3 | Raport LaTeX kompletny; weryfikacja wpisów `SPRAWDZIC` w bib | PDF jak artykuł             |
 | S5-4 | README + skrypty odtwarzania tabel z `results/`              | Odtwarzalne kluczowe tabele |
-| S5-5 | Demo: zdanie / para NLI → podświetlenia metod (+ $M_H`)      | Działa na kilku przykładach |
+| S5-5 | Aplikacja: e-SNLI highlights + ablacje → `live`; dopracowanie | Wszystkie funkcje `live`    |
 | S5-6 | Prezentacja końcowa + próba                                  | Materiał na #4              |
 | S5-7 | Porządki repo (`decisions.md`, sandbox poza ścieżką główną)  | Czytelne repo               |
 
 
-**Gotowe na #4:** raport + kod + demo + prezentacja.
+**Gotowe na #4:** raport + kod + kompletna aplikacja + prezentacja.
 
 ---
 
@@ -254,6 +285,7 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 - [x] Sprint 0: setup + prototyp (2026-10-13)
 - [x] Sprint 1a: dane + TF-IDF (+ hyp-only) + lit + decyzje (2026-10-13)
 - [x] Sprint 1b: **BiLSTM** A + scratch (SST-2 + SNLI) — Etap 2 przed #2
+- [x] Sprint 1c: aplikacja React + FastAPI z nakładkami etapów (zastępuje Streamlit)
 - [ ] Spotkanie 2: prezentacja (outline: `docs/Spotkanie2 - outline.md`)
 - [ ] Sprint 2: DistilBERT (start Etapu 3)
 - [ ] Sprint 3 + spotkanie 3: XAI + wierność
@@ -276,6 +308,14 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 
 
+## Zmiany względem wersji 3.1
+
+| Obszar | Wcześniej (3.1) | Teraz (3.2) |
+| --- | --- | --- |
+| Demo | Streamlit (TF-IDF) teraz, pełne demo dopiero w S5 | Pełna aplikacja React + FastAPI od #2 (S1c), funkcje odblokowywane per etap |
+| Sprinty S2–S5 | Bez zadań UI | Każdy sprint kończy się odblokowaniem funkcji w aplikacji (S2-8, S3-10, S4-9, S5-5) |
+| Streamlit | `demo/streamlit_baselines.py` | Usunięty |
+
 ## Zmiany względem wersji 2 / 3.0
 
 
@@ -292,5 +332,4 @@ Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
 
 ## Następny krok
 
-**Następne:** złożyć slajdy #2 z outline; po #2 → S2 (DistilBERT + GloVe + bi-encoder B).  
-Dopiero po spotkaniu 2: **Sprint 2** (DistilBERT).
+**Następne:** S1c (aplikacja) + slajdy #2 z outline (slajd „Aplikacja: stan i mapa postępu”); po #2 → S2 (DistilBERT + GloVe + bi-encoder B + DistilBERT w aplikacji).

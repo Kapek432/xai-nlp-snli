@@ -24,9 +24,13 @@
 | 2026-10-13 | Model średni: **BiLSTM** (CNN awaryjnie) | CNN tylko jeśli IG/cuDNN zablokuje LSTM |
 | 2026-10-13 | Lekki grid TF-IDF+LR (`C`, n-gramy, `max_features`) na val | Baseline v1 dostrojony; wynik w `baseline_tuning.json` |
 | 2026-10-13 | Przykłady wyjaśnień w `config.yaml` (curated + sample z testu) | Bez hardcode w skryptach |
-| 2026-10-13 | Demo UI: Streamlit, na start tylko TF-IDF+LR | Minimalna wersja teraz; pełne XAI w Sprint 5 |
+| 2026-10-13 | ~~Demo UI: Streamlit, na start tylko TF-IDF+LR~~ (zastąpione 2026-10-15) | Minimalna wersja teraz; pełne XAI w Sprint 5 |
 | 2026-10-13 | Plan 3.1: BiLSTM w S1b **przed #2** (Etap 2); DistilBERT w S2 (Etap 3) | Zgodność z `Harmonogram.tex` |
 | 2026-10-13 | NLI BiLSTM: wariant **A** (jedna sekwencja + `<sep>`) | Zgodnie z harmonogramem; prostszy IG/LIME |
 | 2026-10-13 | BiLSTM embeddingi w S1b: **scratch**; GloVe/fastText w kolejnym sprincie | Domknięcie Etapu 2; porównanie embedów później |
 | 2026-10-13 | BiLSTM bi-encoder (**B**) odłożony do kolejnego sprintu | Porównanie z A po #2; nie blokuje spotkania |
 | 2026-10-14 | Lekki grid BiLSTM (`embed_dim`, `hidden`, `lr`, `dropout`) na val; Colab GPU | 16 trialów/task; full epochs przy retrain; `bilstm_tuning.json` |
+| 2026-10-15 | Aplikacja: React (Vite + TS + Tailwind + shadcn/ui + Recharts) + FastAPI zamiast Streamlit | Docelowy kształt aplikacji widoczny od #2; postęp widać między spotkaniami |
+| 2026-10-15 | Flagi funkcji per etap w `configs/config.yaml` (`app.features`: `stage`, `status`) | Jedno źródło prawdy; odblokowanie bez zmian we frontendzie |
+| 2026-10-15 | Funkcje przyszłych etapów: atrapa z danymi przykładowymi + nakładka „Dostępne w Etapie X” | Pokazuje plan; dane wyraźnie oznaczone jako przykładowe |
+| 2026-10-15 | Streamlit usunięty (`demo/`) | Eksplorator React ma pełen parytet funkcji |

@@ -1,0 +1,69 @@
+"""Lazy, cached loading of trained models behind the shared ``predict_proba`` API."""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable
+from pathlib import Path
+
+from api.settings import ModelSpec
+from common.interface import PredictProbaModel
+
+logger = logging.getLogger(__name__)
+
+Loader = Callable[[Path], PredictProbaModel]
+
+
+class ModelUnavailableError(RuntimeError):
+    """Raised when a model checkpoint is missing or its family has no loader yet."""
+
+
+def _load_tfidf(path: Path) -> PredictProbaModel:
+    from baselines.tfidf_lr import TfidfLogRegBaseline
+
+    return TfidfLogRegBaseline.load(path)
+
+
+def _load_bilstm(path: Path) -> PredictProbaModel:
+    # Torch import is slow; only pay for it when a BiLSTM is requested.
+    from neural.bilstm import BiLSTMPredictProba
+
+    return BiLSTMPredictProba.load(path)
+
+
+DEFAULT_LOADERS: dict[str, Loader] = {"tfidf": _load_tfidf, "bilstm": _load_bilstm}
+
+
+class ModelRegistry:
+    """Load each configured model once and keep it in memory."""
+
+    def __init__(
+        self, specs: dict[str, ModelSpec], loaders: dict[str, Loader] | None = None
+    ) -> None:
+        self._specs = specs
+        self._loaders = loaders if loaders is not None else DEFAULT_LOADERS
+        self._cache: dict[str, PredictProbaModel] = {}
+
+    def is_available(self, model_id: str) -> bool:
+        spec = self._specs[model_id]
+        return spec.family in self._loaders and spec.path is not None and spec.path.exists()
+
+    def get(self, model_id: str) -> PredictProbaModel:
+        """Return a loaded model.
+
+        Raises:
+            KeyError: If ``model_id`` is not configured.
+            ModelUnavailableError: If the checkpoint is missing or cannot be loaded.
+        """
+        if model_id in self._cache:
+            return self._cache[model_id]
+        spec = self._specs[model_id]
+        if not self.is_available(model_id):
+            raise ModelUnavailableError(
+                f"Model '{model_id}' is not available. Train it first: {spec.train_hint}"
+            )
+        assert spec.path is not None
+        logger.info("Loading model %s from %s", model_id, spec.path)
+        model = self._loaders[spec.family](spec.path)
+        self._cache[model_id] = model
+        return model

@@ -26,6 +26,8 @@ configs/          # config.yaml (ziarna, ścieżki, hiperparametry)
 common/           # interfejs modelu, agregacja podsłów, seed
 baselines/        # TF-IDF + LR
 neural/           # BiLSTM (scratch; GloVe/B później)
+api/              # FastAPI: modele, wyjaśnienia, wyniki, flagi etapów
+web/              # aplikacja React (Vite + TS + Tailwind + shadcn/ui)
 explain/          # metody XAI (szkielety → pełna logika w Sprint 3)
 eval/             # wierność, zgoda, stabilność, artefakty
 data/             # raw/ i processed/ (poza gitem poza .gitkeep)
@@ -58,9 +60,15 @@ uv run python scripts/train_baselines.py
 uv run python scripts/tune_bilstm.py       # lekki grid (lepiej na Colab GPU)
 uv run python scripts/train_bilstm.py      # S1b: BiLSTM (scratch + SEP; czyta tuning)
 uv run jupyter notebook notebooks/01_sprint1_presentation.ipynb
+```
 
-# Minimalne UI (TF-IDF + LR): task / model / tekst → predykcja + podświetlenia
-uv run streamlit run demo/streamlit_baselines.py
+## Aplikacja (React + FastAPI)
+
+Pełna aplikacja od Etapu 2: funkcje z kolejnych etapów są widoczne jako atrapy z nakładką „Dostępne w Etapie X” i odblokowywane w sekcji `app.features` w `configs/config.yaml`. Wymaga zapisanych modeli (`train_baselines.py`, `train_bilstm.py`) i Node.js 20+.
+
+```bash
+uv run uvicorn api.main:app --reload          # terminal 1: API (127.0.0.1:8000)
+cd web && npm install && npm run dev          # terminal 2: http://localhost:5173
 ```
 
 Wyniki: `results/baseline_metrics.csv`, `bilstm_metrics.csv`, `baseline_explanations.json`.  

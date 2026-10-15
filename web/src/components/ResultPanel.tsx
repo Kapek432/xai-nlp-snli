@@ -1,0 +1,105 @@
+import { AttributionChart, ProbabilityBars } from "@/components/charts"
+import { HighlightedText } from "@/components/HighlightedText"
+import { LockedOverlay, SampleDataNote } from "@/components/LockedOverlay"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import type { ModelInput } from "@/lib/api"
+import type { RunResult } from "@/lib/run"
+import { SAMPLE_ATTRIBUTIONS, SAMPLE_SENTENCE } from "@/mocks/attributions"
+
+interface ResultPanelProps {
+  result: RunResult
+  input: ModelInput
+  hypothesisOnly: boolean
+  /** Feature to show as locked when the chosen model has no live explanation method. */
+  lockedExplanationFeature: string | null
+}
+
+function Highlights({ result, input, hypothesisOnly }: Omit<ResultPanelProps, "lockedExplanationFeature">) {
+  const attributions = result.explanation?.attributions ?? []
+  if (result.prediction.task === "sst2") {
+    return <HighlightedText text={input.text ?? ""} attributions={attributions} segment="text" />
+  }
+  return (
+    <div className="space-y-3">
+      <div>
+        <p className="text-xs font-medium text-muted-foreground">
+          Przesłanka {hypothesisOnly && "(model jej nie widzi)"}
+        </p>
+        {hypothesisOnly ? (
+          <p className="leading-8 text-muted-foreground">{input.premise || "-"}</p>
+        ) : (
+          <HighlightedText text={input.premise ?? ""} attributions={attributions} segment="premise" />
+        )}
+      </div>
+      <div>
+        <p className="text-xs font-medium text-muted-foreground">Hipoteza</p>
+        <HighlightedText
+          text={input.hypothesis ?? ""}
+          attributions={attributions}
+          segment="hypothesis"
+        />
+      </div>
+    </div>
+  )
+}
+
+function LockedExplanation({ featureId }: { featureId: string }) {
+  return (
+    <LockedOverlay featureId={featureId}>
+      <Card>
+        <CardHeader>
+          <CardTitle>Wyjaśnienie</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <SampleDataNote />
+          <HighlightedText text={SAMPLE_SENTENCE} attributions={SAMPLE_ATTRIBUTIONS} segment="text" />
+          <AttributionChart attributions={SAMPLE_ATTRIBUTIONS} />
+        </CardContent>
+      </Card>
+    </LockedOverlay>
+  )
+}
+
+export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFeature }: ResultPanelProps) {
+  const { prediction, explanation } = result
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <Card>
+        <CardHeader>
+          <CardDescription>Predykcja</CardDescription>
+          <CardTitle className="text-2xl">{prediction.predicted_label}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          <ProbabilityBars prediction={prediction} />
+          {explanation && (
+            <div>
+              <p className="mb-1 text-sm font-medium">Podświetlenie słów</p>
+              <p className="mb-2 text-xs text-muted-foreground">
+                Zielony wspiera przewidzianą klasę, czerwony działa przeciw. N-gramy są tylko na
+                wykresie.
+              </p>
+              <Highlights result={result} input={input} hypothesisOnly={hypothesisOnly} />
+            </div>
+          )}
+        </CardContent>
+      </Card>
+      {explanation ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Najważniejsze cechy</CardTitle>
+            <CardDescription>Atrybucje metody: {explanation.method}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {explanation.attributions.length ? (
+              <AttributionChart attributions={explanation.attributions} />
+            ) : (
+              <p className="text-sm text-muted-foreground">Brak aktywnych cech dla tego wejścia.</p>
+            )}
+          </CardContent>
+        </Card>
+      ) : (
+        lockedExplanationFeature && <LockedExplanation featureId={lockedExplanationFeature} />
+      )}
+    </div>
+  )
+}

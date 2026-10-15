@@ -1,0 +1,270 @@
+"""HTTP API for the web app.
+
+Run from the project root:
+
+    uv run uvicorn api.main:app --reload
+"""
+
+from __future__ import annotations
+
+import csv
+import logging
+from collections.abc import Callable
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+
+from api.registry import ModelRegistry, ModelUnavailableError
+from api.schemas import (
+    AttributionOut,
+    CapabilitiesOut,
+    ExplainIn,
+    ExplainOut,
+    FeatureOut,
+    FigureOut,
+    MethodOut,
+    MetricRow,
+    ModelOut,
+    PredictIn,
+    PredictOut,
+)
+from api.settings import AppSettings, ModelSpec, load_settings
+from common.interface import Explanation, PredictProbaModel
+
+logger = logging.getLogger(__name__)
+
+ModelInput = str | tuple[str, str]
+Explainer = Callable[[PredictProbaModel, ModelInput, int], Explanation]
+
+METRIC_FILES = ("baseline_metrics.csv", "bilstm_metrics.csv")
+
+
+def _explain_linear(model: PredictProbaModel, item: ModelInput, top_k: int) -> Explanation:
+    return model.explain_linear(item, top_k=top_k)  # type: ignore[attr-defined]
+
+
+EXPLAINERS: dict[str, Explainer] = {"linear_weights": _explain_linear}
+
+
+def _locked(feature_id: str, settings: AppSettings) -> HTTPException:
+    feature = settings.features[feature_id]
+    return HTTPException(
+        status_code=409,
+        detail={
+            "message": f"'{feature.title}' będzie dostępne w Etapie {feature.stage}.",
+            "feature": feature.id,
+            "stage": feature.stage,
+        },
+    )
+
+
+def _model_input(spec: ModelSpec, body: PredictIn) -> ModelInput:
+    if spec.task == "sst2":
+        if not body.text or not body.text.strip():
+            raise HTTPException(status_code=422, detail="Podaj zdanie (pole 'text').")
+        return body.text
+    if not body.hypothesis or not body.hypothesis.strip():
+        raise HTTPException(status_code=422, detail="Podaj hipotezę (pole 'hypothesis').")
+    premise = body.premise or ""
+    if not spec.hypothesis_only and not premise.strip():
+        raise HTTPException(status_code=422, detail="Podaj przesłankę (pole 'premise').")
+    return (premise, body.hypothesis)
+
+
+def _label_names(model: PredictProbaModel, n_classes: int) -> list[str]:
+    names: dict[int, str] = getattr(model, "label_names", {}) or {}
+    return [str(names.get(index, index)) for index in range(n_classes)]
+
+
+def _parse_metric_row(row: dict[str, str]) -> MetricRow:
+    name = row["model"]
+    return MetricRow(
+        model=name,
+        task=name.split("_", 1)[0],
+        family="bilstm" if "bilstm" in name else "tfidf",
+        hypothesis_only="hypothesis_only" in name,
+        split=row["split"],
+        accuracy=float(row["accuracy"]),
+        f1_macro=float(row["f1_macro"]),
+        f1_weighted=float(row["f1_weighted"]),
+        n=int(row["n"]),
+    )
+
+
+def read_metrics(results_dir: Path) -> list[MetricRow]:
+    """Read model metrics written by the training scripts (missing files are skipped)."""
+    rows: list[MetricRow] = []
+    for filename in METRIC_FILES:
+        path = results_dir / filename
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8") as handle:
+            rows.extend(_parse_metric_row(row) for row in csv.DictReader(handle))
+    return rows
+
+
+def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
+    """Build the FastAPI application.
+
+    Args:
+        settings: Feature flags and content from the ``app`` config section.
+        registry: Model loader; injected so tests can use tiny in-memory models.
+    """
+    app = FastAPI(title="XAI NLP API")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    def resolve_spec(model_id: str) -> ModelSpec:
+        spec = settings.models.get(model_id)
+        if spec is None:
+            raise HTTPException(status_code=404, detail=f"Nieznany model '{model_id}'.")
+        if not settings.is_live(spec.feature):
+            raise _locked(spec.feature, settings)
+        return spec
+
+    def load_model(spec: ModelSpec) -> PredictProbaModel:
+        try:
+            return registry.get(spec.id)
+        except ModelUnavailableError as error:
+            raise HTTPException(status_code=503, detail=str(error)) from error
+
+    @app.get("/api/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @app.get("/api/capabilities")
+    def capabilities() -> CapabilitiesOut:
+        return CapabilitiesOut(
+            stages=settings.stages,
+            features=[FeatureOut(**vars(item)) for item in settings.features.values()],
+        )
+
+    @app.get("/api/models")
+    def models() -> list[ModelOut]:
+        out: list[ModelOut] = []
+        for spec in settings.models.values():
+            feature = settings.features[spec.feature]
+            out.append(
+                ModelOut(
+                    id=spec.id,
+                    task=spec.task,
+                    family=spec.family,
+                    title=spec.title,
+                    feature=spec.feature,
+                    stage=feature.stage,
+                    status=feature.status,
+                    available=registry.is_available(spec.id),
+                    hypothesis_only=spec.hypothesis_only,
+                    train_hint=spec.train_hint,
+                )
+            )
+        return out
+
+    @app.get("/api/methods")
+    def methods() -> list[MethodOut]:
+        out: list[MethodOut] = []
+        for spec in settings.methods.values():
+            feature = settings.features[spec.feature]
+            out.append(
+                MethodOut(
+                    id=spec.id,
+                    title=feature.title,
+                    description=feature.description,
+                    feature=spec.feature,
+                    stage=feature.stage,
+                    status=feature.status,
+                    families=list(spec.families),
+                )
+            )
+        return out
+
+    @app.get("/api/examples")
+    def examples() -> dict[str, list[object]]:
+        return settings.examples
+
+    @app.post("/api/predict")
+    def predict(body: PredictIn) -> PredictOut:
+        spec = resolve_spec(body.model_id)
+        item = _model_input(spec, body)
+        model = load_model(spec)
+        probs = model.predict_proba([item])[0]  # type: ignore[list-item]
+        predicted = int(probs.argmax())
+        labels = _label_names(model, len(probs))
+        return PredictOut(
+            model_id=spec.id,
+            task=spec.task,
+            labels=labels,
+            probabilities=[float(value) for value in probs],
+            predicted_index=predicted,
+            predicted_label=labels[predicted],
+        )
+
+    @app.post("/api/explain")
+    def explain(body: ExplainIn) -> ExplainOut:
+        method = settings.methods.get(body.method)
+        if method is None:
+            raise HTTPException(status_code=404, detail=f"Nieznana metoda '{body.method}'.")
+        spec = settings.models.get(body.model_id)
+        if spec is not None and spec.family not in method.families:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Metoda '{body.method}' nie dotyczy modeli typu '{spec.family}'.",
+            )
+        if not settings.is_live(method.feature):
+            raise _locked(method.feature, settings)
+        spec = resolve_spec(body.model_id)
+        explainer = EXPLAINERS.get(method.id)
+        if explainer is None:
+            raise HTTPException(status_code=501, detail=f"Metoda '{method.id}' nie ma backendu.")
+        item = _model_input(spec, body)
+        model = load_model(spec)
+        explanation = explainer(model, item, body.top_k)
+        return ExplainOut(
+            model_id=spec.id,
+            method=method.id,
+            predicted_label=str(explanation.predicted_label),
+            attributions=[
+                AttributionOut(word=a.word, importance=float(a.importance), segment=a.segment)
+                for a in explanation.attributions
+            ],
+        )
+
+    @app.get("/api/metrics")
+    def metrics() -> list[MetricRow]:
+        return read_metrics(settings.results_dir)
+
+    figure_titles = {item["name"]: item["title"] for item in settings.figures}
+    figures_dir = settings.results_dir / "figures"
+
+    @app.get("/api/figures")
+    def figures() -> list[FigureOut]:
+        return [
+            FigureOut(name=name, title=title, url=f"/api/figures/{name}")
+            for name, title in figure_titles.items()
+            if (figures_dir / name).exists()
+        ]
+
+    @app.get("/api/figures/{name}")
+    def figure(name: str) -> FileResponse:
+        # Only configured names are served, so arbitrary paths cannot be requested.
+        path = figures_dir / name
+        if name not in figure_titles or not path.exists():
+            raise HTTPException(status_code=404, detail="Brak wykresu.")
+        return FileResponse(path)
+
+    return app
+
+
+def _build_default_app() -> FastAPI:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    settings = load_settings()
+    return create_app(settings, ModelRegistry(settings.models))
+
+
+app = _build_default_app()

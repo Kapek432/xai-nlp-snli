@@ -14,7 +14,7 @@ Literatura: trochę więcej kontekstu o pracach.
 
 ## 1. Plan prezentacji
 
-- Krótko przejść spis: lit → dane → TF-IDF → BiLSTM → porównanie → demo → dalej
+- Krótko przejść spis: lit → dane → TF-IDF → BiLSTM → porównanie → aplikacja → dalej
 - Nie czytać listy na głos — „dziś domykamy fundament przed metodami XAI”
 
 ---
@@ -305,13 +305,21 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 
 ---
 
-## Demo
+## Aplikacja
 
-### 30. Demo UI (Streamlit)
+### 30a. Aplikacja: stan na Etap 2
 
-- Co pokażecie: SST-2 zdanie; SNLI para vs hyp-only na tej samej parze
-- Uwaga: UI = TF-IDF; BiLSTM później
-- Jeśli demo na żywo: mieć 1–2 przykłady przygotowane; fallback: screenshot / notebook
+- Od razu budujemy docelową aplikację (React + FastAPI), a nie jednorazowe demo
+- Eksplorator: SST-2 „Not a bad film, but it never quite takes off.” → predykcja + podświetlenie słów z wag TF-IDF + LR
+- BiLSTM: tylko predykcja; wyjaśnienia dla niego odblokują się w Etapie 3
+- Artefakty SNLI: „Nobody is outside.” → para, tylko hipoteza i BiLSTM dają contradiction, czyli sama hipoteza wystarcza
+- Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`; fallback: zrzuty ze slajdu
+
+### 30b. Aplikacja: mapa postępu
+
+- Strona „Postęp”: 7 z 21 funkcji odblokowanych, oś etapów 1–5
+- Pozostałe widoki (porównanie metod, wierność, e-SNLI, ablacje) już istnieją na danych przykładowych, rozmyte z nakładką „Dostępne w Etapie X”
+- Na każdym kolejnym spotkaniu pokażemy, co się odblokowało
 
 ---
 
@@ -322,6 +330,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 - DistilBERT + predict_proba
 - GloVe + bi-encoder B
 - IG / LIME / SHAP / attention + pierwsze comp/suff
+- W aplikacji: odblokowanie DistilBERT, metod XAI i porównania metod
 
 ### 32. Podsumowanie
 
@@ -339,5 +348,5 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 | Dane | ~2 min |
 | TF-IDF + cechy | ~5–6 min |
 | BiLSTM + porównanie | ~4 min |
-| Demo + plan | ~3–4 min |
+| Aplikacja + plan | ~4–5 min |
 | **Razem** | **~20–25 min** + Q&A |

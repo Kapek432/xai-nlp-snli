@@ -107,15 +107,18 @@ uv run jupyter notebook notebooks/01_sprint1_presentation.ipynb
 
 Notebook **nie trenuje** modeli od zera — ładuje zapisane artefakty (szybkie demo na zajęciach).
 
-## 5b. Minimalne UI (Streamlit, tylko TF-IDF + LR)
+## 5b. Aplikacja (React + FastAPI)
 
-Wymaga wcześniej kroku 4 (zapisane `models/baselines/*.joblib`).
+Wymaga wcześniej kroku 4 (zapisane `models/baselines/*.joblib` i `models/bilstm/*.pt`). Brakujący model jest w aplikacji oznaczony jako „brak checkpointu”. Frontend wymaga Node.js 20+.
+
+Dwa terminale z katalogu projektu:
 
 ```bash
-uv run streamlit run demo/streamlit_baselines.py
+uv run uvicorn api.main:app --reload          # API na http://127.0.0.1:8000
+cd web && npm install && npm run dev          # aplikacja na http://localhost:5173
 ```
 
-Wybór modelu (SST-2 / SNLI para / SNLI hyp-only), input tekstu lub pary zdań, predykcja + podświetlenie unigramów i ranking cech.
+Na Etapie 2 działają: Eksplorator (TF-IDF + LR z wyjaśnieniem z wag i podświetleniem, BiLSTM z predykcją), Wyniki modeli, para vs tylko hipoteza (strona Artefakty) i Postęp. Widoki kolejnych etapów są widoczne jako atrapy z nakładką „Dostępne w Etapie X”. Statusy funkcji ustawia sekcja `app.features` w `configs/config.yaml`.
 
 ## 6. Materiały na spotkanie 2
 

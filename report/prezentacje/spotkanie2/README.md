@@ -7,6 +7,7 @@ Szkielet slajdów Etapu 2 na motywie AGH.
 - **Nie używamy** grafik z `report/Beamer_theme_AGH__3_/img/` (logo innego wydziału).
 - Motyw AGH i tak rysuje znak AGH TikZ-em; `\logo{}` i `\titlegraphic{}` są puste.
 - Figury biorą się z `results/figures/` (ścieżka względna z tego katalogu).
+- Zrzuty aplikacji (`app_*.png`) są w `figures/` w tym katalogu.
 
 ## Przed kompilacją
 
