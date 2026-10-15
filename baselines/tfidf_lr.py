@@ -290,7 +290,8 @@ class TfidfLogRegBaseline:
             random_state=self.seed,
             n_jobs=None if self.mode == "sst2" else None,
         )
-        # Multi-class uses lbfgs fine; for large SNLI saga can be faster but lbfgs is ok with subset.
+        # Multi-class uses lbfgs fine; for large SNLI saga 
+        # can be faster but lbfgs is ok with subset.
         return Pipeline([("features", features), ("clf", clf)])
 
     def _feature_names(self) -> list[str]:
@@ -370,7 +371,7 @@ def train_snli(
 
     defaults = {"max_features": 30_000}
     defaults.update(_params_from_mapping(params))
-    model = TfidfLogRegBaseline(mode="snli_pair", seed=seed, **defaults)
+    model = TfidfLogRegBaseline(mode="snli_pair", seed=seed, **defaults) # type: ignore
     model.fit(splits["train"], label_names=LABEL_NAMES)
     metrics = {
         name: model.evaluate(frame)
@@ -390,7 +391,7 @@ def train_hypothesis_only(
 
     defaults = {"max_features": 30_000}
     defaults.update(_params_from_mapping(params))
-    model = TfidfLogRegBaseline(mode="snli_hypothesis", seed=seed, **defaults)
+    model = TfidfLogRegBaseline(mode="snli_hypothesis", seed=seed, **defaults) # type: ignore
     model.fit(splits["train"], label_names=LABEL_NAMES)
     metrics = {
         name: model.evaluate(frame)
