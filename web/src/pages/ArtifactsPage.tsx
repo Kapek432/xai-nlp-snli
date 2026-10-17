@@ -76,7 +76,7 @@ function PairVsHypothesisOnly() {
     <SectionCard
       featureId="pair_vs_hyponly"
       title="Para vs tylko hipoteza"
-      description="Ta sama para w modelu pełnym i w modelu, który nie widzi przesłanki. Zgodna predykcja sugeruje, że decyzję da się podjąć z samej hipotezy."
+      description="Porównanie predykcji dwóch osobno wytrenowanych modeli. Ich zgodność nie rozstrzyga, czy model pary korzysta z przesłanki."
     >
       <div className="space-y-4">
         <TextInputs task="snli" value={input} onChange={setInput} />
@@ -98,8 +98,9 @@ function PairVsHypothesisOnly() {
               <Alert>
                 <AlertDescription>
                   {pair === hypOnly
-                    ? `Oba modele TF-IDF przewidują "${pair}": hipoteza sama wystarcza do tej decyzji.`
-                    : `Model pary przewiduje "${pair}", a model tylko na hipotezie "${hypOnly}": przesłanka zmienia decyzję.`}
+                    ? `Oba modele TF-IDF przewidują "${pair}".`
+                    : `Model pary przewiduje "${pair}", a model tylko na hipotezie "${hypOnly}".`}
+                  {" Zależność modelu pary od przesłanki wymaga osobnego testu podmiany przesłanki w tym samym modelu."}
                 </AlertDescription>
               </Alert>
             )}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+# ruff: noqa: E402 -- direct script entry points add the project root before local imports.
 import argparse
 import gc
 import itertools
@@ -19,9 +20,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from common.config import load_config
+from common.runs import (
+    ExperimentRun,
+    fingerprint_files,
+    training_data_paths,
+)
 from common.seed import set_seed
 from data_io.snli import LABEL_NAMES as SNLI_LABELS
 from data_io.sst2 import LABEL_NAMES as SST2_LABELS
+from data_io.validation import validate_split_separation
 from neural.training import train_bilstm
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -40,6 +47,8 @@ def _load_parquet_splits(task_dir: Path) -> dict[str, pd.DataFrame]:
         raise FileNotFoundError(
             f"Need train/val parquet in {task_dir}. Run scripts/prepare_data.py first."
         )
+    columns = ["text"] if "text" in splits["train"] else ["premise", "hypothesis"]
+    validate_split_separation(splits, columns=columns)
     return splits
 
 
@@ -146,17 +155,7 @@ def _tune_task(
     return {"best": best, "grid_results": rows}
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Light BiLSTM hyperparameter grid search")
-    parser.add_argument(
-        "--tasks",
-        default="sst2,snli",
-        help="Comma-separated tasks: sst2, snli (default: both)",
-    )
-    args = parser.parse_args()
-    wanted = {item.strip() for item in args.tasks.split(",") if item.strip()}
-
-    config = load_config()
+def _run(config: dict[str, Any], run: ExperimentRun, wanted: set[str]) -> None:
     seed = int(config["seed"])
     set_seed(seed)
 
@@ -167,7 +166,7 @@ def main() -> None:
         return
 
     processed = Path(config["paths"]["data_processed"])
-    results_dir = Path(config["paths"]["results"])
+    results_dir = run.directory / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
 
     device = (
@@ -192,7 +191,7 @@ def main() -> None:
     if "snli" in wanted:
         task_specs.append(("snli_bilstm", "snli", SNLI_LABELS, processed / "snli"))
     if not task_specs:
-        raise SystemExit(f"No valid tasks in --tasks={args.tasks!r} (use sst2 and/or snli)")
+        raise ValueError("No valid tuning tasks")
 
     for model_key, mode, labels, task_dir in task_specs:
         base = _task_base_hparams(config, mode)
@@ -215,9 +214,43 @@ def main() -> None:
             best_block["params"],
         )
 
+    report["run_id"] = run.run_id
+    report["data_fingerprints"] = fingerprint_files(
+        training_data_paths(processed, tuple(sorted(wanted))), ROOT
+    )
     out = results_dir / "bilstm_tuning.json"
     _write_json(out, report)
     logger.info("Wrote tuning report to %s", out)
+
+    publication = {
+        path: Path(config["paths"]["results"]) / path.relative_to(results_dir)
+        for path in results_dir.rglob("*")
+        if path.is_file()
+    }
+    run.publish(publication)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Light BiLSTM hyperparameter grid search")
+    parser.add_argument(
+        "--tasks",
+        default="sst2,snli",
+        help="Comma-separated tasks: sst2, snli (default: both)",
+    )
+    args = parser.parse_args()
+    wanted = {item.strip() for item in args.tasks.split(",") if item.strip()}
+
+    if not wanted or wanted - {"sst2", "snli"}:
+        parser.error("--tasks must contain sst2 and/or snli")
+    config = load_config()
+    if not config.get("bilstm", {}).get("tuning", {}).get("enabled", True):
+        logger.info("Tuning disabled in config; nothing to do")
+        return
+    processed = Path(config["paths"]["data_processed"])
+    results = Path(config["paths"]["results"])
+    inputs = sorted(processed.glob("*/*.parquet")) + sorted(processed.glob("*/summary.json"))
+    with ExperimentRun(ROOT, results, "bilstm_tuning", config, inputs) as run:
+        _run(config, run, wanted)
 
 
 if __name__ == "__main__":

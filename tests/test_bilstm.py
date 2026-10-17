@@ -11,6 +11,92 @@ from neural.training import train_bilstm
 from neural.vocab import Vocab
 
 
+def test_long_hypothesis_uses_space_left_by_short_premise():
+    from neural.encoding import encode_pair
+
+    vocab = Vocab.build([["p", "a", "b", "c", "d", "e", "f"]], min_freq=1)
+    ids = encode_pair("p", "a b c d e f", vocab, max_len=8)
+    assert ids == vocab.encode(["p"]) + [vocab.sep_id] + vocab.encode(
+        ["a", "b", "c", "d", "e", "f"]
+    )
+    # One extra token triggers truncation without throwing away the available room.
+    ids = encode_pair("p", "a b c d e f a", vocab, max_len=8)
+    assert ids == vocab.encode(["p"]) + [vocab.sep_id] + vocab.encode(
+        ["a", "b", "c", "d", "e", "f"]
+    )
+
+
+def test_pair_encoding_keeps_short_hypothesis_and_handles_empty_segments():
+    from neural.encoding import encode_pair
+
+    vocab = Vocab.build([["p", "h"]], min_freq=1)
+    assert encode_pair("p p p p p p", "h", vocab, max_len=5) == (
+        vocab.encode(["p"] * 3) + [vocab.sep_id] + vocab.encode(["h"])
+    )
+    assert encode_pair("", "h h h h h", vocab, max_len=5) == (
+        [vocab.sep_id] + vocab.encode(["h"] * 4)
+    )
+    assert encode_pair("", "", vocab, max_len=1) == [vocab.sep_id]
+
+
+def test_old_checkpoint_retains_legacy_pair_encoding(tmp_path):
+    vocab = Vocab.build([["p", "h"]], min_freq=1)
+    model = BiLSTMClassifier(
+        vocab_size=len(vocab),
+        embed_dim=4,
+        hidden_size=4,
+        num_layers=1,
+        dropout=0.0,
+        n_classes=3,
+        pad_id=vocab.pad_id,
+    )
+    wrapper = BiLSTMPredictProba(
+        model=model,
+        vocab=vocab,
+        mode="snli",
+        label_names={0: "e", 1: "n", 2: "c"},
+        max_len=8,
+        device=torch.device("cpu"),
+    )
+    path = tmp_path / "old.pt"
+    wrapper.save(path)
+    payload = torch.load(path, weights_only=False)
+    payload.pop("encoding_version", None)
+    torch.save(payload, path)
+    loaded = BiLSTMPredictProba.load(path)
+    ids, lengths = loaded._encode_batch([("p", "h h h h h h h")])
+    assert lengths.tolist() == [5]  # Old code kept only 3 hypothesis tokens.
+    assert ids[0].tolist() == vocab.encode(["p"]) + [vocab.sep_id] + vocab.encode(["h"] * 3)
+
+
+def test_training_and_prediction_use_same_pair_encoding():
+    from neural.training import TextClassDataset
+
+    vocab = Vocab.build([["p", "h"]], min_freq=1)
+    model = BiLSTMClassifier(
+        vocab_size=len(vocab),
+        embed_dim=4,
+        hidden_size=4,
+        num_layers=1,
+        dropout=0.0,
+        n_classes=3,
+        pad_id=vocab.pad_id,
+    )
+    wrapper = BiLSTMPredictProba(
+        model=model,
+        vocab=vocab,
+        mode="snli",
+        label_names={0: "e", 1: "n", 2: "c"},
+        max_len=8,
+        device=torch.device("cpu"),
+    )
+    frame = pd.DataFrame({"premise": ["p"], "hypothesis": ["h " * 7], "label": [0]})
+    dataset = TextClassDataset(frame, vocab, mode="snli", max_len=8)
+    ids, lengths = wrapper._encode_batch([("p", "h " * 7)])
+    assert lengths.tolist() == [8]
+    assert dataset[0]["ids"] == ids[0].tolist()
+
+
 def test_tokenize_lowercases_and_splits_punct() -> None:
     tokens = tokenize("Hello, World!")
     assert tokens == ["hello", ",", "world", "!"]

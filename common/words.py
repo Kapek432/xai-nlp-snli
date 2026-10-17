@@ -43,6 +43,7 @@ def aggregate_subwords_to_words(
     aggregation: Aggregation = "sum",
     exclude_special: bool = True,
     segments: list[Segment | None] | None = None,
+    offsets: list[tuple[int, int]] | None = None,
 ) -> list[TokenAttribution]:
     """Merge WordPiece (or similar) token scores into word-level attributions.
 
@@ -55,6 +56,7 @@ def aggregate_subwords_to_words(
         aggregation: How to combine pieces of one word (``sum``, ``mean``, ``max``).
         exclude_special: If True, drop tokens in ``SPECIAL_TOKENS``.
         segments: Optional per-token segment labels (premise / hypothesis / text).
+        offsets: Half-open character spans in each original segment, in Unicode code points.
 
     Returns:
         Word-level attributions in left-to-right order.
@@ -68,14 +70,17 @@ def aggregate_subwords_to_words(
         )
     if segments is not None and len(segments) != len(tokens):
         raise ValueError(f"segments length mismatch: {len(segments)} != {len(tokens)}")
+    if offsets is not None and len(offsets) != len(tokens):
+        raise ValueError("offsets length mismatch")
 
     words: list[TokenAttribution] = []
     current_pieces: list[str] = []
     current_scores: list[float] = []
     current_segment: Segment | None = None
+    current_offsets: list[tuple[int, int]] = []
 
     def flush() -> None:
-        nonlocal current_pieces, current_scores, current_segment
+        nonlocal current_pieces, current_scores, current_segment, current_offsets
         if not current_pieces:
             return
         word = "".join(current_pieces)
@@ -87,10 +92,19 @@ def aggregate_subwords_to_words(
             score = float(max(current_scores, key=abs))
         else:
             raise ValueError(f"Unknown aggregation: {aggregation}")
-        words.append(TokenAttribution(word=word, importance=score, segment=current_segment))
+        words.append(
+            TokenAttribution(
+                word=word,
+                importance=score,
+                segment=current_segment,
+                start=current_offsets[0][0] if current_offsets else None,
+                end=current_offsets[-1][1] if current_offsets else None,
+            )
+        )
         current_pieces = []
         current_scores = []
         current_segment = None
+        current_offsets = []
 
     for index, token in enumerate(tokens):
         score = float(importances[index])
@@ -103,6 +117,8 @@ def aggregate_subwords_to_words(
             continue
 
         if _is_wordpiece_continuation(token):
+            if current_pieces and segment != current_segment:
+                flush()
             if not current_pieces:
                 # Orphan continuation: treat as its own word surface.
                 current_pieces = [_normalize_wordpiece(token)]
@@ -111,12 +127,16 @@ def aggregate_subwords_to_words(
             else:
                 current_pieces.append(_normalize_wordpiece(token))
                 current_scores.append(score)
+            if offsets is not None:
+                current_offsets.append(offsets[index])
             continue
 
         flush()
         current_pieces = [_normalize_wordpiece(token)]
         current_scores = [score]
         current_segment = segment
+        if offsets is not None:
+            current_offsets = [offsets[index]]
 
     flush()
     return words

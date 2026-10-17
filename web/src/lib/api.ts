@@ -74,6 +74,10 @@ export interface Attribution {
   word: string
   importance: number
   segment: Segment
+  kind?: "token" | "feature"
+  /** Half-open Unicode code-point offsets in the original segment. */
+  start?: number | null
+  end?: number | null
 }
 
 export interface ExplanationOut {
@@ -84,6 +88,7 @@ export interface ExplanationOut {
 }
 
 export interface MetricRow {
+  run_id?: string | null
   model: string
   task: Task
   family: string

@@ -25,6 +25,7 @@ data/processed/**
 models/**
 !models/.gitkeep
 results/large/
+results/runs/
 results/figures/
 *.pt
 *.pth

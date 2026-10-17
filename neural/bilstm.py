@@ -13,6 +13,7 @@ from numpy.typing import NDArray
 from torch import Tensor
 
 from common.interface import TextBatch
+from neural.encoding import encode_pair
 from neural.tokenizer import tokenize
 from neural.vocab import Vocab
 
@@ -84,6 +85,8 @@ class BiLSTMPredictProba:
     label_names: dict[int, str]
     max_len: int
     device: torch.device
+    encoding_version: str = "balanced_v2"
+    run_id: str | None = None
 
     def predict_proba(self, texts: TextBatch) -> NDArray[np.floating]:
         """Return class probabilities with shape ``(batch, n_classes)``."""
@@ -110,19 +113,15 @@ class BiLSTMPredictProba:
         else:
             for item in texts:
                 premise, hypothesis = item  # type: ignore[misc]
-                prem_tokens = tokenize(str(premise))
-                hyp_tokens = tokenize(str(hypothesis))
-                # Reserve room for SEP when truncating the joined sequence.
-                budget = max(self.max_len - 1, 1)
-                prem_ids = self.vocab.encode(prem_tokens)
-                hyp_ids = self.vocab.encode(hyp_tokens)
-                # Prefer keeping hypothesis when truncating (artefact diagnostics).
-                if len(prem_ids) + 1 + len(hyp_ids) > self.max_len:
-                    hyp_budget = min(len(hyp_ids), budget // 2)
-                    prem_budget = budget - hyp_budget
-                    prem_ids = prem_ids[:prem_budget]
-                    hyp_ids = hyp_ids[:hyp_budget]
-                sequences.append(prem_ids + [self.vocab.sep_id] + hyp_ids)
+                sequences.append(
+                    encode_pair(
+                        str(premise),
+                        str(hypothesis),
+                        self.vocab,
+                        max_len=self.max_len,
+                        version=self.encoding_version,
+                    )
+                )
 
         lengths = torch.tensor([max(len(seq), 1) for seq in sequences], dtype=torch.long)
         max_len = int(lengths.max().item())
@@ -141,7 +140,9 @@ class BiLSTMPredictProba:
         path.parent.mkdir(parents=True, exist_ok=True)
         payload: dict[str, Any] = {
             "mode": self.mode,
+            "run_id": self.run_id,
             "max_len": self.max_len,
+            "encoding_version": self.encoding_version,
             "label_names": self.label_names,
             "vocab": self.vocab.state_dict(),
             "model_state": self.model.state_dict(),
@@ -175,4 +176,6 @@ class BiLSTMPredictProba:
             label_names={int(k): v for k, v in payload["label_names"].items()},
             max_len=int(payload["max_len"]),
             device=device,
+            encoding_version=payload.get("encoding_version", "legacy_v1"),
+            run_id=payload.get("run_id"),
         )

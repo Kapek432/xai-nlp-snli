@@ -81,6 +81,7 @@ def _label_names(model: PredictProbaModel, n_classes: int) -> list[str]:
 def _parse_metric_row(row: dict[str, str]) -> MetricRow:
     name = row["model"]
     return MetricRow(
+        run_id=row.get("run_id") or None,
         model=name,
         task=name.split("_", 1)[0],
         family="bilstm" if "bilstm" in name else "tfidf",
@@ -230,7 +231,14 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
             method=method.id,
             predicted_label=str(explanation.predicted_label),
             attributions=[
-                AttributionOut(word=a.word, importance=float(a.importance), segment=a.segment)
+                AttributionOut(
+                    word=a.word,
+                    importance=float(a.importance),
+                    segment=a.segment,
+                    kind=a.kind,
+                    start=a.start,
+                    end=a.end,
+                )
                 for a in explanation.attributions
             ],
         )

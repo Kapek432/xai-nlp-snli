@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -68,6 +68,9 @@ class AttributionOut(BaseModel):
     word: str
     importance: float
     segment: str | None
+    kind: Literal["token", "feature"] = "token"
+    start: int | None = None
+    end: int | None = None
 
 
 class ExplainOut(BaseModel):
@@ -78,6 +81,7 @@ class ExplainOut(BaseModel):
 
 
 class MetricRow(BaseModel):
+    run_id: str | None = None
     model: str
     task: str
     family: str

@@ -60,3 +60,31 @@ def test_length_mismatch_raises() -> None:
         assert "length mismatch" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_repeated_words_keep_distinct_character_spans():
+    words = aggregate_subwords_to_words(
+        ["good", "good", "play", "##ing"],
+        [0.2, -0.4, 0.1, 0.3],
+        offsets=[(0, 4), (5, 9), (10, 14), (14, 17)],
+    )
+    assert [(a.start, a.end, a.kind) for a in words] == [
+        (0, 4, "token"),
+        (5, 9, "token"),
+        (10, 17, "token"),
+    ]
+    assert words[0].importance == 0.2
+    assert words[1].importance == -0.4
+
+
+def test_subword_continuation_does_not_cross_segment_boundary():
+    words = aggregate_subwords_to_words(
+        ["play", "##ing"],
+        [0.2, 0.4],
+        segments=["premise", "hypothesis"],
+        offsets=[(0, 4), (0, 3)],
+    )
+    assert [(a.word, a.segment, a.start, a.end) for a in words] == [
+        ("play", "premise", 0, 4),
+        ("ing", "hypothesis", 0, 3),
+    ]

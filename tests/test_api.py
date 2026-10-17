@@ -115,3 +115,24 @@ def test_read_metrics_parses_model_names(tmp_path: Path) -> None:
         ("snli", "tfidf", True),
         ("sst2", "bilstm", False),
     ]
+
+
+def test_metrics_preserve_run_provenance(tmp_path: Path) -> None:
+    (tmp_path / "baseline_metrics.csv").write_text(
+        "model,split,accuracy,f1_macro,f1_weighted,n,run_id\n"
+        "sst2_tfidf_lr,test,0.8,0.8,0.8,10,run-example\n",
+        encoding="utf-8",
+    )
+    assert read_metrics(tmp_path)[0].run_id == "run-example"
+
+
+def test_registry_reloads_a_replaced_checkpoint(settings: AppSettings):
+    path = settings.models["tfidf_sst2"].path
+    assert path is not None
+    registry = ModelRegistry(settings.models, loaders={"tfidf": _tiny_sst2})
+    first = registry.get("tfidf_sst2")
+    assert registry.get("tfidf_sst2") is first
+    replacement = path.with_suffix(".new")
+    replacement.write_bytes(b"new checkpoint")
+    replacement.replace(path)
+    assert registry.get("tfidf_sst2") is not first

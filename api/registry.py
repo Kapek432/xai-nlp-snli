@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from pathlib import Path
+from threading import Lock
 
 from api.settings import ModelSpec
 from common.interface import PredictProbaModel
@@ -43,6 +44,8 @@ class ModelRegistry:
         self._specs = specs
         self._loaders = loaders if loaders is not None else DEFAULT_LOADERS
         self._cache: dict[str, PredictProbaModel] = {}
+        self._signatures: dict[str, tuple[int, int, int]] = {}
+        self._lock = Lock()
 
     def is_available(self, model_id: str) -> bool:
         spec = self._specs[model_id]
@@ -55,15 +58,22 @@ class ModelRegistry:
             KeyError: If ``model_id`` is not configured.
             ModelUnavailableError: If the checkpoint is missing or cannot be loaded.
         """
-        if model_id in self._cache:
-            return self._cache[model_id]
+        with self._lock:
+            return self._get_current(model_id)
+
+    def _get_current(self, model_id: str) -> PredictProbaModel:
         spec = self._specs[model_id]
         if not self.is_available(model_id):
             raise ModelUnavailableError(
                 f"Model '{model_id}' is not available. Train it first: {spec.train_hint}"
             )
         assert spec.path is not None
+        stat = spec.path.stat()
+        signature = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+        if model_id in self._cache and self._signatures.get(model_id) == signature:
+            return self._cache[model_id]
         logger.info("Loading model %s from %s", model_id, spec.path)
         model = self._loaders[spec.family](spec.path)
         self._cache[model_id] = model
+        self._signatures[model_id] = signature
         return model

@@ -19,6 +19,10 @@ class TokenAttribution:
     word: str
     importance: float
     segment: Segment | None = None
+    kind: Literal["token", "feature"] = "token"
+    # Half-open Unicode code-point offsets in the original segment (not bytes).
+    start: int | None = None
+    end: int | None = None
 
 
 @dataclass

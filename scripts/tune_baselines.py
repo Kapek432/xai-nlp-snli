@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+# ruff: noqa: E402 -- direct script entry points add the project root before local imports.
 import itertools
 import logging
 import sys
@@ -16,9 +17,15 @@ if str(ROOT) not in sys.path:
 
 from baselines.tfidf_lr import TfidfLogRegBaseline, write_json
 from common.config import load_config
+from common.runs import (
+    ExperimentRun,
+    fingerprint_files,
+    training_data_paths,
+)
 from common.seed import set_seed
 from data_io.snli import LABEL_NAMES as SNLI_LABELS
 from data_io.sst2 import LABEL_NAMES as SST2_LABELS
+from data_io.validation import validate_split_separation
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("tune_baselines")
@@ -30,6 +37,8 @@ def _load_parquet_splits(task_dir: Path) -> dict[str, pd.DataFrame]:
         raise FileNotFoundError(
             f"No parquet splits in {task_dir}. Run scripts/prepare_data.py first."
         )
+    columns = ["text"] if "text" in splits["train"] else ["premise", "hypothesis"]
+    validate_split_separation(splits, columns=columns)
     return splits
 
 
@@ -94,8 +103,7 @@ def _tune_one(
     return {"best": best, "grid_results": rows}
 
 
-def main() -> None:
-    config = load_config()
+def _run(config: dict[str, Any], run: ExperimentRun) -> None:
     seed = int(config["seed"])
     set_seed(seed)
     baselines_cfg = config.get("baselines", {})
@@ -105,7 +113,7 @@ def main() -> None:
         return
 
     processed = Path(config["paths"]["data_processed"])
-    results_dir = Path(config["paths"]["results"])
+    results_dir = run.directory / "results"
     defaults = baselines_cfg.get("defaults", {})
 
     sst2 = _load_parquet_splits(processed / "sst2")
@@ -144,9 +152,30 @@ def main() -> None:
             seed=seed,
         )
 
+    report["run_id"] = run.run_id
+    report["data_fingerprints"] = fingerprint_files(training_data_paths(processed), ROOT)
     out = results_dir / "baseline_tuning.json"
     write_json(out, report)
     logger.info("Wrote tuning report to %s", out)
+
+    publication = {
+        path: Path(config["paths"]["results"]) / path.relative_to(results_dir)
+        for path in results_dir.rglob("*")
+        if path.is_file()
+    }
+    run.publish(publication)
+
+
+def main() -> None:
+    config = load_config()
+    if not config.get("baselines", {}).get("tuning", {}).get("enabled", True):
+        logger.info("Tuning disabled in config; nothing to do")
+        return
+    processed = Path(config["paths"]["data_processed"])
+    results = Path(config["paths"]["results"])
+    inputs = sorted(processed.glob("*/*.parquet")) + sorted(processed.glob("*/summary.json"))
+    with ExperimentRun(ROOT, results, "baseline_tuning", config, inputs) as run:
+        _run(config, run)
 
 
 if __name__ == "__main__":

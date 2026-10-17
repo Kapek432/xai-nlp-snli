@@ -16,6 +16,7 @@ from torch import Tensor
 from torch.utils.data import DataLoader, Dataset
 
 from neural.bilstm import BiLSTMClassifier, BiLSTMPredictProba, TaskMode
+from neural.encoding import encode_pair
 from neural.tokenizer import tokenize
 from neural.vocab import Vocab
 
@@ -59,17 +60,14 @@ class TextClassDataset(Dataset[dict[str, Any]]):
                 tokens = tokenize(str(row["text"]))
                 self.sequences.append(vocab.encode(tokens, max_len=max_len))
             else:
-                prem = tokenize(str(row["premise"]))
-                hyp = tokenize(str(row["hypothesis"]))
-                budget = max(max_len - 1, 1)
-                prem_ids = vocab.encode(prem)
-                hyp_ids = vocab.encode(hyp)
-                if len(prem_ids) + 1 + len(hyp_ids) > max_len:
-                    hyp_budget = min(len(hyp_ids), budget // 2)
-                    prem_budget = budget - hyp_budget
-                    prem_ids = prem_ids[:prem_budget]
-                    hyp_ids = hyp_ids[:hyp_budget]
-                self.sequences.append(prem_ids + [vocab.sep_id] + hyp_ids)
+                self.sequences.append(
+                    encode_pair(
+                        str(row["premise"]),
+                        str(row["hypothesis"]),
+                        vocab,
+                        max_len=max_len,
+                    )
+                )
 
     def __len__(self) -> int:
         return len(self.sequences)

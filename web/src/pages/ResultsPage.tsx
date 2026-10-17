@@ -69,6 +69,7 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
           <TableHead className="text-right">Trafność</TableHead>
           <TableHead className="text-right">F1 macro</TableHead>
           <TableHead className="text-right">n</TableHead>
+          <TableHead>Przebieg</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -83,6 +84,9 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
               {(row.f1_macro * 100).toFixed(1)}%
             </TableCell>
             <TableCell className="text-right tabular-nums">{row.n.toLocaleString("pl")}</TableCell>
+            <TableCell className="max-w-40 truncate text-xs text-muted-foreground" title={row.run_id ?? undefined}>
+              {row.run_id ?? "Historyczny — bez identyfikatora"}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

@@ -11,6 +11,8 @@ import pandas as pd
 from datasets import load_dataset
 from sklearn.model_selection import train_test_split
 
+from data_io.validation import validate_split_separation
+
 logger = logging.getLogger(__name__)
 
 LABEL_NAMES = {0: "negative", 1: "positive"}
@@ -25,11 +27,11 @@ def load_sst2_splits(
     """Load SST-2 and build train/val/test splits for local evaluation.
 
     GLUE hides official test labels, so the GLUE validation set (872 sentences)
-    is used as ``test``. A stratified slice of the GLUE train set becomes
-    ``val``; the remainder is ``train``.
+    is used as ``test``. A stratified selection of unique text groups from GLUE
+    train becomes ``val``; repeated texts stay together and annotations are retained.
 
     Args:
-        val_fraction_from_train: Fraction of GLUE train reserved for validation.
+        val_fraction_from_train: Fraction of unique GLUE train texts reserved for validation.
         seed: Random seed for the train/val split.
         processed_dir: If set, write parquet splits and a JSON summary here.
 
@@ -53,17 +55,23 @@ def load_sst2_splits(
         }
     )
 
-    train, val = train_test_split(
-        train_full,
+    # Stratify unique text groups, not rows: repeated phrases must stay together.
+    # A group's modal label is used ONLY for stratification; annotations stay intact.
+    groups = train_full.groupby("text", sort=True)["label"].agg(lambda s: s.mode().iloc[0])
+    train_texts, val_texts = train_test_split(
+        groups.index.to_numpy(),
         test_size=val_fraction_from_train,
         random_state=seed,
-        stratify=train_full["label"],
+        stratify=groups.to_numpy(),
     )
+    train = train_full[train_full["text"].isin(train_texts)]
+    val = train_full[train_full["text"].isin(val_texts)]
     splits = {
         "train": train.reset_index(drop=True),
         "val": val.reset_index(drop=True),
         "test": test.reset_index(drop=True),
     }
+    validate_split_separation(splits, columns=["text"])
 
     for name, frame in splits.items():
         logger.info(
@@ -74,7 +82,19 @@ def load_sst2_splits(
         )
 
     if processed_dir is not None:
-        _save_splits(splits, Path(processed_dir) / "sst2", task="sst2", seed=seed)
+        _save_splits(
+            splits,
+            Path(processed_dir) / "sst2",
+            task="sst2",
+            seed=seed,
+            extra_meta={
+                "split_strategy": "stratified_text_groups_v2",
+                "val_fraction_of_text_groups": val_fraction_from_train,
+                "conflicting_text_groups": int(
+                    (train_full.groupby("text")["label"].nunique() > 1).sum()
+                ),
+            },
+        )
 
     return splits
 

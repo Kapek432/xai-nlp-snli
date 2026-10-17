@@ -19,6 +19,11 @@ Prototyp (Sprint 0) preferuje lokalny checkpoint `models/hf/distilbert-sst2` (po
 
 Python: **3.11–3.13** (pin w `pyproject.toml`; rekomendowane 3.12).
 
+Po review z 2026-10-17 zmienił się podział SST-2 i kodowanie nowych modeli BiLSTM.
+Dotychczasowe wyniki pozostają historyczne; nowe treningi wymagają ponownego
+przygotowania danych. Instrukcja migracji i opis historii eksperymentów:
+[`docs/Poprawki po review - odtwarzalnosc.md`](docs/Poprawki%20po%20review%20-%20odtwarzalnosc.md).
+
 ## Struktura
 
 ```
@@ -72,6 +77,8 @@ cd web && npm install && npm run dev          # terminal 2: http://localhost:517
 ```
 
 Wyniki: `results/baseline_metrics.csv`, `bilstm_metrics.csv`, `baseline_explanations.json`.  
+Każdy nowy trening/tuning zachowuje też pełny przebieg w `results/runs/<run_id>/`
+(manifest, kod źródłowy, wyniki i checkpointy). Nowe metryki i modele zawierają `run_id`.
 Outline: [`docs/Spotkanie2 - outline.md`](docs/Spotkanie2%20-%20outline.md).
 
 ## Plan

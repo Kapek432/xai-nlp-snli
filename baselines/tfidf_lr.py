@@ -69,6 +69,7 @@ class TfidfLogRegBaseline:
         self.min_df = min_df
         self.C = C
         self.seed = seed
+        self.run_id: str | None = None
         self.pipeline: Pipeline | None = None
         self.label_names: dict[int, str] = {}
 
@@ -162,7 +163,12 @@ class TfidfLogRegBaseline:
                     item_segment = "hypothesis"
                     name = name.removeprefix("hypothesis__")
             attributions.append(
-                TokenAttribution(word=name, importance=score, segment=item_segment)  # type: ignore[arg-type]
+                TokenAttribution(
+                    word=name,
+                    importance=score,
+                    segment=item_segment,
+                    kind="feature",
+                )  # type: ignore[arg-type]
             )
 
         return Explanation(
@@ -227,6 +233,7 @@ class TfidfLogRegBaseline:
             "min_df": self.min_df,
             "C": self.C,
             "seed": self.seed,
+            "run_id": self.run_id,
             "label_names": self.label_names,
             "pipeline": self.pipeline,
         }
@@ -245,6 +252,7 @@ class TfidfLogRegBaseline:
             seed=payload["seed"],
         )
         model.label_names = {int(key): value for key, value in payload["label_names"].items()}
+        model.run_id = payload.get("run_id")
         model.pipeline = payload["pipeline"]
         return model
 

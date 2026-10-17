@@ -24,6 +24,8 @@ def test_sst2_linear_explanation_uses_nonzero_features() -> None:
     assert explanation.method == "linear_weight_x_tfidf"
     assert explanation.attributions
     assert all(item.word for item in explanation.attributions)
+    assert all(item.kind == "feature" for item in explanation.attributions)
+    assert all(item.start is None and item.end is None for item in explanation.attributions)
 
 
 def test_snli_pair_and_hypothesis_modes() -> None:

@@ -73,10 +73,15 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
           <ProbabilityBars prediction={prediction} />
           {explanation && (
             <div>
-              <p className="mb-1 text-sm font-medium">Podświetlenie słów</p>
+              <p className="mb-1 text-sm font-medium">
+                {explanation.attributions.some(a => a.kind === "feature")
+                  ? "Podświetlenie cech unigramowych" : "Podświetlenie słów"}
+              </p>
               <p className="mb-2 text-xs text-muted-foreground">
                 Zielony wspiera przewidzianą klasę, czerwony działa przeciw. N-gramy są tylko na
                 wykresie.
+                {explanation.attributions.some(a => a.kind === "feature") &&
+                  " Wynik TF-IDF dotyczy całej cechy, a nie pojedynczego wystąpienia słowa. Wszystkie jej wystąpienia mają ten sam kolor."}
               </p>
               <Highlights result={result} input={input} hypothesisOnly={hypothesisOnly} />
             </div>

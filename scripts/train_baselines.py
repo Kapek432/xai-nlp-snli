@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+# ruff: noqa: E402 -- direct script entry points add the project root before local imports.
 import json
 import logging
 import sys
@@ -23,9 +24,15 @@ from baselines.tfidf_lr import (
     write_metrics_csv,
 )
 from common.config import load_config
+from common.runs import (
+    ExperimentRun,
+    training_data_paths,
+    tuning_matches_data,
+)
 from common.seed import set_seed
 from data_io.snli import LABEL_NAMES as SNLI_LABELS
 from data_io.sst2 import LABEL_NAMES as SST2_LABELS
+from data_io.validation import validate_split_separation
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("train_baselines")
@@ -39,10 +46,12 @@ def _load_parquet_splits(task_dir: Path) -> dict[str, pd.DataFrame]:
         raise FileNotFoundError(
             f"No parquet splits in {task_dir}. Run scripts/prepare_data.py first."
         )
+    columns = ["text"] if "text" in splits["train"] else ["premise", "hypothesis"]
+    validate_split_separation(splits, columns=columns)
     return splits
 
 
-def _load_tuned_params(results_dir: Path) -> dict[str, dict[str, Any]]:
+def _load_tuned_params(results_dir: Path, processed: Path) -> dict[str, dict[str, Any]]:
     path = results_dir / "baseline_tuning.json"
     if not path.exists():
         logger.info("No tuning file at %s; using config defaults", path)
@@ -50,7 +59,13 @@ def _load_tuned_params(results_dir: Path) -> dict[str, dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     tuned: dict[str, dict[str, Any]] = {}
     for model_name, block in payload.get("models", {}).items():
-        tuned[model_name] = block["best"]["params"]
+        task = model_name.split("_", 1)[0]
+        if task not in {"sst2", "snli"}:
+            continue
+        if not tuning_matches_data(payload, training_data_paths(processed, (task,)), ROOT):
+            logger.warning("Ignoring stale or unversioned tuning for %s at %s", model_name, path)
+            continue
+        tuned[model_name] = dict(block["best"]["params"])
     logger.info("Loaded tuned params for: %s", ", ".join(sorted(tuned)))
     return tuned
 
@@ -96,20 +111,20 @@ def _explanation_payload(
     return payload
 
 
-def main() -> None:
-    config = load_config()
+def _run(config: dict[str, Any], run: ExperimentRun) -> None:
     seed = int(config["seed"])
     set_seed(seed)
 
     processed = Path(config["paths"]["data_processed"])
-    models_dir = Path(config["paths"]["models"]) / "baselines"
-    results_dir = Path(config["paths"]["results"])
+    models_dir = run.directory / "models" / "baselines"
+    source_results_dir = Path(config["paths"]["results"])
+    results_dir = run.directory / "results"
     models_dir.mkdir(parents=True, exist_ok=True)
     results_dir.mkdir(parents=True, exist_ok=True)
 
     sst2_splits = _load_parquet_splits(processed / "sst2")
     snli_splits = _load_parquet_splits(processed / "snli")
-    tuned = _load_tuned_params(results_dir)
+    tuned = _load_tuned_params(source_results_dir, processed)
 
     sst2_params = tuned.get("sst2_tfidf_lr", _default_params(config, "sst2"))
     snli_params = tuned.get("snli_tfidf_lr", _default_params(config, "snli_pair"))
@@ -120,20 +135,42 @@ def main() -> None:
     rows: list[dict[str, object]] = []
 
     sst2_model, sst2_metrics = train_sst2(sst2_splits, seed=seed, params=sst2_params)
+    sst2_model.run_id = run.run_id
     sst2_model.save(models_dir / "sst2_tfidf_lr.joblib")
     for split_name, metrics in sst2_metrics.items():
-        rows.append({"model": "sst2_tfidf_lr", "split": split_name, **metrics.as_dict()})
+        rows.append(
+            {
+                "model": "sst2_tfidf_lr",
+                "split": split_name,
+                **metrics.as_dict(),
+                "run_id": run.run_id,
+            }
+        )
 
     snli_model, snli_metrics = train_snli(snli_splits, seed=seed, params=snli_params)
+    snli_model.run_id = run.run_id
     snli_model.save(models_dir / "snli_tfidf_lr.joblib")
     for split_name, metrics in snli_metrics.items():
-        rows.append({"model": "snli_tfidf_lr", "split": split_name, **metrics.as_dict()})
+        rows.append(
+            {
+                "model": "snli_tfidf_lr",
+                "split": split_name,
+                **metrics.as_dict(),
+                "run_id": run.run_id,
+            }
+        )
 
     hyp_model, hyp_metrics = train_hypothesis_only(snli_splits, seed=seed, params=hyp_params)
+    hyp_model.run_id = run.run_id
     hyp_model.save(models_dir / "snli_hypothesis_only_tfidf_lr.joblib")
     for split_name, metrics in hyp_metrics.items():
         rows.append(
-            {"model": "snli_hypothesis_only_tfidf_lr", "split": split_name, **metrics.as_dict()}
+            {
+                "model": "snli_hypothesis_only_tfidf_lr",
+                "split": split_name,
+                **metrics.as_dict(),
+                "run_id": run.run_id,
+            }
         )
 
     write_metrics_csv(results_dir / "baseline_metrics.csv", rows)
@@ -144,6 +181,7 @@ def main() -> None:
             "snli_tfidf_lr": snli_params,
             "snli_hypothesis_only_tfidf_lr": hyp_params,
             "source": "tuning" if tuned else "config_defaults",
+            "run_id": run.run_id,
         },
     )
 
@@ -198,6 +236,32 @@ def main() -> None:
         },
     )
     logger.info("Baseline training finished; metrics at %s", results_dir / "baseline_metrics.csv")
+
+    publication = {
+        path: Path(config["paths"]["results"]) / path.relative_to(results_dir)
+        for path in results_dir.rglob("*")
+        if path.is_file()
+    }
+    publication.update(
+        {
+            path: Path(config["paths"]["models"]) / path.relative_to(run.directory / "models")
+            for path in (run.directory / "models").rglob("*")
+            if path.is_file()
+        }
+    )
+    run.publish(publication)
+
+
+def main() -> None:
+    config = load_config()
+    processed = Path(config["paths"]["data_processed"])
+    results = Path(config["paths"]["results"])
+    inputs = sorted(processed.glob("*/*.parquet")) + sorted(processed.glob("*/summary.json"))
+    tuning = results / "baseline_tuning.json"
+    if tuning.exists():
+        inputs.append(tuning)
+    with ExperimentRun(ROOT, results, "baseline_train", config, inputs) as run:
+        _run(config, run)
 
 
 if __name__ == "__main__":
