@@ -90,7 +90,7 @@ class TfidfLogRegBaseline:
     def predict(self, texts: TextBatch) -> NDArray[np.int_]:
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
-        return self.pipeline.predict(self._normalize_batch(texts)) # type: ignore
+        return self.pipeline.predict(self._normalize_batch(texts))  # type: ignore
 
     def evaluate(self, frame: pd.DataFrame) -> Metrics:
         texts = self._inputs_from_frame(frame)
@@ -118,7 +118,7 @@ class TfidfLogRegBaseline:
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
 
-        batch = self._normalize_batch([text]) # type: ignore
+        batch = self._normalize_batch([text])  # type: ignore
         features = self.pipeline.named_steps["features"].transform(batch)
         classifier: LogisticRegression = self.pipeline.named_steps["clf"]
         if target is None:
@@ -290,7 +290,7 @@ class TfidfLogRegBaseline:
             random_state=self.seed,
             n_jobs=None if self.mode == "sst2" else None,
         )
-        # Multi-class uses lbfgs fine; for large SNLI saga 
+        # Multi-class uses lbfgs fine; for large SNLI saga
         # can be faster but lbfgs is ok with subset.
         return Pipeline([("features", features), ("clf", clf)])
 
@@ -371,7 +371,7 @@ def train_snli(
 
     defaults = {"max_features": 30_000}
     defaults.update(_params_from_mapping(params))
-    model = TfidfLogRegBaseline(mode="snli_pair", seed=seed, **defaults) # type: ignore
+    model = TfidfLogRegBaseline(mode="snli_pair", seed=seed, **defaults)  # type: ignore
     model.fit(splits["train"], label_names=LABEL_NAMES)
     metrics = {
         name: model.evaluate(frame)
@@ -391,7 +391,7 @@ def train_hypothesis_only(
 
     defaults = {"max_features": 30_000}
     defaults.update(_params_from_mapping(params))
-    model = TfidfLogRegBaseline(mode="snli_hypothesis", seed=seed, **defaults) # type: ignore
+    model = TfidfLogRegBaseline(mode="snli_hypothesis", seed=seed, **defaults)  # type: ignore
     model.fit(splits["train"], label_names=LABEL_NAMES)
     metrics = {
         name: model.evaluate(frame)
