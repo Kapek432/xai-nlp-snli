@@ -126,6 +126,60 @@ Na Etapie 2 działają: Eksplorator (TF-IDF + LR z wyjaśnieniem z wag i podświ
 - Synteza literatury: `docs/Synteza - spotkanie 2.md`
 - Decyzje: `docs/decisions.md`
 
+## Odtwarzalność i interpretacja wyników
+
+### Dane i podziały
+
+SST-2: `stratified_text_groups_v2` grupuje identyczne teksty przed losowaniem
+train/val. Stratyfikacja używa modalnej etykiety grupy (przy remisie najmniejszej),
+ale zachowuje wszystkie rekordy i oryginalne etykiety. Walidacja obejmuje około
+10% grup, więc liczba rekordów nie musi wynosić dokładnie 10% danych.
+Loadery sprawdzają brak identycznych wejść między train/val/test: w SST-2 po
+tekście, w SNLI po całej parze. `test_explain` jest celowym podzbiorem testu.
+
+SST zawiera zdania i frazy z drzew składniowych. Brak identycznych tekstów nie
+wyklucza zależności między różnymi frazami tego samego zdania; rozłączność po
+zdaniach źródłowych nie została potwierdzona. Źródło:
+[Stanford Sentiment Treebank, Socher et al. (2013)](https://nlp.stanford.edu/sentiment/).
+
+### Przebiegi i transfer między komputerem a Colabem
+
+Każdy trening/strojenie zachowuje osobny `results/runs/<run_id>/`: manifest,
+snapshot kodu i konfiguracji, wersje zależności, seed, hashe wejść/wyjść oraz
+wyniki i checkpointy. Po sukcesie publikowane są kopie w dotychczasowych
+ścieżkach i manifest `<rodzaj>_run.json`. Nieudany przebieg nie publikuje nowych
+wyników; błędy publikacji przywracają poprzednie pliki. Nie uruchamiaj równolegle
+publikacji dwóch treningów tej samej rodziny.
+
+Model i odpowiadające mu CSV mają wspólny `run_id`. Różne rodziny mają różne
+identyfikatory; do porównania muszą używać tych samych danych. Strojenie bez
+hashy lub z niezgodnymi hashami danych jest pomijane z ostrzeżeniem. Przenoś
+parquety bez ponownego zapisywania; kontrola dotyczy bajtów plików. Z Colaba
+przenieś razem checkpointy, metryki, hiperparametry, tuning, manifesty i katalogi
+obu przebiegów. Dane, modele, figury i runs są ignorowane przez Git — zachowaj
+je osobno; same hashe nie odtwarzają danych.
+
+Po nowym treningu ponów analizę cech, restart kernela i Run All notebooka,
+aktualizację ręcznych liczb/wniosków w slajdach, zrzutów UI oraz kompilację PDF.
+Odśwież stronę w przeglądarce. Aktualny zestaw do prezentacji i jego hashe opisuje
+`results/presentation_snapshot.json`; po zmianie artefaktów zapis wymaga odświeżenia.
+
+### Zgodność modeli i wyjaśnień
+
+BiLSTM używa wspólnego kodowania par `balanced_v2`, które oddaje niewykorzystany
+budżet dłuższemu segmentowi. Stare checkpointy bez wersji kodowania używają
+`legacy_v1`; zmiana kodowania wymaga ponownego treningu.
+
+Atrybucje `kind=token` odnoszą się do półotwartych zakresów `start`/`end` w
+punktach kodowych Unicode, osobno dla każdego segmentu. TF-IDF zwraca
+`kind=feature`: wynik dla cechy, nie indywidualnego wystąpienia. N-gramy pozostają
+na wykresie. Zgodność predykcji osobno trenowanych modeli pary i hyp-only nie
+dowodzi, jak model pary wykorzystuje przesłankę; test interwencyjny należy do
+kolejnego etapu.
+
+Testy: `uv run pytest`; frontend: `npm test` (Node.js 22.18+) oraz `npm run build`
+i `npm run lint` w `web/`. Testy treningu używają małych danych tymczasowych.
+
 ## Typowy czas (orientacyjnie, CPU)
 
 | Krok | Czas |

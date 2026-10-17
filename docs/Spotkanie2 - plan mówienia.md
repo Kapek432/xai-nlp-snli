@@ -1,3 +1,4 @@
+<!-- Aktualizacja 2026-10-17: źródło liczb i identyfikatory runów w Spotkanie2 - outline.md. -->
 # Spotkanie 2 — plan mówienia (notatki do slajdów)
 
 Nie skrypt, tylko **punkty**: o czym wspomnieć.  
@@ -217,7 +218,9 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 
 - Liczby train/val/test; SNLI train = 50k subset
 - Wykresy: klasy zrównoważone (SNLI), SST-2 lekko nierówno
-- Nie rozwijać — przejść do modeli
+- Następnie osobny slajd: „Podział danych: co sprawdziliśmy?”.
+- Powiedzieć precyzyjnie: nie ma identycznych wejść między splitami (SST-2: tekst, SNLI: cała para). Grupujemy identyczne teksty przed podziałem, zachowując oryginalne etykiety.
+- Wyjaśnić, że SST zawiera też fragmenty zdań. Grupowanie identycznych tekstów usuwa dokładne przecięcia, ale nie dowodzi rozłączności według zdań źródłowych. Nie mówić „wykluczyliśmy każdy rodzaj leakage”.
 
 ---
 
@@ -246,7 +249,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 
 ### 21. SST-2 — cechy per klasa
 
-- Positive: powerful, best, wonderful… / negative: worst, lacks, bad…
+- Positive: good, powerful, fun, entertaining, best / negative: bad, too, lacks, no, worst
 - Intuicyjne — model „uczy się sentymentu leksykalnego”
 - To też pokazuje, jak wygląda GT atrybucji
 
@@ -259,7 +262,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 ### 23. SNLI para: skąd biorą się silne wagi?
 
 - Top-50 |w| ≈ hipoteza; cały słownik bardziej zrównoważony
-- Nawet model „na parze” uczy się skrótów z H
+- Wagi cech H stanowią sygnał do analizy, ale nie dowodzą pomijania P w konkretnych decyzjach
 - Most: dlatego XAI na NLI musi umieć przypisać tokeny do P vs H
 
 ---
@@ -276,12 +279,12 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 ### 25. Embeddingi i trening
 
 - Scratch teraz; GloVe później
-- Lekki grid na GPU; retrain 12 epok / patience 3
-- Podpisać tabelę: best z val (SST-2 emb200/h128/drop0.2; SNLI emb200/h256/drop0.5)
+- Lekki grid na GPU; retrain do 12 epok / patience 3
+- Podpisać tabelę: best z val (oba zadania emb200/h256/drop0.5, lr 0.001)
 
 ### 26. Wyniki BiLSTM (po tuningu)
 
-- SST-2 test 0.836 / val 0.926; SNLI 0.626 / 0.637
+- SST-2 test 0.806 / val 0.927; SNLI test 0.626 / val 0.637
 - Wspomnieć overfitting na train SST-2 (widać na slupkach) — nie dramatyzować
 
 ---
@@ -291,11 +294,11 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 ### 27. TF-IDF vs BiLSTM
 
 - Wykres val/test oba taski
-- SST-2: wyraźny zysk; SNLI: mały
+- SST-2: wyższa walidacja, ale gorszy test BiLSTM; SNLI: mały wzrost wobec modelu pary, poniżej hyp-only
 
 ### 28. Δ accuracy na teście
 
-- +1.5 pp SST-2; +0.6 pp SNLI
+- −1.61 pp SST-2; +0.55 pp SNLI (z pełnej precyzji metryk, jeden przebieg)
 - SNLI przy scratch + 50k — oczekujemy więcej po GloVe/B/DistilBERT
 
 ### 29. Wnioski z etapu fundamentów
@@ -312,12 +315,12 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 - Od razu budujemy docelową aplikację (React + FastAPI), a nie jednorazowe demo
 - Eksplorator: SST-2 „Not a bad film, but it never quite takes off.” → predykcja + podświetlenie słów z wag TF-IDF + LR
 - BiLSTM: tylko predykcja; wyjaśnienia dla niego odblokują się w Etapie 3
-- Artefakty SNLI: „Nobody is outside.” → para, tylko hipoteza i BiLSTM dają contradiction, czyli sama hipoteza wystarcza
+- Artefakty SNLI: „Nobody is outside.” → sprawdzić bieżące predykcje pary, hyp-only i BiLSTM; zgodność oddzielnych modeli nie dowodzi ignorowania przesłanki
 - Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`; fallback: zrzuty ze slajdu
 
 ### 30b. Aplikacja: mapa postępu
 
-- Strona „Postęp”: 7 z 21 funkcji odblokowanych, oś etapów 1–5
+- Strona „Postęp”: odczytać aktualną liczbę odblokowanych funkcji z konfiguracji/API, oś etapów 1–5
 - Pozostałe widoki (porównanie metod, wierność, e-SNLI, ablacje) już istnieją na danych przykładowych, rozmyte z nakładką „Dostępne w Etapie X”
 - Na każdym kolejnym spotkaniu pokażemy, co się odblokowało
 

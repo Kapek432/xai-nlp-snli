@@ -178,7 +178,8 @@ def _write_notes(report: dict[str, Any]) -> dict[str, list[str]]:
         top = [str(item["feature"]) for item in hyp[label]["supports_class"][:6]]
         notes["snli_hypothesis_only"].append(f"{label}: {', '.join(top)}")
     notes["snli_hypothesis_only"].append(
-        "Sama hipoteza wystarcza do ~62% — te leksemy to kandydaci na artefakty adnotacji."
+        "Te leksemy to kandydaci na artefakty adnotacji; skuteczność modelu tylko na "
+        "hipotezie należy odczytać z aktualnego baseline_metrics.csv."
     )
 
     pair = report["snli_tfidf_lr"]["classes"]
@@ -191,7 +192,8 @@ def _write_notes(report: dict[str, Any]) -> dict[str, list[str]]:
             f"cały słownik → H={all_share['hypothesis']:.2f} / P={all_share['premise']:.2f}."
         )
     notes["snli_pair"].append(
-        "Najsilniejsze wagi siedzą niemal wyłącznie w hipotezie — para TF-IDF też „patrzy” głównie na H."
+        "Udziały powyżej opisują wagi cech każdego segmentu. Nie dowodzą, że model "
+        "pomija przesłankę w konkretnym przykładzie; wymaga to osobnego testu interwencyjnego."
     )
     return notes
 

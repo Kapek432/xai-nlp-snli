@@ -12,188 +12,188 @@
         "class_index": 0,
         "supports_class": [
           {
-            "feature": "worst",
-            "weight": 7.333270978249148
-          },
-          {
-            "feature": "lacks",
-            "weight": 7.11184043193253
-          },
-          {
-            "feature": "lacking",
-            "weight": 6.457700628770062
-          },
-          {
             "feature": "bad",
-            "weight": 6.081516121417186
+            "weight": 7.255977418899466
           },
           {
             "feature": "too",
-            "weight": 5.927994101233836
+            "weight": 7.117750811510612
           },
           {
-            "feature": "lack",
-            "weight": 5.764468726194107
-          },
-          {
-            "feature": "none",
-            "weight": 5.759497303206373
-          },
-          {
-            "feature": "stupid",
-            "weight": 5.529979569867135
-          },
-          {
-            "feature": "devoid",
-            "weight": 5.475191939482669
-          },
-          {
-            "feature": "mess",
-            "weight": 5.463720974938642
-          },
-          {
-            "feature": "failure",
-            "weight": 5.439612983810488
-          },
-          {
-            "feature": "not",
-            "weight": 5.3798006058103836
-          },
-          {
-            "feature": "less",
-            "weight": 5.36952732831216
+            "feature": "lacks",
+            "weight": 6.833211690009362
           },
           {
             "feature": "no",
-            "weight": 5.346919403259973
+            "weight": 5.652097577910002
           },
           {
-            "feature": "loses",
-            "weight": 5.07300370023544
+            "feature": "worst",
+            "weight": 5.639479138927332
+          },
+          {
+            "feature": "lacking",
+            "weight": 5.600256370279622
+          },
+          {
+            "feature": "stupid",
+            "weight": 5.583919294683118
+          },
+          {
+            "feature": "not",
+            "weight": 5.543771803149852
+          },
+          {
+            "feature": "dull",
+            "weight": 5.539157705713311
+          },
+          {
+            "feature": "less",
+            "weight": 5.442686057766902
+          },
+          {
+            "feature": "mess",
+            "weight": 5.250231149277918
+          },
+          {
+            "feature": "nothing",
+            "weight": 5.137552998324547
+          },
+          {
+            "feature": "lack",
+            "weight": 5.079304376020139
+          },
+          {
+            "feature": "flat",
+            "weight": 4.887645866423765
+          },
+          {
+            "feature": "ugly",
+            "weight": 4.809867183752351
           }
         ],
         "against_class": [
           {
-            "feature": "powerful",
-            "weight": -5.7034378169702356
-          },
-          {
-            "feature": "remarkable",
-            "weight": -5.656797828532033
-          },
-          {
-            "feature": "best",
-            "weight": -5.555153490203495
-          },
-          {
-            "feature": "hilarious",
-            "weight": -5.555059337836925
-          },
-          {
-            "feature": "wonderful",
-            "weight": -5.375339302861269
-          },
-          {
-            "feature": "beautiful",
-            "weight": -5.367473172088981
-          },
-          {
-            "feature": "enjoyable",
-            "weight": -5.2289075070993976
-          },
-          {
-            "feature": "fascinating",
-            "weight": -5.119034922333325
-          },
-          {
-            "feature": "refreshing",
-            "weight": -5.047089346068047
-          },
-          {
             "feature": "good",
-            "weight": -4.970434170777417
+            "weight": -6.432402494226109
           },
           {
-            "feature": "entertaining",
-            "weight": -4.810478319992455
-          },
-          {
-            "feature": "charming",
-            "weight": -4.783772269317535
-          },
-          {
-            "feature": "heart",
-            "weight": -4.781972914619719
+            "feature": "powerful",
+            "weight": -5.931450700852001
           },
           {
             "feature": "fun",
-            "weight": -4.6767998822420145
+            "weight": -5.895497267351386
           },
           {
-            "feature": "intriguing",
-            "weight": -4.629060167243191
+            "feature": "entertaining",
+            "weight": -5.752106509720561
+          },
+          {
+            "feature": "best",
+            "weight": -5.728604294270996
+          },
+          {
+            "feature": "beautiful",
+            "weight": -5.694136020845152
+          },
+          {
+            "feature": "enjoyable",
+            "weight": -5.658525529129305
+          },
+          {
+            "feature": "remarkable",
+            "weight": -5.582393342880063
+          },
+          {
+            "feature": "fascinating",
+            "weight": -5.524725967196623
+          },
+          {
+            "feature": "hilarious",
+            "weight": -5.391626877813541
+          },
+          {
+            "feature": "not too",
+            "weight": -5.346357592646024
+          },
+          {
+            "feature": "love",
+            "weight": -5.263559571259043
+          },
+          {
+            "feature": "wonderful",
+            "weight": -5.095105076448074
+          },
+          {
+            "feature": "solid",
+            "weight": -5.014701167717611
+          },
+          {
+            "feature": "terrific",
+            "weight": -4.8624380717009945
           }
         ],
         "top_abs": [
           {
-            "feature": "worst",
-            "weight": 7.333270978249148
-          },
-          {
-            "feature": "lacks",
-            "weight": 7.11184043193253
-          },
-          {
-            "feature": "lacking",
-            "weight": 6.457700628770062
-          },
-          {
             "feature": "bad",
-            "weight": 6.081516121417186
+            "weight": 7.255977418899466
           },
           {
             "feature": "too",
-            "weight": 5.927994101233836
+            "weight": 7.117750811510612
           },
           {
-            "feature": "lack",
-            "weight": 5.764468726194107
+            "feature": "lacks",
+            "weight": 6.833211690009362
           },
           {
-            "feature": "none",
-            "weight": 5.759497303206373
+            "feature": "good",
+            "weight": -6.432402494226109
           },
           {
             "feature": "powerful",
-            "weight": -5.7034378169702356
+            "weight": -5.931450700852001
           },
           {
-            "feature": "remarkable",
-            "weight": -5.656797828532033
+            "feature": "fun",
+            "weight": -5.895497267351386
+          },
+          {
+            "feature": "entertaining",
+            "weight": -5.752106509720561
           },
           {
             "feature": "best",
-            "weight": -5.555153490203495
+            "weight": -5.728604294270996
           },
           {
-            "feature": "hilarious",
-            "weight": -5.555059337836925
+            "feature": "beautiful",
+            "weight": -5.694136020845152
+          },
+          {
+            "feature": "enjoyable",
+            "weight": -5.658525529129305
+          },
+          {
+            "feature": "no",
+            "weight": 5.652097577910002
+          },
+          {
+            "feature": "worst",
+            "weight": 5.639479138927332
+          },
+          {
+            "feature": "lacking",
+            "weight": 5.600256370279622
           },
           {
             "feature": "stupid",
-            "weight": 5.529979569867135
+            "weight": 5.583919294683118
           },
           {
-            "feature": "devoid",
-            "weight": 5.475191939482669
-          },
-          {
-            "feature": "mess",
-            "weight": 5.463720974938642
-          },
-          {
-            "feature": "failure",
-            "weight": 5.439612983810488
+            "feature": "remarkable",
+            "weight": -5.582393342880063
           }
         ]
       },
@@ -201,188 +201,188 @@
         "class_index": 1,
         "supports_class": [
           {
-            "feature": "powerful",
-            "weight": 5.7034378169702356
-          },
-          {
-            "feature": "remarkable",
-            "weight": 5.656797828532033
-          },
-          {
-            "feature": "best",
-            "weight": 5.555153490203495
-          },
-          {
-            "feature": "hilarious",
-            "weight": 5.555059337836925
-          },
-          {
-            "feature": "wonderful",
-            "weight": 5.375339302861269
-          },
-          {
-            "feature": "beautiful",
-            "weight": 5.367473172088981
-          },
-          {
-            "feature": "enjoyable",
-            "weight": 5.2289075070993976
-          },
-          {
-            "feature": "fascinating",
-            "weight": 5.119034922333325
-          },
-          {
-            "feature": "refreshing",
-            "weight": 5.047089346068047
-          },
-          {
             "feature": "good",
-            "weight": 4.970434170777417
+            "weight": 6.432402494226109
           },
           {
-            "feature": "entertaining",
-            "weight": 4.810478319992455
-          },
-          {
-            "feature": "charming",
-            "weight": 4.783772269317535
-          },
-          {
-            "feature": "heart",
-            "weight": 4.781972914619719
+            "feature": "powerful",
+            "weight": 5.931450700852001
           },
           {
             "feature": "fun",
-            "weight": 4.6767998822420145
+            "weight": 5.895497267351386
           },
           {
-            "feature": "intriguing",
-            "weight": 4.629060167243191
+            "feature": "entertaining",
+            "weight": 5.752106509720561
+          },
+          {
+            "feature": "best",
+            "weight": 5.728604294270996
+          },
+          {
+            "feature": "beautiful",
+            "weight": 5.694136020845152
+          },
+          {
+            "feature": "enjoyable",
+            "weight": 5.658525529129305
+          },
+          {
+            "feature": "remarkable",
+            "weight": 5.582393342880063
+          },
+          {
+            "feature": "fascinating",
+            "weight": 5.524725967196623
+          },
+          {
+            "feature": "hilarious",
+            "weight": 5.391626877813541
+          },
+          {
+            "feature": "not too",
+            "weight": 5.346357592646024
+          },
+          {
+            "feature": "love",
+            "weight": 5.263559571259043
+          },
+          {
+            "feature": "wonderful",
+            "weight": 5.095105076448074
+          },
+          {
+            "feature": "solid",
+            "weight": 5.014701167717611
+          },
+          {
+            "feature": "terrific",
+            "weight": 4.8624380717009945
           }
         ],
         "against_class": [
           {
-            "feature": "worst",
-            "weight": -7.333270978249148
-          },
-          {
-            "feature": "lacks",
-            "weight": -7.11184043193253
-          },
-          {
-            "feature": "lacking",
-            "weight": -6.457700628770062
-          },
-          {
             "feature": "bad",
-            "weight": -6.081516121417186
+            "weight": -7.255977418899466
           },
           {
             "feature": "too",
-            "weight": -5.927994101233836
+            "weight": -7.117750811510612
           },
           {
-            "feature": "lack",
-            "weight": -5.764468726194107
-          },
-          {
-            "feature": "none",
-            "weight": -5.759497303206373
-          },
-          {
-            "feature": "stupid",
-            "weight": -5.529979569867135
-          },
-          {
-            "feature": "devoid",
-            "weight": -5.475191939482669
-          },
-          {
-            "feature": "mess",
-            "weight": -5.463720974938642
-          },
-          {
-            "feature": "failure",
-            "weight": -5.439612983810488
-          },
-          {
-            "feature": "not",
-            "weight": -5.3798006058103836
-          },
-          {
-            "feature": "less",
-            "weight": -5.36952732831216
+            "feature": "lacks",
+            "weight": -6.833211690009362
           },
           {
             "feature": "no",
-            "weight": -5.346919403259973
+            "weight": -5.652097577910002
           },
           {
-            "feature": "loses",
-            "weight": -5.07300370023544
+            "feature": "worst",
+            "weight": -5.639479138927332
+          },
+          {
+            "feature": "lacking",
+            "weight": -5.600256370279622
+          },
+          {
+            "feature": "stupid",
+            "weight": -5.583919294683118
+          },
+          {
+            "feature": "not",
+            "weight": -5.543771803149852
+          },
+          {
+            "feature": "dull",
+            "weight": -5.539157705713311
+          },
+          {
+            "feature": "less",
+            "weight": -5.442686057766902
+          },
+          {
+            "feature": "mess",
+            "weight": -5.250231149277918
+          },
+          {
+            "feature": "nothing",
+            "weight": -5.137552998324547
+          },
+          {
+            "feature": "lack",
+            "weight": -5.079304376020139
+          },
+          {
+            "feature": "flat",
+            "weight": -4.887645866423765
+          },
+          {
+            "feature": "ugly",
+            "weight": -4.809867183752351
           }
         ],
         "top_abs": [
           {
-            "feature": "worst",
-            "weight": -7.333270978249148
-          },
-          {
-            "feature": "lacks",
-            "weight": -7.11184043193253
-          },
-          {
-            "feature": "lacking",
-            "weight": -6.457700628770062
-          },
-          {
             "feature": "bad",
-            "weight": -6.081516121417186
+            "weight": -7.255977418899466
           },
           {
             "feature": "too",
-            "weight": -5.927994101233836
+            "weight": -7.117750811510612
           },
           {
-            "feature": "lack",
-            "weight": -5.764468726194107
+            "feature": "lacks",
+            "weight": -6.833211690009362
           },
           {
-            "feature": "none",
-            "weight": -5.759497303206373
+            "feature": "good",
+            "weight": 6.432402494226109
           },
           {
             "feature": "powerful",
-            "weight": 5.7034378169702356
+            "weight": 5.931450700852001
           },
           {
-            "feature": "remarkable",
-            "weight": 5.656797828532033
+            "feature": "fun",
+            "weight": 5.895497267351386
+          },
+          {
+            "feature": "entertaining",
+            "weight": 5.752106509720561
           },
           {
             "feature": "best",
-            "weight": 5.555153490203495
+            "weight": 5.728604294270996
           },
           {
-            "feature": "hilarious",
-            "weight": 5.555059337836925
+            "feature": "beautiful",
+            "weight": 5.694136020845152
+          },
+          {
+            "feature": "enjoyable",
+            "weight": 5.658525529129305
+          },
+          {
+            "feature": "no",
+            "weight": -5.652097577910002
+          },
+          {
+            "feature": "worst",
+            "weight": -5.639479138927332
+          },
+          {
+            "feature": "lacking",
+            "weight": -5.600256370279622
           },
           {
             "feature": "stupid",
-            "weight": -5.529979569867135
+            "weight": -5.583919294683118
           },
           {
-            "feature": "devoid",
-            "weight": -5.475191939482669
-          },
-          {
-            "feature": "mess",
-            "weight": -5.463720974938642
-          },
-          {
-            "feature": "failure",
-            "weight": -5.439612983810488
+            "feature": "remarkable",
+            "weight": 5.582393342880063
           }
         ]
       }
@@ -2318,21 +2318,21 @@
   },
   "slide_notes": {
     "sst2": [
-      "Klasa positive — top wsparcia: powerful, remarkable, best, hilarious, wonderful.",
-      "Klasa negative — top wsparcia: worst, lacks, lacking, bad, too.",
+      "Klasa positive — top wsparcia: good, powerful, fun, entertaining, best.",
+      "Klasa negative — top wsparcia: bad, too, lacks, no, worst.",
       "Współczynniki LR × TF-IDF dają dokładną ważność cechy (punkt odniesienia RQ2)."
     ],
     "snli_hypothesis_only": [
       "entailment: person, people, something, outdoors, human, humans",
       "neutral: for, tall, to, sad, new, after",
       "contradiction: no, cat, nobody, alone, sleeping, cats",
-      "Sama hipoteza wystarcza do ~62% — te leksemy to kandydaci na artefakty adnotacji."
+      "Te leksemy to kandydaci na artefakty adnotacji; skuteczność modelu tylko na hipotezie należy odczytać z aktualnego baseline_metrics.csv."
     ],
     "snli_pair": [
       "entailment: top-50 → H=1.00 / P=0.00; cały słownik → H=0.56 / P=0.44.",
       "neutral: top-50 → H=1.00 / P=0.00; cały słownik → H=0.56 / P=0.44.",
       "contradiction: top-50 → H=0.98 / P=0.02; cały słownik → H=0.56 / P=0.44.",
-      "Najsilniejsze wagi siedzą niemal wyłącznie w hipotezie — para TF-IDF też „patrzy” głównie na H."
+      "Udziały powyżej opisują wagi cech każdego segmentu. Nie dowodzą, że model pomija przesłankę w konkretnym przykładzie; wymaga to osobnego testu interwencyjnego."
     ]
   }
 }

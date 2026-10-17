@@ -8,13 +8,13 @@
           "C": 2.0,
           "ngram_range": [
             1,
-            1
+            2
           ],
-          "max_features": 20000,
+          "max_features": 30000,
           "min_df": 2
         },
-        "val_accuracy": 0.9017074981440237,
-        "val_f1_macro": 0.900120351015282
+        "val_accuracy": 0.9041400801305832,
+        "val_f1_macro": 0.9023236038228781
       },
       "grid_results": [
         {
@@ -25,8 +25,8 @@
           ],
           "max_features": 20000,
           "min_df": 2,
-          "val_accuracy": 0.8798812175204157,
-          "val_f1_macro": 0.8774844955443726
+          "val_accuracy": 0.8735717465499332,
+          "val_f1_macro": 0.8711653848190589
         },
         {
           "C": 0.5,
@@ -36,8 +36,8 @@
           ],
           "max_features": 30000,
           "min_df": 2,
-          "val_accuracy": 0.8798812175204157,
-          "val_f1_macro": 0.8774844955443726
+          "val_accuracy": 0.8735717465499332,
+          "val_f1_macro": 0.8711653848190589
         },
         {
           "C": 0.5,
@@ -47,8 +47,8 @@
           ],
           "max_features": 20000,
           "min_df": 2,
-          "val_accuracy": 0.8773570898292502,
-          "val_f1_macro": 0.8746765037170534
+          "val_accuracy": 0.8769847158332097,
+          "val_f1_macro": 0.8739952703266418
         },
         {
           "C": 0.5,
@@ -58,8 +58,8 @@
           ],
           "max_features": 30000,
           "min_df": 2,
-          "val_accuracy": 0.8840386043058649,
-          "val_f1_macro": 0.8815615505777562
+          "val_accuracy": 0.8830687045555721,
+          "val_f1_macro": 0.880310565423519
         },
         {
           "C": 1.0,
@@ -69,8 +69,8 @@
           ],
           "max_features": 20000,
           "min_df": 2,
-          "val_accuracy": 0.8910170749814402,
-          "val_f1_macro": 0.8890934102125714
+          "val_accuracy": 0.8848493841816293,
+          "val_f1_macro": 0.882992268195784
         },
         {
           "C": 1.0,
@@ -80,8 +80,8 @@
           ],
           "max_features": 30000,
           "min_df": 2,
-          "val_accuracy": 0.8910170749814402,
-          "val_f1_macro": 0.8890934102125714
+          "val_accuracy": 0.8848493841816293,
+          "val_f1_macro": 0.882992268195784
         },
         {
           "C": 1.0,
@@ -91,8 +91,8 @@
           ],
           "max_features": 20000,
           "min_df": 2,
-          "val_accuracy": 0.8867112100965108,
-          "val_f1_macro": 0.8845091029226104
+          "val_accuracy": 0.8882623534649058,
+          "val_f1_macro": 0.8858684060574142
         },
         {
           "C": 1.0,
@@ -102,8 +102,8 @@
           ],
           "max_features": 30000,
           "min_df": 2,
-          "val_accuracy": 0.8942835931700074,
-          "val_f1_macro": 0.8923221352234152
+          "val_accuracy": 0.8949399020626205,
+          "val_f1_macro": 0.892805167051152
         },
         {
           "C": 2.0,
@@ -113,8 +113,8 @@
           ],
           "max_features": 20000,
           "min_df": 2,
-          "val_accuracy": 0.9017074981440237,
-          "val_f1_macro": 0.900120351015282
+          "val_accuracy": 0.8946431221249443,
+          "val_f1_macro": 0.8930003996699593
         },
         {
           "C": 2.0,
@@ -124,8 +124,8 @@
           ],
           "max_features": 30000,
           "min_df": 2,
-          "val_accuracy": 0.9017074981440237,
-          "val_f1_macro": 0.900120351015282
+          "val_accuracy": 0.8946431221249443,
+          "val_f1_macro": 0.8930003996699593
         },
         {
           "C": 2.0,
@@ -135,8 +135,8 @@
           ],
           "max_features": 20000,
           "min_df": 2,
-          "val_accuracy": 0.8930957683741648,
-          "val_f1_macro": 0.8910855063674954
+          "val_accuracy": 0.896868971657516,
+          "val_f1_macro": 0.8948136959536488
         },
         {
           "C": 2.0,
@@ -146,8 +146,8 @@
           ],
           "max_features": 30000,
           "min_df": 2,
-          "val_accuracy": 0.8993318485523385,
-          "val_f1_macro": 0.8976035215026035
+          "val_accuracy": 0.9041400801305832,
+          "val_f1_macro": 0.9023236038228781
         }
       ]
     },
@@ -448,6 +448,25 @@
           "val_f1_macro": 0.6238103162995842
         }
       ]
+    }
+  },
+  "run_id": "20261017T175035030776Z-baseline_tuning-d1bad07f",
+  "data_fingerprints": {
+    "data/processed/snli/train.parquet": {
+      "sha256": "1a4a62f49f22436d90584f0e1fe2bf82565fa1126b7fbd4553cd2582c8ea4a10",
+      "size": 3126699
+    },
+    "data/processed/snli/val.parquet": {
+      "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+      "size": 386507
+    },
+    "data/processed/sst2/train.parquet": {
+      "sha256": "65d89a2366b0f9d4fb4132c20f48762ffcd3c241e2569e81d601b3b27d70f6d4",
+      "size": 2312764
+    },
+    "data/processed/sst2/val.parquet": {
+      "sha256": "f07f76fba6219f45742b4683654fc35f0ad76e82972a9707030ac483cf3316a1",
+      "size": 266514
     }
   }
 }

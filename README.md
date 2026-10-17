@@ -19,10 +19,10 @@ Prototyp (Sprint 0) preferuje lokalny checkpoint `models/hf/distilbert-sst2` (po
 
 Python: **3.11–3.13** (pin w `pyproject.toml`; rekomendowane 3.12).
 
-Po review z 2026-10-17 zmienił się podział SST-2 i kodowanie nowych modeli BiLSTM.
-Dotychczasowe wyniki pozostają historyczne; nowe treningi wymagają ponownego
-przygotowania danych. Instrukcja migracji i opis historii eksperymentów:
-[`docs/Poprawki po review - odtwarzalnosc.md`](docs/Poprawki%20po%20review%20-%20odtwarzalnosc.md).
+SST-2 dzielimy grupami identycznych tekstów; sprawdzamy ich rozłączność między
+train/val/test. Nie jest to audyt rozłączności według źródłowych zdań SST.
+Historia przebiegów, zgodność checkpointów i odtwarzanie wyników:
+[`docs/Sprint1 - uruchomienie.md`](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników).
 
 ## Struktura
 

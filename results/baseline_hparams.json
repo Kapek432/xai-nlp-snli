@@ -3,9 +3,9 @@
     "C": 2.0,
     "ngram_range": [
       1,
-      1
+      2
     ],
-    "max_features": 20000,
+    "max_features": 30000,
     "min_df": 2
   },
   "snli_tfidf_lr": {
@@ -26,5 +26,6 @@
     "max_features": 30000,
     "min_df": 2
   },
-  "source": "tuning"
+  "source": "tuning",
+  "run_id": "20261017T175206866494Z-baseline_train-ab9222db"
 }

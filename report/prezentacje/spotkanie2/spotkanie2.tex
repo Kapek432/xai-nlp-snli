@@ -419,6 +419,9 @@
   \end{exampleblock}
 \end{frame}
 
+% Wyniki 2026-10-17; seed=42; SST-2 stratified_text_groups_v2.
+% Baseline: 20261017T175206866494Z-baseline_train-ab9222db (kod b4b536d).
+% BiLSTM: 20261017T183108918622Z-bilstm_train-e87bd014 (snapshot Colab; bez .git).
 \begin{frame}{Podziały}
   \centering
   \footnotesize
@@ -426,7 +429,7 @@
     \toprule
     Zbiór & Train & Val & Test & Uwagi \\
     \midrule
-    SST-2 & 60\,614 & 6\,735 & 872 & test = GLUE val \\
+    SST-2 & 60\,610 & 6\,739 & 872 & grupy tekstów; test = GLUE val \\
     SNLI & 50\,000 & 9\,842 & 9\,824 & subset train; + explain 1\,000 \\
     \bottomrule
   \end{tabular}
@@ -438,6 +441,22 @@
     \column{0.48\textwidth}
       \figornote{snli_class_distribution.png}{0.95}
   \end{columns}
+\end{frame}
+
+\begin{frame}{Podział danych: co sprawdziliśmy?}
+  \small
+  \begin{block}{Kontrola rozłączności: brak identycznych wejść między splitami}
+    \textbf{SST-2:} 0 wspólnych tekstów dla train/val, train/test i val/test.\\
+    \textbf{SNLI:} analogicznie 0 wspólnych par (P, H).
+  \end{block}
+  \begin{itemize}\setlength\itemsep{0.35em}
+    \item \textbf{Dlaczego to trudne?} SST zawiera całe zdania i frazy
+      z ich drzew składniowych; losowanie wierszy nie zapewnia niezależności.
+    \item \textbf{Protokół podziału:} grupujemy identyczne teksty przed podziałem,
+      stratyfikujemy grupy i zachowujemy oryginalne etykiety.
+    \item \textbf{Granica kontroli:} różne frazy mogą mieć wspólne zdanie źródłowe.
+      Rozłączność według zdań źródłowych nie została potwierdzona.
+  \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -482,25 +501,25 @@
     \toprule
     Model & Test accuracy \\
     \midrule
-    SST-2 & \textbf{0.821} \\
+    SST-2 & \textbf{0.822} \\
     SNLI para (P+H) & \textbf{0.620} \\
     SNLI \textbf{tylko hipoteza} & \textbf{0.627} \\
     \bottomrule
   \end{tabular}
   \vspace{0.6em}
   \begin{alertblock}{Wniosek}
-    Hyp-only $\approx$ para $\Rightarrow$ silny sygnał artefaktów już na fundamencie.
+    Hyp-only osiąga podobną trafność jak model pary. To sygnał do dalszej analizy artefaktów, a nie dowód pomijania przesłanki przez model pary.
   \end{alertblock}
 \end{frame}
 
 \begin{frame}{Metryki baseline --- test}
   \centering
-  \figornote{baseline_test_accuracy.png}{0.85}
+  \figornote{baseline_test_accuracy.png}{0.80}
 \end{frame}
 
 \begin{frame}{SNLI: para vs hyp-only}
   \centering
-  \figornote{snli_pair_vs_hypothesis.png}{0.85}
+  \figornote{snli_pair_vs_hypothesis.png}{0.80}
 \end{frame}
 
 \begin{frame}{SST-2 --- cechy per klasa}
@@ -522,16 +541,15 @@
   \end{itemize}
   \vspace{0.2em}
   \centering
-  \figornote{snli_hyponly_class_features_contradiction.png}{0.42}
+  \figornote{snli_hyponly_class_features_contradiction.png}{0.34}
 \end{frame}
 
 \begin{frame}{SNLI para: skąd biorą się silne wagi?}
   \centering
-  \figornote{snli_pair_segment_weight_share.png}{0.88}
+  \figornote{snli_pair_segment_weight_share.png}{0.70}
   \vspace{0.3em}
   \begin{alertblock}{Wniosek}
-    Top-50 najsilniejszych $|w|$ $\approx$ same z \textbf{hipotezy} ---
-    nawet model ``na parze'' uczy się skrótów.
+    W top-50 $|w|$ udział H wynosi 98--100\% zależnie od klasy. To opis wag cech; zależność decyzji od przesłanki wymaga osobnego testu.
   \end{alertblock}
 \end{frame}
 
@@ -586,13 +604,13 @@
       \toprule
       \textbf{Zadanie} & \textbf{emb} & \textbf{hidden} & \textbf{lr} & \textbf{dropout} \\
       \midrule
-      SST-2 & 200 & 128 & 0.001 & 0.2 \\
+      SST-2 & 200 & 256 & 0.001 & 0.5 \\
       SNLI  & 200 & 256 & 0.001 & 0.5 \\
       \bottomrule
     \end{tabular}
 
     \vspace{0.3em}
-    {\scriptsize Najlepsze konfiguracje z grid searcha}
+    {\scriptsize Najlepsze konfiguracje z grid searcha; seed 42, GPU Tesla T4.}
   \end{center}
 \end{frame}
 
@@ -602,7 +620,7 @@
     \toprule
     Task & Val & Test \\
     \midrule
-    SST-2 & 0.926 & \textbf{0.836} \\
+    SST-2 & 0.927 & \textbf{0.806} \\
     SNLI & 0.637 & \textbf{0.626} \\
     \bottomrule
   \end{tabular}
@@ -623,16 +641,16 @@
   \figornote{bilstm_vs_tfidf_delta.png}{0.52}
   \vspace{0.2em}
   \begin{itemize}\setlength\itemsep{0.15em}
-    \item SST-2: \textbf{+1.5\,pp} (0.821 $\to$ 0.836)
-    \item SNLI: \textbf{+0.6\,pp} (0.620 $\to$ 0.626)
+    \item SST-2: \textbf{-1.61\,pp} (0.822 $\to$ 0.806)
+    \item SNLI: \textbf{+0.55\,pp} (0.620 $\to$ 0.626)
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Wnioski z etapu fundamentów}
   \begin{enumerate}
-    \item \textbf{SST-2:} po strojeniu BiLSTM wyraźnie przewyższa bazową metodę TF-IDF
-    \item \textbf{SNLI:} BiLSTM daje niewielką poprawę względem baseline'u; dalsze kroki to GloVe, wariant B i DistilBERT
-    \item \textbf{Artefakty w danych:} model oparty wyłącznie na hipotezie (hyp-only) oraz wagi cech H w modelu pary pokazują artefakty już na poziomie modeli liniowych, \textbf{bez} sieci głębokich
+    \item \textbf{SST-2:} TF-IDF osiąga 82.22\%, BiLSTM 80.62\% na teście, mimo lepszej walidacji BiLSTM
+    \item \textbf{SNLI:} BiLSTM przewyższa model pary TF-IDF o 0.55\,pp; pojedynczy przebieg nie rozstrzyga istotności różnicy
+    \item \textbf{Sygnały artefaktów:} wynik hyp-only i silne wagi cech H uzasadniają dalszą analizę; nie są testem przyczynowym modelu pary
     \item \textbf{Etap~2 zamknięty:} przegląd literatury, dane, dwie rodziny modeli (liniowe i sieci rekurencyjne) oraz wyjaśnienie modelu liniowego
   \end{enumerate}
 \end{frame}
@@ -641,8 +659,18 @@
 \section{Aplikacja}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Aplikacja: stan na Etap~2}
-  \centering
-  \includegraphics[height=0.62\textheight,keepaspectratio]{app_explorer.png}
+  % Dwa fragmenty tego samego pełnego zrzutu: predykcja i wykres cech.
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \centering\footnotesize Predykcja i podświetlenie\\[0.3em]
+      \includegraphics[width=\linewidth,trim=319bp 452bp 32bp 565bp,clip]{app_explorer.png}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \centering\footnotesize Najważniejsze cechy TF-IDF + LR\\[0.3em]
+      \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio,trim=319bp 29bp 32bp 863bp,clip]{app_explorer.png}
+    \end{column}
+  \end{columns}
+  \vfill
   \begin{itemize}\setlength\itemsep{0.05em}\small
     \item React + FastAPI: docelowy kształt aplikacji już na Etapie~2
     \item Działa: TF-IDF + LR z wyjaśnieniem z wag, BiLSTM (predykcja), para vs tylko hipoteza, wyniki
@@ -653,11 +681,11 @@
   \begin{columns}[T]
     \begin{column}{0.5\linewidth}
       \centering
-      \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{app_progress.png}
+      \includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio,trim=300bp 690bp 32bp 130bp,clip]{app_progress.png}
     \end{column}
     \begin{column}{0.5\linewidth}
       \centering
-      \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{app_locked.png}
+      \includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio,trim=319bp 425bp 32bp 150bp,clip]{app_locked.png}
     \end{column}
   \end{columns}
   \vspace{0.3em}
@@ -682,8 +710,8 @@
 \begin{frame}{Podsumowanie}
   \begin{itemize}
     \item \textbf{Etap~2:} przygotowane dane, modele bazowe (TF-IDF), BiLSTM i podjęte decyzje projektowe
-    \item \textbf{Artefakty w SNLI:} widoczne już w modelach liniowych (hyp-only i wagi cech H)
-    \item \textbf{SST-2:} BiLSTM po strojeniu poprawia wynik względem baseline'u
+    \item \textbf{SNLI:} wynik hyp-only i wagi cech H stanowią sygnały artefaktów do dalszej weryfikacji
+    \item \textbf{SST-2:} TF-IDF przewyższa BiLSTM na teście
     \item \textbf{SNLI:} BiLSTM jako punkt wyjścia do dalszych eksperymentów z modelami transformerowymi
   \end{itemize}
 

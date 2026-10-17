@@ -1,0 +1,741 @@
+{
+  "run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+  "kind": "bilstm_train",
+  "status": "completed",
+  "started_at": "2026-10-17T18:31:08.960582+00:00",
+  "seed": 42,
+  "config": {
+    "seed": 42,
+    "data": {
+      "sst2": {
+        "val_fraction_from_train": 0.1,
+        "use_validation_as_test": true
+      },
+      "snli": {
+        "drop_unlabeled": true,
+        "explain_subset_size": 1000,
+        "shap_subset_size": 250,
+        "train_subset_size": 50000
+      }
+    },
+    "baselines": {
+      "defaults": {
+        "sst2": {
+          "max_features": 50000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        },
+        "snli_pair": {
+          "max_features": 30000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        },
+        "snli_hypothesis": {
+          "max_features": 30000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        }
+      },
+      "tuning": {
+        "enabled": true,
+        "C": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "ngram_range": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "max_features": [
+          20000,
+          30000
+        ]
+      },
+      "examples": {
+        "top_k_features": 12,
+        "sst2": {
+          "curated": [
+            "This movie was absolutely wonderful and full of heart.",
+            "A dull, predictable mess that wastes every minute.",
+            "Not a bad film, but it never quite takes off."
+          ],
+          "from_test": {
+            "n": 5,
+            "seed": 42,
+            "split": "test"
+          }
+        },
+        "snli": {
+          "curated": [],
+          "from_test": {
+            "n": 5,
+            "seed": 42,
+            "split": "test_explain"
+          }
+        }
+      }
+    },
+    "model": {
+      "distilbert_checkpoint": "distilbert-base-uncased-finetuned-sst-2-english"
+    },
+    "bilstm": {
+      "defaults": {
+        "embed_dim": 100,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.3,
+        "min_freq": 2,
+        "batch_size": 64,
+        "lr": 0.001,
+        "epochs": 12,
+        "patience": 3
+      },
+      "sst2": {
+        "max_len": 64
+      },
+      "snli": {
+        "max_len": 128,
+        "batch_size": 48
+      },
+      "tuning": {
+        "enabled": true,
+        "epochs": 4,
+        "patience": 2,
+        "embed_dim": [
+          100,
+          200
+        ],
+        "hidden_size": [
+          128,
+          256
+        ],
+        "lr": [
+          0.001,
+          0.0005
+        ],
+        "dropout": [
+          0.2,
+          0.5
+        ]
+      }
+    },
+    "explain": {
+      "ig": {
+        "backend": "captum",
+        "n_steps": 50,
+        "baseline": "pad"
+      },
+      "lime": {
+        "num_samples": 500
+      },
+      "shap": {
+        "max_evals": 200
+      }
+    },
+    "eval": {
+      "faithfulness": {
+        "removal": "delete",
+        "k_percents": [
+          1,
+          5,
+          10,
+          20,
+          50
+        ]
+      },
+      "bootstrap": {
+        "n_resamples": 1000,
+        "confidence": 0.95
+      }
+    },
+    "app": {
+      "stages": [
+        {
+          "id": 1,
+          "title": "Harmonogram",
+          "meeting": "Spotkanie 1",
+          "status": "done"
+        },
+        {
+          "id": 2,
+          "title": "Fundament",
+          "meeting": "Spotkanie 2",
+          "status": "current"
+        },
+        {
+          "id": 3,
+          "title": "Metody XAI",
+          "meeting": "Spotkanie 3",
+          "status": "planned"
+        },
+        {
+          "id": 4,
+          "title": "Wyniki",
+          "meeting": "przed spotkaniem 4",
+          "status": "planned"
+        },
+        {
+          "id": 5,
+          "title": "Oddanie",
+          "meeting": "Spotkanie 4",
+          "status": "planned"
+        }
+      ],
+      "features": [
+        {
+          "id": "explorer",
+          "stage": 2,
+          "status": "live",
+          "title": "Eksplorator",
+          "description": "Predykcja i wyjaśnienie dla własnego zdania lub pary NLI."
+        },
+        {
+          "id": "results",
+          "stage": 2,
+          "status": "live",
+          "title": "Wyniki modeli",
+          "description": "Trafność i F1 modeli bazowych oraz wykresy z results/."
+        },
+        {
+          "id": "progress",
+          "stage": 2,
+          "status": "live",
+          "title": "Postęp",
+          "description": "Mapa etapów projektu i funkcji odblokowanych na spotkaniach."
+        },
+        {
+          "id": "pair_vs_hyponly",
+          "stage": 2,
+          "status": "live",
+          "title": "Para vs tylko hipoteza",
+          "description": "Ta sama para SNLI w modelu pełnym i w modelu widzącym tylko hipotezę."
+        },
+        {
+          "id": "model_tfidf",
+          "stage": 2,
+          "status": "live",
+          "title": "TF-IDF + LR",
+          "description": "Interpretowalny baseline liniowy."
+        },
+        {
+          "id": "model_bilstm",
+          "stage": 2,
+          "status": "live",
+          "title": "BiLSTM",
+          "description": "Model pośredniej złożoności (embeddingi trenowane od zera)."
+        },
+        {
+          "id": "model_distilbert",
+          "stage": 3,
+          "status": "locked",
+          "title": "DistilBERT",
+          "description": "Transformer po fine-tuningu na SST-2 i SNLI."
+        },
+        {
+          "id": "method_linear_weights",
+          "stage": 2,
+          "status": "live",
+          "title": "Wagi LR (współczynnik x TF-IDF)",
+          "description": "Dokładne atrybucje modelu liniowego."
+        },
+        {
+          "id": "method_ig",
+          "stage": 3,
+          "status": "locked",
+          "title": "Integrated Gradients",
+          "description": "Całkowanie gradientów po embeddingach (własna implementacja + Captum)."
+        },
+        {
+          "id": "method_lime",
+          "stage": 3,
+          "status": "locked",
+          "title": "LIME",
+          "description": "Lokalny model zastępczy na perturbacjach słów."
+        },
+        {
+          "id": "method_shap",
+          "stage": 3,
+          "status": "locked",
+          "title": "SHAP",
+          "description": "Wartości Shapleya dla słów (aproksymacja)."
+        },
+        {
+          "id": "method_attention_rollout",
+          "stage": 3,
+          "status": "locked",
+          "title": "Attention rollout",
+          "description": "Przepływ uwagi przez warstwy transformera."
+        },
+        {
+          "id": "method_occlusion",
+          "stage": 3,
+          "status": "locked",
+          "title": "Occlusion",
+          "description": "Spadek predykcji po zasłonięciu słowa."
+        },
+        {
+          "id": "method_grad_x_input",
+          "stage": 3,
+          "status": "locked",
+          "title": "Gradient x wejście",
+          "description": "Iloczyn embeddingu i gradientu."
+        },
+        {
+          "id": "method_random",
+          "stage": 3,
+          "status": "locked",
+          "title": "Losowe ważności",
+          "description": "Dolna granica w metrykach wierności."
+        },
+        {
+          "id": "method_comparison",
+          "stage": 3,
+          "status": "locked",
+          "title": "Porównanie metod",
+          "description": "Heatmapy wszystkich metod dla jednego przykładu obok siebie."
+        },
+        {
+          "id": "faithfulness_preview",
+          "stage": 3,
+          "status": "locked",
+          "title": "Comp/suff dla przykładu",
+          "description": "Comprehensiveness i sufficiency liczone na żywo dla wybranego przykładu."
+        },
+        {
+          "id": "faithfulness",
+          "stage": 4,
+          "status": "locked",
+          "title": "Wierność",
+          "description": "Krzywe comp/suff vs k z 95% CI, obie strategie usuwania, czasy metod."
+        },
+        {
+          "id": "artifacts",
+          "stage": 4,
+          "status": "locked",
+          "title": "Artefakty SNLI",
+          "description": "Udział hipotezy M_H, test podmiany przesłanki, przykłady łatwe vs trudne."
+        },
+        {
+          "id": "esnli_agreement",
+          "stage": 5,
+          "status": "locked",
+          "title": "Zgodność z e-SNLI",
+          "description": "Precision/recall/IoU wyjaśnień względem ludzkich zaznaczeń."
+        },
+        {
+          "id": "ablations",
+          "stage": 5,
+          "status": "locked",
+          "title": "Ablacje",
+          "description": "Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG."
+        }
+      ],
+      "models": [
+        {
+          "id": "tfidf_sst2",
+          "task": "sst2",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR",
+          "path": "models/baselines/sst2_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_baselines.py"
+        },
+        {
+          "id": "tfidf_snli_pair",
+          "task": "snli",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR (para)",
+          "path": "models/baselines/snli_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_baselines.py"
+        },
+        {
+          "id": "tfidf_snli_hypothesis",
+          "task": "snli",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR (tylko hipoteza)",
+          "hypothesis_only": true,
+          "path": "models/baselines/snli_hypothesis_only_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_baselines.py"
+        },
+        {
+          "id": "bilstm_sst2",
+          "task": "sst2",
+          "family": "bilstm",
+          "feature": "model_bilstm",
+          "title": "BiLSTM",
+          "path": "models/bilstm/sst2.pt",
+          "train_hint": "uv run python scripts/train_bilstm.py"
+        },
+        {
+          "id": "bilstm_snli",
+          "task": "snli",
+          "family": "bilstm",
+          "feature": "model_bilstm",
+          "title": "BiLSTM",
+          "path": "models/bilstm/snli.pt",
+          "train_hint": "uv run python scripts/train_bilstm.py"
+        },
+        {
+          "id": "distilbert_sst2",
+          "task": "sst2",
+          "family": "distilbert",
+          "feature": "model_distilbert",
+          "title": "DistilBERT",
+          "path": null,
+          "train_hint": "Sprint 2"
+        },
+        {
+          "id": "distilbert_snli",
+          "task": "snli",
+          "family": "distilbert",
+          "feature": "model_distilbert",
+          "title": "DistilBERT",
+          "path": null,
+          "train_hint": "Sprint 2"
+        }
+      ],
+      "methods": [
+        {
+          "id": "linear_weights",
+          "feature": "method_linear_weights",
+          "families": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "ig",
+          "feature": "method_ig",
+          "families": [
+            "bilstm",
+            "distilbert"
+          ]
+        },
+        {
+          "id": "lime",
+          "feature": "method_lime",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert"
+          ]
+        },
+        {
+          "id": "shap",
+          "feature": "method_shap",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert"
+          ]
+        },
+        {
+          "id": "attention_rollout",
+          "feature": "method_attention_rollout",
+          "families": [
+            "distilbert"
+          ]
+        },
+        {
+          "id": "occlusion",
+          "feature": "method_occlusion",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert"
+          ]
+        },
+        {
+          "id": "grad_x_input",
+          "feature": "method_grad_x_input",
+          "families": [
+            "bilstm",
+            "distilbert"
+          ]
+        },
+        {
+          "id": "random",
+          "feature": "method_random",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert"
+          ]
+        }
+      ],
+      "examples": {
+        "sst2": [
+          "This movie was absolutely wonderful and full of heart.",
+          "A dull, predictable mess that wastes every minute.",
+          "Not a bad film, but it never quite takes off."
+        ],
+        "snli": [
+          {
+            "premise": "A man plays guitar on stage.",
+            "hypothesis": "Someone is performing music."
+          },
+          {
+            "premise": "A man plays guitar on stage.",
+            "hypothesis": "A man is sleeping in his bed."
+          },
+          {
+            "premise": "Two dogs run through a snowy field.",
+            "hypothesis": "Nobody is outside."
+          }
+        ]
+      },
+      "figures": [
+        {
+          "name": "tfidf_vs_bilstm_accuracy.png",
+          "title": "Trafność: TF-IDF vs BiLSTM"
+        },
+        {
+          "name": "bilstm_vs_tfidf_delta.png",
+          "title": "Różnica trafności BiLSTM - TF-IDF"
+        },
+        {
+          "name": "baseline_test_accuracy.png",
+          "title": "Trafność baseline'ów na teście"
+        },
+        {
+          "name": "snli_pair_vs_hypothesis.png",
+          "title": "SNLI: para vs tylko hipoteza"
+        },
+        {
+          "name": "snli_hyponly_top_coefficients.png",
+          "title": "Top współczynniki modelu tylko hipoteza"
+        },
+        {
+          "name": "snli_pair_segment_weight_share.png",
+          "title": "Udział wag premisy i hipotezy"
+        },
+        {
+          "name": "sst2_class_features_positive.png",
+          "title": "SST-2: cechy klasy pozytywnej"
+        },
+        {
+          "name": "sst2_class_features_negative.png",
+          "title": "SST-2: cechy klasy negatywnej"
+        }
+      ]
+    },
+    "paths": {
+      "data_raw": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/data/raw",
+      "data_processed": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/data/processed",
+      "models": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/models",
+      "results": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/results"
+    }
+  },
+  "versions": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "datasets": "4.8.5",
+    "transformers": "5.18.0"
+  },
+  "git_revision": null,
+  "git_status": null,
+  "inputs": {
+    "data/processed/snli/summary.json": {
+      "sha256": "9c424eacc61fc36287d23957f4cb7a92fbc861f24f25e92da594af473bee17dd",
+      "size": 1138
+    },
+    "data/processed/snli/test.parquet": {
+      "sha256": "d718c6e0950318c557e0abb06c8d868f1c38a6d61b37be8c1d85a749f86d3fb3",
+      "size": 383970
+    },
+    "data/processed/snli/test_explain.parquet": {
+      "sha256": "7c49502e44753db4d8ff89197c02fc30ba553507866f4aeab974bd92f5e5db9f",
+      "size": 66125
+    },
+    "data/processed/snli/train.parquet": {
+      "sha256": "1a4a62f49f22436d90584f0e1fe2bf82565fa1126b7fbd4553cd2582c8ea4a10",
+      "size": 3126699
+    },
+    "data/processed/snli/val.parquet": {
+      "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+      "size": 386507
+    },
+    "data/processed/sst2/summary.json": {
+      "sha256": "29716a26be90b96cbb0291bd4fa4925fff331d739fbd13725c83759f149302bb",
+      "size": 813
+    },
+    "data/processed/sst2/test.parquet": {
+      "sha256": "8eeec29798f44a1e7f176cefc958a83268ca92778759d9ea7f00611db23191dd",
+      "size": 67040
+    },
+    "data/processed/sst2/train.parquet": {
+      "sha256": "65d89a2366b0f9d4fb4132c20f48762ffcd3c241e2569e81d601b3b27d70f6d4",
+      "size": 2312764
+    },
+    "data/processed/sst2/val.parquet": {
+      "sha256": "f07f76fba6219f45742b4683654fc35f0ad76e82972a9707030ac483cf3316a1",
+      "size": 266514
+    },
+    "results/bilstm_tuning.json": {
+      "sha256": "d648376b9b095bafec2f5b6b7962a5b2ad3b1f5f3809862bc2dc470c36763068",
+      "size": 10980
+    }
+  },
+  "source_fingerprints": {
+    "baselines/__init__.py": {
+      "sha256": "cc8bb8acda3e0160e1bf56660ddceb46e8d38117e68b397c9c5e6e2d7257475b",
+      "size": 274
+    },
+    "baselines/examples.py": {
+      "sha256": "564de63f87e730eca5dfc90b21ac44f49bd2fde5b57dd5af135f68317367291d",
+      "size": 3149
+    },
+    "baselines/tfidf_lr.py": {
+      "sha256": "0b2986b4d4c7935d2c24c7947bfb3ca497234aa82fc638fe51ae23aa02301cf3",
+      "size": 15125
+    },
+    "common/__init__.py": {
+      "sha256": "7a33992c9f4d3aeb8b19df050dc846d1b4f8d8cb293ced31e494884397182c97",
+      "size": 387
+    },
+    "common/config.py": {
+      "sha256": "9095275cca60c53fbf2b589c5f33e54a12cfe5ecff4ba4d2e7cf0ad273177bab",
+      "size": 968
+    },
+    "common/interface.py": {
+      "sha256": "b184b66b0623ddb6b35943f9d64601d731c4ca9e2594e3d497c63d6c7936298a",
+      "size": 2113
+    },
+    "common/runs.py": {
+      "sha256": "6dd3e69369be8ad740e38905bbfabe6db29f8b8af649da911bce453829fbd3d9",
+      "size": 8757
+    },
+    "common/seed.py": {
+      "sha256": "a36ab5c6ef719886e3f58c3ee7ac9fdd2e2a76ede25b6ffa70290d6774748493",
+      "size": 782
+    },
+    "common/words.py": {
+      "sha256": "482a0b917991eb34c2dcd1adaa438c0356cbab6c306da695210d6bc3c8b8cc52",
+      "size": 4751
+    },
+    "configs/config.yaml": {
+      "sha256": "68e0ae2a57e9db762b5d5f40de68be1c230857fcd7404175aa366a28604cbef7",
+      "size": 9812
+    },
+    "data_io/__init__.py": {
+      "sha256": "3058fbf991c6b69dafd9556db239a2de3284d8edda752451ee87e551e5323b56",
+      "size": 275
+    },
+    "data_io/snli.py": {
+      "sha256": "b8b896be8e7e7fa21376ccd3a7da0abd3cc37158a48be8ec5ed8732f374c3baf",
+      "size": 5821
+    },
+    "data_io/sst2.py": {
+      "sha256": "e0f846caa6191aea6babf58862531b13ef32a4dd634e37e409897f0f5429893e",
+      "size": 4182
+    },
+    "data_io/validation.py": {
+      "sha256": "0b096201a34655c485927c427568b67e1d8e598ad74034c264c39ee71ddc4f2c",
+      "size": 804
+    },
+    "neural/__init__.py": {
+      "sha256": "58d037c303ed4ef4a8c48e18fea96b9236fa3215a936e04ca135fb290b1a30da",
+      "size": 288
+    },
+    "neural/bilstm.py": {
+      "sha256": "16a5b5003fac1fcbca01c8ed2fa818655285b5703913514d2fa2a8997421cd62",
+      "size": 6500
+    },
+    "neural/encoding.py": {
+      "sha256": "54894864d47de397e69ed0f932e4edf5f031d5763a6abed03b6bfe19331704e5",
+      "size": 1346
+    },
+    "neural/tokenizer.py": {
+      "sha256": "d95c56ac3e77e812f6ab7698b8b6c391f45048f0334eef578804543a041d7ef8",
+      "size": 623
+    },
+    "neural/training.py": {
+      "sha256": "8e35cbdcc15a5a767a94ad8325370c7c5b1e3951a17235b13ec2dccd78c8f073",
+      "size": 9395
+    },
+    "neural/vocab.py": {
+      "sha256": "1d5c963ae2b56141cfc304496f267ce1f54d160010f72a41a0e1d19b4695cb5f",
+      "size": 2978
+    },
+    "pyproject.toml": {
+      "sha256": "78652f63be036e7dc47b41bb4ff4c848e93fd589e4a66da4d3427337d9d63349",
+      "size": 1057
+    },
+    "scripts/analyze_baseline_features.py": {
+      "sha256": "464244ece2d34e8cd83092e336165da9a3754f0b1fa079218f238be1af98230e",
+      "size": 11425
+    },
+    "scripts/prepare_data.py": {
+      "sha256": "b60580b2f911f3321c394835dbd25d32b735898fffde0551d37921a32448c460",
+      "size": 1495
+    },
+    "scripts/train_baselines.py": {
+      "sha256": "853082736dfc7afa9d58c5d26e744bcab54e2fc1a87e57b06bcb73f98ac3732f",
+      "size": 9311
+    },
+    "scripts/train_bilstm.py": {
+      "sha256": "7f1a905399423bb2912b117b780fa3ef57174a214b91e8298f0eb7c2f2b7ebd0",
+      "size": 6795
+    },
+    "scripts/tune_baselines.py": {
+      "sha256": "7d7b1413a8078311753b721f8443d951da6822763462210fdee7c066ef2a0267",
+      "size": 6266
+    },
+    "scripts/tune_bilstm.py": {
+      "sha256": "ab370b6129eb252fa1aed8a88a796749990edfce687cbe505c98ea9ed745eae1",
+      "size": 8634
+    },
+    "uv.lock": {
+      "sha256": "dc11d86b31553750adf97aa15355da89a2d8ad225bdcff4964f420958a557622",
+      "size": 678528
+    }
+  },
+  "outputs": {
+    "models/bilstm/snli.pt": {
+      "sha256": "3669d6d079c17753a09348517b2318f5dff4c5acf2d2bb873e4c3f54da38dee9",
+      "size": 12384511
+    },
+    "models/bilstm/sst2.pt": {
+      "sha256": "1ee414056b853cda8be433404dbe770417e5050f74969ae513dbd6a825790e7a",
+      "size": 15294143
+    },
+    "results/bilstm_hparams.json": {
+      "sha256": "8f18d33b1acd7430be823c8e17dbb4173b6f5b2f42f5299cad55da652fd60044",
+      "size": 613
+    },
+    "results/bilstm_metrics.csv": {
+      "sha256": "cc3f8744a67615cf009054ea30704c9d50e3d314ce6c1ba4d1118a2af4404fad",
+      "size": 783
+    }
+  },
+  "published_paths": {
+    "results/bilstm_metrics.csv": "results/bilstm_metrics.csv",
+    "results/bilstm_hparams.json": "results/bilstm_hparams.json",
+    "models/bilstm/sst2.pt": "models/bilstm/sst2.pt",
+    "models/bilstm/snli.pt": "models/bilstm/snli.pt"
+  },
+  "finished_at": "2026-10-17T18:35:23.775608+00:00"
+}

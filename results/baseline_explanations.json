@@ -19,47 +19,62 @@
       "top_features": [
         {
           "feature": "wonderful",
-          "importance": 2.315154485616755,
+          "importance": 1.4174273310130594,
           "segment": "text"
         },
         {
           "feature": "heart",
-          "importance": 1.7681576371565648,
+          "importance": 1.0433897101697207,
           "segment": "text"
         },
         {
           "feature": "absolutely",
-          "importance": 0.9195929234654321,
+          "importance": 0.5829346866674735,
           "segment": "text"
         },
         {
           "feature": "was",
-          "importance": -0.783854208548161,
+          "importance": -0.4983400419738142,
           "segment": "text"
         },
         {
           "feature": "full",
-          "importance": 0.5423787411631088,
+          "importance": 0.4493771773529479,
           "segment": "text"
         },
         {
-          "feature": "and",
-          "importance": 0.19521420561865624,
-          "segment": "text"
-        },
-        {
-          "feature": "movie",
-          "importance": -0.12464213642728712,
-          "segment": "text"
-        },
-        {
-          "feature": "of",
-          "importance": -0.10317860040095939,
+          "feature": "of heart",
+          "importance": 0.2931626662198548,
           "segment": "text"
         },
         {
           "feature": "this",
-          "importance": -0.04694337092387015,
+          "importance": -0.18825797951881637,
+          "segment": "text"
+        },
+        {
+          "feature": "full of",
+          "importance": 0.1828149865916007,
+          "segment": "text"
+        },
+        {
+          "feature": "this movie",
+          "importance": 0.1112330790952781,
+          "segment": "text"
+        },
+        {
+          "feature": "movie was",
+          "importance": -0.10128754349942704,
+          "segment": "text"
+        },
+        {
+          "feature": "of",
+          "importance": -0.08125643665779281,
+          "segment": "text"
+        },
+        {
+          "feature": "movie",
+          "importance": -0.048326340422680865,
           "segment": "text"
         }
       ],
@@ -73,37 +88,42 @@
       "top_features": [
         {
           "feature": "mess",
-          "importance": 2.1884828278220056,
+          "importance": 1.845701583335128,
           "segment": "text"
         },
         {
           "feature": "dull",
-          "importance": 1.706484419740359,
-          "segment": "text"
-        },
-        {
-          "feature": "wastes",
-          "importance": 1.6514799391027766,
+          "importance": 1.776257423357281,
           "segment": "text"
         },
         {
           "feature": "predictable",
-          "importance": 1.509959776618322,
+          "importance": 1.2732584195024048,
           "segment": "text"
         },
         {
-          "feature": "minute",
-          "importance": 0.23894393702868702,
+          "feature": "wastes",
+          "importance": 1.0438524547490329,
+          "segment": "text"
+        },
+        {
+          "feature": "mess that",
+          "importance": 0.36821813087509797,
           "segment": "text"
         },
         {
           "feature": "every",
-          "importance": 0.1521106952454305,
+          "importance": 0.34327732971689,
+          "segment": "text"
+        },
+        {
+          "feature": "minute",
+          "importance": 0.13627934362378583,
           "segment": "text"
         },
         {
           "feature": "that",
-          "importance": 0.0376652796098009,
+          "importance": -0.02843244814116691,
           "segment": "text"
         }
       ],
@@ -116,48 +136,63 @@
       "gold_label": null,
       "top_features": [
         {
+          "feature": "not bad",
+          "importance": -1.6704478056662655,
+          "segment": "text"
+        },
+        {
           "feature": "bad",
-          "importance": 2.093102208843642,
+          "importance": 1.4829071932300735,
           "segment": "text"
         },
         {
           "feature": "not",
-          "importance": 1.5876853714038885,
+          "importance": 0.9749775482023071,
+          "segment": "text"
+        },
+        {
+          "feature": "but it",
+          "importance": -0.8385360893994938,
+          "segment": "text"
+        },
+        {
+          "feature": "never quite",
+          "importance": 0.8040298323931173,
           "segment": "text"
         },
         {
           "feature": "off",
-          "importance": 0.9364912232508462,
+          "importance": 0.5254530762762191,
           "segment": "text"
         },
         {
           "feature": "film",
-          "importance": -0.4477281443834983,
-          "segment": "text"
-        },
-        {
-          "feature": "never",
-          "importance": 0.26081641183009513,
+          "importance": -0.2841854876507836,
           "segment": "text"
         },
         {
           "feature": "takes",
-          "importance": -0.2605369776884359,
+          "importance": -0.22175785710699078,
           "segment": "text"
         },
         {
-          "feature": "quite",
-          "importance": 0.0549461659767511,
+          "feature": "film but",
+          "importance": 0.21665630413331072,
           "segment": "text"
         },
         {
-          "feature": "it",
-          "importance": -0.043487892296808175,
+          "feature": "never",
+          "importance": 0.16474740361688525,
           "segment": "text"
         },
         {
           "feature": "but",
-          "importance": 0.0030474704446778727,
+          "importance": 0.11293889396050547,
+          "segment": "text"
+        },
+        {
+          "feature": "bad film",
+          "importance": -0.11158232790911148,
           "segment": "text"
         }
       ],
@@ -170,63 +205,63 @@
       "gold_label": "positive",
       "top_features": [
         {
-          "feature": "fincher",
-          "importance": -0.377412828264143,
-          "segment": "text"
-        },
-        {
-          "feature": "artfully",
-          "importance": 0.36941724286546035,
-          "segment": "text"
-        },
-        {
           "feature": "status",
-          "importance": 0.3315531218536237,
-          "segment": "text"
-        },
-        {
-          "feature": "know",
-          "importance": -0.3094237217172927,
+          "importance": 0.35625345499013067,
           "segment": "text"
         },
         {
           "feature": "maker",
-          "importance": -0.23694941598264968,
+          "importance": -0.3516702613669294,
           "segment": "text"
         },
         {
-          "feature": "film",
-          "importance": 0.23016791501870454,
+          "feature": "artfully",
+          "importance": 0.34123483374007363,
           "segment": "text"
         },
         {
-          "feature": "as",
-          "importance": -0.20746816278949892,
+          "feature": "know",
+          "importance": -0.2993302751625587,
           "segment": "text"
         },
         {
-          "feature": "service",
-          "importance": 0.20152942264831697,
-          "segment": "text"
-        },
-        {
-          "feature": "how",
-          "importance": -0.18201389465198964,
-          "segment": "text"
-        },
-        {
-          "feature": "technical",
-          "importance": 0.16877624669212066,
+          "feature": "know how",
+          "importance": -0.22340100757936057,
           "segment": "text"
         },
         {
           "feature": "psychological",
-          "importance": 0.11274795765871104,
+          "importance": 0.22148740114714666,
           "segment": "text"
         },
         {
-          "feature": "to",
-          "importance": -0.07098301933221852,
+          "feature": "film",
+          "importance": 0.22101966104033013,
+          "segment": "text"
+        },
+        {
+          "feature": "how",
+          "importance": -0.2012901938704909,
+          "segment": "text"
+        },
+        {
+          "feature": "fincher",
+          "importance": -0.19979385434370608,
+          "segment": "text"
+        },
+        {
+          "feature": "service",
+          "importance": 0.1608452763623358,
+          "segment": "text"
+        },
+        {
+          "feature": "as",
+          "importance": -0.16034881080448218,
+          "segment": "text"
+        },
+        {
+          "feature": "to the",
+          "importance": -0.11666671048515743,
           "segment": "text"
         }
       ],
@@ -240,42 +275,62 @@
       "top_features": [
         {
           "feature": "too",
-          "importance": 1.7377586766286668,
+          "importance": 1.5798668654426498,
           "segment": "text"
         },
         {
           "feature": "unfocused",
-          "importance": 1.4113534470656348,
+          "importance": 1.0805198741492168,
           "segment": "text"
         },
         {
           "feature": "feels",
-          "importance": 1.1557128421219256,
+          "importance": 0.7944384850791613,
           "segment": "text"
         },
         {
-          "feature": "underdeveloped",
-          "importance": 0.7314603148177194,
+          "feature": "it feels",
+          "importance": 0.6573648984568631,
+          "segment": "text"
+        },
+        {
+          "feature": "too much",
+          "importance": 0.4795624263035644,
+          "segment": "text"
+        },
+        {
+          "feature": "unfocused and",
+          "importance": 0.20020297588595665,
           "segment": "text"
         },
         {
           "feature": "much",
-          "importance": 0.2726978646002775,
+          "importance": 0.1317293995110323,
           "segment": "text"
         },
         {
-          "feature": "and",
-          "importance": -0.18299387317312943,
+          "feature": "of it",
+          "importance": 0.10623625215698569,
           "segment": "text"
         },
         {
           "feature": "of",
-          "importance": 0.09671966062161277,
+          "importance": 0.0895852337368014,
+          "segment": "text"
+        },
+        {
+          "feature": "and",
+          "importance": -0.04996014739863448,
+          "segment": "text"
+        },
+        {
+          "feature": "much of",
+          "importance": -0.049256019600334586,
           "segment": "text"
         },
         {
           "feature": "it",
-          "importance": -0.039151008644559095,
+          "importance": -0.016303263636667727,
           "segment": "text"
         }
       ],
@@ -288,63 +343,63 @@
       "gold_label": "negative",
       "top_features": [
         {
-          "feature": "heartfelt",
-          "importance": 1.0155329688990031,
-          "segment": "text"
-        },
-        {
           "feature": "great",
-          "importance": 0.9316935369237224,
+          "importance": 0.972689546013581,
           "segment": "text"
         },
         {
-          "feature": "lift",
-          "importance": 0.564243347636759,
+          "feature": "heartfelt",
+          "importance": 0.8890561635661481,
           "segment": "text"
         },
         {
           "feature": "ca",
-          "importance": -0.5487965340116131,
+          "importance": -0.5445324153281577,
           "segment": "text"
         },
         {
           "feature": "ensemble",
-          "importance": 0.5099188966559883,
+          "importance": 0.4226751575807014,
           "segment": "text"
         },
         {
           "feature": "cast",
-          "importance": 0.4183382906776668,
+          "importance": 0.39993637551956995,
+          "segment": "text"
+        },
+        {
+          "feature": "lift",
+          "importance": 0.36695193968835477,
           "segment": "text"
         },
         {
           "feature": "out",
-          "importance": -0.26161126334235596,
+          "importance": -0.3335272019761106,
           "segment": "text"
         },
         {
-          "feature": "of",
-          "importance": -0.0752522915771118,
+          "feature": "out of",
+          "importance": -0.298535255528086,
           "segment": "text"
         },
         {
-          "feature": "familiar",
-          "importance": 0.04568430008084131,
+          "feature": "ensemble cast",
+          "importance": 0.24154708384143522,
           "segment": "text"
         },
         {
           "feature": "this",
-          "importance": -0.03423768322741022,
+          "importance": -0.17852956166834147,
           "segment": "text"
         },
         {
-          "feature": "enterprise",
-          "importance": -0.02707018465082008,
+          "feature": "familiar",
+          "importance": 0.17465733379730505,
           "segment": "text"
         },
         {
-          "feature": "the",
-          "importance": 0.0100852881588866,
+          "feature": "the familiar",
+          "importance": 0.1588882188615098,
           "segment": "text"
         }
       ],
@@ -353,57 +408,67 @@
     {
       "task": "sst2",
       "source": "test_sample",
-      "predicted_label": "positive",
+      "predicted_label": "negative",
       "gold_label": "negative",
       "top_features": [
         {
           "feature": "love",
-          "importance": 1.1289754356949013,
+          "importance": -1.1055218646815543,
           "segment": "text"
         },
         {
           "feature": "little",
-          "importance": -0.7087629561522697,
-          "segment": "text"
-        },
-        {
-          "feature": "english",
-          "importance": 0.5923913628297834,
+          "importance": 0.6196811362089191,
           "segment": "text"
         },
         {
           "feature": "trifle",
-          "importance": -0.2901638769951494,
+          "importance": 0.46973210733786935,
           "segment": "text"
         },
         {
-          "feature": "prurient",
-          "importance": -0.28892749661265643,
+          "feature": "little to",
+          "importance": 0.459724651260888,
           "segment": "text"
         },
         {
-          "feature": "there",
-          "importance": -0.2352780845199779,
+          "feature": "english",
+          "importance": -0.2514091970104266,
           "segment": "text"
         },
         {
-          "feature": "to",
-          "importance": -0.09909411039360323,
-          "segment": "text"
-        },
-        {
-          "feature": "aside",
-          "importance": -0.05350442432701647,
+          "feature": "to love",
+          "importance": 0.18295277092578963,
           "segment": "text"
         },
         {
           "feature": "this",
-          "importance": -0.035079110400593194,
+          "importance": 0.18087203124224743,
           "segment": "text"
         },
         {
-          "feature": "about",
-          "importance": -0.013987488107414216,
+          "feature": "there",
+          "importance": 0.14598349896601137,
+          "segment": "text"
+        },
+        {
+          "feature": "about this",
+          "importance": 0.13626022636278828,
+          "segment": "text"
+        },
+        {
+          "feature": "to",
+          "importance": 0.12450173666088198,
+          "segment": "text"
+        },
+        {
+          "feature": "aside",
+          "importance": 0.056053106770860374,
+          "segment": "text"
+        },
+        {
+          "feature": "there little",
+          "importance": -0.03498917500802662,
           "segment": "text"
         }
       ],
@@ -417,62 +482,62 @@
       "top_features": [
         {
           "feature": "cold",
-          "importance": 1.0271126738946348,
+          "importance": 0.8301484515018294,
           "segment": "text"
         },
         {
           "feature": "quickly",
-          "importance": 0.5417153594117621,
+          "importance": 0.5116272934578554,
           "segment": "text"
         },
         {
           "feature": "does",
-          "importance": 0.5296836069894465,
+          "importance": 0.4554193608856333,
+          "segment": "text"
+        },
+        {
+          "feature": "does give",
+          "importance": 0.3725442335333068,
+          "segment": "text"
+        },
+        {
+          "feature": "it does",
+          "importance": -0.2926110643291539,
           "segment": "text"
         },
         {
           "feature": "reflect",
-          "importance": -0.4518599802039419,
+          "importance": -0.2639149879474229,
           "segment": "text"
         },
         {
           "feature": "you",
-          "importance": -0.4396715208383327,
-          "segment": "text"
-        },
-        {
-          "feature": "premise",
-          "importance": 0.2975133529237716,
-          "segment": "text"
-        },
-        {
-          "feature": "fuss",
-          "importance": -0.26830858103639915,
-          "segment": "text"
-        },
-        {
-          "feature": "and",
-          "importance": -0.2274883315437183,
-          "segment": "text"
-        },
-        {
-          "feature": "moves",
-          "importance": 0.18413518360325992,
-          "segment": "text"
-        },
-        {
-          "feature": "war",
-          "importance": 0.13624179534446212,
+          "importance": -0.25535631140078224,
           "segment": "text"
         },
         {
           "feature": "give",
-          "importance": -0.1087870148447408,
+          "importance": -0.21795103118806167,
           "segment": "text"
         },
         {
-          "feature": "on",
-          "importance": 0.09220615908327309,
+          "feature": "premise",
+          "importance": 0.210736093647253,
+          "segment": "text"
+        },
+        {
+          "feature": "give you",
+          "importance": 0.2026805847766165,
+          "segment": "text"
+        },
+        {
+          "feature": "on the",
+          "importance": 0.18671780879567673,
+          "segment": "text"
+        },
+        {
+          "feature": "war",
+          "importance": 0.17208166209472414,
           "segment": "text"
         }
       ],

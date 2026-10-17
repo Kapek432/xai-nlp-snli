@@ -6,16 +6,16 @@
     "sst2_bilstm": {
       "best": {
         "params": {
-          "hidden_size": 128,
+          "hidden_size": 256,
           "lr": 0.001,
-          "dropout": 0.2,
+          "dropout": 0.5,
           "embed_dim": 200,
           "num_layers": 1,
           "epochs": 4,
           "patience": 2
         },
-        "val_accuracy": 0.9220489977728286,
-        "val_f1_macro": 0.9209947567576953
+        "val_accuracy": 0.9253598456744324,
+        "val_f1_macro": 0.9243357705276167
       },
       "grid_results": [
         {
@@ -26,8 +26,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.916406829992576,
-          "val_f1_macro": 0.9153515209973069
+          "val_accuracy": 0.9167532274818222,
+          "val_f1_macro": 0.9155873116972687
         },
         {
           "hidden_size": 128,
@@ -37,8 +37,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9220489977728286,
-          "val_f1_macro": 0.9209947567576953
+          "val_accuracy": 0.9197210268585844,
+          "val_f1_macro": 0.9187992667120534
         },
         {
           "hidden_size": 128,
@@ -48,8 +48,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9141796585003712,
-          "val_f1_macro": 0.9132234201514495
+          "val_accuracy": 0.9163080575753079,
+          "val_f1_macro": 0.9151448932389109
         },
         {
           "hidden_size": 128,
@@ -59,8 +59,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9204157386785449,
-          "val_f1_macro": 0.9193700267953568
+          "val_accuracy": 0.9185339071078795,
+          "val_f1_macro": 0.9174844319433257
         },
         {
           "hidden_size": 128,
@@ -70,8 +70,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9018559762435041,
-          "val_f1_macro": 0.9008270930463693
+          "val_accuracy": 0.9013206707226592,
+          "val_f1_macro": 0.899748186789409
         },
         {
           "hidden_size": 128,
@@ -81,8 +81,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9146250927988122,
-          "val_f1_macro": 0.9133277362054046
+          "val_accuracy": 0.9103724588217836,
+          "val_f1_macro": 0.9091961974068881
         },
         {
           "hidden_size": 128,
@@ -92,8 +92,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9024498886414254,
-          "val_f1_macro": 0.9013660601007241
+          "val_accuracy": 0.9036949102240689,
+          "val_f1_macro": 0.902196973449394
         },
         {
           "hidden_size": 128,
@@ -103,8 +103,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9132887899034893,
-          "val_f1_macro": 0.9119678779577256
+          "val_accuracy": 0.9103724588217836,
+          "val_f1_macro": 0.9091837335741799
         },
         {
           "hidden_size": 256,
@@ -114,8 +114,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9168522642910171,
-          "val_f1_macro": 0.9156104472995343
+          "val_accuracy": 0.9189790770143939,
+          "val_f1_macro": 0.9177584394127145
         },
         {
           "hidden_size": 256,
@@ -125,8 +125,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9172976985894581,
-          "val_f1_macro": 0.9159138883010653
+          "val_accuracy": 0.9244695058614038,
+          "val_f1_macro": 0.9234062359986678
         },
         {
           "hidden_size": 256,
@@ -136,8 +136,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9116555308092057,
-          "val_f1_macro": 0.9103719031748833
+          "val_accuracy": 0.9170500074194985,
+          "val_f1_macro": 0.9155842623614705
         },
         {
           "hidden_size": 256,
@@ -147,8 +147,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.91818856718634,
-          "val_f1_macro": 0.9169269100480006
+          "val_accuracy": 0.9253598456744324,
+          "val_f1_macro": 0.9243357705276167
         },
         {
           "hidden_size": 256,
@@ -158,8 +158,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9033407572383073,
-          "val_f1_macro": 0.9020129792069467
+          "val_accuracy": 0.9060691497254786,
+          "val_f1_macro": 0.904484540400254
         },
         {
           "hidden_size": 256,
@@ -169,8 +169,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9126948775055679,
-          "val_f1_macro": 0.9112580137542035
+          "val_accuracy": 0.9140822080427363,
+          "val_f1_macro": 0.9131067887113323
         },
         {
           "hidden_size": 256,
@@ -180,8 +180,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.9033407572383073,
-          "val_f1_macro": 0.9020605988854594
+          "val_accuracy": 0.9026561804422021,
+          "val_f1_macro": 0.9010862473407659
         },
         {
           "hidden_size": 256,
@@ -191,8 +191,8 @@
           "num_layers": 1,
           "epochs": 4,
           "patience": 2,
-          "val_accuracy": 0.910467706013363,
-          "val_f1_macro": 0.9089696133672216
+          "val_accuracy": 0.9114111886036504,
+          "val_f1_macro": 0.9102699560476604
         }
       ]
     },
@@ -388,6 +388,25 @@
           "val_f1_macro": 0.6257781885029096
         }
       ]
+    }
+  },
+  "run_id": "20261017T180013330692Z-bilstm_tuning-7b52b1c8",
+  "data_fingerprints": {
+    "data/processed/snli/train.parquet": {
+      "sha256": "1a4a62f49f22436d90584f0e1fe2bf82565fa1126b7fbd4553cd2582c8ea4a10",
+      "size": 3126699
+    },
+    "data/processed/snli/val.parquet": {
+      "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+      "size": 386507
+    },
+    "data/processed/sst2/train.parquet": {
+      "sha256": "65d89a2366b0f9d4fb4132c20f48762ffcd3c241e2569e81d601b3b27d70f6d4",
+      "size": 2312764
+    },
+    "data/processed/sst2/val.parquet": {
+      "sha256": "f07f76fba6219f45742b4683654fc35f0ad76e82972a9707030ac483cf3316a1",
+      "size": 266514
     }
   }
 }

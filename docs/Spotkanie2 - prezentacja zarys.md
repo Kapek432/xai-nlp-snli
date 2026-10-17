@@ -1,3 +1,4 @@
+<!-- Wyniki aktualne na 2026-10-17; identyfikatory przebiegów w Spotkanie2 - outline.md. -->
 # Spotkanie 2 — zarys prezentacji (brudno)
 
 **Format docelowy:** LaTeX Beamer, motyw AGH.  
@@ -84,10 +85,15 @@ Tabela (jak w outline):
 
 | Zbiór | Train | Val | Test | Uwagi |
 | --- | --- | --- | --- | --- |
-| SST-2 | 60 614 | 6 735 | 872 (= GLUE val) | test GLUE bez etykiet |
+| SST-2 | 60 610 | 6 739 | 872 (= GLUE val) | test GLUE bez etykiet |
 | SNLI | 50 000 subset | 9 842 | 9 824 | + explain 1 000 |
 
 Figura: `results/figures/` — stacked bars rozkładu klas (z notebooka).
+
+### Kontrola przecieku (po slajdzie z podziałami)
+- Bieżąca kontrola: 0 wspólnych tekstów SST-2 i 0 wspólnych par SNLI między głównymi splitami.
+- Protokół podziału: identyczne teksty pozostają w jednym zbiorze; stratyfikujemy grupy tekstów.
+- Ograniczenie: SST zawiera pokrewne frazy z drzew zdań; rozłączność według źródłowych zdań nie została potwierdzona.
 
 ### 11. Przykłady z danych
 - 2–3 zdania SST-2 (pos / neg / trudne)
@@ -131,14 +137,14 @@ Figura: `results/figures/` — stacked bars rozkładu klas (z notebooka).
 
 **SNLI para (1 slajd) — skąd wagi?**
 - Top-50 najsilniejszych |w|: prawie **100% hipoteza**
-- Cały słownik |w|: H≈0.55 / P≈0.45 (bardziej zrównoważone)
-- Wniosek: nawet model „na parze” uczy się skrótów z H
+- Cały słownik |w|: H≈0.56 / P≈0.44 (bardziej zrównoważone)
+- Wniosek: silne wagi cech H są przesłanką do analizy artefaktów, nie dowodem pomijania P w poszczególnych decyzjach
 - Figura: `snli_pair_segment_weight_share.png`
 
 ### 16. Wyniki TF-IDF+LR (+ hyp-only)
 | Model | Test acc |
 | --- | --- |
-| SST-2 | **0.821** |
+| SST-2 | **0.822** |
 | SNLI para | **0.620** |
 | SNLI hyp-only | **0.627** |
 
@@ -161,12 +167,12 @@ Figura: `baseline_test_accuracy.png`, `snli_pair_vs_hypothesis.png`.
 ### 19. Embeddingi
 - S1b: **scratch** (`nn.Embedding` od zera, słownik z train)
 - **Rozszerzenie później:** GloVe/fastText + fine-tune
-- Hparams w skrócie: dim 100, hidden 128, 1 warstwa, early stopping
+- Hparams obu modeli po tuningu: dim 200, hidden 256, dropout 0.5, lr 0.001, 1 warstwa; do 12 epok / patience 3
 
 ### 20. Wyniki BiLSTM (po tuningu)
 | Task | Val | Test | Best (skrót) |
 | --- | --- | --- | --- |
-| SST-2 | 0.926 | 0.836 | emb200 / h128 / drop0.2 |
+| SST-2 | 0.927 | 0.806 | emb200 / h256 / drop0.5 |
 | SNLI | 0.637 | 0.626 | emb200 / h256 / drop0.5 |
 
 Figura: `bilstm_splits_bars.png` (overfit train SST-2 — 1 zdanie komentarza).
@@ -179,8 +185,8 @@ Figura: `bilstm_splits_bars.png` (overfit train SST-2 — 1 zdanie komentarza).
 Figura główna: `tfidf_vs_bilstm_accuracy.png` (+ ewentualnie `bilstm_vs_tfidf_delta.png`).
 
 ### 22. Wnioski z fundamentu
-- SST-2: BiLSTM **0.836** vs TF-IDF **0.821** (+1.5 pp) po tuningu
-- SNLI: BiLSTM **0.626** vs TF-IDF **0.620** — lekki zysk przy scratch + 50k; GloVe / B / DistilBERT później
+- SST-2: BiLSTM **0.806** vs TF-IDF **0.822** (−1.61 pp); wyższa walidacja BiLSTM nie przekłada się na lepszy test
+- SNLI: BiLSTM **0.626** vs para TF-IDF **0.620** (+0.55 pp); hyp-only **0.627**. Pojedynczy przebieg, bez testu istotności; GloVe / B / DistilBERT później
 - Hyp-only: artefakty widać **bez** głębokiego modelu
 - Etap 2 domknięty: lit + dane + 2 rodziny modeli + proste wyjaśnienie liniowe
 

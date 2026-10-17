@@ -1,9 +1,9 @@
 {
   "sst2_bilstm": {
     "embed_dim": 200,
-    "hidden_size": 128,
+    "hidden_size": 256,
     "num_layers": 1,
-    "dropout": 0.2,
+    "dropout": 0.5,
     "min_freq": 2,
     "batch_size": 64,
     "lr": 0.001,
@@ -24,6 +24,7 @@
     "max_len": 128
   },
   "embedding": "scratch",
-  "nli_encoding": "single_sequence_sep",
+  "nli_encoding": "single_sequence_sep_balanced_v2",
+  "run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
   "source": "tuning"
 }

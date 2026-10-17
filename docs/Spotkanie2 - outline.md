@@ -19,10 +19,19 @@ Notebook: `notebooks/01_sprint1_presentation.ipynb` · Aplikacja: `api/` (FastAP
 
 ## 3. Dane i podziały
 
+SST-2: podział grup identycznych tekstów (`stratified_text_groups_v2`), bez przecieku train/val.
+
 | Zbiór | Train | Val | Test | Uwagi |
 | --- | --- | --- | --- | --- |
-| SST-2 | 60 614 | 6 735 (z train) | 872 (= GLUE val) | etykiety test GLUE ukryte |
+| SST-2 | 60 610 | 6 739 (z train) | 872 (= GLUE val) | etykiety test GLUE ukryte |
 | SNLI | 50 000 (subset) | 9 842 | 9 824 + explain 1 000 | drop `label=-1` |
+
+### Kontrola przecieku — osobny slajd po podziałach
+
+- Dla aktualnych danych: 0 identycznych tekstów SST-2 między każdą parą train/val/test; w SNLI 0 identycznych całych par (P, H).
+- Protokół podziału SST-2: grupujemy identyczne teksty i stratyfikujemy grupy bez zmieniania etykiet.
+- SST zawiera zdania i frazy z drzew składniowych: różne teksty mogą pochodzić z tego samego zdania. Nie potwierdzono niezależności według zdań źródłowych, więc nie deklarujemy całkowitego braku każdego rodzaju leakage.
+- Źródło struktury SST: [Socher et al. (2013), strona Stanford](https://nlp.stanford.edu/sentiment/).
 
 ## 4. Baseline’y TF-IDF + LR
 
@@ -30,37 +39,37 @@ Po tuningu na val:
 
 | Model | Split | Accuracy | F1 macro |
 | --- | --- | --- | --- |
-| SST-2 TF-IDF+LR | test | **0.821** | 0.820 |
+| SST-2 TF-IDF+LR | test | **0.822** | 0.822 |
 | SNLI para (P+H) | test | **0.620** | 0.620 |
 | SNLI **tylko hipoteza** | test | **0.627** | 0.626 |
 
-Wniosek: hyp-only ≈ para TF-IDF → mocny sygnał artefaktów.
+Wniosek: hyp-only ≈ para TF-IDF → sygnał do dalszej analizy artefaktów, bez wniosku przyczynowego o modelu pary.
 
 ## 5. BiLSTM (Etap 2 — S1b)
 
-Scratch embeddings, NLI = jedna sekwencja z `<sep>` (wariant A). Po lekkim gridzie (Colab GPU) + retrain 12 epok. Checkpointy: `models/bilstm/`.
+Scratch embeddings, NLI = jedna sekwencja z `<sep>` (wariant A). Po lekkim gridzie (Colab GPU) + retrain do 12 epok z early stoppingiem. Checkpointy: `models/bilstm/`.
 
 Best hparams (`results/bilstm_tuning.json` / `bilstm_hparams.json`):
 
 | Task | embed | hidden | lr | dropout |
 | --- | --- | --- | --- | --- |
-| SST-2 | 200 | 128 | 0.001 | 0.2 |
+| SST-2 | 200 | 256 | 0.001 | 0.5 |
 | SNLI | 200 | 256 | 0.001 | 0.5 |
 
 | Model | Task | Val acc | Test acc | vs TF-IDF test |
 | --- | --- | --- | --- | --- |
-| BiLSTM | SST-2 | **0.926** | **0.836** | +1.5 pp (TF-IDF 0.821) |
-| BiLSTM | SNLI | **0.637** | **0.626** | +0.6 pp (TF-IDF 0.620) |
+| BiLSTM | SST-2 | **0.927** | **0.806** | −1.61 pp (TF-IDF 0.822) |
+| BiLSTM | SNLI | **0.637** | **0.626** | +0.55 pp (TF-IDF 0.620) |
 
-Uwagi: SST-2 wyraźnie > TF-IDF; SNLI lekko powyżej TF-IDF przy scratch + 50k (GloVe / bi-encoder B później).
+Uwagi: na SST-2 BiLSTM ma wyższą walidację, lecz niższą trafność testową od TF-IDF. Na SNLI różnica wynosi +0.55 pp względem modelu pary; hyp-only osiąga 0.627. Jeden przebieg nie rozstrzyga istotności różnic.
 
 ## 6. Wyjaśnienie z wag + analiza cech per klasa (RQ2)
 
 - Atrybucja lokalna = współczynnik × TF-IDF
 - **Globalnie:** top cechy wspierające / osłabiające każdą klasę (`feature_importance_analysis.json`)
-  - SST-2: positive ← powerful/best/wonderful; negative ← worst/lacks/bad
+  - SST-2: positive ← good/powerful/fun/entertaining/best; negative ← bad/too/lacks/no/worst
   - SNLI hyp-only: entailment ← person/people; contradiction ← no/nobody/cat; neutral ← for/tall/sad
-  - SNLI para: **najsilniejsze wagi ≈ same z hipotezy** (top-50)
+  - SNLI para: udział H w top-50 |w|: 98–100% zależnie od klasy; to opis wag, nie dowód pomijania P w predykcji
 - Aplikacja: Eksplorator (wyjaśnienie z wag) i Artefakty SNLI (para vs hyp-only) / notebook §6
 
 ## 7. Decyzje metodologiczne
@@ -78,3 +87,13 @@ Uwagi: SST-2 wyraźnie > TF-IDF; SNLI lekko powyżej TF-IDF przy scratch + 50k (
 - BiLSTM: GloVe/fastText + wariant B (dwa enkodery) — porównanie
 - Metody XAI (IG own+Captum, LIME, SHAP, attention) + wierność
 - Aplikacja: odblokowanie DistilBERT, metod XAI i porównania metod (funkcje Etapu 3)
+
+
+## Pochodzenie aktualnych wyników (2026-10-17)
+
+- Seed: 42. Baseline kod: `b4b536d`; BiLSTM: przeniesiony snapshot tego kodu, trening na Tesla T4.
+- Baseline train: `20261017T175206866494Z-baseline_train-ab9222db`.
+- BiLSTM train: `20261017T183108918622Z-bilstm_train-e87bd014`.
+- BiLSTM SST-2: wykonano 12 epok, wybrano stan z epoki 9; SNLI: 6 epok, stan z epoki 3 (według logu treningu).
+- Dokładne wartości testowe: SST-2 TF-IDF 0.8222477064, BiLSTM 0.8061926606; SNLI para TF-IDF 0.6202157980, BiLSTM 0.6257125407, hyp-only 0.6266286645.
+- Różnice w pp policzono przed zaokrągleniem.
