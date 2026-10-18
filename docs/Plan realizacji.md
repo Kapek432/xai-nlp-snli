@@ -11,7 +11,7 @@ wersja_planu: 3.2
 
 Plan ułożony wokół **sprintów ~1,5–2 tygodniowych** i czterech spotkań przedmiotu. Taski są w kolejce bez przypisań do osób — bierze kto ma czas. Środowisko: Colab (trening i ciężkie runy) + lokalnie (dev, testy, debug).
 
-Repozytorium gita jest wyżej (`Semestr4/`); kod i dokumenty projektu żyją w `StudioProjektowe/Projekt/`.
+Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) (osobny git root; wcześniej `Semestr4/StudioProjektowe/Projekt/`).
 
 ## Pomysł projektu
 

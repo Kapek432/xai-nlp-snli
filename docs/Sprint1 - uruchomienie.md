@@ -11,7 +11,7 @@ Checklist od czystego klonu do metryk baseline’ów i notebooka na spotkanie 2.
 ## 1. Środowisko
 
 ```bash
-cd StudioProjektowe/Projekt
+cd xai-nlp-snli   # root tego repozytorium
 uv sync --group dev --python 3.12
 uv run pytest -q
 ```

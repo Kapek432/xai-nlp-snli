@@ -2,12 +2,15 @@
 
 Projekt ze Studio Projektowego: lokalne metody wyjaśnialności (Integrated Gradients, LIME, SHAP, attention rollout) na SST-2 i SNLI, z analizą artefaktów hipotezy.
 
+Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) (wydzielone z monorepo semestru; root gita = ten katalog).
+
 Wymagania: **Python 3.11+**, [uv](https://github.com/astral-sh/uv).
 
 ## Szybki start
 
 ```bash
-cd StudioProjektowe/Projekt
+git clone https://github.com/Kapek432/xai-nlp-snli.git
+cd xai-nlp-snli
 uv sync --group dev --python 3.12
 uv run pytest
 # jeśli pobieranie modeli z HF wisi, wyłącz Xet:
@@ -85,4 +88,4 @@ Outline: [`docs/Spotkanie2 - outline.md`](docs/Spotkanie2%20-%20outline.md).
 
 Szczegółowy plan sprintów: [`docs/Plan realizacji.md`](docs/Plan%20realizacji.md).
 
-Git root leży wyżej (`Semestr4/`); ten katalog to treść projektu.
+Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.
