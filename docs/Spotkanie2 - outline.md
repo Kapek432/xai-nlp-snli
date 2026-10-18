@@ -6,7 +6,7 @@ Prezentacja na 26.10.2026 zawiera trzy nowe slajdy: uzasadnienie replikacji PL, 
 - PolEmo2.0-IN: 4 klasy, 5783/723/722; TF-IDF test accuracy 82,69%, macro-F1 78,61%.
 - CDSC-E: B → A, 8000/1000/1000; para 76,0%/51,86%, hipoteza 75,2%/44,08%, majority 74,4%/28,44% (accuracy/macro-F1).
 - Seed 42, bez tuningu PL; źródła i run_id w `docs/PL - wyniki TF-IDF.md`. Nie deklarujemy istotności różnic.
-- BiLSTM PL: przygotowany kod/notebook Colab i testy syntetyczne; pełny trening uruchamia użytkownik. Nie ma jeszcze wyników do prezentacji. Po imporcie trzeba uzupełnić slajdy i odświeżyć snapshot.
+- BiLSTM PL: pełne treningi Colab zaimportowane i zweryfikowane 19.10.2026. Test: PolEmo accuracy 77,42%, macro-F1 0,758; CDSC-E 75,70%, 0,604. Seed 42; wybór epoki według walidacji. Szczegóły: [wyniki BiLSTM PL](PL%20-%20wyniki%20BiLSTM.md).
 - Limity: PolEmo 256, CDSC 128 tokenów. Długości wybrano na train/val; zachowujemy informację o obcięciu.
 - Kolejne spotkania: 09.11 (modele i XAI), 23.11 (oddanie). GloVe/fastText i bi-encoder są poza zakresem podstawowym.
 - Starsze notatki poniżej opisują dotychczasową część EN. Kolejność i aktualny status wyznacza plik `report/prezentacje/spotkanie2/spotkanie2.tex`.
@@ -97,7 +97,7 @@ Uwagi: na SST-2 BiLSTM ma wyższą walidację, lecz niższą trafność testową
 ## 8. Następne kroki (po #2 = Etap 3)
 
 - Fine-tune DistilBERT
-- BiLSTM PL: pełny trening w Colabie, import checkpointów i metryk
+- BiLSTM PL: checkpointy i metryki zaimportowane; kolejno analiza błędów i XAI
 - Metody XAI (IG own+Captum, LIME, SHAP, attention) + wierność
 - Aplikacja: odblokowanie DistilBERT, metod XAI i porównania metod (funkcje Etapu 3)
 

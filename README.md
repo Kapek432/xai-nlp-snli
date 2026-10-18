@@ -96,8 +96,8 @@ opisuje przypięcie rewizji i audyt kierunku CDSC-E.
 [Pierwsze wyniki](docs/PL%20-%20wyniki%20TF-IDF.md) pochodzą z rzeczywistych runów.
 
 BiLSTM PL: [notebook Colab GPU](notebooks/03_colab_train_polish_bilstm.ipynb)
-i [instrukcja eksportu/importu](docs/PL%20-%20BiLSTM%20Colab.md). Kod i testy są
-gotowe, pełne wyniki GPU oczekują na trening użytkownika. Raport i harmonogram
+i [instrukcja eksportu/importu](docs/PL%20-%20BiLSTM%20Colab.md). Pełne wyniki GPU zostały zaimportowane i zweryfikowane;
+[zestawienie BiLSTM PL](docs/PL%20-%20wyniki%20BiLSTM.md). Raport i harmonogram
 używają fontspec (Tectonic lub XeLaTeX).
 
 Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.

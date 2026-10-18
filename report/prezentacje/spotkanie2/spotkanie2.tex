@@ -110,7 +110,7 @@
     \column{0.45\textwidth}
     \textbf{Następne etapy:}
     \begin{itemize}
-      \item BiLSTM PL: gotowy kod i Colab, trening użytkownika przed importem
+      \item BiLSTM PL: pełne treningi Colab, checkpointy i metryki zweryfikowane
       \item DistilBERT EN i HerBERT PL
       \item Bi-encoder i porównanie embeddingów poza zakresem podstawowym
       \item Pełne metody XAI + wierność
@@ -676,7 +676,7 @@
     \item \textbf{PolEmo2.0-IN:} sentyment opinii, cztery klasy; train/val/test = 5783/723/722
     \item \textbf{CDSC-E:} NLI, trzy klasy; 8000/1000/1000; neutralność = 74,4\% testu
     \item Audyt kierunku CDSC-E: \textbf{B = przesłanka, A = hipoteza}
-    \item TF-IDF PL działa; BiLSTM PL: kod i notebook GPU przygotowane, pełny trening użytkownika jeszcze przed nami
+    \item TF-IDF i BiLSTM PL działają; pełne wyniki Colab zaimportowano i zweryfikowano
     \item Plan transformera PL: HerBERT; e-SNLI highlights pozostają wyłącznie EN
   \end{itemize}
 \end{frame}
@@ -703,6 +703,28 @@
   {\tiny Źródło: results/polemo2\_baseline\_metrics.csv oraz cdsc\_e\_baseline\_metrics.csv.}
 \end{frame}
 
+\begin{frame}{BiLSTM PL: pełne treningi z Colaba}
+  \centering
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Dataset & Model & Accuracy & Macro-F1 \\
+    \midrule
+    PolEmo-IN & TF-IDF + LR & 82,69\% & 0,786 \\
+    PolEmo-IN & BiLSTM scratch & 77,42\% & 0,758 \\
+    CDSC-E & TF-IDF para & 76,00\% & 0,519 \\
+    CDSC-E & BiLSTM scratch & 75,70\% & 0,604 \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}\small
+    \item Seed 42, selekcja przez macro-F1 na val; PolEmo: epoka 10/12, CDSC-E: 7/10
+    \item BiLSTM słabszy na PolEmo; lepsze macro-F1 CDSC-E przy nieco niższej accuracy
+    \item CDSC-E: recall entailment tylko 17,89\%; analiza błędów nadal potrzebna
+    \item PolEmo: obcięto 6,93\% testu przy 256 tokenach; CDSC-E: 0\% przy 128
+    \item Metryki odtworzone na CPU; jeden seed, bez wniosku o istotności
+  \end{itemize}
+  {\tiny Źródło: results/polemo2\_bilstm\_report.json i cdsc\_e\_bilstm\_report.json.}
+\end{frame}
+
 \section{Aplikacja}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Aplikacja: stan na Etap~2}
@@ -720,7 +742,7 @@
   \vfill
   \begin{itemize}\setlength\itemsep{0.05em}\small
     \item React + FastAPI: docelowy kształt aplikacji już na Etapie~2
-    \item Działa: TF-IDF EN/PL z wyjaśnieniem; BiLSTM EN; wybór języka/datasetu i filtrowanie wyników
+    \item Działa: TF-IDF EN/PL z wyjaśnieniem; BiLSTM EN/PL; wybór języka/datasetu i filtrowanie wyników
   \end{itemize}
 \end{frame}
 
@@ -747,7 +769,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Harmonogram po rozszerzeniu PL}
   \begin{itemize}
-    \item \textbf{26.10 --- spotkanie 2:} fundament EN + TF-IDF PL; BiLSTM PL po treningu w Colabie i imporcie wyników
+    \item \textbf{26.10 --- spotkanie 2:} fundament EN/PL: TF-IDF i BiLSTM, zweryfikowane wyniki i demo
     \item \textbf{Do 09.11 --- spotkanie 3:} DistilBERT EN, HerBERT PL; IG, LIME, SHAP, rollout, testy i pierwsza wierność
     \item \textbf{10--15.11:} pełne eksperymenty i artefakty SNLI/CDSC-E
     \item \textbf{Do 23.11 --- spotkanie 4:} raport, demo EN/PL, ograniczone ablacje i prezentacja końcowa
@@ -759,7 +781,7 @@
 
 \begin{frame}{Podsumowanie}
   \begin{itemize}
-    \item \textbf{Fundament:} dane i TF-IDF EN/PL; BiLSTM EN; BiLSTM PL czeka na pełny trening GPU
+    \item \textbf{Fundament:} dane, TF-IDF i BiLSTM EN/PL; pełne wyniki dostępne w aplikacji
     \item \textbf{SNLI:} wynik hyp-only i wagi cech H stanowią sygnały artefaktów do dalszej weryfikacji
     \item \textbf{SST-2:} TF-IDF przewyższa BiLSTM na teście
     \item \textbf{SNLI:} BiLSTM jako punkt wyjścia do dalszych eksperymentów z modelami transformerowymi

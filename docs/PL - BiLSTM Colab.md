@@ -1,6 +1,6 @@
 # BiLSTM PL — uruchomienie pełnego treningu w Colab
 
-Status 19.10.2026: kod i notebook gotowe; pełny trening GPU uruchamia użytkownik. Lokalne krótkie treningi na danych syntetycznych służą tylko weryfikacji kodu i nie są publikowane jako wyniki PL.
+Status 19.10.2026: użytkownik wykonał oba pełne treningi GPU; archiwum zaimportowano i zweryfikowano. [Wyniki i analiza](PL%20-%20wyniki%20BiLSTM.md). Poniższa instrukcja pozostaje procedurą odtworzenia. Lokalne krótkie treningi na danych syntetycznych służą tylko weryfikacji kodu i nie są publikowane jako wyniki PL.
 
 ## Pakiet wejściowy
 
@@ -19,7 +19,7 @@ Powstaje `results/large/polish_colab_input.zip`: aktualny kod, konfiguracja i zw
 3. Uruchom komórki kolejno. W komórce upload wgraj `polish_colab_input.zip`.
 4. Notebook sprawdza GPU i fingerprinty, trenuje oba datasety, pokazuje historię oraz metryki, następnie pobiera `polish_bilstm_outputs.zip`.
 
-Pełnego notebooka nie uruchamiano zdalnie w tej sesji. Zweryfikowano składnię wszystkich komórek i odpowiednie lokalne ścieżki kodu. Sesja Colab może wymagać ponownego uruchomienia po instalacji zależności; wtedy uruchom komórki ponownie.
+Notebook wykonał użytkownik w Colabie; lokalnie sprawdzono dostarczone manifesty, zgodność danych i źródeł oraz odtworzono metryki testowe z checkpointów na CPU. Sesja Colab może wymagać ponownego uruchomienia po instalacji zależności; wtedy uruchom komórki ponownie.
 
 ## Protokół
 
@@ -40,7 +40,7 @@ Rozpakuj pobrane archiwum **w katalogu repozytorium**. Zawiera:
 
 Zrestartuj API i kliknij „Odśwież modele/wyniki” w UI. Modele PL są w rejestrze, ale bez checkpointu są oznaczone jako niedostępne. TF-IDF PL, modele EN i ich wyniki nie są zastępowane. Nie kopiuj konfiguracji Colaba na lokalny dysk jako zamiennika własnej konfiguracji.
 
-Po imporcie przekaż oba run_id do uzupełnienia prezentacji i raportu. Istniejące PDF-y celowo mówią, że wyniki BiLSTM PL są jeszcze oczekiwane; samo rozpakowanie nie aktualizuje slajdów ani snapshotu prezentacji.
+Import z 19.10.2026 jest zakończony; prezentację, raport i snapshot uzupełniono. Dla kolejnych przebiegów aktualizacja materiałów jest osobnym krokiem po weryfikacji wyników. Dowody bieżącego importu: `results/polish_bilstm_import.json` i `results/polish_bilstm_verification.json`.
 
 Alternatywnie lokalny trening ma ten sam interfejs:
 

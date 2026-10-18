@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-18T23:01:05.656701+00:00",
+  "created_at_utc": "2026-10-18T23:12:54.240174+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -10,12 +10,12 @@
     "polemo2": "20261018T223753757158Z-polemo2_baseline_train-b375b4c5",
     "cdsc_e": "20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4"
   },
-  "bilstm_pl_status": "code and Colab prepared; full GPU training awaits user",
+  "bilstm_pl_status": "completed CUDA runs imported from user Colab; test metrics reproduced on CPU; live API verified",
   "historical_snapshot": "results/presentation_snapshot_20261017.json",
   "artifacts": {
     "README.md": {
-      "sha256": "1aaae901fcdbb19f5e2b9959c7583711f54783a0d42470f885c7bc0d36c3f1a4",
-      "size": 4942
+      "sha256": "863d5468c0f20083faee05e26b8162f3a4626f23a64c75268ce77924921f3dd0",
+      "size": 4982
     },
     "data_io/sst2.py": {
       "sha256": "e0f846caa6191aea6babf58862531b13ef32a4dd634e37e409897f0f5429893e",
@@ -26,32 +26,56 @@
       "size": 804
     },
     "docs/Harmonogram.pdf": {
-      "sha256": "df5358586b5dbd6c83b0ee9e64134f1c57a18e1f3cd487e6de967c6c03d8e6b5",
-      "size": 39493
+      "sha256": "c69ca5fa027e71c5c234321e6503dea099c355d56df96432144bb0440cba3346",
+      "size": 39769
     },
     "docs/Harmonogram.tex": {
-      "sha256": "9e427247f7ca4cb5c11a75cd729004621f2962afcf5b0409f4a932cabe98f633",
-      "size": 8638
+      "sha256": "0a0c875535cfc60244cf453c0a9c25de000363dc5590d7819696adb1d46347ba",
+      "size": 8648
+    },
+    "docs/Implementacja PL - etap 3.md": {
+      "sha256": "a21170365f9b9411e4d52c7898b9ca25780c93df0273a49bac43676c2fa5229c",
+      "size": 3089
+    },
+    "docs/Linki.md": {
+      "sha256": "c49c19590789b513207edf90ed2e37ce5f57aeb9b5d7c9854af63bf5dc3dfeac",
+      "size": 727
+    },
+    "docs/PL - BiLSTM Colab.md": {
+      "sha256": "159bcc116d9537f8fdd14685827f9e31ae5ff383eefcd0674e798d5876c56d69",
+      "size": 3271
+    },
+    "docs/PL - przygotowanie danych.md": {
+      "sha256": "1d6ac8b65cdb302621810a11bcc456749c99df4f4b7e165098ed43019d5271b8",
+      "size": 5039
+    },
+    "docs/PL - wyniki BiLSTM.md": {
+      "sha256": "8bb2b465cbf3997766d653c0e4472276b74aee3d76b92c9009d47463b8408402",
+      "size": 3303
     },
     "docs/Plan realizacji.md": {
-      "sha256": "81b4b25ad01e9fdfb9c985dc493c65225244bb7d82f383a5a420682637c95e59",
-      "size": 22605
+      "sha256": "fcc4523df7bac091efc51f4a74e657b6cab8393363ca9352b0bcfc4324a48774",
+      "size": 22592
     },
     "docs/Spotkanie2 - outline.md": {
-      "sha256": "f6c2070237619f6b9d5810a7ad6ad0fc47a91ea91a5c5057b64c776f72e8087f",
-      "size": 5967
+      "sha256": "9cf4b93b25cd05059e5a868ecf8ae8dc233786edf25c8fff355855d1d6008c2c",
+      "size": 6021
     },
     "docs/Spotkanie2 - plan mówienia.md": {
-      "sha256": "9880c65353ec8fef5859174c024b791cabc965fbc13417c560a731ef7bfbaa7a",
-      "size": 18069
+      "sha256": "198c2f3b58c197804d71680f715e2121b6b73a2d72b2b385e5550093f67fe1e8",
+      "size": 18098
     },
     "docs/Spotkanie2 - prezentacja zarys.md": {
-      "sha256": "1a8c1b1e9d31eab4310e632f45bcf4e38d34404faed1ca892b9ccf4ca91b1e94",
-      "size": 11102
+      "sha256": "e46dcea2e018402b24d4db57dd20427ede5075fb2ad944e91f1351e4c5a312b2",
+      "size": 11174
     },
     "docs/Sprint1 - uruchomienie.md": {
       "sha256": "784b161222c5b1c97b32c3733a28ff8cc3013c42f02f23e3bcd024263a769454",
       "size": 7292
+    },
+    "docs/decisions.md": {
+      "sha256": "fecaf25595073e02c77de4ae46a6c24e72e72c2697a4d2077c5e2ba13e93da12",
+      "size": 5650
     },
     "models/baselines/snli_hypothesis_only_tfidf_lr.joblib": {
       "sha256": "e857e05a9c8f628f5000416adc982ad58895f3b77817a17268ce13fa1fd13961",
@@ -86,8 +110,8 @@
       "size": 22435
     },
     "report/main.pdf": {
-      "sha256": "bfd1e8c891804212cd0af0d41843f1708a4d07e623ee553ce1b9390d906029db",
-      "size": 133877
+      "sha256": "9e997aa5fde3daab53bf34b880feab2d6b3cb08561fc417265ca0cd59dad13ce",
+      "size": 135644
     },
     "report/main.tex": {
       "sha256": "f1d5b88e890d62b3add0c6886b78afbb4432990a92101df097659d1f0dcc54c9",
@@ -110,24 +134,24 @@
       "size": 467344
     },
     "report/prezentacje/spotkanie2/spotkanie2.pdf": {
-      "sha256": "c349bc36530db621d2e2c79eca26042fb1cefe90c47af1bd31993e77b64a4d19",
-      "size": 1532792
+      "sha256": "4766ec49b30a06ebc7c11ab16bc903fd40784c1aba63e2cd95cefee0631d8564",
+      "size": 1534472
     },
     "report/prezentacje/spotkanie2/spotkanie2.tex": {
-      "sha256": "3814087fa4cde4cb7a45bfbc26a4318490ae711af0f930a0b5ed0b4303212cbb",
-      "size": 29289
+      "sha256": "2f240aac759b9aaa3697f3119f4c0ef3f409f14e513934edf2ecf24bc826642b",
+      "size": 30195
     },
     "report/sections/cel_zakres.tex": {
-      "sha256": "61bdccffa85480c0bed981a361654cd545bf872cc6c011663b613ff5e3934481",
-      "size": 3177
+      "sha256": "9a63e5c38a14eab98bc59761e37c0d31e7deffea4da18c568d352f53b2dc513e",
+      "size": 3214
     },
     "report/sections/dyskusja.tex": {
-      "sha256": "5b5b6be85f252a09701975ec7be75116012b2dede5f1400c9edde577e607c393",
-      "size": 1289
+      "sha256": "f68854548a2b29788729bb5cca649cbe283345ba4c79554488f5112e3cc345a7",
+      "size": 1499
     },
     "report/sections/metodologia.tex": {
-      "sha256": "460ade327bb1a9592b510c8c823179c58630fdfefabb1818bb8dfc7ef9fba53b",
-      "size": 8820
+      "sha256": "60ff8a2a456eca57648b73cf6b786476a44e9b2fdd657f20554dd059a147fa16",
+      "size": 8953
     },
     "report/sections/stan_wiedzy.tex": {
       "sha256": "ae0de19c6e9e0c08a53cc4e59ae2ffa87ee870741b75c16baac39065a412ae2f",
@@ -142,8 +166,8 @@
       "size": 547
     },
     "report/sections/wyniki.tex": {
-      "sha256": "918272749754573695b7b20f33e4500585ad7f9dfd0a089681ab36bc283418a9",
-      "size": 5545
+      "sha256": "ee40ea3d4c17011d2f7f9c43fac4adcb9060784ff4a4482766dc87ab03882c99",
+      "size": 6084
     },
     "results/baseline_explanations.json": {
       "sha256": "51814096d14de11c80ad11fc2c08947542e7a46f28962c2f90f6bbe6f71fb04f",
@@ -173,9 +197,29 @@
       "sha256": "a96aa224a2d4c3fe8b9cae60db49626f027b3444e2ab9555dc5e17f9a615bbe2",
       "size": 20895
     },
+    "results/bilstm_tuning.json": {
+      "sha256": "d648376b9b095bafec2f5b6b7962a5b2ad3b1f5f3809862bc2dc470c36763068",
+      "size": 10980
+    },
+    "results/bilstm_tuning_run.json": {
+      "sha256": "8cddf866d3c2c4857c3455c8eb071ed5705f789c68f5cc80a76a829912ecd63c",
+      "size": 20142
+    },
     "results/cdsc_e_baseline_metrics.csv": {
       "sha256": "5cfb6250659b086cce7ef60c6901ef6fee95f269faf42dc95d4c64d8f8bd362e",
       "size": 2632
+    },
+    "results/cdsc_e_bilstm_metrics.csv": {
+      "sha256": "6be5d80af4f474a79f0d7032f16be33841e180cfd37dbae5de50313e5ad56816",
+      "size": 916
+    },
+    "results/cdsc_e_bilstm_report.json": {
+      "sha256": "92c8824cc6128e43947d7431b9014121011e0a5e8cf2549af04738fc8bdedb1d",
+      "size": 9370
+    },
+    "results/cdsc_e_bilstm_train_run.json": {
+      "sha256": "b5adc16cd143d8859cc96f1bcfd834729531091885d239c6b281fad568b1b958",
+      "size": 26057
     },
     "results/feature_importance_analysis.json": {
       "sha256": "7b3bc60453f7aba2224dfb6714c5fbccf9afe39450dddaa20d26a6d9d391d519",
@@ -269,13 +313,42 @@
       "sha256": "88bfb05a1a2622aae1649bacaabdf615a7d6115d629255d2102c06975adb91e9",
       "size": 1924
     },
+    "results/polemo2_bilstm_metrics.csv": {
+      "sha256": "a1893481567831f4c98e3277fcce4e84abb598be1341a38b0bd1e1c79673f1b3",
+      "size": 1001
+    },
+    "results/polemo2_bilstm_report.json": {
+      "sha256": "bc7e9717e3b89e5d4fa52a89e85c0530f2d48e1e2987717a0a7db827571bf059",
+      "size": 11502
+    },
+    "results/polemo2_bilstm_train_run.json": {
+      "sha256": "b95699ab12720b5d8b2622ca25a6f1c7a1a50f61724945ce0626d0c680ea3dac",
+      "size": 26083
+    },
+    "results/polish_bilstm_import.json": {
+      "sha256": "5a591e24954af62e4c895fe75c431fe2dab480ab7061d433fcd16bcd5b787400",
+      "size": 846
+    },
     "results/polish_bilstm_input_lengths.json": {
       "sha256": "60f7f9989868524cf7b4dc01a1c2f9c3a6662dbd6714f38d6a4dc476af69a556",
       "size": 1774
+    },
+    "results/polish_bilstm_verification.json": {
+      "sha256": "86e460987885e75d0d2c255350719ea70d65c962fb5f600dfb25f0870e1cd198",
+      "size": 1716
+    },
+    "results/presentation_snapshot_20261019_bilstm_pending.json": {
+      "sha256": "f152a97f144013fe4600863aeec8bd5f21ffad04d6d963e46813a4ee947e57d2",
+      "size": 11028
     },
     "scripts/analyze_baseline_features.py": {
       "sha256": "38b69d114159b584e1a37f642996f796693dc49d30aa141b6f77abd56cf49809",
       "size": 11565
     }
+  },
+  "previous_snapshot": "results/presentation_snapshot_20261019_bilstm_pending.json",
+  "polish_bilstm_training_runs": {
+    "polemo2": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+    "cdsc_e": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18"
   }
 }

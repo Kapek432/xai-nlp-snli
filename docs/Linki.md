@@ -15,3 +15,4 @@ Claude z kontekstem: https://claude.ai/share/7dd34245-59c5-4b63-9f63-9635b022168
 - [HerBERT, BSNLP 2021](https://aclanthology.org/2021.bsnlp-1.1/)
 - [Instrukcja BiLSTM Colab](PL%20-%20BiLSTM%20Colab.md)
 - [Notebook treningowy](../notebooks/03_colab_train_polish_bilstm.ipynb)
+- [Pełne wyniki BiLSTM PL](PL%20-%20wyniki%20BiLSTM.md)

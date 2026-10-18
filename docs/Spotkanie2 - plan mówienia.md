@@ -6,7 +6,7 @@ Prezentacja na 26.10.2026 zawiera trzy nowe slajdy: uzasadnienie replikacji PL, 
 - PolEmo2.0-IN: 4 klasy, 5783/723/722; TF-IDF test accuracy 82,69%, macro-F1 78,61%.
 - CDSC-E: B → A, 8000/1000/1000; para 76,0%/51,86%, hipoteza 75,2%/44,08%, majority 74,4%/28,44% (accuracy/macro-F1).
 - Seed 42, bez tuningu PL; źródła i run_id w `docs/PL - wyniki TF-IDF.md`. Nie deklarujemy istotności różnic.
-- BiLSTM PL: przygotowany kod/notebook Colab i testy syntetyczne; pełny trening uruchamia użytkownik. Nie ma jeszcze wyników do prezentacji. Po imporcie trzeba uzupełnić slajdy i odświeżyć snapshot.
+- BiLSTM PL: pełne treningi Colab zaimportowane i zweryfikowane 19.10.2026. Test: PolEmo accuracy 77,42%, macro-F1 0,758; CDSC-E 75,70%, 0,604. Seed 42; wybór epoki według walidacji. Szczegóły: [wyniki BiLSTM PL](PL%20-%20wyniki%20BiLSTM.md).
 - Limity: PolEmo 256, CDSC 128 tokenów. Długości wybrano na train/val; zachowujemy informację o obcięciu.
 - Kolejne spotkania: 09.11 (modele i XAI), 23.11 (oddanie). GloVe/fastText i bi-encoder są poza zakresem podstawowym.
 - Starsze notatki poniżej opisują dotychczasową część EN. Kolejność i aktualny status wyznacza plik `report/prezentacje/spotkanie2/spotkanie2.tex`.
@@ -44,7 +44,7 @@ Literatura: trochę więcej kontekstu o pracach.
 ### 3. Dzisiaj = Etap 2 (Fundament)
 
 - Lewa kolumna: co już jest (dane, TF-IDF+hyp-only, BiLSTM scratch+SEP, analiza cech)
-- Prawa: co świadomie później (BiLSTM PL po treningu GPU, DistilBERT EN, HerBERT PL, metody XAI)
+- Prawa: co świadomie później (DistilBERT EN, HerBERT PL, metody XAI)
 - Most: „najpierw modele i decyzje, potem wyjaśnienia”
 
 ---
@@ -344,7 +344,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 ### 31. Po Spotkaniu 2 (= start Etapu 3)
 
 - DistilBERT + predict_proba
-- BiLSTM PL: import pełnych wyników GPU; GloVe/bi-encoder B poza zakresem podstawowym
+- BiLSTM PL: import zakończony, analiza błędów i XAI; GloVe/bi-encoder B poza zakresem podstawowym
 - IG / LIME / SHAP / attention + pierwsze comp/suff
 - W aplikacji: odblokowanie DistilBERT, metod XAI i porównania metod
 

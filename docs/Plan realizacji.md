@@ -21,12 +21,12 @@ Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) 
 
 ## Bieżące priorytety wersji 4.0
 
-- Do 26.10: fundament EN/PL, rzeczywiste TF-IDF PL (wykonane), BiLSTM PL po uruchomieniu notebooka GPU przez użytkownika i imporcie wyników; materiały spotkania 2.
+- Do 26.10: fundament EN/PL, rzeczywiste TF-IDF PL (wykonane), BiLSTM PL (trening i import wykonane); materiały spotkania 2.
 - Do 09.11: DistilBERT EN i HerBERT PL, metody XAI oraz pierwsza wierność.
 - 10–15.11: pełne eksperymenty i artefakty SNLI/CDSC-E.
 - Do 23.11: ograniczone ablacje, raport, demo i prezentacja końcowa.
 
-Po rozszerzeniu PL bi-encoder, porównanie GloVe/fastText i szeroki iloczyn ablacji są poza zakresem podstawowym. Starsze listy zadań EN poniżej pozostają materiałem referencyjnym; nie przywracają tych dodatków do obowiązkowej kolejki. Aktualny status: etapy 1–2 PL wykonane; etap 3 ma gotowy kod/notebook BiLSTM, lecz oczekuje pełnych wyników GPU od użytkownika.
+Po rozszerzeniu PL bi-encoder, porównanie GloVe/fastText i szeroki iloczyn ablacji są poza zakresem podstawowym. Starsze listy zadań EN poniżej pozostają materiałem referencyjnym; nie przywracają tych dodatków do obowiązkowej kolejki. Aktualny status: etapy 1–2 PL wykonane; etap 3 obejmuje już zaimportowane i zweryfikowane pełne wyniki BiLSTM PL. Następny etap: metody XAI i transformery.
 
 ## Pomysł projektu
 

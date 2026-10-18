@@ -1,0 +1,30 @@
+{
+  "imported_at": "2026-10-19",
+  "archive_filename": "polish_bilstm_outputs.zip",
+  "archive": {
+    "sha256": "67cf884271eafa1ba4e38589bc706f6ba71963ab41aa42223250cbedc74a95cb",
+    "size": 29689420
+  },
+  "file_count": 104,
+  "checks": [
+    "zip CRC and safe paths",
+    "exact expected inventory",
+    "all input hashes match local prepared data",
+    "all source hashes match local checkout",
+    "all output hashes match manifests",
+    "canonical files equal immutable run outputs",
+    "no differing existing files overwritten"
+  ],
+  "runs": [
+    {
+      "dataset_id": "polemo2",
+      "run_id": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+      "status": "completed"
+    },
+    {
+      "dataset_id": "cdsc_e",
+      "run_id": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18",
+      "status": "completed"
+    }
+  ]
+}

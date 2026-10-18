@@ -16,7 +16,7 @@ bez tuningu). Neutralne tryby modeli zachowują zgodność legacy checkpointów 
 UI obsługuje oba języki i filtry datasetu/runu. Accuracy uzupełnia macro-F1 oraz
 baseline większościowy; [wyniki](PL%20-%20wyniki%20TF-IDF.md).
 
-Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w checkpointach. Dla PL wybór epoki przez macro-F1 na val, PolEmo max_len=256, CDSC=128 na podstawie train/val. Użytkownik samodzielnie uruchomi przygotowany notebook Colab GPU. Kod, testy i eksport są gotowe; pełne wyniki pozostają oczekujące. Prezentacja, harmonogram i raport odzwierciedlają ten stan.
+Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w checkpointach. Dla PL wybór epoki przez macro-F1 na val, PolEmo max_len=256, CDSC=128 na podstawie train/val. Użytkownik wykonał notebook Colab GPU; wyniki zaimportowano i zweryfikowano. Prezentacja, harmonogram i raport zawierają teraz pełne metryki PL.
 
 | Data | Decyzja | Uzasadnienie |
 | --- | --- | --- |
@@ -52,3 +52,5 @@ Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w check
 | 2026-10-15 | Flagi funkcji per etap w `configs/config.yaml` (`app.features`: `stage`, `status`) | Jedno źródło prawdy; odblokowanie bez zmian we frontendzie |
 | 2026-10-15 | Funkcje przyszłych etapów: atrapa z danymi przykładowymi + nakładka „Dostępne w Etapie X” | Pokazuje plan; dane wyraźnie oznaczone jako przykładowe |
 | 2026-10-15 | Streamlit usunięty (`demo/`) | Eksplorator React ma pełen parytet funkcji |
+
+Import 19.10.2026: użytkownik wykonał oba treningi CUDA w Colabie. Zweryfikowano archiwum, zgodność danych/kodu i checkpointy; wyniki są dostępne w UI. Selekcja: epoka 10/12 dla PolEmo i 7/10 dla CDSC-E. BiLSTM nie zastępuje silniejszego TF-IDF na PolEmo; w CDSC-E raportujemy poprawę macro-F1 przy nieco niższej accuracy. Wyniki pojedynczego seedu nie rozstrzygają istotności.

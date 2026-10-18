@@ -1,0 +1,6 @@
+model,dataset_id,task,language,task_type,family,hypothesis_only,split,accuracy,f1_macro,f1_weighted,n,run_id,seed
+bilstm_polemo2,polemo2,polemo2,pl,sentiment,bilstm,False,train,0.9948123811170673,0.9942777511443257,0.9948073905534733,5783,20261018T230602337861Z-polemo2_bilstm_train-af0adc80,42
+bilstm_polemo2,polemo2,polemo2,pl,sentiment,bilstm,False,val,0.7717842323651453,0.7519602584759766,0.7719398498220564,723,20261018T230602337861Z-polemo2_bilstm_train-af0adc80,42
+bilstm_polemo2,polemo2,polemo2,pl,sentiment,bilstm,False,test,0.7742382271468145,0.7579865869922665,0.779581717298942,722,20261018T230602337861Z-polemo2_bilstm_train-af0adc80,42
+bilstm_polemo2,polemo2,polemo2,pl,sentiment,bilstm,False,test_explain,0.76,0.7415254803300786,0.7656800312164667,200,20261018T230602337861Z-polemo2_bilstm_train-af0adc80,42
+bilstm_polemo2,polemo2,polemo2,pl,sentiment,bilstm,False,test_explain_slow,0.76,0.7330523255813953,0.7657279069767442,50,20261018T230602337861Z-polemo2_bilstm_train-af0adc80,42
