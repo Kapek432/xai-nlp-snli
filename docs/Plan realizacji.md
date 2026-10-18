@@ -9,6 +9,12 @@ wersja_planu: 3.2
 
 # Plan realizacji projektu (wersja 3.2 — sprinty ↔ harmonogram ↔ aplikacja)
 
+> Aktualizacja zakresu 2026-10-19: przyjęto rozszerzenie EN/PL. Nowy zakres,
+> terminy i ograniczenie ablacji opisuje [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+> Poniższy dokument zachowuje dotychczasowy plan EN; w razie rozbieżności
+> dotyczących zakresu i terminów obowiązuje nowy plan. Status pierwszego etapu:
+> [Implementacja PL](Implementacja%20PL%20-%20etap%201.md).
+
 Plan ułożony wokół **sprintów ~1,5–2 tygodniowych** i czterech spotkań przedmiotu. Taski są w kolejce bez przypisań do osób — bierze kto ma czas. Środowisko: Colab (trening i ciężkie runy) + lokalnie (dev, testy, debug).
 
 Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) (osobny git root; wcześniej `Semestr4/StudioProjektowe/Projekt/`).

@@ -1,5 +1,21 @@
 # Dziennik decyzji metodologicznych
 
+Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu
+(sentyment i NLI, te same rodziny modeli i metody XAI; ograniczone kosztowne
+ablacje). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej.
+Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11,
+23.11.2026. Szczegóły: [plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+
+Etap 1 implementacji: katalog datasetów, adaptery PolEmo2.0-IN i CDSC-E,
+osobne przygotowanie danych PL oraz metadane API.
+
+Etap 2 (19.10.2026): ukończono audyt CDSC-E — B jest przesłanką, A hipotezą;
+szczegóły w [audycie kierunku](CDSC-E%20-%20audyt%20kierunku.md). Przygotowano
+rzeczywiste splity i wytrenowano TF-IDF PolEmo oraz CDSC para/hipoteza (seed 42,
+bez tuningu). Neutralne tryby modeli zachowują zgodność legacy checkpointów EN.
+UI obsługuje oba języki i filtry datasetu/runu. Accuracy uzupełnia macro-F1 oraz
+baseline większościowy; [wyniki](PL%20-%20wyniki%20TF-IDF.md).
+
 | Data | Decyzja | Uzasadnienie |
 | --- | --- | --- |
 | 2026-10-13 | Zadania: SST-2 + SNLI (e-SNLI) | Rdzeń projektu: porównanie XAI + artefakty hipotezy |

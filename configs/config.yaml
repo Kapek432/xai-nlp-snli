@@ -3,6 +3,16 @@
 seed: 42
 
 data:
+  polemo2:
+    # Pin a full dataset commit SHA before preparation; never default to moving main.
+    revision: 9843af31facd613eb091deaa4141df4331d4f918
+    explain_subset_size: 200
+    slow_subset_size: 50
+  cdsc_e:
+    revision: 3baec930b2f10cc837af55dcbbeab240c6643ad2
+    explain_subset_size: 200
+    slow_subset_size: 50
+    # Pair direction is intentionally not defaulted: use --premise-column after audit.
   sst2:
     val_fraction_from_train: 0.1
     # GLUE SST-2 test labels are hidden; use official validation as test.
@@ -16,6 +26,16 @@ data:
 
 baselines:
   defaults:
+    polemo2:
+      max_features: 30000
+      ngram_range: [1, 2]
+      min_df: 2
+      C: 1.0
+    cdsc_e:
+      max_features: 30000
+      ngram_range: [1, 2]
+      min_df: 2
+      C: 1.0
     sst2:
       max_features: 50000
       ngram_range: [1, 2]
@@ -222,6 +242,9 @@ app:
       title: Ablacje
       description: Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG.
   models:
+    - {id: tfidf_polemo2, task: polemo2, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR", path: models/baselines/polemo2_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset polemo2"}
+    - {id: tfidf_cdsc_e_pair, task: cdsc_e, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (para)", path: models/baselines/cdsc_e_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"}
+    - {id: tfidf_cdsc_e_hypothesis, task: cdsc_e, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/cdsc_e_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"}
     - {id: tfidf_sst2, task: sst2, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR", path: models/baselines/sst2_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
     - {id: tfidf_snli_pair, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (para)", path: models/baselines/snli_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
     - {id: tfidf_snli_hypothesis, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/snli_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
@@ -240,6 +263,14 @@ app:
     - {id: grad_x_input, feature: method_grad_x_input, families: [bilstm, distilbert]}
     - {id: random, feature: method_random, families: [tfidf, bilstm, distilbert]}
   examples:
+    polemo2:
+      - "Bardzo dobry hotel, czysto i wygodnie. Polecam."
+      - "Obsługa była nieuprzejma, a pokój brudny. Nie polecam."
+      - "Pokój był czysty, ale hałas i obsługa bardzo rozczarowały."
+    cdsc_e:
+      - {premise: "Chłopiec w żółtej kurtce zeskakuje z dużego głazu.", hypothesis: "Chłopiec zeskakuje."}
+      - {premise: "Dwa psy biegają po trawie.", hypothesis: "Żaden pies nie biega."}
+      - {premise: "Mężczyzna czyta książkę w parku.", hypothesis: "Mężczyzna jest lekarzem."}
     sst2:
       - "This movie was absolutely wonderful and full of heart."
       - "A dull, predictable mess that wastes every minute."

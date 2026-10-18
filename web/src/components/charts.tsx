@@ -11,6 +11,7 @@ import {
 
 import type { Attribution, Prediction } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { labelText } from "@/lib/datasets"
 
 const POSITIVE = "#16a34a"
 const NEGATIVE = "#dc2626"
@@ -31,7 +32,7 @@ export function ProbabilityBars({ prediction }: { prediction: Prediction }) {
             className="grid grid-cols-[minmax(0,6.5rem)_minmax(2.5rem,1fr)_3.25rem] items-center gap-2"
           >
             <span className={cn("truncate", isPredicted ? "font-semibold" : "text-muted-foreground")}>
-              {label}
+              {labelText(label)}
             </span>
             <div className="h-2.5 overflow-hidden rounded-full bg-muted">
               <div

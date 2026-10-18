@@ -77,7 +77,7 @@ export function Layout() {
       <aside className="sticky top-0 flex h-svh w-72 shrink-0 flex-col gap-6 border-r bg-card/50 p-4">
         <div>
           <p className="font-heading text-lg font-semibold">XAI w NLP</p>
-          <p className="text-xs text-muted-foreground">SST-2 i SNLI, porównanie metod</p>
+          <p className="text-xs text-muted-foreground">Sentyment i NLI · EN / PL</p>
         </div>
         <nav className="flex flex-col gap-1">
           {NAV_ITEMS.map((item) => (

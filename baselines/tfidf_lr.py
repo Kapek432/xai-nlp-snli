@@ -18,10 +18,12 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.pipeline import FeatureUnion, Pipeline
 
 from common.interface import Explanation, TextBatch, TokenAttribution
+from common.tasks import get_dataset
 
 logger = logging.getLogger(__name__)
 
-Mode = Literal["sst2", "snli_pair", "snli_hypothesis"]
+Mode = Literal["text", "pair", "hypothesis", "sst2", "snli_pair", "snli_hypothesis"]
+LEGACY_MODES = {"sst2": "text", "snli_pair": "pair", "snli_hypothesis": "hypothesis"}
 
 
 def _premise_docs(batch: list[str]) -> list[str]:
@@ -57,6 +59,7 @@ class TfidfLogRegBaseline:
         self,
         *,
         mode: Mode,
+        dataset_id: str | None = None,
         max_features: int = 50_000,
         ngram_range: tuple[int, int] = (1, 2),
         min_df: int = 2,
@@ -64,6 +67,16 @@ class TfidfLogRegBaseline:
         seed: int = 42,
     ) -> None:
         self.mode = mode
+        if mode not in {"text", "pair", "hypothesis", *LEGACY_MODES}:
+            raise ValueError(f"Unknown input mode: {mode}")
+        if dataset_id is None:
+            if mode not in LEGACY_MODES:
+                raise ValueError("Generic input modes require dataset_id")
+            dataset_id = "sst2" if mode == "sst2" else "snli"
+        self.dataset_id = dataset_id
+        dataset = get_dataset(dataset_id)
+        if (self.input_mode == "text") != (dataset.task_type == "sentiment"):
+            raise ValueError(f"Input mode {mode} does not match {dataset.task_type}")
         self.max_features = max_features
         self.ngram_range = ngram_range
         self.min_df = min_df
@@ -73,8 +86,17 @@ class TfidfLogRegBaseline:
         self.pipeline: Pipeline | None = None
         self.label_names: dict[int, str] = {}
 
+    @property
+    def input_mode(self) -> str:
+        return LEGACY_MODES.get(self.mode, self.mode)
+
     def fit(self, frame: pd.DataFrame, *, label_names: dict[int, str]) -> TfidfLogRegBaseline:
         """Fit on a dataframe with task-specific text columns and ``label``."""
+        if self.mode not in LEGACY_MODES:
+            if label_names != get_dataset(self.dataset_id).label_names:
+                raise ValueError("label names must match the dataset schema")
+            if set(frame["label"]) != set(label_names):
+                raise ValueError("Training labels must include every dataset label")
         self.label_names = label_names
         x = self._inputs_from_frame(frame)
         y = frame["label"].to_numpy()
@@ -145,9 +167,9 @@ class TfidfLogRegBaseline:
             pairs = pairs[:top_k]
 
         segment: str | None
-        if self.mode == "sst2":
+        if self.input_mode == "text":
             segment = "text"
-        elif self.mode == "snli_hypothesis":
+        elif self.input_mode == "hypothesis":
             segment = "hypothesis"
         else:
             segment = None
@@ -155,7 +177,7 @@ class TfidfLogRegBaseline:
         attributions: list[TokenAttribution] = []
         for name, score in pairs:
             item_segment = segment
-            if self.mode == "snli_pair":
+            if self.input_mode == "pair":
                 if name.startswith("premise__"):
                     item_segment = "premise"
                     name = name.removeprefix("premise__")
@@ -175,7 +197,7 @@ class TfidfLogRegBaseline:
             attributions=attributions,
             method="linear_weight_x_tfidf",
             model_name=f"tfidf_lr_{self.mode}",
-            task="sst2" if self.mode == "sst2" else "snli",
+            task=self.dataset_id,
             predicted_label=self.label_names.get(target, target),
             metadata={"target": target},
         )
@@ -228,6 +250,7 @@ class TfidfLogRegBaseline:
         path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "mode": self.mode,
+            "dataset_id": self.dataset_id,
             "max_features": self.max_features,
             "ngram_range": self.ngram_range,
             "min_df": self.min_df,
@@ -245,6 +268,7 @@ class TfidfLogRegBaseline:
         payload = joblib.load(path)
         model = cls(
             mode=payload["mode"],
+            dataset_id=payload.get("dataset_id"),
             max_features=payload["max_features"],
             ngram_range=tuple(payload["ngram_range"]),
             min_df=int(payload.get("min_df", 2)),
@@ -263,7 +287,7 @@ class TfidfLogRegBaseline:
             "lowercase": True,
             "min_df": self.min_df,
         }
-        if self.mode == "snli_pair":
+        if self.input_mode == "pair":
             from sklearn.preprocessing import FunctionTransformer
 
             features = FeatureUnion(
@@ -296,7 +320,7 @@ class TfidfLogRegBaseline:
             max_iter=2000,
             solver="lbfgs",
             random_state=self.seed,
-            n_jobs=None if self.mode == "sst2" else None,
+            n_jobs=None if self.input_mode == "text" else None,
         )
         # Multi-class uses lbfgs fine; for large SNLI saga
         # can be faster but lbfgs is ok with subset.
@@ -305,7 +329,7 @@ class TfidfLogRegBaseline:
     def _feature_names(self) -> list[str]:
         assert self.pipeline is not None
         features = self.pipeline.named_steps["features"]
-        if self.mode != "snli_pair":
+        if self.input_mode != "pair":
             return list(features.get_feature_names_out())
 
         names: list[str] = []
@@ -316,9 +340,9 @@ class TfidfLogRegBaseline:
         return names
 
     def _inputs_from_frame(self, frame: pd.DataFrame) -> list[str]:
-        if self.mode == "sst2":
+        if self.input_mode == "text":
             return frame["text"].astype(str).tolist()
-        if self.mode == "snli_hypothesis":
+        if self.input_mode == "hypothesis":
             return frame["hypothesis"].astype(str).tolist()
         return [
             f"{premise} <sep> {hypothesis}"
@@ -333,9 +357,9 @@ class TfidfLogRegBaseline:
         if not texts:
             return []
         first = texts[0]
-        if self.mode == "sst2" or self.mode == "snli_hypothesis":
+        if self.input_mode == "text" or self.input_mode == "hypothesis":
             if isinstance(first, tuple):
-                if self.mode == "snli_hypothesis":
+                if self.input_mode == "hypothesis":
                     return [hypothesis for _, hypothesis in texts]  # type: ignore[misc]
                 return [premise for premise, _ in texts]  # type: ignore[misc]
             return list(texts)  # type: ignore[arg-type]

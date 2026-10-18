@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from common.config import PROJECT_ROOT, load_config
+from common.tasks import DatasetSpec, get_dataset
 
 FeatureStatus = Literal["live", "locked"]
 
@@ -30,6 +31,11 @@ class ModelSpec:
     path: Path | None
     train_hint: str
     hypothesis_only: bool = False
+
+    @property
+    def dataset(self) -> DatasetSpec:
+        # `task` remains the dataset ID for compatibility with existing config/checkpoints.
+        return get_dataset(self.task)
 
 
 @dataclass(frozen=True)
@@ -77,6 +83,10 @@ class AppSettings:
             for item in app["features"]
         }
         models = {item["id"]: _model_spec(item) for item in app["models"]}
+        for model in models.values():
+            dataset = model.dataset
+            if model.hypothesis_only and dataset.task_type != "nli":
+                raise ValueError("hypothesis_only is only supported for NLI datasets")
         methods = {
             item["id"]: MethodSpec(
                 id=item["id"], feature=item["feature"], families=tuple(item["families"])

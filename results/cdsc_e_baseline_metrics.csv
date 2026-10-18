@@ -1,0 +1,16 @@
+model,dataset_id,task,language,task_type,family,hypothesis_only,split,accuracy,f1_macro,f1_weighted,n,run_id,seed
+tfidf_cdsc_e_pair,cdsc_e,cdsc_e,pl,nli,tfidf,False,train,0.860375,0.7602700655558902,0.8401679928116716,8000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_pair,cdsc_e,cdsc_e,pl,nli,tfidf,False,val,0.763,0.5357057794686456,0.7109689589695617,1000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_pair,cdsc_e,cdsc_e,pl,nli,tfidf,False,test,0.76,0.5185549608515604,0.6968881326468949,1000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_pair,cdsc_e,cdsc_e,pl,nli,tfidf,False,test_explain,0.735,0.47792585664926096,0.6803181357649443,200,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_pair,cdsc_e,cdsc_e,pl,nli,tfidf,False,test_explain_slow,0.7,0.4339981006647673,0.6537321937321937,50,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_hypothesis,cdsc_e,cdsc_e,pl,nli,tfidf,True,train,0.7955,0.5571757193566939,0.745875290334497,8000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_hypothesis,cdsc_e,cdsc_e,pl,nli,tfidf,True,val,0.754,0.455684994600089,0.6759004550219173,1000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_hypothesis,cdsc_e,cdsc_e,pl,nli,tfidf,True,test,0.752,0.44080344332855087,0.6748391391678623,1000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_hypothesis,cdsc_e,cdsc_e,pl,nli,tfidf,True,test_explain,0.76,0.4669484361792054,0.6923440405748097,200,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+tfidf_cdsc_e_hypothesis,cdsc_e,cdsc_e,pl,nli,tfidf,True,test_explain_slow,0.72,0.41111111111111115,0.6406666666666667,50,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+majority_cdsc_e,cdsc_e,cdsc_e,pl,nli,majority,False,train,0.744375,0.2844858473665353,0.6352924579003941,8000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+majority_cdsc_e,cdsc_e,cdsc_e,pl,nli,majority,False,val,0.741,0.28374497415278577,0.6307650775416428,1000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+majority_cdsc_e,cdsc_e,cdsc_e,pl,nli,majority,False,test,0.744,0.28440366972477066,0.6347889908256881,1000,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+majority_cdsc_e,cdsc_e,cdsc_e,pl,nli,majority,False,test_explain,0.745,0.2846227316141356,0.6361318051575932,200,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42
+majority_cdsc_e,cdsc_e,cdsc_e,pl,nli,majority,False,test_explain_slow,0.74,0.2835249042145594,0.6294252873563217,50,20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4,42

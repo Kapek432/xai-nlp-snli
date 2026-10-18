@@ -1,0 +1,11 @@
+model,dataset_id,task,language,task_type,family,hypothesis_only,split,accuracy,f1_macro,f1_weighted,n,run_id,seed
+tfidf_polemo2,polemo2,polemo2,pl,sentiment,tfidf,False,train,0.946913366764655,0.9429295833772096,0.9455317061284888,5783,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+tfidf_polemo2,polemo2,polemo2,pl,sentiment,tfidf,False,val,0.8312586445366529,0.7993914743437047,0.823550612836172,723,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+tfidf_polemo2,polemo2,polemo2,pl,sentiment,tfidf,False,test,0.8268698060941828,0.7860868771630193,0.8140047454696799,722,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+tfidf_polemo2,polemo2,polemo2,pl,sentiment,tfidf,False,test_explain,0.81,0.764160421418486,0.7940637558379494,200,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+tfidf_polemo2,polemo2,polemo2,pl,sentiment,tfidf,False,test_explain_slow,0.84,0.8263888888888888,0.8366666666666666,50,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+majority_polemo2,polemo2,polemo2,pl,sentiment,majority,False,train,0.37938786097181393,0.1375203710668171,0.20869423767635947,5783,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+majority_polemo2,polemo2,polemo2,pl,sentiment,majority,False,val,0.3748271092669433,0.136317907444668,0.20438258875521456,723,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+majority_polemo2,polemo2,polemo2,pl,sentiment,majority,False,test,0.4155124653739612,0.14677103718199608,0.2439407820199381,722,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+majority_polemo2,polemo2,polemo2,pl,sentiment,majority,False,test_explain,0.415,0.14664310954063603,0.2434275618374558,200,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42
+majority_polemo2,polemo2,polemo2,pl,sentiment,majority,False,test_explain_slow,0.42,0.14788732394366197,0.24845070422535212,50,20261018T223753757158Z-polemo2_baseline_train-b375b4c5,42

@@ -20,6 +20,7 @@ from api.registry import ModelRegistry, ModelUnavailableError
 from api.schemas import (
     AttributionOut,
     CapabilitiesOut,
+    DatasetOut,
     ExplainIn,
     ExplainOut,
     FeatureOut,
@@ -32,13 +33,19 @@ from api.schemas import (
 )
 from api.settings import AppSettings, ModelSpec, load_settings
 from common.interface import Explanation, PredictProbaModel
+from common.tasks import DATASETS, get_dataset
 
 logger = logging.getLogger(__name__)
 
 ModelInput = str | tuple[str, str]
 Explainer = Callable[[PredictProbaModel, ModelInput, int], Explanation]
 
-METRIC_FILES = ("baseline_metrics.csv", "bilstm_metrics.csv")
+METRIC_FILES = (
+    "baseline_metrics.csv",
+    "bilstm_metrics.csv",
+    "polemo2_baseline_metrics.csv",
+    "cdsc_e_baseline_metrics.csv",
+)
 
 
 def _explain_linear(model: PredictProbaModel, item: ModelInput, top_k: int) -> Explanation:
@@ -61,7 +68,7 @@ def _locked(feature_id: str, settings: AppSettings) -> HTTPException:
 
 
 def _model_input(spec: ModelSpec, body: PredictIn) -> ModelInput:
-    if spec.task == "sst2":
+    if spec.dataset.task_type == "sentiment":
         if not body.text or not body.text.strip():
             raise HTTPException(status_code=422, detail="Podaj zdanie (pole 'text').")
         return body.text
@@ -80,12 +87,34 @@ def _label_names(model: PredictProbaModel, n_classes: int) -> list[str]:
 
 def _parse_metric_row(row: dict[str, str]) -> MetricRow:
     name = row["model"]
+    dataset_id = row.get("dataset_id") or row.get("task") or name.split("_", 1)[0]
+    dataset = get_dataset(dataset_id)
+    for field in ("language", "task_type"):
+        if row.get(field) and row[field] != getattr(dataset, field):
+            raise ValueError(f"Conflicting {field} for dataset {dataset_id}")
+    family = row.get("family")
+    if not family:
+        if "bilstm" in name:
+            family = "bilstm"
+        elif "tfidf" in name:
+            family = "tfidf"
+        else:
+            raise ValueError(f"Metric row needs an explicit family: {name}")
+    raw_hypothesis = row.get("hypothesis_only", "").lower()
+    if raw_hypothesis not in {"", "true", "false", "1", "0"}:
+        raise ValueError(f"Invalid hypothesis_only: {raw_hypothesis}")
     return MetricRow(
         run_id=row.get("run_id") or None,
+        seed=int(row["seed"]) if row.get("seed") else None,
         model=name,
-        task=name.split("_", 1)[0],
-        family="bilstm" if "bilstm" in name else "tfidf",
-        hypothesis_only="hypothesis_only" in name,
+        task=dataset.id,
+        dataset_id=dataset.id,
+        task_type=dataset.task_type,
+        language=dataset.language,
+        family=family,
+        hypothesis_only=(
+            raw_hypothesis in {"true", "1"} if raw_hypothesis else "hypothesis_only" in name
+        ),
         split=row["split"],
         accuracy=float(row["accuracy"]),
         f1_macro=float(row["f1_macro"]),
@@ -155,6 +184,9 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
                 ModelOut(
                     id=spec.id,
                     task=spec.task,
+                    dataset_id=spec.dataset.id,
+                    task_type=spec.dataset.task_type,
+                    language=spec.dataset.language,
                     family=spec.family,
                     title=spec.title,
                     feature=spec.feature,
@@ -166,6 +198,10 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
                 )
             )
         return out
+
+    @app.get("/api/datasets")
+    def datasets() -> list[DatasetOut]:
+        return [DatasetOut(**vars(spec)) for spec in DATASETS.values()]
 
     @app.get("/api/methods")
     def methods() -> list[MethodOut]:
@@ -200,6 +236,9 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
         return PredictOut(
             model_id=spec.id,
             task=spec.task,
+            dataset_id=spec.dataset.id,
+            task_type=spec.dataset.task_type,
+            language=spec.dataset.language,
             labels=labels,
             probabilities=[float(value) for value in probs],
             predicted_index=predicted,

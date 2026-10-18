@@ -136,3 +136,103 @@ def test_registry_reloads_a_replaced_checkpoint(settings: AppSettings):
     replacement.write_bytes(b"new checkpoint")
     replacement.replace(path)
     assert registry.get("tfidf_sst2") is not first
+
+
+def test_dataset_catalog_and_legacy_model_metadata(client: TestClient):
+    response = client.get("/api/datasets")
+    assert response.status_code == 200
+    datasets = {row["id"]: row for row in response.json()}
+    assert datasets["polemo2"]["language"] == "pl"
+    assert datasets["polemo2"]["task_type"] == "sentiment"
+    assert datasets["polemo2"]["labels"] == ["negative", "positive", "neutral", "ambiguous"]
+    models = {row["id"]: row for row in client.get("/api/models").json()}
+    assert models["tfidf_sst2"]["task"] == "sst2"
+    assert models["tfidf_sst2"]["dataset_id"] == "sst2"
+    assert models["tfidf_sst2"]["language"] == "en"
+
+
+def test_polish_sentiment_uses_text_input_and_four_labels(tmp_path):
+    config = load_config()
+    checkpoint = tmp_path / "polish.bin"
+    checkpoint.touch()
+    config["app"]["models"].append(
+        {
+            "id": "polish_sentiment",
+            "task": "polemo2",
+            "family": "tfidf",
+            "feature": "model_tfidf",
+            "title": "PolEmo",
+            "path": str(checkpoint),
+        }
+    )
+    settings = AppSettings.from_config(config)
+
+    def load_polish(_):
+        return TfidfLogRegBaseline(mode="sst2", min_df=1).fit(
+            pd.DataFrame(
+                {
+                    "text": ["fatalny lekarz", "świetny hotel", "opis wizyty", "plusy i minusy"],
+                    "label": [0, 1, 2, 3],
+                }
+            ),
+            label_names={0: "negative", 1: "positive", 2: "neutral", 3: "ambiguous"},
+        )
+
+    client = TestClient(
+        create_app(settings, ModelRegistry(settings.models, {"tfidf": load_polish}))
+    )
+    result = client.post("/api/predict", json={"model_id": "polish_sentiment", "text": "świetny"})
+    assert result.status_code == 200
+    body = result.json()
+    assert body["dataset_id"] == "polemo2"
+    assert body["language"] == "pl"
+    assert body["task_type"] == "sentiment"
+    assert len(body["probabilities"]) == len(body["labels"]) == 4
+    assert (
+        client.post(
+            "/api/predict",
+            json={
+                "model_id": "polish_sentiment",
+                "hypothesis": "To nie jest wejście sentymentu",
+            },
+        ).status_code
+        == 422
+    )
+
+
+def test_explicit_metric_metadata_overrides_opaque_model_name(tmp_path):
+    (tmp_path / "baseline_metrics.csv").write_text(
+        "model,dataset_id,family,hypothesis_only,split,accuracy,f1_macro,f1_weighted,n\n"
+        "opaque-model-id,cdsc_e,transformer,false,test,0.8,0.6,0.7,100\n",
+        encoding="utf-8",
+    )
+    row = read_metrics(tmp_path)[0]
+    assert row.dataset_id == row.task == "cdsc_e"
+    assert row.language == "pl"
+    assert row.task_type == "nli"
+    assert row.family == "transformer"
+    assert not row.hypothesis_only
+
+
+def test_unknown_model_dataset_rejected_when_loading_config():
+    config = load_config()
+    config["app"]["models"][0]["task"] = "unknown"
+    with pytest.raises(ValueError, match="Unknown dataset"):
+        AppSettings.from_config(config)
+
+
+def test_sentiment_model_cannot_be_hypothesis_only():
+    config = load_config()
+    config["app"]["models"][0]["hypothesis_only"] = True
+    with pytest.raises(ValueError, match="only supported for NLI"):
+        AppSettings.from_config(config)
+
+
+def test_metric_language_cannot_disagree_with_dataset(tmp_path):
+    (tmp_path / "baseline_metrics.csv").write_text(
+        "model,dataset_id,language,family,split,accuracy,f1_macro,f1_weighted,n\n"
+        "model-polski,polemo2,en,tfidf,test,0.8,0.6,0.7,100\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Conflicting language"):
+        read_metrics(tmp_path)

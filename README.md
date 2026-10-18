@@ -88,4 +88,11 @@ Outline: [`docs/Spotkanie2 - outline.md`](docs/Spotkanie2%20-%20outline.md).
 
 Szczegółowy plan sprintów: [`docs/Plan realizacji.md`](docs/Plan%20realizacji.md).
 
+Rozszerzenie EN/PL: [plan i harmonogram](docs/Plan%20rozszerzenia%20PL.md).
+Wdrożone: przygotowanie PolEmo2.0-IN/CDSC-E, trening TF-IDF PL (w tym NLI
+tylko hipotezy), wybór języka/datasetu w UI i osobne wyniki z macro-F1.
+[Instrukcja danych i treningu PL](docs/PL%20-%20przygotowanie%20danych.md)
+opisuje przypięcie rewizji i audyt kierunku CDSC-E.
+[Pierwsze wyniki](docs/PL%20-%20wyniki%20TF-IDF.md) pochodzą z rzeczywistych runów.
+
 Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.
