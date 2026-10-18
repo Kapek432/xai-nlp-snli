@@ -1,11 +1,77 @@
 \section{Wyniki}\label{sec:wyniki}
 
+Raportujemy to, co jest już zmierzone po Etapie~2: jakość modeli bazowych. Źródła: \texttt{results/baseline\_metrics.csv}, \texttt{results/bilstm\_metrics.csv} (przebiegi \texttt{20261017T175206866494Z-baseline\_train-ab9222db} oraz \texttt{20261017T183108918622Z-bilstm\_train-e87bd014}). Wyniki metod XAI, wierności i artefaktów dopiszemy, gdy powstaną (Sprint~3--5) --- pełny dokument oddajemy na końcu.
+
 \subsection{Jakość modeli}
+
+\subsubsection{Hiperparametry}
+
+Po lekkim gridzie na walidacji przyjęto m.in.:
+\begin{itemize}[leftmargin=*]
+  \item SST-2 TF-IDF+LR: $C=2{,}0$, $n$-gramy $(1,2)$, \texttt{max\_features}${}=30\,000$;
+  \item SNLI para: $C=0{,}5$, $n$-gramy $(1,2)$, \texttt{max\_features}${}=30\,000$;
+  \item SNLI hyp-only: $C=1{,}0$, $n$-gramy $(1,2)$, \texttt{max\_features}${}=30\,000$;
+  \item BiLSTM (oba zadania po tuningu): \texttt{embed\_dim}${}=200$, \texttt{hidden}${}=256$, \texttt{dropout}${}=0{,}5$, \texttt{lr}${}=0{,}001$, embeddingi scratch, NLI jako jedna sekwencja z \texttt{<sep>}.
+\end{itemize}
+
+\subsubsection{Trafność na teście}
+
+\begin{table}[H]
+\centering
+\caption{Trafność i makro-F1 na zbiorze testowym (SST-2: oficjalna walidacja GLUE jako test; SNLI: oficjalny test).}
+\label{tab:model-test}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Zadanie & Model & Acc. & F1$_{\mathrm{macro}}$ & $n$ \\
+\midrule
+SST-2 & TF-IDF + LR & 0{,}822 & 0{,}822 & 872 \\
+SST-2 & BiLSTM & 0{,}806 & 0{,}806 & 872 \\
+SNLI & TF-IDF + LR (para) & 0{,}620 & 0{,}620 & 9824 \\
+SNLI & TF-IDF + LR (tylko H) & 0{,}627 & 0{,}626 & 9824 \\
+SNLI & BiLSTM (para) & 0{,}626 & 0{,}623 & 9824 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na SST-2 baseline liniowy nieznacznie przewyższa BiLSTM ze scratch embeddingami (różnica ok.\ 1{,}6~p.p.\ accuracy). Na SNLI wszystkie trzy warianty osiągają zbliżoną trafność testową ($\approx 62$--$63\%$). Model widzący \emph{wyłącznie hipotezę} dorównuje (tu: nieznacznie przewyższa) modelowi na pełnej parze --- zgodnie z literaturą o artefaktach hipotezy \cite{poliak2018,gururangan2018}. To obserwacja diagnostyczna i motywacja dalszej analizy wyjaśnień, a nie jeszcze wniosek, że modele na parze ignorują przesłankę.
+
+\begin{table}[H]
+\centering
+\caption{Trafność na walidacji (wybór hiperparametrów) oraz na treningu.}
+\label{tab:model-val-train}
+\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Split & Acc. & F1$_{\mathrm{macro}}$ & $n$ \\
+\midrule
+SST-2 TF-IDF + LR & val / train & 0{,}904 / 0{,}940 & 0{,}902 / 0{,}939 & 6739 / 60610 \\
+SST-2 BiLSTM & val / train & 0{,}927 / 0{,}995 & 0{,}926 / 0{,}995 & 6739 / 60610 \\
+SNLI TF-IDF para & val / train & 0{,}625 / 0{,}791 & 0{,}625 / 0{,}791 & 9842 / 50000 \\
+SNLI TF-IDF hyp-only & val / train & 0{,}628 / 0{,}756 & 0{,}627 / 0{,}756 & 9842 / 50000 \\
+SNLI BiLSTM & val / train & 0{,}637 / 0{,}754 & 0{,}636 / 0{,}753 & 9842 / 50000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BiLSTM na SST-2 ma bardzo wysoką trafność treningową (0{,}995) przy walidacji 0{,}927 --- sygnał przeuczenia względem prostszego baseline'u, mimo early stopping. Na SNLI luka train--val jest mniejsza, a przewaga BiLSTM na walidacji nie przenosi się wyraźnie na test względem TF-IDF.
+
+\subsubsection{Podzbiór wyjaśnień SNLI}
+
+Na stałym \texttt{test\_explain} ($n=1000$) trafność TF-IDF para wynosi 0{,}627, a hyp-only 0{,}618. Ten podzbiór jest przygotowany pod późniejsze, droższe metody XAI.
 
 \subsection{Poprawność implementacji metod}
 
+% Sprint 3 (RQ2): odtworzenie atrybucji liniowych, zupełność IG, zgodność z Captum.
+
 \subsection{Wierność wyjaśnień}
+
+% Sprint 3--4: comp/suff vs $k$, delete i mask, bootstrap 95\% CI, czasy metod.
 
 \subsection{Artefakty hipotezy w SNLI}
 
+% Sprint 4: $M_H$, podmiana przesłanki, łatwe vs trudne.
+% Motywacja już w tab.~\ref{tab:model-test} (hyp-only $\approx$ para).
+
 \subsection{Ablacje i analiza dodatkowa}
+
+% Sprint 5: agregacja, baseline IG, logit vs prob, kroki IG; dodatek e-SNLI.
