@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib.metadata
 import json
@@ -57,6 +58,24 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def config_for_manifest(config: dict[str, Any], root: Path) -> dict[str, Any]:
+    """Deep-copy config and store ``paths`` relative to the project root (no machine paths)."""
+    payload = copy.deepcopy(config)
+    paths = payload.get("paths")
+    if not isinstance(paths, dict):
+        return payload
+    root = root.resolve()
+    relative: dict[str, str] = {}
+    for key, value in paths.items():
+        path = Path(str(value))
+        resolved = path.resolve() if path.is_absolute() else (root / path).resolve()
+        relative[key] = (
+            str(resolved.relative_to(root)) if resolved.is_relative_to(root) else str(path)
+        )
+    payload["paths"] = relative
+    return payload
 
 
 def _git(root: Path, *args: str) -> str | None:
@@ -124,7 +143,7 @@ class ExperimentRun:
             "status": "running",
             "started_at": datetime.now(UTC).isoformat(),
             "seed": config["seed"],
-            "config": config,
+            "config": config_for_manifest(config, self.root),
             "versions": versions,
             "git_revision": _git(self.root, "rev-parse", "HEAD"),
             "git_status": _git(self.root, "status", "--porcelain", "--", "."),

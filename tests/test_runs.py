@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from common.runs import ExperimentRun, fingerprint_files, tuning_matches_data
+from common.runs import ExperimentRun, config_for_manifest, fingerprint_files, tuning_matches_data
 
 
 def test_completed_runs_preserve_artifacts_and_link_inputs(tmp_path):
@@ -100,6 +100,33 @@ def test_publication_failure_rolls_back_models_and_metrics(tmp_path, monkeypatch
     assert model.read_bytes() == b"previous-model"
     assert metrics.read_text() == "previous-metrics"
     assert not (results / "train_run.json").exists()
+
+
+def test_manifest_stores_paths_relative_to_project_root(tmp_path):
+    data = tmp_path / "data.parquet"
+    data.write_bytes(b"v1")
+    results = tmp_path / "results"
+    absolute_config = {
+        "seed": 7,
+        "paths": {
+            "data_raw": str(tmp_path / "data" / "raw"),
+            "data_processed": str(tmp_path / "data" / "processed"),
+            "models": str(tmp_path / "models"),
+            "results": str(results),
+        },
+    }
+    with ExperimentRun(tmp_path, results, "train", absolute_config, [data]) as run:
+        artifact = run.directory / "metrics.csv"
+        artifact.write_text("ok")
+        run.publish({artifact: results / "metrics.csv"})
+    manifest = json.loads((results / "train_run.json").read_text())
+    assert manifest["config"]["paths"] == {
+        "data_raw": "data/raw",
+        "data_processed": "data/processed",
+        "models": "models",
+        "results": "results",
+    }
+    assert config_for_manifest(absolute_config, tmp_path)["paths"]["models"] == "models"
 
 
 def test_final_history_write_failure_never_publishes_new_artifacts(tmp_path, monkeypatch):

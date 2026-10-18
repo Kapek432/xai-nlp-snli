@@ -540,10 +540,10 @@
       ]
     },
     "paths": {
-      "data_raw": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/data/raw",
-      "data_processed": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/data/processed",
-      "models": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/models",
-      "results": "/content/drive/MyDrive/StudioProjektowe/Projekt-nowy-run/results"
+      "data_raw": "data/raw",
+      "data_processed": "data/processed",
+      "models": "models",
+      "results": "results"
     }
   },
   "versions": {

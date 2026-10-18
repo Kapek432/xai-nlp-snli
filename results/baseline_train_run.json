@@ -540,10 +540,10 @@
       ]
     },
     "paths": {
-      "data_raw": "/Users/klipiec/Desktop/Semestr4/StudioProjektowe/Projekt/data/raw",
-      "data_processed": "/Users/klipiec/Desktop/Semestr4/StudioProjektowe/Projekt/data/processed",
-      "models": "/Users/klipiec/Desktop/Semestr4/StudioProjektowe/Projekt/models",
-      "results": "/Users/klipiec/Desktop/Semestr4/StudioProjektowe/Projekt/results"
+      "data_raw": "data/raw",
+      "data_processed": "data/processed",
+      "models": "models",
+      "results": "results"
     }
   },
   "versions": {
@@ -556,7 +556,7 @@
     "transformers": "5.19.0"
   },
   "git_revision": "b4b536d7bb31f1085deec2747657f7cc1c4aa3a1",
-  "git_status": "M StudioProjektowe/Projekt/results/baseline_tuning.json\n?? \"StudioProjektowe/Projekt/docs/Checklista - odswiezenie wynikow i prezentacji.md\"\n?? StudioProjektowe/Projekt/results/baseline_tuning_run.json",
+  "git_status": "M results/baseline_tuning.json\n?? \"docs/Checklista - odswiezenie wynikow i prezentacji.md\"\n?? results/baseline_tuning_run.json",
   "inputs": {
     "data/processed/snli/summary.json": {
       "sha256": "9c424eacc61fc36287d23957f4cb7a92fbc861f24f25e92da594af473bee17dd",
