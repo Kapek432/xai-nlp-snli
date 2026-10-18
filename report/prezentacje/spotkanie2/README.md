@@ -40,3 +40,11 @@ Motyw sty: `report/Beamer_theme_AGH__3_/`.
   należy ponownie dobrać granice kadrowania.
 - Podczas weryfikacji frontend działał na `http://127.0.0.1:5180/`, ponieważ
   port 5173 był zajęty przez inną aplikację. API: `http://127.0.0.1:8000/`.
+
+## Aktualizacja EN/PL — 19.10.2026
+
+Prezentacja ma 38 slajdów, w tym trzy nowe o PL, RQ4 i harmonogram 26.10/09.11/23.11. Wyniki PL to rzeczywiste TF-IDF PolEmo oraz CDSC para/hipoteza wraz z majority i macro-F1. BiLSTM PL opisano jako kod/notebook gotowy do pełnego treningu przez użytkownika; nie dopisano fikcyjnych wyników.
+
+Bieżący snapshot w `results/presentation_snapshot.json` obejmuje źródła/PDF i oba runy TF-IDF PL. Snapshot z 17.10 zarchiwizowano jako `results/presentation_snapshot_20261017.json`; powyższy opis „Aktualny zestaw wyników (2026-10-17)” dotyczy historycznej części EN. Po imporcie pełnych wyników GPU trzeba uzupełnić slajdy i ponownie odświeżyć snapshot.
+
+Motyw Beamera emituje ostrzeżenia nullfont i ICC. Wykonano przegląd renderu wszystkich slajdów i oddzielnie nowych stron PL; nie wykryto obcięcia treści. GloVe/bi-encoder i szeroka siatka ablacji są poza zakresem podstawowym.

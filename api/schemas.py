@@ -73,6 +73,12 @@ class ExplainIn(PredictIn):
     top_k: int = Field(default=12, ge=1, le=100)
 
 
+class InputCoverageOut(BaseModel):
+    total_tokens: int
+    retained_tokens: int
+    truncated: bool
+
+
 class PredictOut(DatasetMetadata):
     model_id: str
     task: str
@@ -80,6 +86,7 @@ class PredictOut(DatasetMetadata):
     probabilities: list[float]
     predicted_index: int
     predicted_label: str
+    input_coverage: InputCoverageOut | None = None
 
 
 class AttributionOut(BaseModel):

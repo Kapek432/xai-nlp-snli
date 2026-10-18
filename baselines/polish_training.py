@@ -2,50 +2,17 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-import pandas as pd
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
 
 from baselines.tfidf_lr import TfidfLogRegBaseline, write_json, write_metrics_csv
 from common.config import PROJECT_ROOT
 from common.runs import ExperimentRun
 from common.tasks import get_dataset
-from data_io.validation import validate_split_separation
-
-
-def _prepared_splits(
-    directory: Path, dataset_id: str
-) -> tuple[dict[str, pd.DataFrame], list[Path]]:
-    summary_path = directory / "summary.json"
-    summary = json.loads(summary_path.read_text(encoding="utf-8"))
-    inputs = [summary_path]
-    splits = {}
-    for name, info in summary.get("splits", {}).items():
-        if name not in {"train", "val", "test", "test_explain", "test_explain_slow"}:
-            raise ValueError(f"Unknown prepared split: {name}")
-        path = directory / f"{name}.parquet"
-        if hashlib.sha256(path.read_bytes()).hexdigest() != info.get("sha256"):
-            raise ValueError(f"SHA-256 mismatch for {path}; regenerate prepared data")
-        splits[name] = pd.read_parquet(path)
-        inputs.append(path)
-    spec = get_dataset(dataset_id)
-    if summary.get("dataset_id") != dataset_id or summary.get("language") != "pl":
-        raise ValueError("Prepared dataset metadata does not match requested Polish dataset")
-    if summary.get("label_names") != {str(k): v for k, v in spec.label_names.items()}:
-        raise ValueError("Prepared label schema does not match the dataset")
-    if not {"train", "val", "test"} <= splits.keys():
-        raise ValueError("Prepared data must contain train, val and test splits")
-    for name, frame in splits.items():
-        if frame.empty or not set(frame.label) <= set(spec.label_names):
-            raise ValueError(f"Empty or invalid labels in split {name}")
-    columns = ["text"] if spec.task_type == "sentiment" else ["premise", "hypothesis"]
-    validate_split_separation(splits, columns=columns)
-    return splits, inputs
+from data_io.prepared import load_prepared_splits
 
 
 def train_polish_baselines(config: dict[str, Any], dataset_id: str) -> str:
@@ -53,7 +20,7 @@ def train_polish_baselines(config: dict[str, Any], dataset_id: str) -> str:
     if spec.language != "pl":
         raise ValueError("This entrypoint only trains Polish datasets")
     processed = Path(config["paths"]["data_processed"]) / dataset_id
-    splits, inputs = _prepared_splits(processed, dataset_id)
+    splits, inputs = load_prepared_splits(processed, dataset_id)
     seed = int(config["seed"])
     results = Path(config["paths"]["results"])
     with ExperimentRun(

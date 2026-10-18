@@ -236,3 +236,52 @@ def test_metric_language_cannot_disagree_with_dataset(tmp_path):
     )
     with pytest.raises(ValueError, match="Conflicting language"):
         read_metrics(tmp_path)
+
+
+def test_bilstm_polish_predict_reports_truncation(tmp_path):
+    import torch
+
+    from neural.bilstm import BiLSTMClassifier, BiLSTMPredictProba
+    from neural.vocab import Vocab
+
+    vocab = Vocab.build([["dobry", "hotel"]], min_freq=1)
+    model = BiLSTMClassifier(
+        vocab_size=len(vocab),
+        embed_dim=4,
+        hidden_size=4,
+        num_layers=1,
+        dropout=0,
+        n_classes=4,
+        pad_id=vocab.pad_id,
+    )
+    wrapper = BiLSTMPredictProba(
+        model=model,
+        vocab=vocab,
+        mode="text",
+        dataset_id="polemo2",
+        label_names={0: "negative", 1: "positive", 2: "neutral", 3: "ambiguous"},
+        max_len=3,
+        device=torch.device("cpu"),
+    )
+    checkpoint = tmp_path / "polish.pt"
+    wrapper.save(checkpoint)
+    config = load_config()
+    for item in config["app"]["models"]:
+        if item["id"] == "bilstm_polemo2":
+            item["path"] = str(checkpoint)
+    settings = AppSettings.from_config(config)
+    client = TestClient(create_app(settings, ModelRegistry(settings.models)))
+    result = client.post(
+        "/api/predict",
+        json={
+            "model_id": "bilstm_polemo2",
+            "text": "dobry hotel dobry hotel dobry hotel",
+        },
+    )
+    assert result.status_code == 200
+    assert result.json()["input_coverage"] == {
+        "total_tokens": 6,
+        "retained_tokens": 3,
+        "truncated": True,
+    }
+    assert len(result.json()["probabilities"]) == 4

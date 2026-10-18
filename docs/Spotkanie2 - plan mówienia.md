@@ -1,3 +1,16 @@
+
+## Aktualizacja EN/PL — 19.10.2026
+
+Prezentacja na 26.10.2026 zawiera trzy nowe slajdy: uzasadnienie replikacji PL, dane/modele PL oraz rzeczywiste wyniki TF-IDF. RQ4 dotyczy powtarzalności obserwacji, bez izolowania wpływu języka.
+
+- PolEmo2.0-IN: 4 klasy, 5783/723/722; TF-IDF test accuracy 82,69%, macro-F1 78,61%.
+- CDSC-E: B → A, 8000/1000/1000; para 76,0%/51,86%, hipoteza 75,2%/44,08%, majority 74,4%/28,44% (accuracy/macro-F1).
+- Seed 42, bez tuningu PL; źródła i run_id w `docs/PL - wyniki TF-IDF.md`. Nie deklarujemy istotności różnic.
+- BiLSTM PL: przygotowany kod/notebook Colab i testy syntetyczne; pełny trening uruchamia użytkownik. Nie ma jeszcze wyników do prezentacji. Po imporcie trzeba uzupełnić slajdy i odświeżyć snapshot.
+- Limity: PolEmo 256, CDSC 128 tokenów. Długości wybrano na train/val; zachowujemy informację o obcięciu.
+- Kolejne spotkania: 09.11 (modele i XAI), 23.11 (oddanie). GloVe/fastText i bi-encoder są poza zakresem podstawowym.
+- Starsze notatki poniżej opisują dotychczasową część EN. Kolejność i aktualny status wyznacza plik `report/prezentacje/spotkanie2/spotkanie2.tex`.
+
 <!-- Aktualizacja 2026-10-17: źródło liczb i identyfikatory runów w Spotkanie2 - outline.md. -->
 # Spotkanie 2 — plan mówienia (notatki do slajdów)
 
@@ -31,7 +44,7 @@ Literatura: trochę więcej kontekstu o pracach.
 ### 3. Dzisiaj = Etap 2 (Fundament)
 
 - Lewa kolumna: co już jest (dane, TF-IDF+hyp-only, BiLSTM scratch+SEP, analiza cech)
-- Prawa: co świadomie później (DistilBERT, GloVe, bi-encoder B, metody XAI)
+- Prawa: co świadomie później (BiLSTM PL po treningu GPU, DistilBERT EN, HerBERT PL, metody XAI)
 - Most: „najpierw modele i decyzje, potem wyjaśnienia”
 
 ---
@@ -175,7 +188,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
   - Integrated Gradients potrzebuje gradientów po embeddingach wzdłuż ścieżki.
   - Szybka implementacja LSTM w CUDA (**cuDNN**) bywa nieprzyjazna dla takich gradientów (trzeba wyłączać cuDNN / obchodzić dropout w trybie eval) — czasem to się psuje albo mocno spowalnia.
   - Plan B: zamiast BiLSTM wziąć **CNN** na embeddingach (łatwiejsze IG), jeśli LSTM zablokuje pracę.
-- NLI teraz: jedna sekwencja + SEP; bi-encoder + GloVe później
+- NLI teraz: jedna sekwencja + SEP; bi-encoder i GloVe poza zakresem podstawowym
 
 ---
 
@@ -278,7 +291,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 
 ### 25. Embeddingi i trening
 
-- Scratch teraz; GloVe później
+- Scratch w obu językach; GloVe poza zakresem podstawowym
 - Lekki grid na GPU; retrain do 12 epok / patience 3
 - Podpisać tabelę: best z val (oba zadania emb200/h256/drop0.5, lr 0.001)
 
@@ -299,7 +312,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 ### 28. Δ accuracy na teście
 
 - −1.61 pp SST-2; +0.55 pp SNLI (z pełnej precyzji metryk, jeden przebieg)
-- SNLI przy scratch + 50k — oczekujemy więcej po GloVe/B/DistilBERT
+- SNLI przy scratch + 50k — sprawdzimy wyniki DistilBERT EN i HerBERT PL bez zakładania poprawy
 
 ### 29. Wnioski z etapu fundamentów
 
@@ -331,7 +344,7 @@ Przy każdej decyzji: *co* + *po co* (nie tylko hasło)
 ### 31. Po Spotkaniu 2 (= start Etapu 3)
 
 - DistilBERT + predict_proba
-- GloVe + bi-encoder B
+- BiLSTM PL: import pełnych wyników GPU; GloVe/bi-encoder B poza zakresem podstawowym
 - IG / LIME / SHAP / attention + pierwsze comp/suff
 - W aplikacji: odblokowanie DistilBERT, metod XAI i porównania metod
 

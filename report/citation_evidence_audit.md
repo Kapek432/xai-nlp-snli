@@ -1,5 +1,20 @@
 # Audyt dowodów cytowań
 
+## Zakres aktualizacji PL — 19.10.2026
+
+Dodano klucze `rybak2020klej`, `kocon2019polemo`, `wroblewska2017cdsc`,
+`mroczkowski2021herbert`. Poniższe podsumowanie liczbowe pozostaje historycznym
+audytem z 11.10, nie obejmuje nowych akapitów PL.
+
+Metadane i podstawowy zakres publikacji sprawdzono w ACL Anthology. Kierunek
+CDSC ma dodatkowe potwierdzenie w pełnym tekście na s. 788 oraz w lokalnym
+audycie treningowych par (`docs/CDSC-E - audyt kierunku.md`). Twierdzenia
+o bieżących splitach i wynikach pochodzą z przypiętych danych oraz zapisanych
+runów, nie są przypisywane autorom artykułów. Nowe notatki znajdują się w
+`report/notes/`. Nie wykonano dla nowych akapitów całego wcześniejszego procesu
+mechanicznego sprawdzania cytatów; status tego rozszerzenia to bibliograficzna
+weryfikacja zakresu źródeł, nie pełny audyt dowodowy.
+
 - **Projekt:** report
 - **Data audytu:** 2026-10-11
 - **Przejrzane pliki manuskryptu:** `main.tex`, `sections/wstep.tex`, `sections/stan_wiedzy.tex`, `sections/cel_zakres.tex`, `sections/metodologia.tex`, `sections/wyniki.tex`, `sections/dyskusja.tex`, `sections/wnioski.tex`

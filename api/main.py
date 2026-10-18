@@ -45,6 +45,8 @@ METRIC_FILES = (
     "bilstm_metrics.csv",
     "polemo2_baseline_metrics.csv",
     "cdsc_e_baseline_metrics.csv",
+    "polemo2_bilstm_metrics.csv",
+    "cdsc_e_bilstm_metrics.csv",
 )
 
 
@@ -243,6 +245,9 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
             probabilities=[float(value) for value in probs],
             predicted_index=predicted,
             predicted_label=labels[predicted],
+            input_coverage=(
+                model.input_coverage([item])[0] if hasattr(model, "input_coverage") else None
+            ),
         )
 
     @app.post("/api/explain")

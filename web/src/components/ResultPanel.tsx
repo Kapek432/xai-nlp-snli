@@ -72,6 +72,10 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
         </CardHeader>
         <CardContent className="space-y-5">
           <ProbabilityBars prediction={prediction} />
+          {prediction.input_coverage?.truncated && <p className="rounded-md border p-3 text-sm" role="status">
+            Wejście zostało obcięte. Model widział {prediction.input_coverage.retained_tokens} z {prediction.input_coverage.total_tokens} tokenów.
+            Predykcja dotyczy fragmentu wejścia mieszczącego się w limicie modelu.
+          </p>}
           {explanation && (
             <div>
               <p className="mb-1 text-sm font-medium">

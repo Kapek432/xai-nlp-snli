@@ -1,7 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}[ItalicFont=lmmono10-italic.otf]
 \usepackage[polish]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
@@ -12,11 +14,13 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 
 \setlist{itemsep=2pt, topsep=4pt}
 
 \title{Wyjaśnialność sieci neuronowych przetwarzających język naturalny:\\
-porównanie metod XAI i wykrywanie artefaktów w zbiorze SNLI\\[2pt]
+porównanie metod XAI i artefaktów NLI w języku angielskim i polskim\\[2pt]
 \large Dokumentacja projektu}
 \author{Kacper Lipiec \and Bartosz Lech}
 \date{Studio Projektowe 1, semestr zimowy 2026}

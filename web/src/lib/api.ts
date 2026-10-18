@@ -88,6 +88,7 @@ export interface Prediction extends DatasetMetadata {
   probabilities: number[]
   predicted_index: number
   predicted_label: string
+  input_coverage?: { total_tokens: number; retained_tokens: number; truncated: boolean } | null
 }
 
 export interface Attribution {

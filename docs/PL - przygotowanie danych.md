@@ -54,4 +54,4 @@ API udostępnia katalog `/api/datasets` oraz pola `dataset_id`, `task_type`, `la
 
 W eksploratorze wybierz Polski → Sentyment/NLI → dataset → model. Zmiana datasetu lub modelu czyści pole tekstowe i poprzednie wyniki. Są cztery etykiety PolEmo, polskie przykłady i atrybucje LR. Strona wyników ma filtry języka, datasetu i runu oraz macro-F1 obok accuracy. Przycisk „Odśwież modele/wyniki” wczytuje stan po nowym treningu.
 
-Etapy 1–2 przetestowano na rzeczywistych danych i lokalnych checkpointach. Wyniki i ograniczenia: [TF-IDF PL — pierwsze wyniki](PL%20-%20wyniki%20TF-IDF.md). Kolejny etap pełnego planu to BiLSTM PL i aktualizacja materiałów na spotkanie 2. Pełny zakres: [plan rozszerzenia](Plan%20rozszerzenia%20PL.md).
+Etapy 1–2 przetestowano na rzeczywistych danych i lokalnych checkpointach. Wyniki i ograniczenia: [TF-IDF PL — pierwsze wyniki](PL%20-%20wyniki%20TF-IDF.md). BiLSTM PL ma już gotowy kod i [notebook Colab do samodzielnego treningu](PL%20-%20BiLSTM%20Colab.md); pełnych metryk jeszcze nie ma. Pełny zakres: [plan rozszerzenia](Plan%20rozszerzenia%20PL.md).

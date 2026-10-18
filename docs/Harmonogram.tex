@@ -1,7 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}[ItalicFont=lmmono10-italic.otf]
 \usepackage[polish]{babel}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath}
@@ -15,7 +17,7 @@
 \renewcommand{\arraystretch}{1.25}
 
 \title{Wyjaśnialność sieci neuronowych przetwarzających język naturalny:\\
-porównanie metod XAI i wykrywanie artefaktów w zbiorze SNLI\\[2pt]
+porównanie metod XAI i artefaktów NLI w języku angielskim i polskim\\[2pt]
 \large Cel, zakres i harmonogram projektu}
 \author{Kacper Lipiec \and Bartosz Lech}
 \date{Studio Projektowe 1, semestr zimowy 2026}
@@ -27,7 +29,7 @@ porównanie metod XAI i wykrywanie artefaktów w zbiorze SNLI\\[2pt]
 
 Projekt realizuje temat nr~4 z listy zagadnień: \emph{Tłumaczenie działania sieci neuronowych o innych zastosowaniach niż przetwarzanie obrazów}. Celem jest przegląd, implementacja i porównanie metod wyjaśnialności (XAI) dla modeli przetwarzających język naturalny, wraz z ilościową oceną jakości generowanych wyjaśnień. Projekt ma wskazać, które metody najlepiej sprawdzają się dla poszczególnych modeli i zadań oraz jakie są ich założenia, możliwości i ograniczenia.
 
-Projekt obejmuje także sprawdzenie, czy wyjaśnienia potrafią ujawnić, na czym model faktycznie opiera decyzję. Przypadkiem testowym są artefakty hipotezy w zbiorze SNLI: model wnioskowania z języka naturalnego może klasyfikować częściowo na podstawie samej hipotezy, bez analizy przesłanki. Zjawisko to mierzymy ważnościami z wyjaśnień i weryfikujemy niezależnym testem interwencyjnym.
+Projekt obejmuje także sprawdzenie, czy wyjaśnienia potrafią ujawnić, na czym model faktycznie opiera decyzję. Przypadkiem testowym są artefakty hipotezy w SNLI oraz polskim CDSC-E: model wnioskowania z języka naturalnego może klasyfikować częściowo na podstawie samej hipotezy, bez analizy przesłanki. Zjawisko to mierzymy ważnościami z wyjaśnień i weryfikujemy niezależnym testem interwencyjnym.
 
 \section{Pytania badawcze}
 
@@ -37,15 +39,17 @@ Projekt obejmuje także sprawdzenie, czy wyjaśnienia potrafią ujawnić, na czy
   \item Czy udział hipotezy w wyjaśnieniach NLI przewiduje, że model ignoruje przesłankę?
 \end{enumerate}
 
+  \noindent Rozszerzenie z 19.10.2026 replikuje protokół w języku polskim. Różnice danych, domen, liczby klas i modeli nie pozwalają izolować wpływu języka. RQ4: czy rankingi metod i diagnostyka zależności od hipotezy powtarzają się w zadaniach PL?
+
 \section{Zakres projektu}
 
 \begin{itemize}
   \item \textbf{Zadania:} analiza sentymentu (klasyfikacja pojedynczego tekstu) oraz wnioskowanie z języka naturalnego, NLI (klasyfikacja pary zdań: wynikanie, sprzeczność, neutralność).
-  \item \textbf{Zbiory danych:} SST-2 (sentyment) oraz SNLI wraz z e-SNLI (NLI). Stały, niewielki podzbiór testowy do wyjaśnień (rzędu 500--1000 przykładów) oraz mniejszy podzbiór dla wolnych metod (SHAP).
-  \item \textbf{Modele:} trzy poziomy złożoności: baseline interpretowalny (TF-IDF z regresją logistyczną), BiLSTM (lub CNN) na embeddingach oraz transformer (DistilBERT, ewentualnie BERT-base). Dla NLI dodatkowo diagnostyczny baseline wykorzystujący wyłącznie hipotezę.
+  \item \textbf{Zbiory danych:} SST-2 i SNLI/e-SNLI (EN), PolEmo2.0-IN i CDSC-E (PL). PolEmo zachowuje cztery klasy. CDSC-E: przesłanka B, hipoteza A, po audycie kierunku. Dla PL próbki 200/50 przykładów. Stały, niewielki podzbiór testowy do wyjaśnień (rzędu 500--1000 przykładów) oraz mniejszy podzbiór dla wolnych metod (SHAP).
+  \item \textbf{Modele:} trzy poziomy złożoności: baseline interpretowalny (TF-IDF z regresją logistyczną), BiLSTM (lub CNN) na embeddingach oraz transformer (planowany DistilBERT EN i HerBERT PL). Dla NLI dodatkowo diagnostyczny baseline wykorzystujący wyłącznie hipotezę.
   \item \textbf{Metody wyjaśnialności:} Integrated Gradients (własna implementacja oraz Captum), LIME, SHAP oraz attention rollout (tylko transformer). Punkty odniesienia: ważności losowe, occlusion, gradient $\times$ wejście oraz wagi baseline'u, które dla modelu liniowego dają dokładne atrybucje.
-  \item \textbf{Ocena wyjaśnień:} rdzeń stanowi wierność względem modelu (\emph{comprehensiveness} i \emph{sufficiency}) przy dwóch strategiach usuwania słów, z przedziałami ufności. Ponadto analiza artefaktów hipotezy w SNLI oraz zgodność z ludzkimi adnotacjami (e-SNLI) na podstawie zaznaczonych słów.
-  \item \textbf{Ablacje:} agregacja ważności z podsłów do słów, baseline w Integrated Gradients, wyjście modelu (logit lub prawdopodobieństwo), liczba kroków całkowania.
+  \item \textbf{Ocena wyjaśnień:} rdzeń stanowi wierność względem modelu (\emph{comprehensiveness} i \emph{sufficiency}) przy dwóch strategiach usuwania słów, z przedziałami ufności. Ponadto analiza artefaktów hipotezy w SNLI/CDSC-E oraz zgodność z ludzkimi adnotacjami (e-SNLI) na podstawie zaznaczonych słów; dodatek e-SNLI dotyczy wyłącznie EN.
+  \item \textbf{Ablacje:} ograniczone analizy agregacji i baseline IG oraz kontrole poprawności. Pełna siatka ablacji, bi-encoder i porównanie GloVe/fastText są odłożone poza zakres podstawowy.
   \item \textbf{Rezultat końcowy:} kod źródłowy implementacji, dokumentacja w \LaTeX{} w formie zbliżonej do artykułu naukowego oraz uruchomione demo.
 \end{itemize}
 
@@ -65,6 +69,10 @@ Udział hipotezy $H$ w wyjaśnieniu pary (przesłanka $P$, hipoteza $H$) z ważn
 Ponieważ hipoteza jest zwykle krótsza od przesłanki, raportujemy także średnią ważność na słowo osobno dla $H$ i $P$. Niezależny test interwencyjny polega na podmianie przesłanki na losową i porównaniu predykcji. Analizujemy go osobno dla każdej etykiety, ponieważ losowa przesłanka opisuje zwykle inną scenę, a w SNLI oznacza to sprzeczność lub neutralność: dla wynikania dobry model powinien zmienić predykcję, a dla sprzeczności i neutralności brak zmiany bywa poprawny. Dodatkowo mierzymy wrażliwość na przesłankę, uśrednioną po $R$ losowych przesłankach, $\Delta_{\mathrm{prem}} = p(\hat{y} \mid P, H) - \frac{1}{R}\sum_{r=1}^{R} p(\hat{y} \mid P'_r, H)$, a AUROC mierzy, na ile $M_H$ przewiduje niską wrażliwość.
 
 \section{Harmonogram}
+Terminy robocze podane przez użytkownika: spotkanie 2 --- 26.10.2026, spotkanie 3 --- 09.11.2026, spotkanie 4 --- 23.11.2026. Pracujemy w tygodniowych oknach; zakres PL realizujemy kosztem pobocznych wariantów i szerokich ablacji.
+
+\paragraph{Stan na 19.10.2026.} Działają TF-IDF/BiLSTM EN i TF-IDF PL oraz UI EN/PL. Kod BiLSTM PL, raportowanie i notebook Colab są gotowe do pełnego treningu przez użytkownika; wyników PL BiLSTM jeszcze nie ma.
+
 
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
 \hline
@@ -75,19 +83,19 @@ Ponieważ hipoteza jest zwykle krótsza od przesłanki, raportujemy także śred
 Opracowanie celu, zakresu i harmonogramu projektu. &
 Niniejszy dokument. \\
 \hline
-2. Fundament &
-Przegląd literatury XAI w NLP oraz artefaktów w zbiorach NLI, przygotowanie środowiska i zbiorów danych, trening baseline'u (w tym wersji tylko na hipotezie) oraz BiLSTM/CNN dla obu zadań, decyzje metodologiczne (obsługa pary zdań, baseline w IG, strategie usuwania słów). &
+2. Fundament\newline do 26.10 &
+Przegląd literatury XAI w NLP oraz artefaktów w zbiorach NLI, przygotowanie środowiska i zbiorów danych, trening TF-IDF (w tym hyp-only) i BiLSTM dla obu zadań EN/PL; w PL pełny trening w Colabie, decyzje metodologiczne (obsługa pary zdań, baseline w IG, strategie usuwania słów). &
 Przegląd literatury, działające modele bazowe, pierwsze proste wyjaśnienie (wagi baseline'u bez normalizacji cech jako atrybucje dokładne). \\
 \hline
-3. Metody XAI &
-Fine-tuning transformera, własna implementacja Integrated Gradients z testem zupełności i porównaniem z Captum, LIME, SHAP, attention rollout, punkty odniesienia (occlusion, gradient $\times$ wejście), testy poprawności na modelu liniowym, metryki wierności z dwiema strategiami usuwania i przedziałami ufności. &
-Metody działające na wszystkich modelach, przechodzące testy poprawności, pierwsze wyniki metryk. \\
+3. Metody XAI\newline do 09.11 &
+Fine-tuning DistilBERT EN i HerBERT PL, własna implementacja Integrated Gradients z testem zupełności i porównaniem z Captum, LIME, SHAP, attention rollout, punkty odniesienia (occlusion, gradient $\times$ wejście), testy poprawności na modelu liniowym, metryki wierności z dwiema strategiami usuwania i przedziałami ufności. &
+Metody działające w odpowiednich rodzinach modeli EN/PL, przechodzące testy poprawności, pierwsze wyniki metryk. \\
 \hline
-4. Wyniki &
-Pełne eksperymenty (modele $\times$ metody $\times$ zadania), analiza artefaktów hipotezy w SNLI (udział hipotezy, test interwencyjny, podział na przykłady łatwe i trudne), ablacje, zgodność z e-SNLI, analiza i wnioski, szkielet dokumentacji. &
+4. Wyniki\newline 10--15.11 &
+Pełne eksperymenty (modele $\times$ metody $\times$ zadania), analiza artefaktów hipotezy w SNLI/CDSC-E (udział hipotezy, test interwencyjny, podział na przykłady łatwe i trudne), ablacje, zgodność z e-SNLI, analiza i wnioski, szkielet dokumentacji. &
 Zestawienie wyników i wnioski, szkielet dokumentacji w \LaTeX{}. \\
 \hline
-5. Oddanie projektu &
+5. Oddanie projektu\newline do 23.11 &
 Dokończenie dokumentacji, uporządkowanie kodu i skryptów odtwarzających wyniki, przygotowanie demo, prezentacja końcowa. &
 Kompletny projekt: kod, dokumentacja, demo. \\
 \hline

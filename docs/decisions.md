@@ -16,6 +16,8 @@ bez tuningu). Neutralne tryby modeli zachowują zgodność legacy checkpointów 
 UI obsługuje oba języki i filtry datasetu/runu. Accuracy uzupełnia macro-F1 oraz
 baseline większościowy; [wyniki](PL%20-%20wyniki%20TF-IDF.md).
 
+Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w checkpointach. Dla PL wybór epoki przez macro-F1 na val, PolEmo max_len=256, CDSC=128 na podstawie train/val. Użytkownik samodzielnie uruchomi przygotowany notebook Colab GPU. Kod, testy i eksport są gotowe; pełne wyniki pozostają oczekujące. Prezentacja, harmonogram i raport odzwierciedlają ten stan.
+
 | Data | Decyzja | Uzasadnienie |
 | --- | --- | --- |
 | 2026-10-13 | Zadania: SST-2 + SNLI (e-SNLI) | Rdzeń projektu: porównanie XAI + artefakty hipotezy |

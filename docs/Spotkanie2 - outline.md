@@ -1,3 +1,16 @@
+
+## Aktualizacja EN/PL — 19.10.2026
+
+Prezentacja na 26.10.2026 zawiera trzy nowe slajdy: uzasadnienie replikacji PL, dane/modele PL oraz rzeczywiste wyniki TF-IDF. RQ4 dotyczy powtarzalności obserwacji, bez izolowania wpływu języka.
+
+- PolEmo2.0-IN: 4 klasy, 5783/723/722; TF-IDF test accuracy 82,69%, macro-F1 78,61%.
+- CDSC-E: B → A, 8000/1000/1000; para 76,0%/51,86%, hipoteza 75,2%/44,08%, majority 74,4%/28,44% (accuracy/macro-F1).
+- Seed 42, bez tuningu PL; źródła i run_id w `docs/PL - wyniki TF-IDF.md`. Nie deklarujemy istotności różnic.
+- BiLSTM PL: przygotowany kod/notebook Colab i testy syntetyczne; pełny trening uruchamia użytkownik. Nie ma jeszcze wyników do prezentacji. Po imporcie trzeba uzupełnić slajdy i odświeżyć snapshot.
+- Limity: PolEmo 256, CDSC 128 tokenów. Długości wybrano na train/val; zachowujemy informację o obcięciu.
+- Kolejne spotkania: 09.11 (modele i XAI), 23.11 (oddanie). GloVe/fastText i bi-encoder są poza zakresem podstawowym.
+- Starsze notatki poniżej opisują dotychczasową część EN. Kolejność i aktualny status wyznacza plik `report/prezentacje/spotkanie2/spotkanie2.tex`.
+
 # Spotkanie 2 — outline slajdów
 
 Zgodnie z **Harmonogram Etap 2 (Fundament)**.
@@ -78,13 +91,13 @@ Uwagi: na SST-2 BiLSTM ma wyższą walidację, lecz niższą trafność testową
 - IG baseline: `[PAD]`
 - Faithfulness: `delete` i `mask`
 - Model średni: **BiLSTM** (CNN awaryjnie); NLI = **A** (`<sep>`)
-- Embeddingi S1b: **scratch**; GloVe + bi-encoder **B** → kolejny sprint
+- Embeddingi S1b: **scratch**; GloVe i bi-encoder B poza zakresem podstawowym
 - Dodatek: **e-SNLI** (`niurl/eraser_esnli`)
 
 ## 8. Następne kroki (po #2 = Etap 3)
 
 - Fine-tune DistilBERT
-- BiLSTM: GloVe/fastText + wariant B (dwa enkodery) — porównanie
+- BiLSTM PL: pełny trening w Colabie, import checkpointów i metryk
 - Metody XAI (IG own+Captum, LIME, SHAP, attention) + wierność
 - Aplikacja: odblokowanie DistilBERT, metod XAI i porównania metod (funkcje Etapu 3)
 

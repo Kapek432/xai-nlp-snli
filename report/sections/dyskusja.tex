@@ -1,7 +1,10 @@
 \section{Dyskusja}\label{sec:dyskusja}
 
 \subsection{Interpretacja wyników}
+Na CDSC-E przewaga accuracy pary TF-IDF nad klasą większościową wynosi 1,6 p.p., podczas gdy różnica macro-F1 jest większa. Nierówny rozkład klas musi pozostać widoczny w interpretacji. Podobny wynik hipotezy i pary jest sygnałem diagnostycznym; nie zastępuje interwencyjnego testu użycia przesłanki.
 
 \subsection{Ograniczenia}
+Dotychczasowe wyniki PL pochodzą z jednego seedu i domyślnych parametrów TF-IDF. Pełny trening BiLSTM PL oraz XAI pozostają do wykonania. Bootstrap po przykładach nie oszacuje zmienności pomiędzy treningami. Długie opinie PolEmo mogą być obcinane; po treningu trzeba raportować faktyczne pokrycie wejścia. Nie potwierdzono polskiego odpowiednika tokenowych highlights e-SNLI dla wybranych zbiorów.
 
 \subsection{Zagrożenia dla trafności}
+Różnice EN--PL obejmują język, domenę, rozmiar danych, liczbę klas i planowane modele transformerowe. Nie można przypisywać różnic accuracy samemu językowi. Dla XAI porównamy rankingi i trendy wewnątrz datasetów na wspólnych próbkach metod; nie utożsamiamy wiarygodności dla człowieka z wiernością modelowi. Losowa podmiana przesłanki tworzy parę bez automatycznie znanej prawidłowej etykiety.

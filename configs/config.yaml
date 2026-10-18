@@ -94,6 +94,14 @@ bilstm:
     patience: 3
   sst2:
     max_len: 64
+  polemo2:
+    max_len: 256
+    batch_size: 48
+    selection_metric: f1_macro
+  cdsc_e:
+    max_len: 128
+    batch_size: 48
+    selection_metric: f1_macro
   snli:
     max_len: 128
     # SNLI sequences are longer; slightly smaller batch helps CPU/MPS memory.
@@ -242,6 +250,8 @@ app:
       title: Ablacje
       description: Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG.
   models:
+    - {id: bilstm_polemo2, task: polemo2, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/polemo2.pt, train_hint: "uv run python scripts/train_polish_bilstm.py --dataset polemo2"}
+    - {id: bilstm_cdsc_e, task: cdsc_e, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/cdsc_e.pt, train_hint: "uv run python scripts/train_polish_bilstm.py --dataset cdsc_e"}
     - {id: tfidf_polemo2, task: polemo2, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR", path: models/baselines/polemo2_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset polemo2"}
     - {id: tfidf_cdsc_e_pair, task: cdsc_e, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (para)", path: models/baselines/cdsc_e_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"}
     - {id: tfidf_cdsc_e_hypothesis, task: cdsc_e, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/cdsc_e_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"}

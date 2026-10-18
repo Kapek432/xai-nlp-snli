@@ -1,6 +1,6 @@
 \section{Wyniki}\label{sec:wyniki}
 
-Raportujemy to, co jest już zmierzone po Etapie~2: jakość modeli bazowych. Źródła: \texttt{results/baseline\_metrics.csv}, \texttt{results/bilstm\_metrics.csv} (przebiegi \texttt{20261017T175206866494Z-baseline\_train-ab9222db} oraz \texttt{20261017T183108918622Z-bilstm\_train-e87bd014}). Wyniki metod XAI, wierności i artefaktów dopiszemy, gdy powstaną (Sprint~3--5) --- pełny dokument oddajemy na końcu.
+Raportujemy to, co jest już zmierzone po Etapie~2: jakość modeli bazowych. Źródła: \path{results/baseline_metrics.csv}, \path{results/bilstm_metrics.csv} (przebiegi \path{20261017T175206866494Z-baseline_train-ab9222db} oraz \path{20261017T183108918622Z-bilstm_train-e87bd014}). Wyniki metod XAI, wierności i artefaktów dopiszemy, gdy powstaną (Sprint~3--5) --- pełny dokument oddajemy na końcu.
 
 \subsection{Jakość modeli}
 
@@ -58,6 +58,29 @@ BiLSTM na SST-2 ma bardzo wysoką trafność treningową (0{,}995) przy walidacj
 \subsubsection{Podzbiór wyjaśnień SNLI}
 
 Na stałym \texttt{test\_explain} ($n=1000$) trafność TF-IDF para wynosi 0{,}627, a hyp-only 0{,}618. Ten podzbiór jest przygotowany pod późniejsze, droższe metody XAI.
+
+\subsection{Polskie baseline'y: wyniki z 19.10.2026}
+Źródła: \path{results/polemo2_baseline_metrics.csv} i \path{results/cdsc_e_baseline_metrics.csv}. Są to rzeczywiste przebiegi, seed 42, bez tuningu PL: \path{20261018T223753757158Z-polemo2_baseline_train-b375b4c5} i \path{20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4}. Daty run ID są w UTC, daty opisowe w Europe/Warsaw.
+
+\begin{table}[H]
+\centering
+\caption{Test PL: accuracy i macro-F1; baseline większościowy wyznaczony na train.}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dataset & Model & Acc. & F1$_{\mathrm{macro}}$ & $n$ \\
+\midrule
+PolEmo-IN & TF-IDF + LR & 0.827 & 0.786 & 722 \\
+PolEmo-IN & Klasa większościowa & 0.416 & 0.147 & 722 \\
+CDSC-E & TF-IDF para & 0.760 & 0.519 & 1000 \\
+CDSC-E & TF-IDF tylko H & 0.752 & 0.441 & 1000 \\
+CDSC-E & Klasa większościowa & 0.744 & 0.284 & 1000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neutralność stanowi 74,4\% testu CDSC-E. Przewaga pary nad hipotezą wynosi 0,8 p.p. accuracy, ale różnica ta z pojedynczego seedu nie rozstrzyga istotności. Macro-F1 i macierze pomyłek ograniczają ryzyko przecenienia wyniku klasy większościowej. Nie porównujemy tych liczb bezpośrednio z SST-2 jako miary wpływu języka.
+
+\paragraph{BiLSTM PL --- stan prac.} Przygotowano kod i notebook Colab GPU oraz testy krótkiego treningu na danych syntetycznych. Pełny trening wykona użytkownik. Do czasu importu jego wyników tabela nie zawiera metryk BiLSTM PL. Test poprawności nie jest wynikiem badawczym.
 
 \subsection{Poprawność implementacji metod}
 
