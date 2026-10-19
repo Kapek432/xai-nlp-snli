@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-19T09:01:11.804120+00:00",
+  "created_at_utc": "2026-10-19T14:37:19.415437+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -86,8 +86,8 @@
       "size": 30907
     },
     "docs/Spotkanie2 - outline.md": {
-      "sha256": "617ed80df6b8216ba0b8034ffc984f4e7029181ebb51a6cab073d9ee54afae08",
-      "size": 2239
+      "sha256": "c1eb215c42048995e645a1d59b8788ceab26b4de996348939e29c92f0164ef15",
+      "size": 2245
     },
     "docs/Spotkanie2 - plan mówienia.md": {
       "sha256": "e4e85f0fc0b3805d8934a33946d638071071b3522c98dec13e597e817c38075e",
@@ -142,12 +142,12 @@
       "size": 22435
     },
     "report/main.pdf": {
-      "sha256": "ace6dda4ff89d81a1b7cb32f42d89ef42e642052dc7ef37d32adb0f43af84a0c",
-      "size": 136925
+      "sha256": "839110aa9c50301c0970f65b35468f673c8d5c4aa03b75226559888d57e53892",
+      "size": 130618
     },
     "report/main.tex": {
-      "sha256": "f1d5b88e890d62b3add0c6886b78afbb4432990a92101df097659d1f0dcc54c9",
-      "size": 1391
+      "sha256": "3baea4af985bcf34747d4b1628b9f595875a5220dbf31f7f2159b21a4f40965e",
+      "size": 1315
     },
     "report/prezentacje/spotkanie2/README.md": {
       "sha256": "67cf4ab4e54618be0e7a2a014f3d928afdc15790cea8130c5804787ec8e38b1d",
@@ -174,40 +174,40 @@
       "size": 67215
     },
     "report/prezentacje/spotkanie2/spotkanie2.pdf": {
-      "sha256": "525d19d0adafdd4704d0d0b6d43171c64ff16f67bda0d2f93a7dd8d3688d991d",
-      "size": 1863814
+      "sha256": "e5cd7291115d222e3861c74db1a3a46ad3c4f27135b5e4f3d047b7366a49994e",
+      "size": 1863077
     },
     "report/prezentacje/spotkanie2/spotkanie2.tex": {
-      "sha256": "b4b7ca60fe0a7e190f571fd15cc34620804b442fe12dc583ca1b8f2151d84f8d",
-      "size": 31347
+      "sha256": "6c1747dc3f5e02161c0731b74141a5fdd063d14499e74c849dddf4e5b802bcff",
+      "size": 30996
     },
     "report/sections/cel_zakres.tex": {
-      "sha256": "da4b4d3ae5f00550cc35ba775010dd465af2a1e8735d911ed2b79230631b2a19",
-      "size": 3323
+      "sha256": "22e1ecc065e185457328691243075978414b3bd648832cce658cdadaf538f2b6",
+      "size": 3238
     },
     "report/sections/dyskusja.tex": {
-      "sha256": "f68854548a2b29788729bb5cca649cbe283345ba4c79554488f5112e3cc345a7",
-      "size": 1499
+      "sha256": "70e73cd49a5c0fa725a336bb7485e5e5e415c8eb4e9f9f81a911ab9c70214821",
+      "size": 1546
     },
     "report/sections/metodologia.tex": {
-      "sha256": "2186b9ed5d70292a9d9d838b9ece684e1bd6acd541f1fa83b994c634b8bbb6fe",
-      "size": 10211
+      "sha256": "53dfb2467a81d68bd8453f670d2d476c1a4ba56c2c9bee67659a2728e35ddca9",
+      "size": 9000
     },
     "report/sections/stan_wiedzy.tex": {
-      "sha256": "ae0de19c6e9e0c08a53cc4e59ae2ffa87ee870741b75c16baac39065a412ae2f",
-      "size": 26037
+      "sha256": "3ef858399d834ed863ddf413aaa004a82ecc731d90ebee2a54ce5b305bfb1770",
+      "size": 27270
     },
     "report/sections/wnioski.tex": {
-      "sha256": "300f9825f690ad6cf13f99faf36ac6240ef5bd0525d2364b6ba8ba3b1f72f9ad",
-      "size": 119
+      "sha256": "ef598444c5623bda9705786a4e78d99729668dd20bdadb69c5300d7a1949728f",
+      "size": 333
     },
     "report/sections/wstep.tex": {
-      "sha256": "f46e1680f94e474812e095d839edc35fd93bed28b408dbe95df688ec7cb7b3dd",
-      "size": 547
+      "sha256": "8fd55cfd023fe623dafc0fc833bf2724adb5f19cd52f37ab0d017df57d3870e9",
+      "size": 1521
     },
     "report/sections/wyniki.tex": {
-      "sha256": "ee40ea3d4c17011d2f7f9c43fac4adcb9060784ff4a4482766dc87ab03882c99",
-      "size": 6084
+      "sha256": "89c64747dbc0c2640bb3aa5927cfba250647fe36eb3ad787e6ca7a4c20c108ab",
+      "size": 4452
     },
     "results/analysis_figures_verification.json": {
       "sha256": "c1a5661cd924ca1d5024b3cc3645062a52c5568cc5b6f81308afe74c7b3c54cd",
@@ -647,5 +647,6 @@
     "sst2": false,
     "snli": false
   },
-  "gallery_policy": "Same EN/PL analyses; no per-epoch training curves; train/val/test comparisons retained; 28 registered figures"
+  "gallery_policy": "Same EN/PL analyses; no per-epoch training curves; train/val/test comparisons retained; 28 registered figures",
+  "article_structure": "Research article: joint EN/PL framing, plain attribution-method explanations, concise methodology and reproducibility, unchanged measured tables, explicit pending-result notices; no operational paths, training IDs, sprint narrative or status dates"
 }

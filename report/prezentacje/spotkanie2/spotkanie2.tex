@@ -104,7 +104,7 @@
     \textbf{Następne etapy:}
     \begin{itemize}
       \item DistilBERT EN i HerBERT PL
-      \item Bi-encoder B i porównanie embeddingów: obowiązkowy kolejny etap
+      \item Bi-encoder i porównanie embeddingów
       \item Pełne metody XAI + wierność
     \end{itemize}
   \end{columns}
@@ -407,10 +407,10 @@ KLEJ (Rybak i in.), PolEmo (Kocoń i in.), CDSCorpus (Wróblewska i Krasnowska-K
 \begin{columns}[T]
 \column{0.49\textwidth}
 \begin{exampleblock}{positive}
-Przyjemny , rodzinny Hotel z bardzo dobra kuchnia i przemiła obsługa Bardzo dogodne położenie blisko stoków narciarskich Tonale . Pokoje czyste i przestronne . [...]
+Przyjemny , rodzinny Hotel z bardzo dobrą kuchnią i przemiła obsługa Bardzo dogodne położenie blisko stoków narciarskich Tonale . Pokoje czyste i przestronne . [...]
 \end{exampleblock}
 \begin{alertblock}{negative}
-Zdecydowanie odradzam . Pokoje w rzeczywistosci nie mają nic wspólnego z tym co widzimy na stronie hotelu . Ja trafilam na malą ciemna klitke typu hotel pracowniczy * * .
+Zdecydowanie odradzam . Pokoje w rzeczywistości nie mają nic wspólnego z tym co widzimy na stronie hotelu . Ja trafiłam na malą ciemna klitke typu hotel pracowniczy.
 \end{alertblock}
 \column{0.49\textwidth}
 \begin{block}{neutral}
@@ -421,7 +421,6 @@ Szczególnie w okresie po kryzysie hotele stały się aktywne we wprowadzaniu no
 \end{block}
 \end{columns}
 \vspace{.4em}
-{\scriptsize Fragmenty oryginalnych dokumentów train; etykieta dotyczy całego dokumentu. Zachowana tokenizacja źródłowa.}
 \end{frame}
 
 \begin{frame}{SNLI --- przykłady (ta sama premisa)}
@@ -560,7 +559,6 @@ SNLI & Para & 62,02\% & 61,97\% \\
 SNLI & Tylko hipoteza & 62,66\% & 62,63\% \\
 SNLI & Większościowy & 34,28\% & 17,02\% \\
 \bottomrule\end{tabular}
-\small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
 \begin{frame}{Wyniki TF-IDF + LR --- PL}
@@ -573,7 +571,6 @@ CDSC-E & Para & 76,00\% & 51,86\% \\
 CDSC-E & Tylko hipoteza & 75,20\% & 44,08\% \\
 CDSC-E & Większościowy & 74,40\% & 28,44\% \\
 \bottomrule\end{tabular}
-\small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
 \begin{frame}{Metryki baseline --- EN}
@@ -745,7 +742,7 @@ CDSC-E & 76,30\% & 62,50\% & 75,70\% & 60,39\% \\
 \figornote{cdsc_e_confusion_matrices.png}{.88}
 \end{frame}
 
-\begin{frame}{Wnioski z etapu fundamentów}
+\begin{frame}{Wnioski z dotychczasowych wyników}
 \begin{itemize}
 \item \textbf{Sentyment:} TF-IDF przewyższa BiLSTM na testach SST-2 i PolEmo
 \item \textbf{NLI:} hyp-only jest silnym punktem odniesienia w SNLI i CDSC-E
