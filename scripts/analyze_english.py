@@ -209,7 +209,11 @@ def main():
                 ax.set_ylabel("Etykieta rzeczywista")
                 model_id = f"{d}_tfidf_lr" if family == "tfidf" else f"{d}_bilstm"
                 report["models"].setdefault(model_id, {})["test_confusion_matrix"] = matrix.tolist()
-            fig.suptitle(f"{spec.title} · test · liczebności; kolor: recall w wierszu")
+            fig.suptitle(
+                f"{spec.title} · test\n"
+                "Liczby: liczba przykładów; kolor: procent przykładów w wierszu",
+                fontsize=12,
+            )
             save(fig, out / f"{d}_confusion_matrices.png")
         fig, axes = plt.subplots(1, 2, figsize=(11, 4))
         for ax, d in zip(axes, ("sst2", "snli")):

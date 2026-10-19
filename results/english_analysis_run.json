@@ -1,8 +1,8 @@
 {
-  "run_id": "20261019T084402928355Z-english_analysis-dae4862f",
+  "run_id": "20261019T090037620283Z-english_analysis-03ce9242",
   "kind": "english_analysis",
   "status": "completed",
-  "started_at": "2026-10-19T08:44:02.943674+00:00",
+  "started_at": "2026-10-19T09:00:37.761578+00:00",
   "seed": 42,
   "config": {
     "seed": 42,
@@ -800,14 +800,6 @@
           ]
         },
         {
-          "name": "polemo2_bilstm_history.png",
-          "title": "PolEmo2.0-IN: historia treningu BiLSTM",
-          "language": "pl",
-          "dataset_ids": [
-            "polemo2"
-          ]
-        },
-        {
           "name": "cdsc_e_class_distribution.png",
           "title": "CDSC-E: rozkład klas",
           "language": "pl",
@@ -826,14 +818,6 @@
         {
           "name": "cdsc_e_confusion_matrices.png",
           "title": "CDSC-E: macierze pomyłek — test",
-          "language": "pl",
-          "dataset_ids": [
-            "cdsc_e"
-          ]
-        },
-        {
-          "name": "cdsc_e_bilstm_history.png",
-          "title": "CDSC-E: historia treningu BiLSTM",
           "language": "pl",
           "dataset_ids": [
             "cdsc_e"
@@ -923,8 +907,8 @@
     "datasets": "5.1.0",
     "transformers": "5.19.0"
   },
-  "git_revision": "910e21c9dfe1d25c15c023a5c06103545f8cf8b9",
-  "git_status": "M README.md\n M api/main.py\n M configs/config.yaml\n M \"docs/Spotkanie2 - outline.md\"\n M \"docs/Spotkanie2 - plan m\\303\\263wienia.md\"\n M \"docs/Spotkanie2 - prezentacja zarys.md\"\n M \"docs/Synteza - spotkanie 2.md\"\n M report/prezentacje/spotkanie2/README.md\n M report/prezentacje/spotkanie2/spotkanie2.pdf\n M report/prezentacje/spotkanie2/spotkanie2.tex\n M results/polish_analysis_run.json\n M scripts/analyze_polish.py\n M tests/test_api.py\n M web/src/pages/ResultsPage.tsx\n?? results/en_majority_metrics.csv\n?? results/english_analysis.json\n?? results/english_analysis_run.json\n?? scripts/analyze_english.py",
+  "git_revision": "80806b6f1676205497516eff9cfa063267426e3f",
+  "git_status": "M scripts/analyze_english.py\n M scripts/analyze_polish.py",
   "inputs": {
     "data/processed/snli/test.parquet": {
       "sha256": "d718c6e0950318c557e0abb06c8d868f1c38a6d61b37be8c1d85a749f86d3fb3",
@@ -1053,8 +1037,8 @@
       "size": 4751
     },
     "configs/config.yaml": {
-      "sha256": "a7356b0a7e83bb1c7d341043ce60dccc3fab515b029e9ad1f03a7f3531fa9d63",
-      "size": 16440
+      "sha256": "2acf1fa89a9ce139bad5193acf9dc587fbd9f8b17692f1e14fcaa194a0d44460",
+      "size": 16192
     },
     "data_io/__init__.py": {
       "sha256": "3058fbf991c6b69dafd9556db239a2de3284d8edda752451ee87e551e5323b56",
@@ -1177,12 +1161,12 @@
       "size": 11629
     },
     "scripts/analyze_english.py": {
-      "sha256": "171bc2f2c543168732110d5e3a7b4471f208fb1a22cc94558f5759c8f2b2b8bc",
-      "size": 11942
+      "sha256": "5e4e6f39c40dd0083f469285dcb31d0fbf9ea12291c3f82f72a6df992367796c",
+      "size": 12048
     },
     "scripts/analyze_polish.py": {
-      "sha256": "15791c82624bf4a1ca397c1396804ad6b5fe6e9c99b5548fd806527475857030",
-      "size": 12107
+      "sha256": "e5b4124c8350e0c6b2afdee87b23b20ebda0cad5c4d68fe84d3e4ff764832ad7",
+      "size": 12213
     },
     "scripts/package_colab_polish.py": {
       "sha256": "9edceb3a8ea430f5446d6d7f51ed8a515b4f9ce2dc0b9ed2e8a45266065ea88b",
@@ -1401,13 +1385,13 @@
       "size": 3868
     },
     "web/src/pages/ResultsPage.tsx": {
-      "sha256": "73df30ab42e0534606d98d09208babf33151dd11afd688a134eac2f92ff9fc62",
-      "size": 8560
+      "sha256": "4a1c52ea65904201143369bdd961696a71686a0026f1d1afcc5031258d7aba31",
+      "size": 8287
     }
   },
   "outputs": {
     "en_majority_metrics.csv": {
-      "sha256": "ff9c4812c85a3851c261a4d68d993e27fbe99827002b15f20a187f67cb0b8007",
+      "sha256": "1587f1892175ca2d0c5fe8afc388d0a8f975c57b49bb276cf77a9980281a1849",
       "size": 1119
     },
     "english_analysis.json": {
@@ -1431,8 +1415,8 @@
       "size": 33795
     },
     "figures/snli_confusion_matrices.png": {
-      "sha256": "e374e47298a4350d5b9331f734ab2f11af8a4c947704aaac1b616d75e19fb3a1",
-      "size": 77634
+      "sha256": "d19121449356984353a57c16a5599781438f1922c8edb02982c03274acb578c5",
+      "size": 83073
     },
     "figures/snli_hyponly_class_features.png": {
       "sha256": "25f621c69fdaaeb34119602f6f6643e8ce32efb7ac7f4352c2cf3cf35f81b3a2",
@@ -1459,8 +1443,8 @@
       "size": 47436
     },
     "figures/sst2_confusion_matrices.png": {
-      "sha256": "293d348018b6a4ede40c4c8cb1d7eaa526602dea8fe670299dfd9942c054712d",
-      "size": 55278
+      "sha256": "f80d9ca67537844e3a42267ed648ac630b79b16b5b68cad6dc2175b5eb955525",
+      "size": 61068
     },
     "figures/sst2_model_comparison.png": {
       "sha256": "21ce8a01b244069458966bf3cb74036c18b4806065884c888ab4114db4a514db",
@@ -1484,5 +1468,5 @@
     "english_analysis.json": "results/english_analysis.json",
     "en_majority_metrics.csv": "results/en_majority_metrics.csv"
   },
-  "finished_at": "2026-10-19T08:44:13.369985+00:00"
+  "finished_at": "2026-10-19T09:00:54.548085+00:00"
 }

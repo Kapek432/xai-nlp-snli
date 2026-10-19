@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-19T08:50:42.005592+00:00",
+  "created_at_utc": "2026-10-19T09:01:11.804120+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -174,12 +174,12 @@
       "size": 67215
     },
     "report/prezentacje/spotkanie2/spotkanie2.pdf": {
-      "sha256": "8b977c64b7b60b77b1894f4e414c2d3dca7e747ea205c7691b7f3a4099d230e9",
-      "size": 1843529
+      "sha256": "525d19d0adafdd4704d0d0b6d43171c64ff16f67bda0d2f93a7dd8d3688d991d",
+      "size": 1863814
     },
     "report/prezentacje/spotkanie2/spotkanie2.tex": {
-      "sha256": "1120542fa8bd98f526442a8280ddd3c2eb9e3ab246ae2349128e0133a8f29668",
-      "size": 32041
+      "sha256": "b4b7ca60fe0a7e190f571fd15cc34620804b442fe12dc583ca1b8f2151d84f8d",
+      "size": 31347
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da4b4d3ae5f00550cc35ba775010dd465af2a1e8735d911ed2b79230631b2a19",
@@ -210,7 +210,7 @@
       "size": 6084
     },
     "results/analysis_figures_verification.json": {
-      "sha256": "2a5422d5d5f12aebd0289388765033d21d90102f8101e9ed4dddac38540c7eb8",
+      "sha256": "c1a5661cd924ca1d5024b3cc3645062a52c5568cc5b6f81308afe74c7b3c54cd",
       "size": 832
     },
     "results/baseline_explanations.json": {
@@ -266,7 +266,7 @@
       "size": 26057
     },
     "results/en_majority_metrics.csv": {
-      "sha256": "ff9c4812c85a3851c261a4d68d993e27fbe99827002b15f20a187f67cb0b8007",
+      "sha256": "1587f1892175ca2d0c5fe8afc388d0a8f975c57b49bb276cf77a9980281a1849",
       "size": 1119
     },
     "results/english_analysis.json": {
@@ -274,8 +274,8 @@
       "size": 70119
     },
     "results/english_analysis_run.json": {
-      "sha256": "19b4d64d94b1b02698bcd4f769c6eb67f35ae980b397018cc11c41f1669dfd8e",
-      "size": 46568
+      "sha256": "fec0a552114e5db93461d884edf52292e612baed72e14f8e8ad7c3f2a4f8356a",
+      "size": 45567
     },
     "results/feature_importance_analysis.json": {
       "sha256": "7b3bc60453f7aba2224dfb6714c5fbccf9afe39450dddaa20d26a6d9d391d519",
@@ -326,8 +326,8 @@
       "size": 33387
     },
     "results/figures/cdsc_e_confusion_matrices.png": {
-      "sha256": "958fd3dcea5ab62d69cfd875021a8560f28262ef850b506c2f675a86e8bde46f",
-      "size": 69737
+      "sha256": "12a2a20f057f35fef04323a927ad3c0fe6e602076a5fe25706df9e0e3eddf60c",
+      "size": 75303
     },
     "results/figures/cdsc_e_hyponly_class_features.png": {
       "sha256": "d97c6183c31553a50e837be57c49e9106204d5a26dff1e9499f95894589d8d44",
@@ -430,8 +430,8 @@
       "size": 46809
     },
     "results/figures/polemo2_confusion_matrices.png": {
-      "sha256": "a5b342f25c6e1ef057f31f739daa51fab27a2c816b3995c3788d71a33ed5b3c3",
-      "size": 83533
+      "sha256": "605d37d989f184fd9bf3638b1ee3ee86c3838c5f34e59b523dff8833a88bfb8b",
+      "size": 88818
     },
     "results/figures/polemo2_model_comparison.png": {
       "sha256": "0ec103d2a24810f690cfe43b0f79ce468a89a9ee742196081d461c392d05237a",
@@ -450,8 +450,8 @@
       "size": 33795
     },
     "results/figures/snli_confusion_matrices.png": {
-      "sha256": "e374e47298a4350d5b9331f734ab2f11af8a4c947704aaac1b616d75e19fb3a1",
-      "size": 77634
+      "sha256": "d19121449356984353a57c16a5599781438f1922c8edb02982c03274acb578c5",
+      "size": 83073
     },
     "results/figures/snli_hyponly_class_features.png": {
       "sha256": "25f621c69fdaaeb34119602f6f6643e8ce32efb7ac7f4352c2cf3cf35f81b3a2",
@@ -522,8 +522,8 @@
       "size": 64541
     },
     "results/figures/sst2_confusion_matrices.png": {
-      "sha256": "293d348018b6a4ede40c4c8cb1d7eaa526602dea8fe670299dfd9942c054712d",
-      "size": 55278
+      "sha256": "f80d9ca67537844e3a42267ed648ac630b79b16b5b68cad6dc2175b5eb955525",
+      "size": 61068
     },
     "results/figures/sst2_example_feature_attributions.png": {
       "sha256": "a7b1cc141c7e00af5bff4a62cb712dbb176589945fdb333fed4f8353aa50b4a6",
@@ -558,11 +558,11 @@
       "size": 74724
     },
     "results/polish_analysis_run.json": {
-      "sha256": "8d851fb7c37fae1b42b01929a4b0d4e83567047224d3019ef8c38ea8deb581c3",
-      "size": 52838
+      "sha256": "6ae7c35521de13e2c7b9b7c9f536d3775866fe04d3e90e8581907d4550f9a9f1",
+      "size": 51889
     },
     "results/polish_analysis_verification.json": {
-      "sha256": "2dafae7936380e415650d477274ec7345d75588f7c68037f0c7f46fc1d0aaea1",
+      "sha256": "fbcb4adc8927bfe023eda553ee1325b4a5d85ae3168d3593642a9633d8bb4189",
       "size": 927
     },
     "results/polish_bilstm_import.json": {
@@ -590,12 +590,12 @@
       "size": 11629
     },
     "scripts/analyze_english.py": {
-      "sha256": "171bc2f2c543168732110d5e3a7b4471f208fb1a22cc94558f5759c8f2b2b8bc",
-      "size": 11942
+      "sha256": "5e4e6f39c40dd0083f469285dcb31d0fbf9ea12291c3f82f72a6df992367796c",
+      "size": 12048
     },
     "scripts/analyze_polish.py": {
-      "sha256": "15791c82624bf4a1ca397c1396804ad6b5fe6e9c99b5548fd806527475857030",
-      "size": 12107
+      "sha256": "e5b4124c8350e0c6b2afdee87b23b20ebda0cad5c4d68fe84d3e4ff764832ad7",
+      "size": 12213
     },
     "tests/test_analysis_scope.py": {
       "sha256": "e13599bbb3d285420952c5d72deb56daa23632911f7eb10c48d38837175ba3a0",
@@ -641,8 +641,8 @@
   },
   "scope_update": "PL adds to full EN scope: all four ablation axes and declared grid; full XAI sizes up to 1000/250; model and full XAI seeds 42/43/44; stochastic-method seeds 101/102/103; no tuning cuts. Full experiments pending; existing 200/50 and seed42 results retained as pilot.",
   "presentation_structure": "54 slides; EN/PL tables share columns and percentages; equivalent model figures and confusion matrices for four datasets; plain explanation of majority and truncation; no seed numbers, technical training dump or local source paths on slides",
-  "polish_analysis_run": "20261019T084230453888Z-polish_analysis-44737d63",
-  "english_analysis_run": "20261019T084402928355Z-english_analysis-dae4862f",
+  "polish_analysis_run": "20261019T090035165912Z-polish_analysis-5abea0c2",
+  "english_analysis_run": "20261019T090037620283Z-english_analysis-03ce9242",
   "english_history_available": {
     "sst2": false,
     "snli": false
