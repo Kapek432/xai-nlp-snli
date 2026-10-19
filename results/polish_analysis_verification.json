@@ -1,0 +1,29 @@
+{
+  "analysis_runs": {
+    "english": "20261019T090037620283Z-english_analysis-03ce9242",
+    "polish": "20261019T090035165912Z-polish_analysis-5abea0c2"
+  },
+  "api_figures": 28,
+  "figures_by_dataset": {
+    "sst2": 7,
+    "snli": 9,
+    "polemo2": 7,
+    "cdsc_e": 9
+  },
+  "english_figures_generated": 13,
+  "polish_figures_generated": 29,
+  "english_history_available": {
+    "sst2": false,
+    "snli": false
+  },
+  "checks": [
+    "registered images return PNG bytes over API",
+    "language/dataset scopes consistent",
+    "all published analysis output and input hashes match manifests",
+    "five EN test accuracies and macro-F1 reproduced from existing checkpoints",
+    "four EN confusion matrices attached to canonical model IDs and training provenance",
+    "original EN training metrics and manifests unchanged"
+  ],
+  "analysis_run_id": "20261019T090035165912Z-polish_analysis-5abea0c2",
+  "training_seed": 42
+}

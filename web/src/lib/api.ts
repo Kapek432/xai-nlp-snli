@@ -1,5 +1,23 @@
 export type FeatureStatus = "live" | "locked"
-export type Task = "sst2" | "snli"
+export type Task = "sst2" | "snli" | "polemo2" | "cdsc_e"
+export type TaskType = "sentiment" | "nli"
+export type Language = "en" | "pl"
+
+export interface DatasetInfo {
+  id: Task
+  title: string
+  task_type: TaskType
+  language: Language
+  labels: string[]
+  source: string
+  has_rationales: boolean
+}
+
+export interface DatasetMetadata {
+  dataset_id: Task
+  task_type: TaskType
+  language: Language
+}
 export type Segment = "text" | "premise" | "hypothesis" | null
 
 export interface Stage {
@@ -22,7 +40,7 @@ export interface Capabilities {
   features: Feature[]
 }
 
-export interface ModelInfo {
+export interface ModelInfo extends DatasetMetadata {
   id: string
   task: Task
   family: string
@@ -53,6 +71,8 @@ export interface SnliExample {
 export interface Examples {
   sst2: string[]
   snli: SnliExample[]
+  polemo2: string[]
+  cdsc_e: SnliExample[]
 }
 
 export interface ModelInput {
@@ -61,13 +81,14 @@ export interface ModelInput {
   hypothesis?: string
 }
 
-export interface Prediction {
+export interface Prediction extends DatasetMetadata {
   model_id: string
   task: Task
   labels: string[]
   probabilities: number[]
   predicted_index: number
   predicted_label: string
+  input_coverage?: { total_tokens: number; retained_tokens: number; truncated: boolean } | null
 }
 
 export interface Attribution {
@@ -87,7 +108,7 @@ export interface ExplanationOut {
   attributions: Attribution[]
 }
 
-export interface MetricRow {
+export interface MetricRow extends DatasetMetadata {
   run_id?: string | null
   model: string
   task: Task
@@ -98,12 +119,15 @@ export interface MetricRow {
   f1_macro: number
   f1_weighted: number
   n: number
+  seed?: number | null
 }
 
 export interface Figure {
   name: string
   title: string
   url: string
+  language: Language
+  dataset_ids: string[]
 }
 
 export class ApiError extends Error {
@@ -142,6 +166,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  datasets: () => request<DatasetInfo[]>("/api/datasets"),
   capabilities: () => request<Capabilities>("/api/capabilities"),
   models: () => request<ModelInfo[]>("/api/models"),
   methods: () => request<MethodInfo[]>("/api/methods"),

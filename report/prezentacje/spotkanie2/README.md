@@ -1,17 +1,19 @@
-# Prezentacja — Spotkanie 2 (Beamer AGH)
+# Prezentacja — Spotkanie 2
 
-Szkielet slajdów Etapu 2 na motywie AGH.
+Prezentacja EN/PL ma 54 slajdy. Dane i wyniki obu języków są zestawione w tych samych sekcjach: dane/przykłady/rozkłady klas, TF-IDF, BiLSTM, porównanie, aplikacja i kolejne etapy. Nie wyświetla dat organizacyjnych ani narracji o dodawaniu polskiego do wcześniejszej wersji.
 
-## Ważne
+## Źródła i odtworzenie
 
-- **Nie używamy** grafik z `report/Beamer_theme_AGH__3_/img/` (logo innego wydziału).
-- Motyw AGH i tak rysuje znak AGH TikZ-em; `\logo{}` i `\titlegraphic{}` są puste.
-- Figury biorą się z `results/figures/` (ścieżka względna z tego katalogu).
-- Zrzuty aplikacji (`app_*.png`) są w `figures/` w tym katalogu.
-
-## Przed kompilacją
-
-Upewnij się, że masz PNG w `results/figures/` (notebook + `analyze_baseline_features.py`).
+- Kolejność: `docs/Spotkanie2 - outline.md`; notatki: `docs/Spotkanie2 - plan mówienia.md`.
+- EN: `uv run python scripts/analyze_english.py` odtwarza predykcje istniejących checkpointów i sprawdza accuracy oraz macro-F1 względem zapisanych wyników. Tworzy macierze pomyłek, metryki większościowe wyznaczone na train oraz 13 wykresów. Starszy wykres udziału wag pochodzą z notebooka i `scripts/analyze_baseline_features.py`.
+- EN: `results/english_analysis.json` zapisuje weryfikację metryk, macierze i dostępność historii; `results/english_analysis_run.json` dokumentuje wejścia, wyjścia i źródła. Galeria EN/PL pomija krzywe kolejnych epok i zachowuje wspólne porównania train/val/test.
+- PL: `uv run python scripts/analyze_polish.py` generuje 29 wykresów z istniejących modeli, raportów i zweryfikowanych danych. Nie trenuje modeli i nie nadpisuje figur EN.
+- Wymagane lokalne checkpointy i dane są poza Git; najpierw odtwórz/skopiuj je zgodnie z głównym README.
+- `results/polish_analysis.json` zawiera liczebności klas, cechy i identyfikatory treningów. `results/polish_analysis_run.json` oraz pełny katalog runu dokumentują hashe wejść, wyjść i źródeł.
+- Przykłady PL: `results/presentation_dataset_examples.json`; rzeczywiste ID train, fragmenty oraz sumy źródeł. W PolEmo etykieta dotyczy dokumentu.
+- Tabele EN/PL mają jednakowe kolumny; metryki i wykresy porównań używają procentów, wspólnych kolorów i skal. Metadane treningów pozostają w manifestach, poza treścią slajdów.
+- Model większościowy zawsze przewiduje najczęstszą klasę z train. Obcięcie oznacza pominięcie nadmiarowych tokenów na wejściu, bez usuwania przykładu z testu.
+- Zrzuty aplikacji `figures/app_progress_models.png` i `app_progress_plan.png` przedstawiają aktualny postęp EN/PL.
 
 ## Kompilacja
 
@@ -20,23 +22,4 @@ cd report/prezentacje/spotkanie2
 tectonic spotkanie2.tex
 ```
 
-PDF: `spotkanie2.pdf` w tym katalogu.
-
-## Edycja treści
-
-Zarys merytoryczny: `docs/Spotkanie2 - prezentacja zarys.md`.  
-Motyw sty: `report/Beamer_theme_AGH__3_/`.
-
-## Aktualny zestaw wyników (2026-10-17)
-
-- Baseline: `20261017T175206866494Z-baseline_train-ab9222db`.
-- BiLSTM: `20261017T183108918622Z-bilstm_train-e87bd014`.
-- Seed: 42; nowy grupowy podział SST-2 (60 610 / 6739 / 872).
-- Metryki, modele, notebook, figury, źródło i PDF mają zapis hashy w
-  `results/presentation_snapshot.json`. Zapis opisuje stan w chwili weryfikacji;
-  po ponownym treningu lub edycji trzeba go odświeżyć.
-- Zrzuty `figures/app_*.png` pochodzą z aktualnego UI. TeX pokazuje czytelne
-  fragmenty pełnych zrzutów przez `trim`/`clip`; przy zrzucie w innym rozmiarze
-  należy ponownie dobrać granice kadrowania.
-- Podczas weryfikacji frontend działał na `http://127.0.0.1:5180/`, ponieważ
-  port 5173 był zajęty przez inną aplikację. API: `http://127.0.0.1:8000/`.
+Motyw AGH pochodzi z `report/Beamer_theme_AGH__3_/`; nie używamy grafik z jego katalogu `img/` (inny wydział). Figury analizy są czytane z `results/figures/`, zrzuty aplikacji z lokalnego `figures/`. Motyw emituje ostrzeżenia nullfont/ICC; sprawdzamy render PDF. Hashy aktualnych materiałów szukaj w `results/presentation_snapshot.json`; poprzednie snapshoty pozostają historyczne.

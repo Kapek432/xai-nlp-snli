@@ -6,7 +6,13 @@ Opisujemy konfigurację eksperymentów. Decyzje trzymamy też w \texttt{docs/dec
 
 \paragraph{SST-2.} Korzystamy ze zbioru Stanford Sentiment Treebank w wersji binarnej z pakietu GLUE \cite{socher2013}, źródło Hugging Face: \texttt{nyu-mll/glue}, konfiguracja \texttt{sst2}. Oficjalny podział testowy GLUE nie udostępnia etykiet, więc jako test używamy oficjalnego zbioru walidacyjnego. Zbiór walidacyjny do strojenia wycinamy ze zbioru treningowego (10\%, stratyfikacja, ziarno~42). Przy podziale grupujemy identyczne teksty, tak by ta sama treść nie trafiła do więcej niż jednego splitu; nie jest to audyt rozłączności względem oryginalnych zdań SST.
 
-\paragraph{SNLI i e-SNLI.} Zadaniem NLI jest SNLI \cite{bowman2015} (\texttt{stanfordnlp/snli}). Przykłady bez etykiety odrzucamy. Trening ograniczamy do stratyfikowanego podzbioru 50\,000 przykładów (szybsze baseline'y; pełny train pozostaje opcją). Do wyjaśnień i droższych metod (m.in.\ SHAP) przygotowujemy stałe podzbiory testowe (\texttt{test\_explain}, domyślnie 1000 przykładów). Highlights ludzkie do zgodności z wyjaśnieniami bierzemy z e-SNLI w wariancie ERASER \cite{camburu2018,deyoung2020} (\texttt{niurl/eraser\_esnli}: pola \texttt{premise\_evidence\_span} / \texttt{hypothesis\_evidence\_span}).
+\paragraph{SNLI i e-SNLI.} Zadaniem NLI jest SNLI \cite{bowman2015} (\texttt{stanfordnlp/snli}). Przykłady bez etykiety odrzucamy. Trening ograniczamy do stratyfikowanego podzbioru 50\,000 przykładów (szybsze baseline'y; pełny train pozostaje opcją). Do wyjaśnień i droższych metod (m.in.\ SHAP) przygotowujemy stałe podzbiory testowe (\texttt{test\_explain}, domyślnie 1000 przykładów). Highlights ludzkie do zgodności z wyjaśnieniami bierzemy z e-SNLI w wariancie ERASER \cite{camburu2018,deyoung2020} (\texttt{niurl/eraser\_esnli}: pola \texttt{premise\_evidence\_span} / \path{hypothesis_evidence_span}).
+
+\paragraph{PolEmo2.0-IN.} Polski sentyment reprezentuje wariant KLEJ zbioru PolEmo2.0 \cite{kocon2019polemo,rybak2020klej}, źródło \texttt{allegro/klej-polemo2-in}, rewizja \path{9843af31facd613eb091deaa4141df4331d4f918}. Zachowujemy oficjalny podział 5783/723/722 i cztery etykiety: negatywna, pozytywna, neutralna, ambiwalentna. Wejściem jest cała opinia, często wielozdaniowa, a nie odpowiednik pojedynczego zdania SST-2. Mapowanie etykiet oparto na nazwach źródłowych; tabela opisowa karty Hub błędnie zamienia plus/minus. Niespójne informacje o licencji wymagają sprawdzenia warunków źródła przed redystrybucją.
+
+\paragraph{CDSC-E.} Źródło \texttt{allegro/klej-cdsc-e}, rewizja \path{3baec930b2f10cc837af55dcbbeab240c6643ad2}; oficjalne splity 8000/1000/1000. Definicja relacji w publikacji \cite[str.~788]{wroblewska2017cdsc} i audyt ponad 20 jednoznacznych treningowych par wynikania potwierdzają: przesłanka to \texttt{sentence\_B}, hipoteza to \texttt{sentence\_A}. Karta zawiera też niespójny przykład; nie ustalamy kierunku automatycznie z kolejności kolumn. Etykiety kanoniczne: entailment=0, neutral=1, contradiction=2. Neutralność stanowi 74,4\% testu; dlatego raportujemy klasę większościową, macro-F1 i metryki klasowe obok accuracy. Audyt dotyczy kierunku, nie poprawności wszystkich etykiet.
+
+\paragraph{Podzbiory i kontrola danych PL.} Adaptery odrzucają puste teksty, nieznane etykiety i identyczne wejścia między splitami (w NLI cała para). Nie jest to dowód rozłączności obrazów źródłowych ani pojedynczych zdań. Obecne próbki PL są deterministyczne, proporcjonalne do klas i zagnieżdżone: 200 i 50 przykładów, seed 42; są pilotażem. Pełna ewaluacja wymaga wersjonowanych prób do 1000 przykładów (SST-2: 872, SNLI: 1000, PolEmo: 722, CDSC-E: 1000) i 250 dla wolnych metod. Nowe próbki nie nadpisują dawnych manifestów ani checkpointów. Summary zawiera mapowanie kolumn, źródłową rewizję i SHA-256 plików. Każdy trening weryfikuje te hashe przed rozpoczęciem.
 
 \paragraph{Odtwarzalność.} Przetworzone splity zapisujemy jako Parquet w \texttt{data/processed/}. Każdy udany trening lub strojenie tworzy przebieg w \texttt{results/runs/<run\_id>/} (manifest, fingerprinty plików wejściowych SHA-256, kopie wyników i checkpointów) oraz publikuje kanoniczne pliki w \texttt{results/} dopiero po sukcesie.
 
@@ -16,11 +22,13 @@ Trzy poziomy złożoności (DistilBERT w Sprint~2):
 
 \begin{enumerate}[leftmargin=*]
   \item \textbf{TF-IDF + regresja logistyczna} --- interpretowalny baseline. Dla SST-2: wektoryzacja tekstu. Dla SNLI: osobno model na parze (FeatureUnion z prefiksami \texttt{premise\_\_} / \texttt{hypothesis\_\_} i separatorem \texttt{<sep>}) oraz diagnostyczny model \emph{tylko na hipotezie} \cite{poliak2018}.
-  \item \textbf{BiLSTM} z embeddingami trenowanymi od zera (scratch). Dla NLI wariant~A: jedna sekwencja \texttt{premise <sep> hypothesis}. Wariant bi-encoder oraz embeddingi GloVe/fastText są odłożone na późniejszy sprint. CNN tylko awaryjnie, gdyby IG na LSTM okazało się problematyczne.
-  \item \textbf{DistilBERT} \cite{sanh2019} --- fine-tuning na obu zadaniach (poza zakresem Etapu~2).
+  \item \textbf{BiLSTM} z embeddingami trenowanymi od zera (scratch). Dla NLI wariant~A: jedna sekwencja \texttt{premise <sep> hypothesis}. W kolejnym etapie realizujemy obowiązkowo wariant B: osobne kodowanie przesłanki i hipotezy, oraz porównanie embeddingów scratch z GloVe (EN) i fastText (EN/PL). Dotychczasowe wyniki dotyczą wyłącznie scratch A; nowe warianty wymagają osobnych treningów i ewaluacji. Embeddingi porównujemy przy ustalonej architekturze, a A/B przy tym samym embeddingu i protokole; raportujemy wymiar, pokrycie słownika i różnice liczby parametrów. CNN tylko awaryjnie, gdyby IG na LSTM okazało się problematyczne.
+  \item \textbf{Transformery} --- planowany fine-tuning DistilBERT EN \cite{sanh2019} i HerBERT PL \cite{mroczkowski2021herbert}, osobno dla sentymentu i NLI. Różne architektury i pretrening są ograniczeniem porównań EN--PL.
 \end{enumerate}
 
-\paragraph{Strojenie.} Lekki grid na walidacji (metryka: accuracy). TF-IDF+LR: $C$, zakres $n$-gramów, \texttt{max\_features}. BiLSTM: \texttt{embed\_dim}, \texttt{hidden\_size}, \texttt{lr}, \texttt{dropout} (16 konfiguracji na zadanie; krótszy budżet epok przy searchu, pełny retrain z early stopping). Wybrane hiperparametry zapisujemy w \texttt{results/*\_hparams.json} wraz z \texttt{run\_id}.
+\paragraph{Strojenie EN.} Lekki grid na walidacji (metryka: accuracy). TF-IDF+LR: $C$, zakres $n$-gramów, \texttt{max\_features}. BiLSTM: \texttt{embed\_dim}, \texttt{hidden\_size}, \texttt{lr}, \texttt{dropout} (16 konfiguracji na zadanie; krótszy budżet epok przy searchu, pełny retrain z early stopping). Wybrane hiperparametry zapisujemy w \texttt{results/*\_hparams.json} wraz z \texttt{run\_id}.
+
+\paragraph{BiLSTM PL: wykonany protokół.} Trening scratch, maksymalnie 12 epok, patience 3, embedding 100, hidden 128, dropout 0,3, lr 0,001 i batch 48. Selekcja najlepszej epoki używa macro-F1 na walidacji, istotnego przy nierównych klasach CDSC. Limit PolEmo wynosi 256 tokenów: na train/val obcina 7,25\%/6,64\% tekstów wobec 44,37\%/43,71\% dla 128. CDSC mieści się w 128 na obu splitach. Wybór długości nie korzysta z testu. Oba treningi CUDA w notebooku Colab wykonał użytkownik. Dla PolEmo wybrano epokę 10 z 12, dla CDSC-E epokę 7 z 10 wykonanych (early stopping). Sumy kontrolne danych, źródeł i wyjść zgadzają się z lokalnym projektem; odtworzono metryki testowe na CPU. Checkpoint zachowuje dataset, etykiety, tokenizer/vocab, kodowanie par, historię epok i run ID. API zgłasza liczbę zachowanych tokenów i obcięcie wejścia.
 
 \subsection{Metody wyjaśniania}
 
@@ -30,7 +38,9 @@ Dla NLI domyślnie perturbujemy oba zdania łącznie (jedna sekwencja tokenów),
 
 \subsection{Metryki oceny wyjaśnień}
 
-Wierność w stylu ERASER \cite{deyoung2020}: \emph{comprehensiveness} i \emph{sufficiency} dla kilku progów $k\in\{1,5,10,20,50\}\%$ tokenów, przy dwóch strategiach usuwania (\texttt{delete} oraz \texttt{mask}). Przedziały ufności: bootstrap (domyślnie 1000 resampli, 95\%). Dodatkowo mierzymy czas na przykład. Zgodność z highlights e-SNLI (precision / recall / IoU, z uwzględnieniem etykiety) jest dodatkiem Etapu~5, nie zastępuje wierności.
+Wierność w stylu ERASER \cite{deyoung2020}: \emph{comprehen\-siveness} i \emph{suffi\-ciency} dla kilku progów $k\in\{1,5,10,20,50\}\%$ tokenów, przy dwóch strategiach usuwania (\texttt{delete} oraz \texttt{mask}). Przedziały ufności: bootstrap (domyślnie 1000 resampli, 95\%). Dodatkowo mierzymy czas na przykład. Zgodność z highlights e-SNLI (precision / recall / IoU, z uwzględnieniem etykiety) jest dodatkiem Etapu~5, nie zastępuje wierności.
+
+\paragraph{Pełny protokół eksperymentów --- do wykonania.} Treningi całej macierzy modeli i wariantów oraz pełną ewaluację XAI i ablacji planujemy na seedach 42/43/44. Metody losowe mają osobne powtórzenia 101/102/103 na checkpoint; dla metod deterministycznych nie powtarzamy identycznych obliczeń. Zmienność treningów i metod raportujemy oddzielnie. Przywrócone ablacje obejmują agregację (sum/mean/max), baseline IG, logit vs prawdopodobieństwo i liczbę kroków IG, wraz z kombinacjami w siatce ustalonej na walidacji. Kontrole poprawności nie zastępują wyników ablacji. Polski nie zmniejsza budżetu tuningu ani liczebności prób; dotychczasowe wyniki z seedu 42 pozostają pilotażem.
 
 \subsection{Testy poprawności implementacji}
 
@@ -51,15 +61,15 @@ RQ3 (Sprint~4): udział masy atrybucji na hipotezie $M_H$ (oraz średnie $\bar{a
 \toprule
 Obszar & Decyzja \\
 \midrule
-Zadania / język & SST-2 + SNLI (e-SNLI); język angielski \\
-Modele & TF-IDF+LR, BiLSTM (scratch), DistilBERT (Sprint~2) \\
+Zadania / język & SST-2, SNLI (EN); PolEmo2.0-IN, CDSC-E (PL) \\
+Modele & TF-IDF+LR, BiLSTM scratch; plan: DistilBERT EN, HerBERT PL \\
 Baseline NLI & dodatkowo TF-IDF+LR tylko na hipotezie \\
 NLI BiLSTM & jedna sekwencja + \texttt{<sep>} (wariant~A) \\
 Train SNLI & podzbiór 50k (stratyfikacja) \\
 IG baseline & \texttt{[PAD]} na tokenach treści \\
 Usuwanie (wierność) & \texttt{delete} i \texttt{mask} \\
 Perturbacje NLI & oba zdania; ablacja: sama hipoteza \\
-Dodatek & zgodność z highlights e-SNLI \\
+Dodatek & highlights e-SNLI tylko EN; brak gold rationales PL \\
 Compute & Colab (trening) + lokalnie (dev, API, testy) \\
 \bottomrule
 \end{tabular}

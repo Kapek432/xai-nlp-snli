@@ -33,15 +33,16 @@
 % Bez logo / titlegraphic z img/ (WI) --- motyw i tak rysuje znak AGH TikZ-em.
 \titlegraphic{}
 \logo{}
+\setbeamertemplate{navigation symbols}{}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Metadane
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \author[Kacper Lipiec \& Bartosz Lech]{Kacper Lipiec \& Bartosz Lech}
 \title[XAI NLP / Etap~2]{Wyjaśnialność sieci neuronowych w NLP:\\
-  porównanie metod XAI i artefakty w SNLI}
+  porównanie metod XAI i artefaktów NLI w EN/PL}
 \institute[AGH]{Akademia Górniczo-Hutnicza im.\ Stanisława Staszica w Krakowie}
-\date[2026]{Spotkanie 2 $\cdot$ Etap 2 --- Fundament}
+\date[]{Spotkanie 2 $\cdot$ Etap 2 --- Fundament}
 
 \newcommand{\figornote}[2]{%
   \IfFileExists{../../../results/figures/#1}{%
@@ -56,26 +57,19 @@
 
 \begin{document}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 1. Tytuł
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[plain]
   \titlepage
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 2. Spis treści
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Plan prezentacji}
   \tableofcontents
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Cel i pytania badawcze}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \begin{frame}{Cel projektu}
   \begin{itemize}
-    \item Porównanie \textbf{lokalnych} metod XAI na SST-2 i SNLI
+    \item Porównanie \textbf{lokalnych} metod XAI: SST-2/SNLI (EN), PolEmo/CDSC-E (PL)
     \item Ocena \textbf{wierności} (comprehensiveness / sufficiency)
     \item Wykrywanie \textbf{artefaktów hipotezy} w NLI
   \end{itemize}
@@ -85,6 +79,7 @@
       \item[RQ1] Która metoda XAI jest najbardziej wierna (model $\times$ zadanie $\times$ usuwanie)?
       \item[RQ2] Czy implementacje są poprawne? (model liniowy, IG, Captum)
       \item[RQ3] Czy udział hipotezy w wyjaśnieniach przewiduje ignorowanie przesłanki?
+      \item[RQ4] Czy obserwacje powtarzają się w polskich zadaniach?
     \end{description}
   \end{block}
 \end{frame}
@@ -95,10 +90,10 @@
     \textbf{Mamy:}
     \begin{itemize}
       \item Przegląd literatury $\rightarrow$ decyzje
-      \item Dane SST-2 + SNLI (+ e-SNLI)
+      \item Dane EN oraz PolEmo2.0-IN/CDSC-E (PL)
       \item TF-IDF + LR (w tym hyp-only)
-      \item BiLSTM z embeddingami trenowanymi od zera
-        + tuning
+      \item BiLSTM EN/PL z embeddingami scratch
+        + tuning EN
         \begin{itemize}
           \item NLI: premisa i hipoteza w jednej sekwencji,
             rozdzielone \texttt{[SEP]}
@@ -108,17 +103,15 @@
     \column{0.45\textwidth}
     \textbf{Następne etapy:}
     \begin{itemize}
-      \item DistilBERT
-      \item Wstępnie wytrenowane embeddingi: GloVe / fastText
-      \item BiLSTM wariant B (dwa enkodery, osobno premisa i hipoteza)
+      \item DistilBERT EN i HerBERT PL
+      \item Bi-encoder B i porównanie embeddingów: obowiązkowy kolejny etap
       \item Pełne metody XAI + wierność
     \end{itemize}
   \end{columns}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Literatura $\rightarrow$ decyzje}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Literatura i decyzje}
+
 \begin{frame}{XAI: lokalne vs globalne --- definicje}
   \begin{columns}[T]
     \column{0.48\textwidth}
@@ -361,25 +354,37 @@
   \end{itemize}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Dane}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{Zadania i zbiory --- po co dwa?}
-  \begin{itemize}\setlength\itemsep{0.5em}
-    \item \textbf{SST-2}\\
-      $\rightarrow$ sentyment (2 klasy), wejście: \emph{jedno} zdanie
-    \item \textbf{SNLI}\\
-      $\rightarrow$ wnioskowanie (3 klasy), wejście: \emph{para} zdań
-      (premisa + hipoteza)
-    \item \textbf{e-SNLI} (dodatek)\\
-      $\rightarrow$ te same przykłady SNLI z zaznaczeniami słów
-      wskazanymi przez człowieka
-  \end{itemize}
-  \vspace{0.5em}
-  \begin{block}{Po co dwa zbiory?}
-    Porównujemy metody XAI dla dwóch typów wejścia:
-    jedno zdanie vs premisa + hipoteza.
-  \end{block}
+\section{Dane EN/PL}
+
+\begin{frame}{Zadania i zbiory EN/PL}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Język & Zbiór & Zadanie & Klasy \\
+\midrule
+EN & SST-2 & Sentyment & 2 \\
+PL & PolEmo2.0-IN & Sentyment & 4 \\
+EN & SNLI & NLI (para zdań) & 3 \\
+PL & CDSC-E & NLI (para zdań) & 3 \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+\item Sentyment: jeden tekst; NLI: przesłanka i hipoteza
+\item e-SNLI: ludzkie highlights dla EN; brak odpowiednika w wybranych zbiorach PL
+\item Każdy dataset ma osobne metryki i schemat etykiet
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Protokół porównań EN/PL}
+\begin{itemize}
+\item Te same rodziny modeli i metody XAI w odpowiednich rodzinach
+\item Wierność i diagnostykę hipotezy mierzymy osobno dla każdego datasetu
+\item PolEmo zachowuje cztery klasy; CDSC-E ma silną przewagę klasy neutral
+\item Różnice języka, domeny, klas i modeli nie są od siebie odizolowane
+\end{itemize}
+\begin{block}{Źródła danych i modelu PL}
+KLEJ (Rybak i in.), PolEmo (Kocoń i in.), CDSCorpus (Wróblewska i Krasnowska-Kieraś), HerBERT (Mroczkowski i in.).
+\end{block}
 \end{frame}
 
 \begin{frame}{SST-2 --- przykłady}
@@ -395,6 +400,28 @@
     \item GLUE SST-2: oficjalny test jest bez etykiet
     \item u nas ``test'' = GLUE validation (872 zdania)
   \end{itemize}
+\end{frame}
+
+\begin{frame}{PolEmo2.0-IN --- przykłady}
+\footnotesize
+\begin{columns}[T]
+\column{0.49\textwidth}
+\begin{exampleblock}{positive}
+Przyjemny , rodzinny Hotel z bardzo dobra kuchnia i przemiła obsługa Bardzo dogodne położenie blisko stoków narciarskich Tonale . Pokoje czyste i przestronne . [...]
+\end{exampleblock}
+\begin{alertblock}{negative}
+Zdecydowanie odradzam . Pokoje w rzeczywistosci nie mają nic wspólnego z tym co widzimy na stronie hotelu . Ja trafilam na malą ciemna klitke typu hotel pracowniczy * * .
+\end{alertblock}
+\column{0.49\textwidth}
+\begin{block}{neutral}
+Szczególnie w okresie po kryzysie hotele stały się aktywne we wprowadzaniu nowych opłat , czyli źródeł przychodów . [...]
+\end{block}
+\begin{block}{ambiguous}
+Śniadania dobre , ale nie zachwycające jak na polecane przez Michelin - choćby brak dobrego chleba . Jedynym minusem jest hałas , który może dobiegać z korytarza . [...]
+\end{block}
+\end{columns}
+\vspace{.4em}
+{\scriptsize Fragmenty oryginalnych dokumentów train; etykieta dotyczy całego dokumentu. Zachowana tokenizacja źródłowa.}
 \end{frame}
 
 \begin{frame}{SNLI --- przykłady (ta sama premisa)}
@@ -419,10 +446,23 @@
   \end{exampleblock}
 \end{frame}
 
-% Wyniki 2026-10-17; seed=42; SST-2 stratified_text_groups_v2.
-% Baseline: 20261017T175206866494Z-baseline_train-ab9222db (kod b4b536d).
-% BiLSTM: 20261017T183108918622Z-bilstm_train-e87bd014 (snapshot Colab; bez .git).
-\begin{frame}{Podziały}
+\begin{frame}{CDSC-E --- przykłady}
+\footnotesize
+\begin{block}{entailment}
+\textbf{P:} Pies biegnie po trawie , a dalej stoją brązowe krowy .\\
+\textbf{H:} Pies przebiega po trawie obok stada brązowych krów .
+\end{block}
+\begin{block}{neutral}
+\textbf{P:} Chłopiec w bluzce w paski podskakuje wysoko obok brązowej fontanny .\\
+\textbf{H:} Chłopiec w czerwonych trampkach skacze wysoko do góry nieopodal fontanny .
+\end{block}
+\begin{block}{contradiction}
+\textbf{P:} Mężczyzna z żółtą i białą reklamówką w ręce stoi na przystanku obok autobusu .\\
+\textbf{H:} Żaden mężczyzna nie stoi na przystanku autobusowym .
+\end{block}\scriptsize Oryginalne pary train; B = przesłanka (P), A = hipoteza (H).
+\end{frame}
+
+\begin{frame}{Podziały i rozkłady klas --- EN}
   \centering
   \footnotesize
   \begin{tabular}{@{}lrrrp{0.32\linewidth}@{}}
@@ -443,25 +483,40 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}{Podziały i rozkłady klas --- PL}
+  \centering\footnotesize
+  \begin{tabular}{@{}lrrrp{0.32\linewidth}@{}}
+    \toprule
+    Zbiór & Train & Val & Test & Uwagi \\
+    \midrule
+    PolEmo-IN & 5\,783 & 723 & 722 & oficjalne splity; 4 klasy \\
+    CDSC-E & 8\,000 & 1\,000 & 1\,000 & oficjalne splity; 3 klasy \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \column{0.48\textwidth}\figornote{polemo2_class_distribution.png}{0.95}
+    \column{0.48\textwidth}\figornote{cdsc_e_class_distribution.png}{0.95}
+  \end{columns}
+\end{frame}
+
 \begin{frame}{Podział danych: co sprawdziliśmy?}
   \small
   \begin{block}{Kontrola rozłączności: brak identycznych wejść między splitami}
     \textbf{SST-2:} 0 wspólnych tekstów dla train/val, train/test i val/test.\\
-    \textbf{SNLI:} analogicznie 0 wspólnych par (P, H).
+    \textbf{SNLI i CDSC-E:} 0 wspólnych par (P, H); \textbf{PolEmo:} 0 wspólnych tekstów.
   \end{block}
   \begin{itemize}\setlength\itemsep{0.35em}
     \item \textbf{Dlaczego to trudne?} SST zawiera całe zdania i frazy
       z ich drzew składniowych; losowanie wierszy nie zapewnia niezależności.
     \item \textbf{Protokół podziału:} grupujemy identyczne teksty przed podziałem,
       stratyfikujemy grupy i zachowujemy oryginalne etykiety.
-    \item \textbf{Granica kontroli:} różne frazy mogą mieć wspólne zdanie źródłowe.
-      Rozłączność według zdań źródłowych nie została potwierdzona.
+    \item \textbf{PL:} oficjalne splity; \textbf{CDSC-E:} B jako P, A jako H.
   \end{itemize}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{TF-IDF + regresja logistyczna}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{TF-IDF i regresja logistyczna}
+
 \begin{frame}{TF-IDF + LR --- przypomnienie}
   \begin{columns}[T]
     \column{0.48\textwidth}
@@ -495,53 +550,68 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{Wyniki TF-IDF + LR}
-  \centering
-  \begin{tabular}{@{}lc@{}}
-    \toprule
-    Model & Test accuracy \\
-    \midrule
-    SST-2 & \textbf{0.822} \\
-    SNLI para (P+H) & \textbf{0.620} \\
-    SNLI \textbf{tylko hipoteza} & \textbf{0.627} \\
-    \bottomrule
-  \end{tabular}
-  \vspace{0.6em}
-  \begin{alertblock}{Wniosek}
-    Hyp-only osiąga podobną trafność jak model pary. To sygnał do dalszej analizy artefaktów, a nie dowód pomijania przesłanki przez model pary.
-  \end{alertblock}
+\begin{frame}{Wyniki TF-IDF + LR --- EN}
+\centering\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Zbiór & Model & Accuracy & Macro-F1 \\\midrule
+SST-2 & TF-IDF + LR & 82,22\% & 82,15\% \\
+SST-2 & Większościowy & 50,92\% & 33,74\% \\
+SNLI & Para & 62,02\% & 61,97\% \\
+SNLI & Tylko hipoteza & 62,66\% & 62,63\% \\
+SNLI & Większościowy & 34,28\% & 17,02\% \\
+\bottomrule\end{tabular}
+\small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
-\begin{frame}{Metryki baseline --- test}
-  \centering
-  \figornote{baseline_test_accuracy.png}{0.80}
+\begin{frame}{Wyniki TF-IDF + LR --- PL}
+\centering\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Zbiór & Model & Accuracy & Macro-F1 \\\midrule
+PolEmo-IN & TF-IDF + LR & 82,69\% & 78,61\% \\
+PolEmo-IN & Większościowy & 41,55\% & 14,68\% \\
+CDSC-E & Para & 76,00\% & 51,86\% \\
+CDSC-E & Tylko hipoteza & 75,20\% & 44,08\% \\
+CDSC-E & Większościowy & 74,40\% & 28,44\% \\
+\bottomrule\end{tabular}
+\small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
+\end{frame}
+
+\begin{frame}{Metryki baseline --- EN}
+\begin{columns}[T]\column{0.49\textwidth}\figornote{sst2_baseline_metrics.png}{1}\column{0.49\textwidth}\figornote{snli_baseline_metrics.png}{1}\end{columns}
+\end{frame}
+
+\begin{frame}{Metryki baseline --- PL}
+\begin{columns}[T]
+\column{0.49\textwidth}\figornote{polemo2_baseline_metrics.png}{1}
+\column{0.49\textwidth}\figornote{cdsc_e_baseline_metrics.png}{1}
+\end{columns}
 \end{frame}
 
 \begin{frame}{SNLI: para vs hyp-only}
-  \centering
-  \figornote{snli_pair_vs_hypothesis.png}{0.80}
+\centering\figornote{snli_pair_vs_hypothesis_metrics.png}{.85}
+\end{frame}
+
+\begin{frame}{CDSC-E: para vs tylko hipoteza}
+\centering
+\figornote{cdsc_e_pair_vs_hypothesis.png}{.85}
 \end{frame}
 
 \begin{frame}{SST-2 --- cechy per klasa}
-  \begin{columns}[c]
-    \column{0.48\textwidth}
-      \centering\footnotesize positive\\
-      \figornote{sst2_class_features_positive.png}{0.92}
-    \column{0.48\textwidth}
-      \centering\footnotesize negative\\
-      \figornote{sst2_class_features_negative.png}{0.92}
-  \end{columns}
+\centering\figornote{sst2_class_features.png}{.9}
+\end{frame}
+
+\begin{frame}{PolEmo2.0-IN --- cechy czterech klas}
+\centering
+\figornote{polemo2_class_features.png}{.66}
 \end{frame}
 
 \begin{frame}{SNLI hyp-only --- artefakty leksykalne}
-  \begin{itemize}\setlength\itemsep{0.2em}
-    \item \textbf{entailment:} person, people, something, outdoors, human\ldots
-    \item \textbf{neutral:} for, tall, to, sad, new\ldots
-    \item \textbf{contradiction:} no, cat, nobody, alone, sleeping\ldots
-  \end{itemize}
-  \vspace{0.2em}
-  \centering
-  \figornote{snli_hyponly_class_features_contradiction.png}{0.34}
+\centering\figornote{snli_hyponly_class_features.png}{.97}
+\end{frame}
+
+\begin{frame}{CDSC-E: cechy modelu tylko hipotezy}
+\centering
+\figornote{cdsc_e_hyponly_class_features.png}{.97}
 \end{frame}
 
 \begin{frame}{SNLI para: skąd biorą się silne wagi?}
@@ -553,9 +623,13 @@
   \end{alertblock}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{CDSC-E: premisa i hipoteza w wagach}
+\centering
+\figornote{cdsc_e_pair_segment_weight_share.png}{.85}
+\end{frame}
+
 \section{BiLSTM}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \begin{frame}{Architektura BiLSTM}
   \footnotesize
   \begin{itemize}\setlength\itemsep{0.4em}
@@ -568,7 +642,7 @@
         \item \textbf{Masked mean pool:} średnia po stanach ukrytych
           z pominięciem tokenów \texttt{[PAD]}
         \item \textbf{Linear:} warstwa wyjściowa, 2 klasy (SST-2)
-          lub 3 klasy (SNLI)
+          3 klasy (SNLI i CDSC-E) lub 4 klasy (PolEmo)
       \end{itemize}
     \item \textbf{Miejsce w eksperymencie:} poziom średni,
       między bag-of-words (TF-IDF + LR) a DistilBERT
@@ -577,92 +651,118 @@
       a wciąż da się je zweryfikować na tanim treningu
   \end{itemize}
   \vspace{0.4em}
-  \begin{block}{SNLI --- wariant A}
+  \begin{block}{NLI EN/PL --- wariant A}
     \begin{itemize}\setlength\itemsep{0.2em}
       \item jedna sekwencja: \texttt{premise <sep> hypothesis}
       \item prostsze pod XAI: jedna atrybucja na cały wejściowy ciąg,
         osobno dla tokenów premisy i hipotezy
-      \item rozszerzenie później: wariant B (dwa enkodery)
+      \item kolejny etap: wariant B (osobne kodowanie zdań)
     \end{itemize}
   \end{block}
 \end{frame}
 
-\begin{frame}{Embeddingi i trening}
-  \begin{itemize}
-    \item \textbf{Embeddingi:} trenowane od zera (\texttt{nn.Embedding}); wstępnie wytrenowane GloVe jako rozszerzenie
-    \item \textbf{Strojenie hiperparametrów:} lekki grid search (Colab GPU) po
-      \texttt{embed\_dim} $\times$ \texttt{hidden} $\times$ \texttt{lr} $\times$ \texttt{dropout}
-    \item \textbf{Trening końcowy:} maks. 12 epok, early stopping (\texttt{patience} = 3)
-    \item \textbf{Wybór modelu:} najlepsza konfiguracja według accuracy na zbiorze walidacyjnym
-  \end{itemize}
-
-  \vspace{0.8em}
-  \begin{center}
-    \small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{@{}l *{4}{c}@{}}
-      \toprule
-      \textbf{Zadanie} & \textbf{emb} & \textbf{hidden} & \textbf{lr} & \textbf{dropout} \\
-      \midrule
-      SST-2 & 200 & 256 & 0.001 & 0.5 \\
-      SNLI  & 200 & 256 & 0.001 & 0.5 \\
-      \bottomrule
-    \end{tabular}
-
-    \vspace{0.3em}
-    {\scriptsize Najlepsze konfiguracje z grid searcha; seed 42, GPU Tesla T4.}
-  \end{center}
+\begin{frame}{Jak uczymy i oceniamy BiLSTM?}
+\begin{itemize}\setlength\itemsep{.7em}
+\item \textbf{Embeddingi} zamieniają tokeny na wektory liczb. W pokazanych modelach uczymy je razem z BiLSTM od zera.
+\item \textbf{Train:} model uczy się rozpoznawać klasy na przykładach.
+\item \textbf{Walidacja:} dobieramy ustawienia i wybieramy model, który dobrze działa na niewidzianych przykładach.
+\item \textbf{Test:} oceniamy wybrany model na osobnym zbiorze, bez dalszego dopasowywania.
+\item Duża przewaga wyniku treningowego nad walidacyjnym może oznaczać \textbf{przeuczenie}: zapamiętywanie danych zamiast uogólniania.
+\end{itemize}
 \end{frame}
 
-\begin{frame}{Wyniki BiLSTM (po tuningu)}
-  \centering
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    Task & Val & Test \\
-    \midrule
-    SST-2 & 0.927 & \textbf{0.806} \\
-    SNLI & 0.637 & \textbf{0.626} \\
-    \bottomrule
-  \end{tabular}
-  \vspace{0.4em}
-  \figornote{bilstm_splits_bars.png}{0.82}
+\begin{frame}{Co oznacza obcięcie tekstu?}
+\begin{itemize}\setlength\itemsep{.7em}
+\item \textbf{Token} to fragment tekstu przetwarzany przez model; w naszym BiLSTM odpowiada jednostce tokenizatora słownego.
+\item Model ma ograniczoną długość wejścia. Gdy tekst jest dłuższy, część tokenów \textbf{nie trafia do modelu}.
+\item Przykład pozostaje w teście. Predykcję i metryki liczymy na podstawie widocznego fragmentu, a nie całego tekstu.
+\item Dla par NLI sposób podziału limitu między zdania wpływa na to, ile przesłanki i hipotezy model zobaczy.
+\end{itemize}
+\begin{block}{Jak często dotyczy to polskich danych testowych?}
+PolEmo: 50 z 722 opinii (6,93\%). CDSC-E: żadna z 1000 par (0\%). Utrata fragmentu tekstu może ukryć informację potrzebną do decyzji.
+\end{block}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Wyniki BiLSTM --- EN}
+\centering\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Zbiór & Val acc. & Val F1 & Test acc. & Test F1 \\\midrule
+SST-2 & 92,68\% & 92,58\% & 80,62\% & 80,59\% \\
+SNLI & 63,73\% & 63,57\% & 62,57\% & 62,33\% \\
+\bottomrule\end{tabular}\par\smallskip{\scriptsize F1 oznacza macro-F1; wszystkie wartości w procentach.}\par
+\figornote{en_bilstm_splits.png}{.74}
+\end{frame}
+
+\begin{frame}{Wyniki BiLSTM --- PL}
+\centering\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Zbiór & Val acc. & Val F1 & Test acc. & Test F1 \\\midrule
+PolEmo-IN & 77,18\% & 75,20\% & 77,42\% & 75,80\% \\
+CDSC-E & 76,30\% & 62,50\% & 75,70\% & 60,39\% \\
+\bottomrule\end{tabular}\par\smallskip{\scriptsize F1 oznacza macro-F1; wszystkie wartości w procentach.}\par
+\figornote{pl_bilstm_splits.png}{.74}
+\end{frame}
+
 \section{Porównanie i wnioski}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{TF-IDF vs BiLSTM}
-  \centering
-  \figornote{tfidf_vs_bilstm_accuracy.png}{0.95}
+
+\begin{frame}{TF-IDF vs BiLSTM --- EN}
+\begin{columns}[T]\column{0.49\textwidth}\figornote{sst2_model_comparison.png}{1}\column{0.49\textwidth}\figornote{snli_model_comparison.png}{1}\end{columns}
 \end{frame}
 
-\begin{frame}{$\Delta$ accuracy na teście}
-  \centering
-  \figornote{bilstm_vs_tfidf_delta.png}{0.52}
-  \vspace{0.2em}
-  \begin{itemize}\setlength\itemsep{0.15em}
-    \item SST-2: \textbf{-1.61\,pp} (0.822 $\to$ 0.806)
-    \item SNLI: \textbf{+0.55\,pp} (0.620 $\to$ 0.626)
-  \end{itemize}
+\begin{frame}{TF-IDF vs BiLSTM --- PL}
+\begin{columns}[T]
+\column{0.49\textwidth}\figornote{polemo2_model_comparison.png}{1}
+\column{0.49\textwidth}\figornote{cdsc_e_model_comparison.png}{1}
+\end{columns}
+\begin{itemize}\small
+\item PolEmo: BiLSTM słabszy od TF-IDF; duża luka train--val
+\item CDSC-E: wyższe macro-F1 BiLSTM przy nieco niższej accuracy
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Różnice BiLSTM − TF-IDF --- EN}
+\centering\figornote{en_bilstm_vs_tfidf_delta.png}{.78}
+\end{frame}
+
+\begin{frame}{Różnice BiLSTM − TF-IDF --- PL}
+\centering
+\figornote{pl_bilstm_vs_tfidf_delta.png}{.78}
+\end{frame}
+
+\begin{frame}{SST-2: analiza pomyłek}
+\centering\figornote{sst2_confusion_matrices.png}{.88}
+\end{frame}
+
+\begin{frame}{PolEmo: analiza pomyłek}
+\centering
+\figornote{polemo2_confusion_matrices.png}{.88}
+\end{frame}
+
+\begin{frame}{SNLI: analiza pomyłek}
+\centering\figornote{snli_confusion_matrices.png}{.88}
+\end{frame}
+
+\begin{frame}{CDSC-E: analiza pomyłek}
+\centering
+\figornote{cdsc_e_confusion_matrices.png}{.88}
 \end{frame}
 
 \begin{frame}{Wnioski z etapu fundamentów}
-  \begin{enumerate}
-    \item \textbf{SST-2:} TF-IDF osiąga 82.22\%, BiLSTM 80.62\% na teście, mimo lepszej walidacji BiLSTM
-    \item \textbf{SNLI:} BiLSTM przewyższa model pary TF-IDF o 0.55\,pp; pojedynczy przebieg nie rozstrzyga istotności różnicy
-    \item \textbf{Sygnały artefaktów:} wynik hyp-only i silne wagi cech H uzasadniają dalszą analizę; nie są testem przyczynowym modelu pary
-    \item \textbf{Etap~2 zamknięty:} przegląd literatury, dane, dwie rodziny modeli (liniowe i sieci rekurencyjne) oraz wyjaśnienie modelu liniowego
-  \end{enumerate}
+\begin{itemize}
+\item \textbf{Sentyment:} TF-IDF przewyższa BiLSTM na testach SST-2 i PolEmo
+\item \textbf{NLI:} hyp-only jest silnym punktem odniesienia w SNLI i CDSC-E
+\item \textbf{CDSC-E:} macro-F1 BiLSTM 0,604 wobec 0,519 TF-IDF; recall entailment tylko 17,89\%
+\item \textbf{PolEmo:} najtrudniejsza klasa ambiguous (F1 BiLSTM 0,473)
+\item Wagi cech i wyniki hyp-only uzasadniają test interwencyjny, ale go nie zastępują
+\item Różnice wymagają potwierdzenia w kolejnych niezależnych treningach
+\end{itemize}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Aplikacja}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \begin{frame}{Aplikacja: stan na Etap~2}
   % Dwa fragmenty tego samego pełnego zrzutu: predykcja i wykres cech.
   \begin{columns}[T]
     \begin{column}{0.48\linewidth}
-      \centering\footnotesize Predykcja i podświetlenie\\[0.3em]
+      \centering\footnotesize Predykcja i podświetlenie EN\\[0.3em]
       \includegraphics[width=\linewidth,trim=319bp 452bp 32bp 565bp,clip]{app_explorer.png}
     \end{column}
     \begin{column}{0.48\linewidth}
@@ -673,53 +773,56 @@
   \vfill
   \begin{itemize}\setlength\itemsep{0.05em}\small
     \item React + FastAPI: docelowy kształt aplikacji już na Etapie~2
-    \item Działa: TF-IDF + LR z wyjaśnieniem z wag, BiLSTM (predykcja), para vs tylko hipoteza, wyniki
+    \item Działa: TF-IDF EN/PL z wyjaśnieniem; BiLSTM EN/PL; wybór języka/datasetu i filtrowanie wyników
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Aplikacja: mapa postępu}
+\begin{frame}{Aplikacja: postęp EN/PL}
   \begin{columns}[T]
-    \begin{column}{0.5\linewidth}
-      \centering
-      \includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio,trim=300bp 690bp 32bp 130bp,clip]{app_progress.png}
-    \end{column}
-    \begin{column}{0.5\linewidth}
-      \centering
-      \includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio,trim=319bp 425bp 32bp 150bp,clip]{app_locked.png}
-    \end{column}
+    \column{0.49\textwidth}
+    \centering\small Działające modele i dane\\[.4em]
+    \includegraphics[width=\linewidth]{app_progress_models.png}
+    \column{0.49\textwidth}
+    \centering\small Planowane modele EN/PL\\[.4em]
+    \includegraphics[width=\linewidth]{app_progress_plan.png}
   \end{columns}
-  \vspace{0.3em}
-  \begin{itemize}\setlength\itemsep{0.05em}\small
-    \item Kolejne etapy widoczne z nakładką ,,Dostępne w Etapie~X''
-    \item Etap~3: metody XAI $\cdot$ Etap~4: wierność, artefakty $\cdot$ Etap~5: e-SNLI
+  \vspace{.6em}
+  \begin{itemize}\small
+    \item Wspólne etapy dla obu języków, jawny zakres datasetów
+    \item Funkcje planowane pozostają zablokowane do wdrożenia
   \end{itemize}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Plan na kolejny etap}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{Po Spotkaniu 2 (= start Etapu 3)}
-  \begin{enumerate}
-    \item Fine-tune \textbf{DistilBERT} (SST-2 + SNLI) + \texttt{predict\_proba}
-    \item BiLSTM: \textbf{GloVe/fastText} + wariant \textbf{B} (dwa enkodery)
-    \item Metody XAI: IG (own+Captum), LIME, SHAP, attention + pierwsze comp/suff
-    \item W aplikacji odblokowanie: DistilBERT, metody XAI, porównanie metod
-  \end{enumerate}
+\section{Kolejne etapy}
+
+\begin{frame}{Harmonogram projektu}
+\begin{itemize}
+\item \textbf{Etap 2 — Fundament:} dane EN/PL, TF-IDF i BiLSTM, wyniki i demo
+\item \textbf{Etap 3 — Modele i XAI:} embeddingi, bi-encoder B, DistilBERT i HerBERT; metody i testy poprawności
+\item \textbf{Etap 4 — Eksperymenty:} porównania, wierność, artefakty SNLI/CDSC-E, kilka seedów
+\item \textbf{Etap 5 — Oddanie:} pełne ablacje, e-SNLI EN, raport, demo i prezentacja
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pełny protokół EN/PL: kolejny etap}
+  \begin{itemize}
+    \item \textbf{XAI:} do 1000 przykładów na dataset; cały test, gdy mniejszy
+    \item SST-2: 872; SNLI: 1000; PolEmo: 722; CDSC-E: 1000
+    \item \textbf{Wolne metody:} wspólna, zagnieżdżona próba 250
+    \item \textbf{Treningi i pełne XAI:} kilka niezależnych treningów i powtórzeń metod losowych
+    \item \textbf{Ablacje:} agregacja, baseline IG, logit/probability, liczba kroków IG; pełna ustalona siatka
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Podsumowanie}
   \begin{itemize}
-    \item \textbf{Etap~2:} przygotowane dane, modele bazowe (TF-IDF), BiLSTM i podjęte decyzje projektowe
-    \item \textbf{SNLI:} wynik hyp-only i wagi cech H stanowią sygnały artefaktów do dalszej weryfikacji
-    \item \textbf{SST-2:} TF-IDF przewyższa BiLSTM na teście
-    \item \textbf{SNLI:} BiLSTM jako punkt wyjścia do dalszych eksperymentów z modelami transformerowymi
+    \item \textbf{Fundament:} dane, TF-IDF i BiLSTM EN/PL; wyniki i analizy dostępne w aplikacji
+    \item \textbf{Sentyment:} TF-IDF przewyższa BiLSTM na SST-2 i PolEmo
+    \item \textbf{NLI:} silny hyp-only w SNLI i CDSC-E; na CDSC-E BiLSTM poprawia macro-F1
+    \item \textbf{Kolejne etapy:} pełne XAI, testy hipotezy, warianty modeli, kilka seedów i wszystkie ablacje
   \end{itemize}
-
-  \vfill
-  \begin{center}
-    {\Large\textbf{Dziękuję za uwagę! Pytania?}}
-  \end{center}
-  \vfill
+  \vspace{1em}
+  \begin{center}\Large\textbf{Dziękuję za uwagę! Pytania?}\end{center}
 \end{frame}
 
 \end{document}

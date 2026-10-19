@@ -65,7 +65,7 @@ def _analyze_model(model: TfidfLogRegBaseline, *, top_k: int = TOP_K) -> dict[st
             "against_class": _pairs_to_records(signed["negative"]),
             "top_abs": _pairs_to_records(abs_top),
         }
-        if model.mode == "snli_pair":
+        if model.input_mode == "pair":
             weights = model.class_weights(class_index=class_index)
             entry["segment_abs_share_top50"] = _segment_share(weights, top_n=50)
             entry["segment_abs_share_all"] = _segment_share(weights, top_n=None)
@@ -127,7 +127,12 @@ def _plot_signed_bars(
     plt.close(fig)
 
 
-def _plot_segment_share(report: dict[str, Any], out_path: Path) -> None:
+def _plot_segment_share(
+    report: dict[str, Any],
+    out_path: Path,
+    *,
+    dataset_title: str = "SNLI",
+) -> None:
     """Two panels: top-50 strongest weights vs full vocabulary mass."""
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, key, title in (
@@ -154,7 +159,7 @@ def _plot_segment_share(report: dict[str, Any], out_path: Path) -> None:
             ax.bar_label(container, fmt="%.2f", padding=2, fontsize=8)
     axes[0].set_ylabel("Udział |w|")
     axes[1].legend(["premise", "hypothesis"], title="segment", loc="upper right")
-    fig.suptitle("SNLI para TF-IDF+LR: premisa vs hipoteza w wagach", y=1.02)
+    fig.suptitle(f"{dataset_title} para TF-IDF+LR: premisa vs hipoteza w wagach", y=1.02)
     plt.tight_layout()
     fig.savefig(out_path, dpi=160, bbox_inches="tight")
     plt.close(fig)

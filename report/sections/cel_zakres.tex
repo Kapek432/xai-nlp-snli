@@ -1,6 +1,7 @@
 \section{Cel i zakres projektu}\label{sec:cel-zakres}
 
 \subsection{Cel}
+Porównujemy lokalne wyjaśnienia modeli sentymentu i NLI w zadaniach angielskich i polskich. Rozszerzenie PL replikuje protokół oceny na innych danych; nie izoluje przyczynowego wpływu języka.
 
 \subsection{Pytania badawcze}\label{sec:rq}
 
@@ -8,6 +9,7 @@
   \item Która metoda XAI jest najbardziej wierna dla którego modelu i zadania, i jak bardzo wynik zależy od sposobu usuwania słów w metryce wierności?
   \item Czy implementacje metod są poprawne? Weryfikujemy to na modelu liniowym o znanych atrybucjach, testem zupełności własnej implementacji Integrated Gradients oraz zgodnością z biblioteką Captum.
   \item Czy udział hipotezy w wyjaśnieniach NLI przewiduje, że model ignoruje przesłankę?
+  \item Czy rankingi wierności metod i diagnostyka zależności od hipotezy powtarzają się w polskich zadaniach, po uwzględnieniu różnic danych i modeli?
 \end{enumerate}
 
 \paragraph{Hipotezy robocze.}
@@ -20,3 +22,6 @@ Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez
 \end{enumerate}
 
 \subsection{Zakres i założenia}
+Rdzeń obejmuje SST-2/SNLI (EN) oraz PolEmo2.0-IN/CDSC-E (PL), modele TF-IDF+LR, BiLSTM scratch i planowane transformery (DistilBERT EN, HerBERT PL). Metody XAI stosujemy w rodzinach, w których mają zastosowanie. Zachowujemy cztery klasy PolEmo oraz trzy klasy NLI. Zgodność z ludzkimi zaznaczeniami e-SNLI dotyczy wyłącznie EN. Obowiązkowy zakres obejmuje także wariant bi-encoder B dla NLI EN/PL oraz porównanie scratch/GloVe/fastText (GloVe EN, fastText EN/PL). Pełne ablacje, pierwotne rozmiary prób i kilka seedów pozostają obowiązkowe dla EN/PL.
+
+Stan na 19.10.2026: istnieją wyniki TF-IDF i BiLSTM dla obu zadań EN oraz PL. Pełne treningi PL wykonał użytkownik w Colabie, a checkpointy i metryki zaimportowano i zweryfikowano lokalnie. W raporcie nie przedstawiamy testów syntetycznych jako wyników badawczych.

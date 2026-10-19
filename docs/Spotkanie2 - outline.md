@@ -1,99 +1,82 @@
-# Spotkanie 2 — outline slajdów
+# Spotkanie 2 — kolejność slajdów
 
-Zgodnie z **Harmonogram Etap 2 (Fundament)**.
+Źródłem kolejności jest `report/prezentacje/spotkanie2/spotkanie2.tex`. Tabele EN/PL mają wspólne kolumny i jednostki. Dane, przykłady oraz wyniki obu języków są zestawione w odpowiadających sobie sekcjach.
 
-Źródła: `results/baseline_*.csv/json`, `results/bilstm_*.csv/json`, `data/processed/*/summary.json`.  
-Notebook: `notebooks/01_sprint1_presentation.ipynb` · Aplikacja: `api/` (FastAPI) + `web/` (React).
+1. Tytuł
+2. Plan prezentacji
 
-## 1. Cel projektu (przypomnienie, 1 slajd)
+## Cel i pytania badawcze
 
-- RQ1 wierność metod XAI · RQ2 poprawność implementacji · RQ3 artefakty hipotezy w SNLI
+3. Cel projektu
+4. Dzisiaj = Etap 2 (Fundament)
 
-## 2. Stan wiedzy (1–2 slajdy)
+## Literatura i decyzje
 
-- Lokalne vs globalne XAI
-- ERASER: comprehensiveness / sufficiency + ograniczenia usuwania słów
-- Artefakty NLI (Gururangan / Poliak) + hyp-only ~67–69% w literaturze
-- Attention ≠ automatycznie wyjaśnienie
-- Szczegóły: `docs/Synteza - spotkanie 2.md`
+5. XAI: lokalne vs globalne — definicje
+6. Dlaczego wybraliśmy metody lokalne?
+7. Jak oceniać wyjaśnienia — ERASER
+8. ERASER — pułapki (dlaczego dwie strategie)
+9. Artefakty hipotezy w NLI
+10. Attention is not Explanation (Jain & Wallace, 2019)
+11. Attention is not not Explanation (Wiegreffe & Pinter, 2019)
+12. Literatura → decyzje — dlaczego tak?
+13. Decyzje metodologiczne — co i dlaczego
 
-## 3. Dane i podziały
+## Dane EN/PL
 
-SST-2: podział grup identycznych tekstów (`stratified_text_groups_v2`), bez przecieku train/val.
+14. Zadania i zbiory EN/PL
+15. Protokół porównań EN/PL
+16. SST-2 — przykłady
+17. PolEmo2.0-IN — przykłady
+18. SNLI — przykłady (ta sama premisa)
+19. CDSC-E — przykłady
+20. Podziały i rozkłady klas — EN
+21. Podziały i rozkłady klas — PL
+22. Podział danych: co sprawdziliśmy?
 
-| Zbiór | Train | Val | Test | Uwagi |
-| --- | --- | --- | --- | --- |
-| SST-2 | 60 610 | 6 739 (z train) | 872 (= GLUE val) | etykiety test GLUE ukryte |
-| SNLI | 50 000 (subset) | 9 842 | 9 824 + explain 1 000 | drop `label=-1` |
+## TF-IDF i regresja logistyczna
 
-### Kontrola przecieku — osobny slajd po podziałach
+23. TF-IDF + LR — przypomnienie
+24. Wyniki TF-IDF + LR — EN
+25. Wyniki TF-IDF + LR — PL
+26. Metryki baseline — EN
+27. Metryki baseline — PL
+28. SNLI: para vs hyp-only
+29. CDSC-E: para vs tylko hipoteza
+30. SST-2 — cechy per klasa
+31. PolEmo2.0-IN — cechy czterech klas
+32. SNLI hyp-only — artefakty leksykalne
+33. CDSC-E: cechy modelu tylko hipotezy
+34. SNLI para: skąd biorą się silne wagi?
+35. CDSC-E: premisa i hipoteza w wagach
 
-- Dla aktualnych danych: 0 identycznych tekstów SST-2 między każdą parą train/val/test; w SNLI 0 identycznych całych par (P, H).
-- Protokół podziału SST-2: grupujemy identyczne teksty i stratyfikujemy grupy bez zmieniania etykiet.
-- SST zawiera zdania i frazy z drzew składniowych: różne teksty mogą pochodzić z tego samego zdania. Nie potwierdzono niezależności według zdań źródłowych, więc nie deklarujemy całkowitego braku każdego rodzaju leakage.
-- Źródło struktury SST: [Socher et al. (2013), strona Stanford](https://nlp.stanford.edu/sentiment/).
+## BiLSTM
 
-## 4. Baseline’y TF-IDF + LR
+36. Architektura BiLSTM
+37. Jak uczymy i oceniamy BiLSTM?
+38. Co oznacza obcięcie tekstu?
+39. Wyniki BiLSTM — EN
+40. Wyniki BiLSTM — PL
 
-Po tuningu na val:
+## Porównanie i wnioski
 
-| Model | Split | Accuracy | F1 macro |
-| --- | --- | --- | --- |
-| SST-2 TF-IDF+LR | test | **0.822** | 0.822 |
-| SNLI para (P+H) | test | **0.620** | 0.620 |
-| SNLI **tylko hipoteza** | test | **0.627** | 0.626 |
+41. TF-IDF vs BiLSTM — EN
+42. TF-IDF vs BiLSTM — PL
+43. Różnice BiLSTM − TF-IDF — EN
+44. Różnice BiLSTM − TF-IDF — PL
+45. SST-2: analiza pomyłek
+46. PolEmo: analiza pomyłek
+47. SNLI: analiza pomyłek
+48. CDSC-E: analiza pomyłek
+49. Wnioski z etapu fundamentów
 
-Wniosek: hyp-only ≈ para TF-IDF → sygnał do dalszej analizy artefaktów, bez wniosku przyczynowego o modelu pary.
+## Aplikacja
 
-## 5. BiLSTM (Etap 2 — S1b)
+50. Aplikacja: stan na Etap 2
+51. Aplikacja: postęp EN/PL
 
-Scratch embeddings, NLI = jedna sekwencja z `<sep>` (wariant A). Po lekkim gridzie (Colab GPU) + retrain do 12 epok z early stoppingiem. Checkpointy: `models/bilstm/`.
+## Kolejne etapy
 
-Best hparams (`results/bilstm_tuning.json` / `bilstm_hparams.json`):
-
-| Task | embed | hidden | lr | dropout |
-| --- | --- | --- | --- | --- |
-| SST-2 | 200 | 256 | 0.001 | 0.5 |
-| SNLI | 200 | 256 | 0.001 | 0.5 |
-
-| Model | Task | Val acc | Test acc | vs TF-IDF test |
-| --- | --- | --- | --- | --- |
-| BiLSTM | SST-2 | **0.927** | **0.806** | −1.61 pp (TF-IDF 0.822) |
-| BiLSTM | SNLI | **0.637** | **0.626** | +0.55 pp (TF-IDF 0.620) |
-
-Uwagi: na SST-2 BiLSTM ma wyższą walidację, lecz niższą trafność testową od TF-IDF. Na SNLI różnica wynosi +0.55 pp względem modelu pary; hyp-only osiąga 0.627. Jeden przebieg nie rozstrzyga istotności różnic.
-
-## 6. Wyjaśnienie z wag + analiza cech per klasa (RQ2)
-
-- Atrybucja lokalna = współczynnik × TF-IDF
-- **Globalnie:** top cechy wspierające / osłabiające każdą klasę (`feature_importance_analysis.json`)
-  - SST-2: positive ← good/powerful/fun/entertaining/best; negative ← bad/too/lacks/no/worst
-  - SNLI hyp-only: entailment ← person/people; contradiction ← no/nobody/cat; neutral ← for/tall/sad
-  - SNLI para: udział H w top-50 |w|: 98–100% zależnie od klasy; to opis wag, nie dowód pomijania P w predykcji
-- Aplikacja: Eksplorator (wyjaśnienie z wag) i Artefakty SNLI (para vs hyp-only) / notebook §6
-
-## 7. Decyzje metodologiczne
-
-- NLI: perturbacje **obu** zdań
-- IG baseline: `[PAD]`
-- Faithfulness: `delete` i `mask`
-- Model średni: **BiLSTM** (CNN awaryjnie); NLI = **A** (`<sep>`)
-- Embeddingi S1b: **scratch**; GloVe + bi-encoder **B** → kolejny sprint
-- Dodatek: **e-SNLI** (`niurl/eraser_esnli`)
-
-## 8. Następne kroki (po #2 = Etap 3)
-
-- Fine-tune DistilBERT
-- BiLSTM: GloVe/fastText + wariant B (dwa enkodery) — porównanie
-- Metody XAI (IG own+Captum, LIME, SHAP, attention) + wierność
-- Aplikacja: odblokowanie DistilBERT, metod XAI i porównania metod (funkcje Etapu 3)
-
-
-## Pochodzenie aktualnych wyników (2026-10-17)
-
-- Seed: 42. Baseline kod: `b4b536d`; BiLSTM: przeniesiony snapshot tego kodu, trening na Tesla T4.
-- Baseline train: `20261017T175206866494Z-baseline_train-ab9222db`.
-- BiLSTM train: `20261017T183108918622Z-bilstm_train-e87bd014`.
-- BiLSTM SST-2: wykonano 12 epok, wybrano stan z epoki 9; SNLI: 6 epok, stan z epoki 3 (według logu treningu).
-- Dokładne wartości testowe: SST-2 TF-IDF 0.8222477064, BiLSTM 0.8061926606; SNLI para TF-IDF 0.6202157980, BiLSTM 0.6257125407, hyp-only 0.6266286645.
-- Różnice w pp policzono przed zaokrągleniem.
+52. Harmonogram projektu
+53. Pełny protokół EN/PL: kolejny etap
+54. Podsumowanie

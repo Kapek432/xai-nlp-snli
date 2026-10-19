@@ -1,0 +1,72 @@
+{
+  "polemo2": {
+    "test_n": 722,
+    "cpu_reproduced_test_metrics": {
+      "accuracy": 0.7742382271468145,
+      "f1_macro": 0.7579865869922665
+    },
+    "best_epoch": 10,
+    "epochs_run": 12,
+    "run_id": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+    "api_prediction": {
+      "dataset_id": "polemo2",
+      "task_type": "sentiment",
+      "language": "pl",
+      "model_id": "bilstm_polemo2",
+      "task": "polemo2",
+      "labels": [
+        "negative",
+        "positive",
+        "neutral",
+        "ambiguous"
+      ],
+      "probabilities": [
+        7.2321863626712e-06,
+        0.9672417044639587,
+        2.913292860284855e-07,
+        0.03275076299905777
+      ],
+      "predicted_index": 1,
+      "predicted_label": "positive",
+      "input_coverage": {
+        "total_tokens": 7,
+        "retained_tokens": 7,
+        "truncated": false
+      }
+    }
+  },
+  "cdsc_e": {
+    "test_n": 1000,
+    "cpu_reproduced_test_metrics": {
+      "accuracy": 0.757,
+      "f1_macro": 0.6038782459977708
+    },
+    "best_epoch": 7,
+    "epochs_run": 10,
+    "run_id": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18",
+    "api_prediction": {
+      "dataset_id": "cdsc_e",
+      "task_type": "nli",
+      "language": "pl",
+      "model_id": "bilstm_cdsc_e",
+      "task": "cdsc_e",
+      "labels": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "probabilities": [
+        0.6017491817474365,
+        0.3959812521934509,
+        0.002269559307023883
+      ],
+      "predicted_index": 0,
+      "predicted_label": "entailment",
+      "input_coverage": {
+        "total_tokens": 11,
+        "retained_tokens": 11,
+        "truncated": false
+      }
+    }
+  }
+}

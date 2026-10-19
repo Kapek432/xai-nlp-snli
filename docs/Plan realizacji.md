@@ -2,16 +2,31 @@
 
 ## tags:
 data: 2026-10-13
-ostatnia_aktualizacja: 2026-10-15
-wersja_planu: 3.2
+ostatnia_aktualizacja: 2026-10-19
+wersja_planu: 4.0
 
 ---
 
-# Plan realizacji projektu (wersja 3.2 — sprinty ↔ harmonogram ↔ aplikacja)
+# Plan realizacji projektu (wersja 4.0 — EN/PL)
+
+> Aktualizacja zakresu 2026-10-19: przyjęto rozszerzenie EN/PL. Nowy zakres,
+> terminy i pełny zakres eksperymentów opisuje [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+> Poniższy dokument zachowuje dotychczasowy plan EN; w razie rozbieżności
+> dotyczących zakresu i terminów obowiązuje nowy plan. Status pierwszego etapu:
+> [Implementacja PL](Implementacja%20PL%20-%20etap%201.md).
 
 Plan ułożony wokół **sprintów ~1,5–2 tygodniowych** i czterech spotkań przedmiotu. Taski są w kolejce bez przypisań do osób — bierze kto ma czas. Środowisko: Colab (trening i ciężkie runy) + lokalnie (dev, testy, debug).
 
 Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) (osobny git root; wcześniej `Semestr4/StudioProjektowe/Projekt/`).
+
+## Bieżące priorytety wersji 4.0
+
+- Do 26.10: fundament EN/PL, rzeczywiste TF-IDF PL (wykonane), BiLSTM PL (trening i import wykonane); materiały spotkania 2.
+- Do 09.11: porównanie embeddingów i bi-encoder B EN/PL, DistilBERT EN i HerBERT PL, metody XAI oraz pierwsza wierność.
+- 10–15.11: pełne porównania embeddingów i A/B, eksperymenty i artefakty SNLI/CDSC-E.
+- Do 23.11: pełne ablacje, raport, demo i prezentacja końcowa.
+
+Korekta zakresu na polecenie użytkownika: bi-encoder B i porównanie scratch/GloVe/fastText są obowiązkowe, także po rozszerzeniu o PL. Zadania embeddingów oraz wariantu B w S2 pozostają aktywne. Zachowujemy pełną siatkę ablacji, pierwotne rozmiary prób i kilka seedów; PL rozszerza zakres. Aktualny status: etapy 1–2 PL wykonane; etap 3 obejmuje już zaimportowane i zweryfikowane pełne wyniki BiLSTM PL. Następny etap: porównanie embeddingów, bi-encoder B, metody XAI i transformery.
 
 ## Pomysł projektu
 
@@ -27,6 +42,7 @@ Dwie warstwy:
 - RQ1. Która metoda XAI jest najbardziej wierna dla którego modelu i zadania, i jak wynik zależy od strategii usuwania słów?
 - RQ2. Czy implementacje metod są poprawne? (model liniowy, zupełność IG, zgodność z Captum)
 - RQ3. Czy udział hipotezy w wyjaśnieniach NLI przewiduje ignorowanie przesłanki?
+- RQ4. Czy obserwacje powtarzają się w polskich zadaniach przy uwzględnieniu różnic danych/modeli?
 
 
 
@@ -36,8 +52,8 @@ Dwie warstwy:
 | Obszar             | Decyzja                                                                                               |
 | ------------------ | ----------------------------------------------------------------------------------------------------- |
 | Zespół             | 2 osoby, **bez sztywnego podziału** — wspólna kolejka tasków                                          |
-| Rytm zajęć         | Spotkania co ~3 tygodnie; spotkanie 2 za ~2 tygodnie od 2026-10-13; spotkanie 4 = prezentacja końcowa |
-| Sprinty            | ~1,5–2 tygodnie, dopasowane do kamieni milowych                                                       |
+| Rytm zajęć         | Spotkania 26.10, 09.11, 23.11.2026; spotkanie 4 = prezentacja końcowa |
+| Sprinty            | Tygodniowe okna prac do kolejnych spotkań                                                       |
 | Zakres             | Pełny zakres merytoryczny, realizowany **po kolei** (nie cięty z góry)                                |
 | Compute            | Colab + lokalnie; wyniki syncowane do `results/`                                                      |
 | Literatura / LaTeX | Na bieżąco po każdym sprincie, nie na końcu                                                           |
@@ -51,7 +67,7 @@ Dwie warstwy:
 | Obszar             | Decyzja                                                                                                          |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
 | Zadania            | analiza sentymentu oraz NLI                                                                                      |
-| Zbiory             | SST-2 oraz SNLI z e-SNLI                                                                                         |
+| Zbiory             | SST-2 i SNLI/e-SNLI (EN), PolEmo-IN i CDSC-E (PL)                                                                                         |
 | Modele             | baseline (TF-IDF + LR), BiLSTM (CNN jeśli IG na LSTM sprawi problemy), DistilBERT (BERT-base jeśli czas)         |
 | Baseline NLI       | dodatkowo TF-IDF + LR tylko na hipotezie (diagnostyka artefaktów)                                                |
 | Metody XAI         | IG (własna + Captum), LIME, SHAP, attention rollout (tylko transformer)                                          |
@@ -197,8 +213,8 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | S2-3 | Wrapper `predict_proba` dla DistilBERT | Ten sam interfejs co baseline/BiLSTM |
 | S2-4 | Config: hiperparametry fine-tune’u, ziarna, ścieżki | Powtarzalny run z `configs/config.yaml` |
 | S2-5 | Uzupełnienie raportu: sekcja modeli | LaTeX z faktami |
-| S2-6 | BiLSTM: GloVe/fastText + fine-tune (porównanie ze scratch z S1b) | Tabela embedów w `results/` |
-| S2-7 | BiLSTM NLI wariant **B** (dwa enkodery) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
+| S2-6 | BiLSTM EN/PL: scratch vs GloVe EN i fastText EN/PL + fine-tune | Tabela embedów w `results/` |
+| S2-7 | BiLSTM NLI EN/PL wariant **B** (osobne kodowanie zdań) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
 | S2-8 | Aplikacja: DistilBERT w rejestrze modeli API; `model_distilbert` → `live` | Predykcja DistilBERT w Eksploratorze |
 
 

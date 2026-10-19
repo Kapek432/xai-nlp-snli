@@ -28,7 +28,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/wyniki", label: "Wyniki modeli", featureId: "results", icon: BarChart3Icon },
   { to: "/porownanie", label: "Porównanie metod", featureId: "method_comparison", icon: LayersIcon },
   { to: "/wiernosc", label: "Wierność", featureId: "faithfulness", icon: GaugeIcon },
-  { to: "/artefakty", label: "Artefakty SNLI", featureId: "artifacts", icon: ScaleIcon },
+  { to: "/artefakty", label: "Artefakty NLI", featureId: "artifacts", icon: ScaleIcon },
   { to: "/esnli", label: "Zgodność e-SNLI", featureId: "esnli_agreement", icon: HighlighterIcon },
   { to: "/ablacje", label: "Ablacje", featureId: "ablations", icon: FlaskConicalIcon },
   { to: "/postep", label: "Postęp", featureId: "progress", icon: MapIcon },
@@ -77,7 +77,7 @@ export function Layout() {
       <aside className="sticky top-0 flex h-svh w-72 shrink-0 flex-col gap-6 border-r bg-card/50 p-4">
         <div>
           <p className="font-heading text-lg font-semibold">XAI w NLP</p>
-          <p className="text-xs text-muted-foreground">SST-2 i SNLI, porównanie metod</p>
+          <p className="text-xs text-muted-foreground">Sentyment i NLI · EN / PL</p>
         </div>
         <nav className="flex flex-col gap-1">
           {NAV_ITEMS.map((item) => (

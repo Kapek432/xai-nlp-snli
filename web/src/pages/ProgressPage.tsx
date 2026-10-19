@@ -46,7 +46,7 @@ export function ProgressPage() {
       <PageHeader
         title="Postęp projektu"
         featureId="progress"
-        description="Etapy harmonogramu i funkcje aplikacji odblokowywane na kolejnych spotkaniach."
+        description="Sentyment i NLI dla języka angielskiego i polskiego. Etapy oraz dostępne funkcje projektu."
       />
       <Card className="mb-6">
         <CardContent>

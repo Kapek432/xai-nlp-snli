@@ -1,8 +1,8 @@
 \section{Wyniki}\label{sec:wyniki}
 
-Raportujemy to, co jest już zmierzone po Etapie~2: jakość modeli bazowych. Źródła: \texttt{results/baseline\_metrics.csv}, \texttt{results/bilstm\_metrics.csv} (przebiegi \texttt{20261017T175206866494Z-baseline\_train-ab9222db} oraz \texttt{20261017T183108918622Z-bilstm\_train-e87bd014}). Wyniki metod XAI, wierności i artefaktów dopiszemy, gdy powstaną (Sprint~3--5) --- pełny dokument oddajemy na końcu.
+Raportujemy to, co jest już zmierzone po Etapie~2: jakość modeli bazowych. Źródła: \path{results/baseline_metrics.csv}, \path{results/bilstm_metrics.csv} (przebiegi \path{20261017T175206866494Z-baseline_train-ab9222db} oraz \path{20261017T183108918622Z-bilstm_train-e87bd014}). Wyniki metod XAI, wierności i artefaktów dopiszemy, gdy powstaną (Sprint~3--5) --- pełny dokument oddajemy na końcu.
 
-\subsection{Jakość modeli}
+\subsection{Jakość modeli EN}
 
 \subsubsection{Hiperparametry}
 
@@ -11,7 +11,7 @@ Po lekkim gridzie na walidacji przyjęto m.in.:
   \item SST-2 TF-IDF+LR: $C=2{,}0$, $n$-gramy $(1,2)$, \texttt{max\_features}${}=30\,000$;
   \item SNLI para: $C=0{,}5$, $n$-gramy $(1,2)$, \texttt{max\_features}${}=30\,000$;
   \item SNLI hyp-only: $C=1{,}0$, $n$-gramy $(1,2)$, \texttt{max\_features}${}=30\,000$;
-  \item BiLSTM (oba zadania po tuningu): \texttt{embed\_dim}${}=200$, \texttt{hidden}${}=256$, \texttt{dropout}${}=0{,}5$, \texttt{lr}${}=0{,}001$, embeddingi scratch, NLI jako jedna sekwencja z \texttt{<sep>}.
+  \item BiLSTM (oba zadania EN po tuningu): \texttt{embed\_dim}${}=200$, \texttt{hidden}${}=256$, \texttt{dropout}${}=0{,}5$, \texttt{lr}${}=0{,}001$, embeddingi scratch, NLI jako jedna sekwencja z \texttt{<sep>}.
 \end{itemize}
 
 \subsubsection{Trafność na teście}
@@ -58,6 +58,31 @@ BiLSTM na SST-2 ma bardzo wysoką trafność treningową (0{,}995) przy walidacj
 \subsubsection{Podzbiór wyjaśnień SNLI}
 
 Na stałym \texttt{test\_explain} ($n=1000$) trafność TF-IDF para wynosi 0{,}627, a hyp-only 0{,}618. Ten podzbiór jest przygotowany pod późniejsze, droższe metody XAI.
+
+\subsection{Polskie modele: wyniki z 19.10.2026}
+Źródła: \path{results/polemo2_baseline_metrics.csv} i \path{results/cdsc_e_baseline_metrics.csv}. Są to rzeczywiste przebiegi, seed 42, bez tuningu PL: \path{20261018T223753757158Z-polemo2_baseline_train-b375b4c5} i \path{20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4}. Daty run ID są w UTC, daty opisowe w Europe/Warsaw.
+
+\begin{table}[H]
+\centering
+\caption{Test PL: accuracy i macro-F1; baseline większościowy wyznaczony na train.}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dataset & Model & Acc. & F1$_{\mathrm{macro}}$ & $n$ \\
+\midrule
+PolEmo-IN & TF-IDF + LR & 0.827 & 0.786 & 722 \\
+PolEmo-IN & BiLSTM scratch & 0.774 & 0.758 & 722 \\
+PolEmo-IN & Klasa większościowa & 0.416 & 0.147 & 722 \\
+CDSC-E & TF-IDF para & 0.760 & 0.519 & 1000 \\
+CDSC-E & BiLSTM scratch & 0.757 & 0.604 & 1000 \\
+CDSC-E & TF-IDF tylko H & 0.752 & 0.441 & 1000 \\
+CDSC-E & Klasa większościowa & 0.744 & 0.284 & 1000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neutralność stanowi 74,4\% testu CDSC-E. Przewaga pary nad hipotezą wynosi 0,8 p.p. accuracy, ale różnica ta z pojedynczego seedu nie rozstrzyga istotności. Macro-F1 i macierze pomyłek ograniczają ryzyko przecenienia wyniku klasy większościowej. Nie porównujemy tych liczb bezpośrednio z SST-2 jako miary wpływu języka.
+
+\paragraph{BiLSTM PL --- pełne treningi CUDA.} Źródła: \path{results/polemo2_bilstm_metrics.csv} i \path{results/cdsc_e_bilstm_metrics.csv}; runy \path{20261018T230602337861Z-polemo2_bilstm_train-af0adc80} i \path{20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18}. Metryki testowe odtworzono lokalnie z checkpointów. Na PolEmo BiLSTM jest słabszy od TF-IDF o 5,26 p.p. accuracy i 0,028 macro-F1; na CDSC-E macro-F1 rośnie o 0,085 przy spadku accuracy o 0,3 p.p. W CDSC-E F1 klas wynosi: entailment 0,254, neutral 0,846, contradiction 0,711; recall entailment to 0,179. W PolEmo najsłabsza jest klasa ambiguous (F1 0,473). To pojedynczy seed, bez rozstrzygnięcia istotności i bez dostrajania na teście.
 
 \subsection{Poprawność implementacji metod}
 

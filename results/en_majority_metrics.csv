@@ -1,0 +1,7 @@
+dataset_id,task_type,language,run_id,seed,model,task,family,hypothesis_only,split,accuracy,f1_macro,f1_weighted,n
+sst2,sentiment,en,20261019T090037620283Z-english_analysis-03ce9242,42,sst2_majority,sst2,majority,False,train,0.5577792443491173,0.358060518762511,0.39943745117321267,60610
+sst2,sentiment,en,20261019T090037620283Z-english_analysis-03ce9242,42,sst2_majority,sst2,majority,False,val,0.5582430627689569,0.35825159508618226,0.3999829353655491,6739
+sst2,sentiment,en,20261019T090037620283Z-english_analysis-03ce9242,42,sst2_majority,sst2,majority,False,test,0.5091743119266054,0.3373860182370821,0.3435765873790469,872
+snli,nli,en,20261019T090037620283Z-english_analysis-03ce9242,42,snli_majority,snli,majority,False,train,0.33386,0.16686408868496946,0.1671277339450917,50000
+snli,nli,en,20261019T090037620283Z-english_analysis-03ce9242,42,snli_majority,snli,majority,False,val,0.3382442592968909,0.16850150583352316,0.17098400109321232,9842
+snli,nli,en,20261019T090037620283Z-english_analysis-03ce9242,42,snli_majority,snli,majority,False,test,0.34283387622149836,0.17020416413988274,0.17505526002334845,9824

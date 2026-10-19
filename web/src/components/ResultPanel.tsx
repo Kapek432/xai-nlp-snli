@@ -4,6 +4,7 @@ import { LockedOverlay, SampleDataNote } from "@/components/LockedOverlay"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import type { ModelInput } from "@/lib/api"
 import type { RunResult } from "@/lib/run"
+import { labelText } from "@/lib/datasets"
 import { SAMPLE_ATTRIBUTIONS, SAMPLE_SENTENCE } from "@/mocks/attributions"
 
 interface ResultPanelProps {
@@ -16,7 +17,7 @@ interface ResultPanelProps {
 
 function Highlights({ result, input, hypothesisOnly }: Omit<ResultPanelProps, "lockedExplanationFeature">) {
   const attributions = result.explanation?.attributions ?? []
-  if (result.prediction.task === "sst2") {
+  if (result.prediction.task_type === "sentiment") {
     return <HighlightedText text={input.text ?? ""} attributions={attributions} segment="text" />
   }
   return (
@@ -67,10 +68,14 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
       <Card>
         <CardHeader>
           <CardDescription>Predykcja</CardDescription>
-          <CardTitle className="text-2xl">{prediction.predicted_label}</CardTitle>
+          <CardTitle className="text-2xl">{labelText(prediction.predicted_label)}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
           <ProbabilityBars prediction={prediction} />
+          {prediction.input_coverage?.truncated && <p className="rounded-md border p-3 text-sm" role="status">
+            Wejście zostało obcięte. Model widział {prediction.input_coverage.retained_tokens} z {prediction.input_coverage.total_tokens} tokenów.
+            Predykcja dotyczy fragmentu wejścia mieszczącego się w limicie modelu.
+          </p>}
           {explanation && (
             <div>
               <p className="mb-1 text-sm font-medium">

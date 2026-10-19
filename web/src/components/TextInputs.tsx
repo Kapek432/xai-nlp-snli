@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import type { ModelInput, Task } from "@/lib/api"
-import { useExamples } from "@/lib/queries"
+import type { ModelInput, Task, SnliExample } from "@/lib/api"
+import { useExamples, useDatasets } from "@/lib/queries"
 
 interface TextInputsProps {
   task: Task
@@ -17,11 +17,18 @@ function truncate(text: string, length = 48): string {
 
 export function TextInputs({ task, value, onChange, premiseHint }: TextInputsProps) {
   const { data: examples } = useExamples()
+  const { data: datasets = [] } = useDatasets()
+  const dataset = datasets.find(item => item.id === task)
+  const isSentiment = dataset?.task_type === "sentiment"
+  const datasetExamples = examples?.[task] ?? []
+
+  if (!dataset) return <p className="text-sm text-muted-foreground">Ładowanie opisu danych…</p>
 
   const chips =
-    task === "sst2"
-      ? (examples?.sst2 ?? []).map((text) => ({ label: truncate(text), input: { text } }))
-      : (examples?.snli ?? []).map((pair) => ({ label: truncate(pair.hypothesis), input: pair }))
+    isSentiment
+      ? (datasetExamples as string[]).map((text) => ({ label: truncate(text), input: { text } }))
+      : (datasetExamples as SnliExample[]).map((pair) => ({ label: truncate(pair.hypothesis), input: pair }))
+
 
   return (
     <div className="flex flex-col gap-3">
@@ -33,14 +40,14 @@ export function TextInputs({ task, value, onChange, premiseHint }: TextInputsPro
           </Button>
         ))}
       </div>
-      {task === "sst2" ? (
+      {isSentiment ? (
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="text">Zdanie</Label>
+          <Label htmlFor="text">Tekst</Label>
           <Textarea
             id="text"
             rows={3}
             value={value.text ?? ""}
-            placeholder="Np. Not a bad film, but it never quite takes off."
+            placeholder={dataset.language === "pl" ? "Wpisz opinię po polsku…" : "Wpisz tekst po angielsku…"}
             onChange={(event) => onChange({ text: event.target.value })}
           />
         </div>

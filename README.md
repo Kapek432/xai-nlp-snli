@@ -53,7 +53,7 @@ sandbox/          # notatniki eksploracyjne (poza ścieżką główną)
 ```bash
 cd report
 tectonic main.tex
-# albo: latexmk -pdf main.tex
+# albo: latexmk -xelatex main.tex
 ```
 
 ## Dane i baseline’y (Sprint 1)
@@ -88,4 +88,24 @@ Outline: [`docs/Spotkanie2 - outline.md`](docs/Spotkanie2%20-%20outline.md).
 
 Szczegółowy plan sprintów: [`docs/Plan realizacji.md`](docs/Plan%20realizacji.md).
 
+Rozszerzenie EN/PL: [plan i harmonogram](docs/Plan%20rozszerzenia%20PL.md).
+Wdrożone: przygotowanie PolEmo2.0-IN/CDSC-E, trening TF-IDF PL (w tym NLI
+tylko hipotezy), wybór języka/datasetu w UI i osobne wyniki z macro-F1.
+[Instrukcja danych i treningu PL](docs/PL%20-%20przygotowanie%20danych.md)
+opisuje przypięcie rewizji i audyt kierunku CDSC-E.
+[Pierwsze wyniki](docs/PL%20-%20wyniki%20TF-IDF.md) pochodzą z rzeczywistych runów.
+
+BiLSTM PL: [notebook Colab GPU](notebooks/03_colab_train_polish_bilstm.ipynb)
+i [instrukcja eksportu/importu](docs/PL%20-%20BiLSTM%20Colab.md). Pełne wyniki GPU zostały zaimportowane i zweryfikowane;
+[zestawienie BiLSTM PL](docs/PL%20-%20wyniki%20BiLSTM.md). Raport i harmonogram
+używają fontspec (Tectonic lub XeLaTeX).
+
 Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.
+
+Analizy EN odtwarza `uv run python scripts/analyze_english.py`: sprawdza metryki istniejących checkpointów, tworzy macierze pomyłek, metryki większościowe i wykresy analogiczne do PL. Galeria EN/PL pokazuje wspólny zestaw analiz bez krzywych kolejnych epok; porównania train/val/test pozostają dostępne. Manifest: `results/english_analysis_run.json`.
+
+Analizy PL odtwarza `uv run python scripts/analyze_polish.py`: rozkłady klas,
+metryki, cechy LR, para vs hipoteza, macierze pomyłek i historia BiLSTM.
+Skrypt korzysta z zapisanych danych/modeli i nie uruchamia treningu. Wykresy
+pojawiają się w Wynikach po wyborze języka i datasetu.
+[Opis analiz PL](docs/PL%20-%20analizy.md) obejmuje odtworzenie i interpretację wykresów.

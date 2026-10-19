@@ -1,5 +1,23 @@
 # Dziennik decyzji metodologicznych
 
+Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu
+(sentyment i NLI, te same rodziny modeli i metody XAI; pełne ablacje,
+pierwotne rozmiary prób i kilka seedów). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej.
+Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11,
+23.11.2026. Szczegóły: [plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+
+Etap 1 implementacji: katalog datasetów, adaptery PolEmo2.0-IN i CDSC-E,
+osobne przygotowanie danych PL oraz metadane API.
+
+Etap 2 (19.10.2026): ukończono audyt CDSC-E — B jest przesłanką, A hipotezą;
+szczegóły w [audycie kierunku](CDSC-E%20-%20audyt%20kierunku.md). Przygotowano
+rzeczywiste splity i wytrenowano TF-IDF PolEmo oraz CDSC para/hipoteza (seed 42,
+bez tuningu). Neutralne tryby modeli zachowują zgodność legacy checkpointów EN.
+UI obsługuje oba języki i filtry datasetu/runu. Accuracy uzupełnia macro-F1 oraz
+baseline większościowy; [wyniki](PL%20-%20wyniki%20TF-IDF.md).
+
+Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w checkpointach. Dla PL wybór epoki przez macro-F1 na val, PolEmo max_len=256, CDSC=128 na podstawie train/val. Użytkownik wykonał notebook Colab GPU; wyniki zaimportowano i zweryfikowano. Prezentacja, harmonogram i raport zawierają teraz pełne metryki PL.
+
 | Data | Decyzja | Uzasadnienie |
 | --- | --- | --- |
 | 2026-10-13 | Zadania: SST-2 + SNLI (e-SNLI) | Rdzeń projektu: porównanie XAI + artefakty hipotezy |
@@ -34,3 +52,9 @@
 | 2026-10-15 | Flagi funkcji per etap w `configs/config.yaml` (`app.features`: `stage`, `status`) | Jedno źródło prawdy; odblokowanie bez zmian we frontendzie |
 | 2026-10-15 | Funkcje przyszłych etapów: atrapa z danymi przykładowymi + nakładka „Dostępne w Etapie X” | Pokazuje plan; dane wyraźnie oznaczone jako przykładowe |
 | 2026-10-15 | Streamlit usunięty (`demo/`) | Eksplorator React ma pełen parytet funkcji |
+
+Import 19.10.2026: użytkownik wykonał oba treningi CUDA w Colabie. Zweryfikowano archiwum, zgodność danych/kodu i checkpointy; wyniki są dostępne w UI. Selekcja: epoka 10/12 dla PolEmo i 7/10 dla CDSC-E. BiLSTM nie zastępuje silniejszego TF-IDF na PolEmo; w CDSC-E raportujemy poprawę macro-F1 przy nieco niższej accuracy. Wyniki pojedynczego seedu nie rozstrzygają istotności.
+
+Korekta zakresu na wyraźne polecenie użytkownika (19.10.2026): porównanie scratch/GloVe/fastText i bi-encoder B pozostają obowiązkowe. Wcześniejsza propozycja usunięcia ich przy rozszerzeniu PL jest wycofana. Spotkanie 2: obecne wyniki scratch A; do spotkania 3: wdrożenie i pierwsze porównania, 10–15.11 pełne eksperymenty. GloVe dla EN, fastText dla EN/PL, wariant B dla SNLI i CDSC-E. Kolejna korekta użytkownika przywraca także pełne ablacje, próbki i kilka seedów; terminy spotkań bez zmian.
+
+Ostateczna korekta zakresu użytkownika (19.10.2026): PL niczego nie ucina. Przywrócono pełne cztery osie ablacji, próbki XAI do 1000/250, pełną ewaluację na trzech seedach treningów 42/43/44 oraz powtórzenia metod losowych 101/102/103. Nie redukujemy tuningu z powodu PL. Dawne 200/50 i wyniki z seedem 42 zachowujemy jako pilotaż; pełne próbki i eksperymenty są do wykonania. Zastępuje to wcześniejsze ograniczenia zakresu; terminy spotkań bez zmian.

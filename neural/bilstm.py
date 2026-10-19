@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
@@ -13,11 +13,29 @@ from numpy.typing import NDArray
 from torch import Tensor
 
 from common.interface import TextBatch
+from common.tasks import DatasetSpec, get_dataset
 from neural.encoding import encode_pair
 from neural.tokenizer import tokenize
 from neural.vocab import Vocab
 
-TaskMode = Literal["sst2", "snli"]
+TaskMode = Literal["sst2", "snli", "text", "pair"]
+
+
+def input_mode_for(mode: TaskMode) -> str:
+    if mode not in {"sst2", "snli", "text", "pair"}:
+        raise ValueError(f"Unknown BiLSTM mode: {mode}")
+    return {"sst2": "text", "snli": "pair"}.get(mode, mode)
+
+
+def dataset_for_mode(mode: TaskMode, dataset_id: str | None) -> DatasetSpec:
+    if dataset_id is None:
+        if mode not in {"sst2", "snli"}:
+            raise ValueError("Generic BiLSTM modes require dataset_id")
+        dataset_id = mode
+    spec = get_dataset(dataset_id)
+    if (input_mode_for(mode) == "text") != (spec.task_type == "sentiment"):
+        raise ValueError(f"Input mode {mode} does not match {spec.task_type}")
+    return spec
 
 
 class BiLSTMClassifier(nn.Module):
@@ -87,6 +105,32 @@ class BiLSTMPredictProba:
     device: torch.device
     encoding_version: str = "balanced_v2"
     run_id: str | None = None
+    dataset_id: str | None = None
+    training_history: list[dict[str, float | int]] = field(default_factory=list)
+    selection_metric: str = "accuracy"
+
+    def __post_init__(self) -> None:
+        spec = dataset_for_mode(self.mode, self.dataset_id)
+        self.dataset_id = spec.id
+        if self.max_len < 1:
+            raise ValueError("max_len must be positive")
+        if self.mode in {"text", "pair"} and self.label_names != spec.label_names:
+            raise ValueError("label_names must match the dataset schema")
+
+    def input_coverage(self, texts: TextBatch) -> list[dict[str, int | bool]]:
+        totals = []
+        if input_mode_for(self.mode) == "text":
+            totals = [len(tokenize(str(text))) for text in texts]
+        else:
+            totals = [len(tokenize(p)) + len(tokenize(h)) + 1 for p, h in texts]
+        return [
+            {
+                "total_tokens": n,
+                "retained_tokens": min(n, self.max_len),
+                "truncated": n > self.max_len,
+            }
+            for n in totals
+        ]
 
     def predict_proba(self, texts: TextBatch) -> NDArray[np.floating]:
         """Return class probabilities with shape ``(batch, n_classes)``."""
@@ -106,7 +150,7 @@ class BiLSTMPredictProba:
 
     def _encode_batch(self, texts: TextBatch) -> tuple[Tensor, Tensor]:
         sequences: list[list[int]] = []
-        if self.mode == "sst2":
+        if input_mode_for(self.mode) == "text":
             for text in texts:  # type: ignore[assignment]
                 tokens = tokenize(str(text))
                 sequences.append(self.vocab.encode(tokens, max_len=self.max_len))
@@ -141,6 +185,9 @@ class BiLSTMPredictProba:
         payload: dict[str, Any] = {
             "mode": self.mode,
             "run_id": self.run_id,
+            "dataset_id": self.dataset_id,
+            "training_history": self.training_history,
+            "selection_metric": self.selection_metric,
             "max_len": self.max_len,
             "encoding_version": self.encoding_version,
             "label_names": self.label_names,
@@ -178,4 +225,7 @@ class BiLSTMPredictProba:
             device=device,
             encoding_version=payload.get("encoding_version", "legacy_v1"),
             run_id=payload.get("run_id"),
+            dataset_id=payload.get("dataset_id"),
+            training_history=payload.get("training_history", []),
+            selection_metric=payload.get("selection_metric", "accuracy"),
         )

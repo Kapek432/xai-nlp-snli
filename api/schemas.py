@@ -6,6 +6,24 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from common.tasks import Language, TaskType
+
+
+class DatasetOut(BaseModel):
+    id: str
+    title: str
+    task_type: TaskType
+    language: Language
+    labels: list[str]
+    source: str
+    has_rationales: bool
+
+
+class DatasetMetadata(BaseModel):
+    dataset_id: str
+    task_type: TaskType
+    language: Language
+
 
 class FeatureOut(BaseModel):
     id: str
@@ -20,7 +38,7 @@ class CapabilitiesOut(BaseModel):
     features: list[FeatureOut]
 
 
-class ModelOut(BaseModel):
+class ModelOut(DatasetMetadata):
     id: str
     task: str
     family: str
@@ -55,13 +73,20 @@ class ExplainIn(PredictIn):
     top_k: int = Field(default=12, ge=1, le=100)
 
 
-class PredictOut(BaseModel):
+class InputCoverageOut(BaseModel):
+    total_tokens: int
+    retained_tokens: int
+    truncated: bool
+
+
+class PredictOut(DatasetMetadata):
     model_id: str
     task: str
     labels: list[str]
     probabilities: list[float]
     predicted_index: int
     predicted_label: str
+    input_coverage: InputCoverageOut | None = None
 
 
 class AttributionOut(BaseModel):
@@ -80,8 +105,9 @@ class ExplainOut(BaseModel):
     attributions: list[AttributionOut]
 
 
-class MetricRow(BaseModel):
+class MetricRow(DatasetMetadata):
     run_id: str | None = None
+    seed: int | None = None
     model: str
     task: str
     family: str
@@ -97,3 +123,5 @@ class FigureOut(BaseModel):
     name: str
     title: str
     url: str
+    language: Language = "en"
+    dataset_ids: list[str] = Field(default_factory=list)

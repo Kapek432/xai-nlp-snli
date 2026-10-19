@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { Loader2Icon } from "lucide-react"
 
@@ -13,49 +13,83 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { MethodInfo, ModelInfo, ModelInput, Task } from "@/lib/api"
-import { useMethods, useModels } from "@/lib/queries"
+import type { DatasetInfo, Language, MethodInfo, ModelInfo, ModelInput, TaskType } from "@/lib/api"
+import { datasetsFor, modelsForDataset, predictionMatchesModel } from "@/lib/datasets"
+import { useDatasets, useMethods, useModels } from "@/lib/queries"
 import { runModel } from "@/lib/run"
-
-const TASK_LABELS: Record<Task, string> = { sst2: "Sentyment (SST-2)", snli: "NLI (SNLI)" }
 
 const isUsable = (model: ModelInfo) => model.status === "live" && model.available
 
 function modelOptions(models: ModelInfo[]): Option[] {
   return models.map((model) => ({
-    value: model.id,
-    label: model.title,
-    disabled: !isUsable(model),
-    suffix:
-      model.status === "locked" ? (
-        <StageBadge stage={model.stage} status="locked" />
-      ) : !model.available ? (
-        <span className="text-xs text-destructive">brak checkpointu</span>
-      ) : undefined,
+    value: model.id, label: model.title, disabled: !isUsable(model),
+    suffix: model.status === "locked" ? <StageBadge stage={model.stage} status="locked" />
+      : !model.available ? <span className="text-xs text-destructive">brak checkpointu</span> : undefined,
   }))
 }
 
 function methodOptions(methods: MethodInfo[]): Option[] {
   return methods.map((method) => ({
-    value: method.id,
-    label: method.title,
-    disabled: method.status !== "live",
-    suffix:
-      method.status === "locked" ? <StageBadge stage={method.stage} status="locked" /> : undefined,
+    value: method.id, label: method.title, disabled: method.status !== "live",
+    suffix: method.status === "locked" ? <StageBadge stage={method.stage} status="locked" /> : undefined,
   }))
 }
 
-function earliestLocked(methods: MethodInfo[]): string | null {
-  const locked = methods.filter((method) => method.status === "locked")
-  locked.sort((a, b) => a.stage - b.stage)
-  return locked[0]?.feature ?? null
+export function ExplorerPage() {
+  const { data: datasets = [], isError, error } = useDatasets()
+  const [language, setLanguage] = useState<Language>("en")
+  const [taskType, setTaskType] = useState<TaskType>("sentiment")
+  const [chosenDataset, setChosenDataset] = useState<string | null>(null)
+  const choices = datasetsFor(datasets, language, taskType)
+  const dataset = choices.find(item => item.id === chosenDataset) ?? choices[0]
+  return (
+    <>
+      <PageHeader title="Eksplorator" featureId="explorer"
+        description="Wybierz język danych, zadanie, dataset, model i metodę wyjaśnienia." />
+      <div className="mb-4 flex flex-wrap gap-4">
+        <Tabs value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null) }}>
+          <TabsList aria-label="Język danych">
+            <TabsTrigger value="en">Angielski</TabsTrigger>
+            <TabsTrigger value="pl">Polski</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <Tabs value={taskType} onValueChange={value => { setTaskType(value as TaskType); setChosenDataset(null) }}>
+          <TabsList aria-label="Zadanie">
+            <TabsTrigger value="sentiment">Sentyment</TabsTrigger>
+            <TabsTrigger value="nli">NLI</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <OptionSelect label="Dataset" value={dataset?.id ?? ""}
+          options={choices.map(d => ({ value: d.id, label: d.title }))}
+          onChange={setChosenDataset} />
+      </div>
+      {isError && <Alert variant="destructive"><AlertDescription>{error.message}</AlertDescription></Alert>}
+      {dataset && <DatasetExplorer key={dataset.id} dataset={dataset} />}
+    </>
+  )
 }
 
-export function ExplorerPage() {
-  const { data: models = [] } = useModels()
-  const { data: methods = [] } = useMethods()
-  const [task, setTask] = useState<Task>("sst2")
+function DatasetExplorer({ dataset }: { dataset: DatasetInfo }) {
+  const { data: models = [], isError, error, refetch } = useModels()
   const [chosenModelId, setChosenModelId] = useState<string | null>(null)
+  const taskModels = modelsForDataset(models, dataset.id)
+  const model = taskModels.find(item => item.id === chosenModelId) ?? taskModels.find(isUsable) ?? taskModels[0] ?? null
+  if (isError) return <Alert variant="destructive"><AlertDescription>{error.message}</AlertDescription></Alert>
+  return (
+    <>
+      <div className="mb-4 flex items-end gap-3">
+        <div className="min-w-64"><OptionSelect label="Model" value={model?.id ?? ""}
+          options={modelOptions(taskModels)} onChange={setChosenModelId} /></div>
+        <Button variant="outline" onClick={() => void refetch()}>Odśwież modele</Button>
+      </div>
+      {/* Unmounting the workbench drops input, method and pending results on context changes. */}
+      <ModelWorkbench key={model?.id ?? "empty"} dataset={dataset} model={model} />
+    </>
+  )
+}
+
+function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: ModelInfo | null }) {
+  const { data: methods = [] } = useMethods()
   const [chosenMethodId, setChosenMethodId] = useState<string | null>(null)
   const [input, setInput] = useState<ModelInput>({})
   const [topK, setTopK] = useState(12)
@@ -63,102 +97,39 @@ export function ExplorerPage() {
     mutationFn: (args: { modelId: string; method: string | null; input: ModelInput }) =>
       runModel(args.modelId, args.input, args.method, topK),
   })
-
-  const taskModels = useMemo(() => models.filter((model) => model.task === task), [models, task])
-  const model =
-    taskModels.find((item) => item.id === chosenModelId) ?? taskModels.find(isUsable) ?? null
-  const modelMethods = methods.filter((method) => model && method.families.includes(model.family))
-  const liveMethods = modelMethods.filter((method) => method.status === "live")
-  const method = liveMethods.find((item) => item.id === chosenMethodId) ?? liveMethods[0] ?? null
-  const lockedExplanationFeature = liveMethods.length ? null : earliestLocked(modelMethods)
-
-  const changeTask = (value: string) => {
-    setTask(value as Task)
-    setChosenModelId(null)
-    setInput({})
-    run.reset()
-  }
-
+  const modelMethods = methods.filter(method => model && method.families.includes(model.family))
+  const liveMethods = modelMethods.filter(method => method.status === "live")
+  const method = liveMethods.find(item => item.id === chosenMethodId) ?? liveMethods[0] ?? null
+  const lockedFeature = liveMethods.length ? null :
+    [...modelMethods].sort((a, b) => a.stage - b.stage)[0]?.feature ?? null
+  const currentResult = run.data && model && predictionMatchesModel(run.data.prediction, model)
+    && run.variables?.method === (method?.id ?? null)
   return (
     <>
-      <PageHeader
-        title="Eksplorator"
-        featureId="explorer"
-        description="Wpisz zdanie lub parę NLI, wybierz model i metodę wyjaśnienia. Metody i modele z kolejnych etapów są widoczne, ale zablokowane."
-      />
-      <Tabs value={task} onValueChange={changeTask} className="mb-4">
-        <TabsList>
-          {(Object.keys(TASK_LABELS) as Task[]).map((key) => (
-            <TabsTrigger key={key} value={key}>
-              {TASK_LABELS[key]}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-
-      <Card className="mb-6">
-        <CardContent className="space-y-5">
-          <div className="grid gap-4 md:grid-cols-3">
-            <OptionSelect
-              label="Model"
-              value={model?.id ?? ""}
-              options={modelOptions(taskModels)}
-              onChange={(value) => {
-                setChosenModelId(value)
-                run.reset()
-              }}
-            />
-            <OptionSelect
-              label="Metoda wyjaśnienia"
-              value={method?.id ?? ""}
-              options={methodOptions(modelMethods)}
-              onChange={setChosenMethodId}
-              placeholder="Brak w obecnym etapie (tylko predykcja)"
-            />
-            <div className="flex flex-col gap-3">
-              <Label>Top-k cech: {topK}</Label>
-              <Slider
-                min={5}
-                max={30}
-                step={1}
-                value={[topK]}
-                onValueChange={([value]) => setTopK(value)}
-                disabled={!method}
-              />
-            </div>
+      <Card className="mb-6"><CardContent className="space-y-5">
+        {(!model || !isUsable(model)) && <p className="text-sm text-muted-foreground">
+          Brak dostępnego modelu dla {dataset.title}. {model?.train_hint}
+        </p>}
+        <div className="grid gap-4 md:grid-cols-2">
+          <OptionSelect label="Metoda wyjaśnienia" value={method?.id ?? ""}
+            options={methodOptions(modelMethods)} onChange={value => { setChosenMethodId(value); run.reset() }}
+            placeholder="Tylko predykcja — brak dostępnej metody" />
+          <div className="flex flex-col gap-3"><Label>Top-k cech: {topK}</Label>
+            <Slider min={5} max={30} step={1} value={[topK]} onValueChange={([value]) => setTopK(value)} disabled={!method} />
           </div>
-          <TextInputs
-            task={task}
-            value={input}
-            onChange={setInput}
-            premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined}
-          />
-          <Button
-            disabled={!model || run.isPending}
-            onClick={() =>
-              model && run.mutate({ modelId: model.id, method: method?.id ?? null, input })
-            }
-          >
-            {run.isPending && <Loader2Icon className="animate-spin" />}
-            Wyjaśnij
-          </Button>
-        </CardContent>
-      </Card>
-
-      {run.isError && (
-        <Alert variant="destructive" className="mb-4">
-          <AlertTitle>Nie udało się</AlertTitle>
-          <AlertDescription>{run.error.message}</AlertDescription>
-        </Alert>
-      )}
-      {run.data && run.variables && (
-        <ResultPanel
-          result={run.data}
-          input={run.variables.input}
-          hypothesisOnly={Boolean(model?.hypothesis_only)}
-          lockedExplanationFeature={lockedExplanationFeature}
-        />
-      )}
+        </div>
+        <TextInputs task={dataset.id} value={input} onChange={setInput}
+          premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined} />
+        <Button disabled={!model || !isUsable(model) || run.isPending}
+          onClick={() => model && run.mutate({ modelId: model.id, method: method?.id ?? null, input: { ...input } })}>
+          {run.isPending && <Loader2Icon className="animate-spin" />} Wyjaśnij
+        </Button>
+      </CardContent></Card>
+      {run.isError && <Alert variant="destructive" className="mb-4">
+        <AlertTitle>Nie udało się</AlertTitle><AlertDescription>{run.error.message}</AlertDescription>
+      </Alert>}
+      {currentResult && run.data && run.variables && <ResultPanel result={run.data} input={run.variables.input}
+        hypothesisOnly={Boolean(model?.hypothesis_only)} lockedExplanationFeature={lockedFeature} />}
     </>
   )
 }

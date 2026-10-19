@@ -1,0 +1,2755 @@
+{
+  "kind": "descriptive_analysis",
+  "seed": 42,
+  "datasets": {
+    "polemo2": {
+      "class_counts": {
+        "train": {
+          "0": 2194,
+          "1": 1568,
+          "2": 971,
+          "3": 1050
+        },
+        "val": {
+          "0": 271,
+          "1": 209,
+          "2": 127,
+          "3": 116
+        },
+        "test": {
+          "0": 300,
+          "1": 197,
+          "2": 117,
+          "3": 108
+        }
+      },
+      "training_runs": {
+        "baseline": "20261018T223753757158Z-polemo2_baseline_train-b375b4c5",
+        "bilstm": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80"
+      }
+    },
+    "cdsc_e": {
+      "class_counts": {
+        "train": {
+          "0": 1432,
+          "1": 5955,
+          "2": 613
+        },
+        "val": {
+          "0": 185,
+          "1": 741,
+          "2": 74
+        },
+        "test": {
+          "0": 190,
+          "1": 744,
+          "2": 66
+        }
+      },
+      "training_runs": {
+        "baseline": "20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4",
+        "bilstm": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18"
+      }
+    }
+  },
+  "models": {
+    "polemo2": {
+      "mode": "text",
+      "label_names": {
+        "0": "negative",
+        "1": "positive",
+        "2": "neutral",
+        "3": "ambiguous"
+      },
+      "classes": {
+        "negative": {
+          "class_index": 0,
+          "supports_class": [
+            {
+              "feature": "nie",
+              "weight": 7.210253087084415
+            },
+            {
+              "feature": "nie polecam",
+              "weight": 5.426458700572737
+            },
+            {
+              "feature": "odradzam",
+              "weight": 3.4148530910462602
+            },
+            {
+              "feature": "niestety",
+              "weight": 2.6854085075604304
+            },
+            {
+              "feature": "po",
+              "weight": 2.4745161851600614
+            },
+            {
+              "feature": "brak",
+              "weight": 2.422840369354577
+            },
+            {
+              "feature": "brudne",
+              "weight": 1.906727889502673
+            },
+            {
+              "feature": "sie",
+              "weight": 1.7835302880089012
+            },
+            {
+              "feature": "nic",
+              "weight": 1.7224468922936045
+            },
+            {
+              "feature": "innego",
+              "weight": 1.585740974654683
+            },
+            {
+              "feature": "nawet",
+              "weight": 1.5200923539452715
+            },
+            {
+              "feature": "pokoju",
+              "weight": 1.4312431779665475
+            },
+            {
+              "feature": "lekarza",
+              "weight": 1.4281210770317139
+            },
+            {
+              "feature": "zero",
+              "weight": 1.4084888755144955
+            },
+            {
+              "feature": "mnie",
+              "weight": 1.362322756968527
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "zawsze",
+              "weight": -2.1195020294218545
+            },
+            {
+              "feature": "bardzo",
+              "weight": -2.0345548619261264
+            },
+            {
+              "feature": "jest",
+              "weight": -1.8430646425521644
+            },
+            {
+              "feature": "dla",
+              "weight": -1.620333770717918
+            },
+            {
+              "feature": "prof",
+              "weight": -1.539630383912797
+            },
+            {
+              "feature": "czysty",
+              "weight": -1.482502932321229
+            },
+            {
+              "feature": "czyste",
+              "weight": -1.4201560110126352
+            },
+            {
+              "feature": "smaczne",
+              "weight": -1.392198609208341
+            },
+            {
+              "feature": "dzięki",
+              "weight": -1.3591137745130335
+            },
+            {
+              "feature": "dobre",
+              "weight": -1.3228313416519775
+            },
+            {
+              "feature": "trochę",
+              "weight": -1.2445318563383156
+            },
+            {
+              "feature": "także",
+              "weight": -1.2430829636233145
+            },
+            {
+              "feature": "jednak",
+              "weight": -1.2095129979286798
+            },
+            {
+              "feature": "duży",
+              "weight": -1.2063399005293733
+            },
+            {
+              "feature": "czysto",
+              "weight": -1.196870368075745
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "nie",
+              "weight": 7.210253087084415
+            },
+            {
+              "feature": "nie polecam",
+              "weight": 5.426458700572737
+            },
+            {
+              "feature": "odradzam",
+              "weight": 3.4148530910462602
+            },
+            {
+              "feature": "niestety",
+              "weight": 2.6854085075604304
+            },
+            {
+              "feature": "po",
+              "weight": 2.4745161851600614
+            },
+            {
+              "feature": "brak",
+              "weight": 2.422840369354577
+            },
+            {
+              "feature": "zawsze",
+              "weight": -2.1195020294218545
+            },
+            {
+              "feature": "bardzo",
+              "weight": -2.0345548619261264
+            },
+            {
+              "feature": "brudne",
+              "weight": 1.906727889502673
+            },
+            {
+              "feature": "jest",
+              "weight": -1.8430646425521644
+            },
+            {
+              "feature": "sie",
+              "weight": 1.7835302880089012
+            },
+            {
+              "feature": "nic",
+              "weight": 1.7224468922936045
+            },
+            {
+              "feature": "dla",
+              "weight": -1.620333770717918
+            },
+            {
+              "feature": "innego",
+              "weight": 1.585740974654683
+            },
+            {
+              "feature": "prof",
+              "weight": -1.539630383912797
+            }
+          ]
+        },
+        "positive": {
+          "class_index": 1,
+          "supports_class": [
+            {
+              "feature": "bardzo",
+              "weight": 4.585965074693038
+            },
+            {
+              "feature": "polecam",
+              "weight": 4.53642548915407
+            },
+            {
+              "feature": "zawsze",
+              "weight": 2.273349482272425
+            },
+            {
+              "feature": "doktora",
+              "weight": 1.8839958057119004
+            },
+            {
+              "feature": "lekarzy",
+              "weight": 1.6960266688671888
+            },
+            {
+              "feature": "jestem",
+              "weight": 1.6726472586730154
+            },
+            {
+              "feature": "czyste",
+              "weight": 1.671095388434954
+            },
+            {
+              "feature": "dzięki",
+              "weight": 1.6131660182572656
+            },
+            {
+              "feature": "miła",
+              "weight": 1.602842655576214
+            },
+            {
+              "feature": "dziękuję",
+              "weight": 1.5659767508216025
+            },
+            {
+              "feature": "naprawdę",
+              "weight": 1.5473601013593106
+            },
+            {
+              "feature": "super",
+              "weight": 1.5308381541106184
+            },
+            {
+              "feature": "smaczne",
+              "weight": 1.5073886680761839
+            },
+            {
+              "feature": "mnie",
+              "weight": 1.4800049396287607
+            },
+            {
+              "feature": "doktor",
+              "weight": 1.4791269853661524
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "nie",
+              "weight": -4.291146830218543
+            },
+            {
+              "feature": "niestety",
+              "weight": -3.3840013832987426
+            },
+            {
+              "feature": "nie polecam",
+              "weight": -2.7793496339468704
+            },
+            {
+              "feature": "brak",
+              "weight": -2.4848907108730107
+            },
+            {
+              "feature": "odradzam",
+              "weight": -1.5820950605741382
+            },
+            {
+              "feature": "jednak",
+              "weight": -1.1769259362478475
+            },
+            {
+              "feature": "albo",
+              "weight": -1.175145716842409
+            },
+            {
+              "feature": "za",
+              "weight": -1.1689371431909663
+            },
+            {
+              "feature": "ok",
+              "weight": -1.1188131303950408
+            },
+            {
+              "feature": "czy",
+              "weight": -1.1036328885501838
+            },
+            {
+              "feature": "bo",
+              "weight": -1.070833960674715
+            },
+            {
+              "feature": "stare",
+              "weight": -1.0643318829295239
+            },
+            {
+              "feature": "być",
+              "weight": -1.0543744936261272
+            },
+            {
+              "feature": "proc",
+              "weight": -1.0368288462556525
+            },
+            {
+              "feature": "zł",
+              "weight": -1.0360571632865303
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "bardzo",
+              "weight": 4.585965074693038
+            },
+            {
+              "feature": "polecam",
+              "weight": 4.53642548915407
+            },
+            {
+              "feature": "nie",
+              "weight": -4.291146830218543
+            },
+            {
+              "feature": "niestety",
+              "weight": -3.3840013832987426
+            },
+            {
+              "feature": "nie polecam",
+              "weight": -2.7793496339468704
+            },
+            {
+              "feature": "brak",
+              "weight": -2.4848907108730107
+            },
+            {
+              "feature": "zawsze",
+              "weight": 2.273349482272425
+            },
+            {
+              "feature": "doktora",
+              "weight": 1.8839958057119004
+            },
+            {
+              "feature": "lekarzy",
+              "weight": 1.6960266688671888
+            },
+            {
+              "feature": "jestem",
+              "weight": 1.6726472586730154
+            },
+            {
+              "feature": "czyste",
+              "weight": 1.671095388434954
+            },
+            {
+              "feature": "dzięki",
+              "weight": 1.6131660182572656
+            },
+            {
+              "feature": "miła",
+              "weight": 1.602842655576214
+            },
+            {
+              "feature": "odradzam",
+              "weight": -1.5820950605741382
+            },
+            {
+              "feature": "dziękuję",
+              "weight": 1.5659767508216025
+            }
+          ]
+        },
+        "neutral": {
+          "class_index": 2,
+          "supports_class": [
+            {
+              "feature": "proc",
+              "weight": 3.070275916070103
+            },
+            {
+              "feature": "prof",
+              "weight": 2.8227324619449154
+            },
+            {
+              "feature": "czy",
+              "weight": 2.2781672918785696
+            },
+            {
+              "feature": "polsce",
+              "weight": 1.9538579136642804
+            },
+            {
+              "feature": "będzie",
+              "weight": 1.914099913181957
+            },
+            {
+              "feature": "są",
+              "weight": 1.7711654906547016
+            },
+            {
+              "feature": "pap",
+              "weight": 1.7625756685248724
+            },
+            {
+              "feature": "hoteli",
+              "weight": 1.7149973673188483
+            },
+            {
+              "feature": "także",
+              "weight": 1.64231069588342
+            },
+            {
+              "feature": "roku",
+              "weight": 1.640458379463347
+            },
+            {
+              "feature": "które",
+              "weight": 1.5349120284225193
+            },
+            {
+              "feature": "mogą",
+              "weight": 1.5004739676579637
+            },
+            {
+              "feature": "np",
+              "weight": 1.4565432278814834
+            },
+            {
+              "feature": "ich",
+              "weight": 1.4330763293079922
+            },
+            {
+              "feature": "oraz",
+              "weight": 1.410591918480266
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "nie",
+              "weight": -3.630508749292123
+            },
+            {
+              "feature": "bardzo",
+              "weight": -3.0637553535670454
+            },
+            {
+              "feature": "mnie",
+              "weight": -2.50667903949987
+            },
+            {
+              "feature": "polecam",
+              "weight": -2.3964540540704107
+            },
+            {
+              "feature": "doktor",
+              "weight": -2.364720926013148
+            },
+            {
+              "feature": "em",
+              "weight": -2.153728114741581
+            },
+            {
+              "feature": "pani",
+              "weight": -2.0441463087163125
+            },
+            {
+              "feature": "obsługa",
+              "weight": -1.9689208083212373
+            },
+            {
+              "feature": "mi",
+              "weight": -1.9592312429966954
+            },
+            {
+              "feature": "ale",
+              "weight": -1.8800137604007008
+            },
+            {
+              "feature": "pokoje",
+              "weight": -1.8615927392156166
+            },
+            {
+              "feature": "hotel",
+              "weight": -1.7915723483722061
+            },
+            {
+              "feature": "śmy",
+              "weight": -1.7260282121446167
+            },
+            {
+              "feature": "po",
+              "weight": -1.7047702025496558
+            },
+            {
+              "feature": "sie",
+              "weight": -1.6738134502742494
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "nie",
+              "weight": -3.630508749292123
+            },
+            {
+              "feature": "proc",
+              "weight": 3.070275916070103
+            },
+            {
+              "feature": "bardzo",
+              "weight": -3.0637553535670454
+            },
+            {
+              "feature": "prof",
+              "weight": 2.8227324619449154
+            },
+            {
+              "feature": "mnie",
+              "weight": -2.50667903949987
+            },
+            {
+              "feature": "polecam",
+              "weight": -2.3964540540704107
+            },
+            {
+              "feature": "doktor",
+              "weight": -2.364720926013148
+            },
+            {
+              "feature": "czy",
+              "weight": 2.2781672918785696
+            },
+            {
+              "feature": "em",
+              "weight": -2.153728114741581
+            },
+            {
+              "feature": "pani",
+              "weight": -2.0441463087163125
+            },
+            {
+              "feature": "obsługa",
+              "weight": -1.9689208083212373
+            },
+            {
+              "feature": "mi",
+              "weight": -1.9592312429966954
+            },
+            {
+              "feature": "polsce",
+              "weight": 1.9538579136642804
+            },
+            {
+              "feature": "będzie",
+              "weight": 1.914099913181957
+            },
+            {
+              "feature": "ale",
+              "weight": -1.8800137604007008
+            }
+          ]
+        },
+        "ambiguous": {
+          "class_index": 3,
+          "supports_class": [
+            {
+              "feature": "ale",
+              "weight": 3.534554097666983
+            },
+            {
+              "feature": "ok",
+              "weight": 2.430413916712298
+            },
+            {
+              "feature": "niestety",
+              "weight": 2.288089137308207
+            },
+            {
+              "feature": "jednak",
+              "weight": 1.7765612089053022
+            },
+            {
+              "feature": "pokoje",
+              "weight": 1.7508464795739753
+            },
+            {
+              "feature": "minus",
+              "weight": 1.592487495134344
+            },
+            {
+              "feature": "dobre",
+              "weight": 1.5698209482627323
+            },
+            {
+              "feature": "śniadania",
+              "weight": 1.5654746890683124
+            },
+            {
+              "feature": "brak",
+              "weight": 1.5507608116588059
+            },
+            {
+              "feature": "dość",
+              "weight": 1.5061289275400205
+            },
+            {
+              "feature": "za",
+              "weight": 1.406029507656705
+            },
+            {
+              "feature": "ogólnie",
+              "weight": 1.4002088675618198
+            },
+            {
+              "feature": "hotel",
+              "weight": 1.2818987518952036
+            },
+            {
+              "feature": "dobra",
+              "weight": 1.2664636911865477
+            },
+            {
+              "feature": "co do",
+              "weight": 1.2552741069603401
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "polecam",
+              "weight": -1.9434970496569026
+            },
+            {
+              "feature": "nie polecam",
+              "weight": -1.6513869658536637
+            },
+            {
+              "feature": "odradzam",
+              "weight": -1.0844382034437863
+            },
+            {
+              "feature": "dzięki",
+              "weight": -0.9379813375619157
+            },
+            {
+              "feature": "proc",
+              "weight": -0.8418629086371859
+            },
+            {
+              "feature": "lekarzy",
+              "weight": -0.8401278012554665
+            },
+            {
+              "feature": "sposób",
+              "weight": -0.8223666963877283
+            },
+            {
+              "feature": "także",
+              "weight": -0.8127455355908049
+            },
+            {
+              "feature": "jego",
+              "weight": -0.7998366670497408
+            },
+            {
+              "feature": "lat",
+              "weight": -0.7980382545246021
+            },
+            {
+              "feature": "nigdy",
+              "weight": -0.7545513493807648
+            },
+            {
+              "feature": "która",
+              "weight": -0.7465875877722539
+            },
+            {
+              "feature": "również",
+              "weight": -0.7415038568791827
+            },
+            {
+              "feature": "jedyny plus",
+              "weight": -0.7378036330612244
+            },
+            {
+              "feature": "dr",
+              "weight": -0.7157898422693227
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "ale",
+              "weight": 3.534554097666983
+            },
+            {
+              "feature": "ok",
+              "weight": 2.430413916712298
+            },
+            {
+              "feature": "niestety",
+              "weight": 2.288089137308207
+            },
+            {
+              "feature": "polecam",
+              "weight": -1.9434970496569026
+            },
+            {
+              "feature": "jednak",
+              "weight": 1.7765612089053022
+            },
+            {
+              "feature": "pokoje",
+              "weight": 1.7508464795739753
+            },
+            {
+              "feature": "nie polecam",
+              "weight": -1.6513869658536637
+            },
+            {
+              "feature": "minus",
+              "weight": 1.592487495134344
+            },
+            {
+              "feature": "dobre",
+              "weight": 1.5698209482627323
+            },
+            {
+              "feature": "śniadania",
+              "weight": 1.5654746890683124
+            },
+            {
+              "feature": "brak",
+              "weight": 1.5507608116588059
+            },
+            {
+              "feature": "dość",
+              "weight": 1.5061289275400205
+            },
+            {
+              "feature": "za",
+              "weight": 1.406029507656705
+            },
+            {
+              "feature": "ogólnie",
+              "weight": 1.4002088675618198
+            },
+            {
+              "feature": "hotel",
+              "weight": 1.2818987518952036
+            }
+          ]
+        }
+      },
+      "training_run_id": "20261018T223753757158Z-polemo2_baseline_train-b375b4c5"
+    },
+    "cdsc_e_pair": {
+      "mode": "pair",
+      "label_names": {
+        "0": "entailment",
+        "1": "neutral",
+        "2": "contradiction"
+      },
+      "classes": {
+        "entailment": {
+          "class_index": 0,
+          "supports_class": [
+            {
+              "feature": "hypothesis__jest",
+              "weight": 2.7274522276494695
+            },
+            {
+              "feature": "premise__jest",
+              "weight": 2.539026234862702
+            },
+            {
+              "feature": "premise__który",
+              "weight": 2.0892030394669243
+            },
+            {
+              "feature": "hypothesis__są",
+              "weight": 1.736737673699152
+            },
+            {
+              "feature": "premise__które",
+              "weight": 1.7153024687394336
+            },
+            {
+              "feature": "premise__która",
+              "weight": 1.499647551863425
+            },
+            {
+              "feature": "premise__są",
+              "weight": 1.4302141982499856
+            },
+            {
+              "feature": "hypothesis__przez",
+              "weight": 1.411479978679198
+            },
+            {
+              "feature": "premise__która jest",
+              "weight": 1.3816783231653207
+            },
+            {
+              "feature": "premise__przez",
+              "weight": 1.3777668776597969
+            },
+            {
+              "feature": "hypothesis__człowiek",
+              "weight": 1.361451294331194
+            },
+            {
+              "feature": "premise__który jest",
+              "weight": 1.244747834511506
+            },
+            {
+              "feature": "premise__które są",
+              "weight": 1.2252994255534344
+            },
+            {
+              "feature": "hypothesis__która",
+              "weight": 1.18151609326185
+            },
+            {
+              "feature": "hypothesis__które",
+              "weight": 1.143864132081957
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "hypothesis__nie",
+              "weight": -5.03601751715112
+            },
+            {
+              "feature": "premise__nie",
+              "weight": -4.651661616507676
+            },
+            {
+              "feature": "hypothesis__po",
+              "weight": -1.5157230958115466
+            },
+            {
+              "feature": "hypothesis__na",
+              "weight": -1.4265138492646254
+            },
+            {
+              "feature": "hypothesis__żaden",
+              "weight": -1.3335940475108161
+            },
+            {
+              "feature": "hypothesis__obok",
+              "weight": -1.3038784257778866
+            },
+            {
+              "feature": "premise__nikt",
+              "weight": -1.3017376456087983
+            },
+            {
+              "feature": "premise__nikt nie",
+              "weight": -1.281095909341956
+            },
+            {
+              "feature": "hypothesis__nikt",
+              "weight": -1.2750033822054447
+            },
+            {
+              "feature": "hypothesis__nikt nie",
+              "weight": -1.2750033822054447
+            },
+            {
+              "feature": "hypothesis__pobliżu",
+              "weight": -1.2091748763936727
+            },
+            {
+              "feature": "hypothesis__trzymając",
+              "weight": -1.1402079993536056
+            },
+            {
+              "feature": "hypothesis__do",
+              "weight": -1.033842942296371
+            },
+            {
+              "feature": "hypothesis__nie stoi",
+              "weight": -1.0277360793214672
+            },
+            {
+              "feature": "hypothesis__stroju",
+              "weight": -1.0202456624156522
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "hypothesis__nie",
+              "weight": -5.03601751715112
+            },
+            {
+              "feature": "premise__nie",
+              "weight": -4.651661616507676
+            },
+            {
+              "feature": "hypothesis__jest",
+              "weight": 2.7274522276494695
+            },
+            {
+              "feature": "premise__jest",
+              "weight": 2.539026234862702
+            },
+            {
+              "feature": "premise__który",
+              "weight": 2.0892030394669243
+            },
+            {
+              "feature": "hypothesis__są",
+              "weight": 1.736737673699152
+            },
+            {
+              "feature": "premise__które",
+              "weight": 1.7153024687394336
+            },
+            {
+              "feature": "hypothesis__po",
+              "weight": -1.5157230958115466
+            },
+            {
+              "feature": "premise__która",
+              "weight": 1.499647551863425
+            },
+            {
+              "feature": "premise__są",
+              "weight": 1.4302141982499856
+            },
+            {
+              "feature": "hypothesis__na",
+              "weight": -1.4265138492646254
+            },
+            {
+              "feature": "hypothesis__przez",
+              "weight": 1.411479978679198
+            },
+            {
+              "feature": "premise__która jest",
+              "weight": 1.3816783231653207
+            },
+            {
+              "feature": "premise__przez",
+              "weight": 1.3777668776597969
+            },
+            {
+              "feature": "hypothesis__człowiek",
+              "weight": 1.361451294331194
+            }
+          ],
+          "segment_abs_share_top50": {
+            "premise": 0.37158030508746526,
+            "hypothesis": 0.6284196949125348,
+            "other": 0.0
+          },
+          "segment_abs_share_all": {
+            "premise": 0.45960095394810524,
+            "hypothesis": 0.5403990460518947,
+            "other": 0.0
+          },
+          "premise_supports": [
+            {
+              "feature": "jest",
+              "weight": 2.539026234862702
+            },
+            {
+              "feature": "który",
+              "weight": 2.0892030394669243
+            },
+            {
+              "feature": "które",
+              "weight": 1.7153024687394336
+            },
+            {
+              "feature": "która",
+              "weight": 1.499647551863425
+            },
+            {
+              "feature": "są",
+              "weight": 1.4302141982499856
+            },
+            {
+              "feature": "która jest",
+              "weight": 1.3816783231653207
+            },
+            {
+              "feature": "przez",
+              "weight": 1.3777668776597969
+            },
+            {
+              "feature": "który jest",
+              "weight": 1.244747834511506
+            },
+            {
+              "feature": "które są",
+              "weight": 1.2252994255534344
+            },
+            {
+              "feature": "ubrany",
+              "weight": 1.0081223660279817
+            },
+            {
+              "feature": "mężczyzna ubrany",
+              "weight": 0.7277010721822537
+            },
+            {
+              "feature": "trzyma",
+              "weight": 0.7187191176701543
+            },
+            {
+              "feature": "którzy",
+              "weight": 0.7165164803415525
+            },
+            {
+              "feature": "drugą",
+              "weight": 0.6990631673615292
+            },
+            {
+              "feature": "czapce",
+              "weight": 0.660810418058476
+            }
+          ],
+          "premise_against": [
+            {
+              "feature": "nie",
+              "weight": -4.651661616507676
+            },
+            {
+              "feature": "nikt",
+              "weight": -1.3017376456087983
+            },
+            {
+              "feature": "nikt nie",
+              "weight": -1.281095909341956
+            },
+            {
+              "feature": "żaden",
+              "weight": -0.9512506879047046
+            },
+            {
+              "feature": "nie stoi",
+              "weight": -0.9391773047679995
+            },
+            {
+              "feature": "nie siedzi",
+              "weight": -0.8883262921096339
+            },
+            {
+              "feature": "skacze",
+              "weight": -0.8134238781785056
+            },
+            {
+              "feature": "się",
+              "weight": -0.6844671598557652
+            },
+            {
+              "feature": "człowiek",
+              "weight": -0.6546266941620975
+            },
+            {
+              "feature": "kobieta",
+              "weight": -0.6236809493014295
+            },
+            {
+              "feature": "spodenkach",
+              "weight": -0.5966610550825919
+            },
+            {
+              "feature": "skacze na",
+              "weight": -0.5761374357879101
+            },
+            {
+              "feature": "mężczyzna nie",
+              "weight": -0.5622631717582285
+            },
+            {
+              "feature": "mężczyzna",
+              "weight": -0.5312046587610302
+            },
+            {
+              "feature": "nie jedzie",
+              "weight": -0.5183370063776057
+            }
+          ],
+          "hypothesis_supports": [
+            {
+              "feature": "jest",
+              "weight": 2.7274522276494695
+            },
+            {
+              "feature": "są",
+              "weight": 1.736737673699152
+            },
+            {
+              "feature": "przez",
+              "weight": 1.411479978679198
+            },
+            {
+              "feature": "człowiek",
+              "weight": 1.361451294331194
+            },
+            {
+              "feature": "która",
+              "weight": 1.18151609326185
+            },
+            {
+              "feature": "które",
+              "weight": 1.143864132081957
+            },
+            {
+              "feature": "człowiek jedzie",
+              "weight": 1.1148915239578838
+            },
+            {
+              "feature": "dwie kobiety",
+              "weight": 1.0850650767492944
+            },
+            {
+              "feature": "osoba",
+              "weight": 1.0670774002040198
+            },
+            {
+              "feature": "który",
+              "weight": 1.0454141234277416
+            },
+            {
+              "feature": "który jest",
+              "weight": 0.9934029630039075
+            },
+            {
+              "feature": "dziecko",
+              "weight": 0.9841017593351363
+            },
+            {
+              "feature": "które są",
+              "weight": 0.9487153034250252
+            },
+            {
+              "feature": "mężczyzna jedzie",
+              "weight": 0.9375277344631916
+            },
+            {
+              "feature": "chłopiec nurkuje",
+              "weight": 0.914944238497625
+            }
+          ],
+          "hypothesis_against": [
+            {
+              "feature": "nie",
+              "weight": -5.03601751715112
+            },
+            {
+              "feature": "po",
+              "weight": -1.5157230958115466
+            },
+            {
+              "feature": "na",
+              "weight": -1.4265138492646254
+            },
+            {
+              "feature": "żaden",
+              "weight": -1.3335940475108161
+            },
+            {
+              "feature": "obok",
+              "weight": -1.3038784257778866
+            },
+            {
+              "feature": "nikt",
+              "weight": -1.2750033822054447
+            },
+            {
+              "feature": "nikt nie",
+              "weight": -1.2750033822054447
+            },
+            {
+              "feature": "pobliżu",
+              "weight": -1.2091748763936727
+            },
+            {
+              "feature": "trzymając",
+              "weight": -1.1402079993536056
+            },
+            {
+              "feature": "do",
+              "weight": -1.033842942296371
+            },
+            {
+              "feature": "nie stoi",
+              "weight": -1.0277360793214672
+            },
+            {
+              "feature": "stroju",
+              "weight": -1.0202456624156522
+            },
+            {
+              "feature": "kasku",
+              "weight": -0.8906381947148413
+            },
+            {
+              "feature": "włosach",
+              "weight": -0.874045943878438
+            },
+            {
+              "feature": "spodenkach",
+              "weight": -0.8169217469646813
+            }
+          ]
+        },
+        "neutral": {
+          "class_index": 1,
+          "supports_class": [
+            {
+              "feature": "hypothesis__obok",
+              "weight": 1.3006074516482047
+            },
+            {
+              "feature": "hypothesis__po",
+              "weight": 1.1683815821191654
+            },
+            {
+              "feature": "hypothesis__stroju",
+              "weight": 1.0020718792378975
+            },
+            {
+              "feature": "hypothesis__na",
+              "weight": 1.0012601933935317
+            },
+            {
+              "feature": "premise__kobieta",
+              "weight": 0.9497053195398202
+            },
+            {
+              "feature": "premise__mężczyzna",
+              "weight": 0.8829256814328392
+            },
+            {
+              "feature": "hypothesis__jeden",
+              "weight": 0.8412087472964676
+            },
+            {
+              "feature": "hypothesis__pobliżu",
+              "weight": 0.8405628967710771
+            },
+            {
+              "feature": "hypothesis__za",
+              "weight": 0.821689774862613
+            },
+            {
+              "feature": "hypothesis__do",
+              "weight": 0.8129207461683383
+            },
+            {
+              "feature": "premise__dziewczynka",
+              "weight": 0.7986338928102846
+            },
+            {
+              "feature": "premise__człowiek",
+              "weight": 0.7803431577807527
+            },
+            {
+              "feature": "hypothesis__kasku",
+              "weight": 0.766704251927782
+            },
+            {
+              "feature": "hypothesis__wśród",
+              "weight": 0.7651670185591575
+            },
+            {
+              "feature": "premise__się",
+              "weight": 0.7337040877403525
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "premise__nie",
+              "weight": -5.571969502972243
+            },
+            {
+              "feature": "hypothesis__nie",
+              "weight": -5.048836460676235
+            },
+            {
+              "feature": "premise__który",
+              "weight": -1.5819317741213048
+            },
+            {
+              "feature": "hypothesis__jest",
+              "weight": -1.3481437128036915
+            },
+            {
+              "feature": "hypothesis__są",
+              "weight": -1.2840202048948552
+            },
+            {
+              "feature": "premise__które",
+              "weight": -1.207189214057941
+            },
+            {
+              "feature": "premise__jest",
+              "weight": -1.1092368221182256
+            },
+            {
+              "feature": "premise__która",
+              "weight": -1.1042667241087534
+            },
+            {
+              "feature": "premise__są",
+              "weight": -0.9676115546719529
+            },
+            {
+              "feature": "premise__która jest",
+              "weight": -0.953273274618474
+            },
+            {
+              "feature": "hypothesis__dwie kobiety",
+              "weight": -0.9464792140890271
+            },
+            {
+              "feature": "premise__nie siedzi",
+              "weight": -0.9417412209447794
+            },
+            {
+              "feature": "hypothesis__przejeżdża na",
+              "weight": -0.931788729428231
+            },
+            {
+              "feature": "hypothesis__człowiek jedzie",
+              "weight": -0.8794236170672788
+            },
+            {
+              "feature": "premise__kobieta nie",
+              "weight": -0.8654792960744896
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "premise__nie",
+              "weight": -5.571969502972243
+            },
+            {
+              "feature": "hypothesis__nie",
+              "weight": -5.048836460676235
+            },
+            {
+              "feature": "premise__który",
+              "weight": -1.5819317741213048
+            },
+            {
+              "feature": "hypothesis__jest",
+              "weight": -1.3481437128036915
+            },
+            {
+              "feature": "hypothesis__obok",
+              "weight": 1.3006074516482047
+            },
+            {
+              "feature": "hypothesis__są",
+              "weight": -1.2840202048948552
+            },
+            {
+              "feature": "premise__które",
+              "weight": -1.207189214057941
+            },
+            {
+              "feature": "hypothesis__po",
+              "weight": 1.1683815821191654
+            },
+            {
+              "feature": "premise__jest",
+              "weight": -1.1092368221182256
+            },
+            {
+              "feature": "premise__która",
+              "weight": -1.1042667241087534
+            },
+            {
+              "feature": "hypothesis__stroju",
+              "weight": 1.0020718792378975
+            },
+            {
+              "feature": "hypothesis__na",
+              "weight": 1.0012601933935317
+            },
+            {
+              "feature": "premise__są",
+              "weight": -0.9676115546719529
+            },
+            {
+              "feature": "premise__która jest",
+              "weight": -0.953273274618474
+            },
+            {
+              "feature": "premise__kobieta",
+              "weight": 0.9497053195398202
+            }
+          ],
+          "segment_abs_share_top50": {
+            "premise": 0.47364695896752024,
+            "hypothesis": 0.5263530410324797,
+            "other": 0.0
+          },
+          "segment_abs_share_all": {
+            "premise": 0.46993228725941416,
+            "hypothesis": 0.530067712740586,
+            "other": 0.0
+          },
+          "premise_supports": [
+            {
+              "feature": "kobieta",
+              "weight": 0.9497053195398202
+            },
+            {
+              "feature": "mężczyzna",
+              "weight": 0.8829256814328392
+            },
+            {
+              "feature": "dziewczynka",
+              "weight": 0.7986338928102846
+            },
+            {
+              "feature": "człowiek",
+              "weight": 0.7803431577807527
+            },
+            {
+              "feature": "się",
+              "weight": 0.7337040877403525
+            },
+            {
+              "feature": "ptak",
+              "weight": 0.6492933320504394
+            },
+            {
+              "feature": "chłopiec",
+              "weight": 0.6401075752146815
+            },
+            {
+              "feature": "skacze",
+              "weight": 0.6391820403135773
+            },
+            {
+              "feature": "dziecko",
+              "weight": 0.6008256013777891
+            },
+            {
+              "feature": "biegnie",
+              "weight": 0.5961634030259557
+            },
+            {
+              "feature": "osoba",
+              "weight": 0.5925243548521467
+            },
+            {
+              "feature": "zjeżdżalni",
+              "weight": 0.5720410662720148
+            },
+            {
+              "feature": "siedzą",
+              "weight": 0.5691315941898333
+            },
+            {
+              "feature": "siebie na",
+              "weight": 0.547300123908482
+            },
+            {
+              "feature": "nogach",
+              "weight": 0.5458515468333108
+            }
+          ],
+          "premise_against": [
+            {
+              "feature": "nie",
+              "weight": -5.571969502972243
+            },
+            {
+              "feature": "który",
+              "weight": -1.5819317741213048
+            },
+            {
+              "feature": "które",
+              "weight": -1.207189214057941
+            },
+            {
+              "feature": "jest",
+              "weight": -1.1092368221182256
+            },
+            {
+              "feature": "która",
+              "weight": -1.1042667241087534
+            },
+            {
+              "feature": "są",
+              "weight": -0.9676115546719529
+            },
+            {
+              "feature": "która jest",
+              "weight": -0.953273274618474
+            },
+            {
+              "feature": "nie siedzi",
+              "weight": -0.9417412209447794
+            },
+            {
+              "feature": "kobieta nie",
+              "weight": -0.8654792960744896
+            },
+            {
+              "feature": "ubrany",
+              "weight": -0.8379328436437835
+            },
+            {
+              "feature": "które są",
+              "weight": -0.8312724026781808
+            },
+            {
+              "feature": "który jest",
+              "weight": -0.8234280255444462
+            },
+            {
+              "feature": "trzymając",
+              "weight": -0.8003544197266014
+            },
+            {
+              "feature": "obok",
+              "weight": -0.7985326295835096
+            },
+            {
+              "feature": "nie stoi",
+              "weight": -0.79284239455004
+            }
+          ],
+          "hypothesis_supports": [
+            {
+              "feature": "obok",
+              "weight": 1.3006074516482047
+            },
+            {
+              "feature": "po",
+              "weight": 1.1683815821191654
+            },
+            {
+              "feature": "stroju",
+              "weight": 1.0020718792378975
+            },
+            {
+              "feature": "na",
+              "weight": 1.0012601933935317
+            },
+            {
+              "feature": "jeden",
+              "weight": 0.8412087472964676
+            },
+            {
+              "feature": "pobliżu",
+              "weight": 0.8405628967710771
+            },
+            {
+              "feature": "za",
+              "weight": 0.821689774862613
+            },
+            {
+              "feature": "do",
+              "weight": 0.8129207461683383
+            },
+            {
+              "feature": "kasku",
+              "weight": 0.766704251927782
+            },
+            {
+              "feature": "wśród",
+              "weight": 0.7651670185591575
+            },
+            {
+              "feature": "czapce",
+              "weight": 0.720405545964047
+            },
+            {
+              "feature": "czarny",
+              "weight": 0.716073569248203
+            },
+            {
+              "feature": "rowerze po",
+              "weight": 0.7092313605642077
+            },
+            {
+              "feature": "czarno",
+              "weight": 0.6978599582785171
+            },
+            {
+              "feature": "czarnym",
+              "weight": 0.6849694913181229
+            }
+          ],
+          "hypothesis_against": [
+            {
+              "feature": "nie",
+              "weight": -5.048836460676235
+            },
+            {
+              "feature": "jest",
+              "weight": -1.3481437128036915
+            },
+            {
+              "feature": "są",
+              "weight": -1.2840202048948552
+            },
+            {
+              "feature": "dwie kobiety",
+              "weight": -0.9464792140890271
+            },
+            {
+              "feature": "przejeżdża na",
+              "weight": -0.931788729428231
+            },
+            {
+              "feature": "człowiek jedzie",
+              "weight": -0.8794236170672788
+            },
+            {
+              "feature": "chłopiec nurkuje",
+              "weight": -0.8383230902505049
+            },
+            {
+              "feature": "płynie",
+              "weight": -0.8287773203660374
+            },
+            {
+              "feature": "mężczyzna jedzie",
+              "weight": -0.8116743174755661
+            },
+            {
+              "feature": "przejeżdża",
+              "weight": -0.8102954546471572
+            },
+            {
+              "feature": "przez",
+              "weight": -0.8045151773323445
+            },
+            {
+              "feature": "osoba",
+              "weight": -0.8003710432829237
+            },
+            {
+              "feature": "chłopiec zeskakuje",
+              "weight": -0.7794378854939231
+            },
+            {
+              "feature": "dziecko",
+              "weight": -0.7786390194481907
+            },
+            {
+              "feature": "nie gra",
+              "weight": -0.7782725318214938
+            }
+          ]
+        },
+        "contradiction": {
+          "class_index": 2,
+          "supports_class": [
+            {
+              "feature": "premise__nie",
+              "weight": 10.223631119479952
+            },
+            {
+              "feature": "hypothesis__nie",
+              "weight": 10.084853977827349
+            },
+            {
+              "feature": "hypothesis__nikt",
+              "weight": 1.9472748296526436
+            },
+            {
+              "feature": "hypothesis__nikt nie",
+              "weight": 1.9472748296526436
+            },
+            {
+              "feature": "premise__nie siedzi",
+              "weight": 1.8300675130544093
+            },
+            {
+              "feature": "premise__nikt",
+              "weight": 1.7574665689011093
+            },
+            {
+              "feature": "premise__nie stoi",
+              "weight": 1.7320196993180306
+            },
+            {
+              "feature": "hypothesis__żaden",
+              "weight": 1.6600830654246823
+            },
+            {
+              "feature": "premise__nikt nie",
+              "weight": 1.6355791805306592
+            },
+            {
+              "feature": "hypothesis__nie stoi",
+              "weight": 1.4885159598976054
+            },
+            {
+              "feature": "premise__nie skacze",
+              "weight": 1.2990846752659888
+            },
+            {
+              "feature": "hypothesis__żadna",
+              "weight": 1.209094699775374
+            },
+            {
+              "feature": "hypothesis__nie siedzi",
+              "weight": 1.171595318286016
+            },
+            {
+              "feature": "hypothesis__nie gra",
+              "weight": 1.1650355807253299
+            },
+            {
+              "feature": "premise__kobieta nie",
+              "weight": 1.1590314501796573
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "premise__jest",
+              "weight": -1.4297894127444852
+            },
+            {
+              "feature": "hypothesis__jest",
+              "weight": -1.3793085148457758
+            },
+            {
+              "feature": "premise__przez",
+              "weight": -0.6927557356043986
+            },
+            {
+              "feature": "hypothesis__człowiek",
+              "weight": -0.6607717393473034
+            },
+            {
+              "feature": "hypothesis__przez",
+              "weight": -0.6069648013468536
+            },
+            {
+              "feature": "hypothesis__stoją",
+              "weight": -0.5267207606406497
+            },
+            {
+              "feature": "premise__które",
+              "weight": -0.5081132546814989
+            },
+            {
+              "feature": "premise__który",
+              "weight": -0.507271265345621
+            },
+            {
+              "feature": "hypothesis__skok",
+              "weight": -0.49104460719345344
+            },
+            {
+              "feature": "premise__trzyma",
+              "weight": -0.4879109045468434
+            },
+            {
+              "feature": "hypothesis__chłopiec",
+              "weight": -0.4833797868533033
+            },
+            {
+              "feature": "premise__stoją",
+              "weight": -0.47937811631367605
+            },
+            {
+              "feature": "hypothesis__które",
+              "weight": -0.47209257181440606
+            },
+            {
+              "feature": "premise__siedzą",
+              "weight": -0.46433200234899397
+            },
+            {
+              "feature": "premise__są",
+              "weight": -0.46260264357803127
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "premise__nie",
+              "weight": 10.223631119479952
+            },
+            {
+              "feature": "hypothesis__nie",
+              "weight": 10.084853977827349
+            },
+            {
+              "feature": "hypothesis__nikt",
+              "weight": 1.9472748296526436
+            },
+            {
+              "feature": "hypothesis__nikt nie",
+              "weight": 1.9472748296526436
+            },
+            {
+              "feature": "premise__nie siedzi",
+              "weight": 1.8300675130544093
+            },
+            {
+              "feature": "premise__nikt",
+              "weight": 1.7574665689011093
+            },
+            {
+              "feature": "premise__nie stoi",
+              "weight": 1.7320196993180306
+            },
+            {
+              "feature": "hypothesis__żaden",
+              "weight": 1.6600830654246823
+            },
+            {
+              "feature": "premise__nikt nie",
+              "weight": 1.6355791805306592
+            },
+            {
+              "feature": "hypothesis__nie stoi",
+              "weight": 1.4885159598976054
+            },
+            {
+              "feature": "premise__jest",
+              "weight": -1.4297894127444852
+            },
+            {
+              "feature": "hypothesis__jest",
+              "weight": -1.3793085148457758
+            },
+            {
+              "feature": "premise__nie skacze",
+              "weight": 1.2990846752659888
+            },
+            {
+              "feature": "hypothesis__żadna",
+              "weight": 1.209094699775374
+            },
+            {
+              "feature": "hypothesis__nie siedzi",
+              "weight": 1.171595318286016
+            }
+          ],
+          "segment_abs_share_top50": {
+            "premise": 0.4958560594034244,
+            "hypothesis": 0.5041439405965755,
+            "other": 0.0
+          },
+          "segment_abs_share_all": {
+            "premise": 0.49761750594443954,
+            "hypothesis": 0.5023824940555605,
+            "other": 0.0
+          },
+          "premise_supports": [
+            {
+              "feature": "nie",
+              "weight": 10.223631119479952
+            },
+            {
+              "feature": "nie siedzi",
+              "weight": 1.8300675130544093
+            },
+            {
+              "feature": "nikt",
+              "weight": 1.7574665689011093
+            },
+            {
+              "feature": "nie stoi",
+              "weight": 1.7320196993180306
+            },
+            {
+              "feature": "nikt nie",
+              "weight": 1.6355791805306592
+            },
+            {
+              "feature": "nie skacze",
+              "weight": 1.2990846752659888
+            },
+            {
+              "feature": "kobieta nie",
+              "weight": 1.1590314501796573
+            },
+            {
+              "feature": "mężczyzna nie",
+              "weight": 1.0731986431042486
+            },
+            {
+              "feature": "żaden",
+              "weight": 1.0051104979372643
+            },
+            {
+              "feature": "żaden mężczyzna",
+              "weight": 0.968353223191935
+            },
+            {
+              "feature": "żadna",
+              "weight": 0.9585996586787673
+            },
+            {
+              "feature": "nie jedzie",
+              "weight": 0.9525722978141098
+            },
+            {
+              "feature": "stroju nie",
+              "weight": 0.885488605692682
+            },
+            {
+              "feature": "nie płynie",
+              "weight": 0.8327837871293616
+            },
+            {
+              "feature": "nie biegnie",
+              "weight": 0.8148672831896828
+            }
+          ],
+          "premise_against": [
+            {
+              "feature": "jest",
+              "weight": -1.4297894127444852
+            },
+            {
+              "feature": "przez",
+              "weight": -0.6927557356043986
+            },
+            {
+              "feature": "które",
+              "weight": -0.5081132546814989
+            },
+            {
+              "feature": "który",
+              "weight": -0.507271265345621
+            },
+            {
+              "feature": "trzyma",
+              "weight": -0.4879109045468434
+            },
+            {
+              "feature": "stoją",
+              "weight": -0.47937811631367605
+            },
+            {
+              "feature": "siedzą",
+              "weight": -0.46433200234899397
+            },
+            {
+              "feature": "są",
+              "weight": -0.46260264357803127
+            },
+            {
+              "feature": "chłopiec",
+              "weight": -0.4622556736805182
+            },
+            {
+              "feature": "skok",
+              "weight": -0.46015692483444204
+            },
+            {
+              "feature": "która jest",
+              "weight": -0.4284050485468556
+            },
+            {
+              "feature": "który jest",
+              "weight": -0.4213198089670595
+            },
+            {
+              "feature": "na skrzypcach",
+              "weight": -0.4085309310073346
+            },
+            {
+              "feature": "osoba",
+              "weight": -0.4045121417818254
+            },
+            {
+              "feature": "dziecko",
+              "weight": -0.4029607740436851
+            }
+          ],
+          "hypothesis_supports": [
+            {
+              "feature": "nie",
+              "weight": 10.084853977827349
+            },
+            {
+              "feature": "nikt",
+              "weight": 1.9472748296526436
+            },
+            {
+              "feature": "nikt nie",
+              "weight": 1.9472748296526436
+            },
+            {
+              "feature": "żaden",
+              "weight": 1.6600830654246823
+            },
+            {
+              "feature": "nie stoi",
+              "weight": 1.4885159598976054
+            },
+            {
+              "feature": "żadna",
+              "weight": 1.209094699775374
+            },
+            {
+              "feature": "nie siedzi",
+              "weight": 1.171595318286016
+            },
+            {
+              "feature": "nie gra",
+              "weight": 1.1650355807253299
+            },
+            {
+              "feature": "mężczyzna nie",
+              "weight": 0.9662940829673922
+            },
+            {
+              "feature": "ptak nie",
+              "weight": 0.9491165545815649
+            },
+            {
+              "feature": "nie jedzie",
+              "weight": 0.8721354573346177
+            },
+            {
+              "feature": "nie skacze",
+              "weight": 0.8686522723048592
+            },
+            {
+              "feature": "nie przejeżdża",
+              "weight": 0.8667190462600126
+            },
+            {
+              "feature": "chłopiec nie",
+              "weight": 0.853198247982593
+            },
+            {
+              "feature": "nie grają",
+              "weight": 0.800597983350035
+            }
+          ],
+          "hypothesis_against": [
+            {
+              "feature": "jest",
+              "weight": -1.3793085148457758
+            },
+            {
+              "feature": "człowiek",
+              "weight": -0.6607717393473034
+            },
+            {
+              "feature": "przez",
+              "weight": -0.6069648013468536
+            },
+            {
+              "feature": "stoją",
+              "weight": -0.5267207606406497
+            },
+            {
+              "feature": "skok",
+              "weight": -0.49104460719345344
+            },
+            {
+              "feature": "chłopiec",
+              "weight": -0.4833797868533033
+            },
+            {
+              "feature": "które",
+              "weight": -0.47209257181440606
+            },
+            {
+              "feature": "który jest",
+              "weight": -0.4541874380008859
+            },
+            {
+              "feature": "są",
+              "weight": -0.452717468804303
+            },
+            {
+              "feature": "który",
+              "weight": -0.44999347992783845
+            },
+            {
+              "feature": "mężczyzna",
+              "weight": -0.43649210200061356
+            },
+            {
+              "feature": "która",
+              "weight": -0.4354726020014892
+            },
+            {
+              "feature": "wykonuje",
+              "weight": -0.4277796974959536
+            },
+            {
+              "feature": "wykonuje skok",
+              "weight": -0.42758259076276706
+            },
+            {
+              "feature": "jeździ na",
+              "weight": -0.4275336076401894
+            }
+          ]
+        }
+      },
+      "training_run_id": "20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4"
+    },
+    "cdsc_e_hypothesis": {
+      "mode": "hypothesis",
+      "label_names": {
+        "0": "entailment",
+        "1": "neutral",
+        "2": "contradiction"
+      },
+      "classes": {
+        "entailment": {
+          "class_index": 0,
+          "supports_class": [
+            {
+              "feature": "jest",
+              "weight": 2.7200329281771567
+            },
+            {
+              "feature": "są",
+              "weight": 1.6497840839099818
+            },
+            {
+              "feature": "przez",
+              "weight": 1.5258904582413106
+            },
+            {
+              "feature": "człowiek",
+              "weight": 1.2591988914995593
+            },
+            {
+              "feature": "który",
+              "weight": 1.1825854088269445
+            },
+            {
+              "feature": "która",
+              "weight": 1.1611030627366832
+            },
+            {
+              "feature": "dwie kobiety",
+              "weight": 1.1199577897553945
+            },
+            {
+              "feature": "osoba",
+              "weight": 1.0928142218666648
+            },
+            {
+              "feature": "które",
+              "weight": 1.0764733335622936
+            },
+            {
+              "feature": "człowiek jedzie",
+              "weight": 1.0209090698492076
+            },
+            {
+              "feature": "chłopiec nurkuje",
+              "weight": 1.0168739355207723
+            },
+            {
+              "feature": "który jest",
+              "weight": 0.9680934656918269
+            },
+            {
+              "feature": "chłopiec zeskakuje",
+              "weight": 0.9345334560722974
+            },
+            {
+              "feature": "mężczyzna jedzie",
+              "weight": 0.9296337767646576
+            },
+            {
+              "feature": "dziecko",
+              "weight": 0.9086848105700578
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "nie",
+              "weight": -4.720741542380425
+            },
+            {
+              "feature": "na",
+              "weight": -1.6949936994264565
+            },
+            {
+              "feature": "po",
+              "weight": -1.6524931091584383
+            },
+            {
+              "feature": "obok",
+              "weight": -1.3144279156742171
+            },
+            {
+              "feature": "pobliżu",
+              "weight": -1.2438506054268736
+            },
+            {
+              "feature": "stroju",
+              "weight": -1.2302127265852905
+            },
+            {
+              "feature": "żaden",
+              "weight": -1.212019806629947
+            },
+            {
+              "feature": "nikt",
+              "weight": -1.1637031317323876
+            },
+            {
+              "feature": "nikt nie",
+              "weight": -1.1637031317323876
+            },
+            {
+              "feature": "trzymając",
+              "weight": -1.1445057839425827
+            },
+            {
+              "feature": "do",
+              "weight": -1.118188959542121
+            },
+            {
+              "feature": "włosach",
+              "weight": -1.0918335105931183
+            },
+            {
+              "feature": "nie stoi",
+              "weight": -0.9487125705957887
+            },
+            {
+              "feature": "spodenkach",
+              "weight": -0.9160604960472994
+            },
+            {
+              "feature": "kasku",
+              "weight": -0.9089257191656456
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "nie",
+              "weight": -4.720741542380425
+            },
+            {
+              "feature": "jest",
+              "weight": 2.7200329281771567
+            },
+            {
+              "feature": "na",
+              "weight": -1.6949936994264565
+            },
+            {
+              "feature": "po",
+              "weight": -1.6524931091584383
+            },
+            {
+              "feature": "są",
+              "weight": 1.6497840839099818
+            },
+            {
+              "feature": "przez",
+              "weight": 1.5258904582413106
+            },
+            {
+              "feature": "obok",
+              "weight": -1.3144279156742171
+            },
+            {
+              "feature": "człowiek",
+              "weight": 1.2591988914995593
+            },
+            {
+              "feature": "pobliżu",
+              "weight": -1.2438506054268736
+            },
+            {
+              "feature": "stroju",
+              "weight": -1.2302127265852905
+            },
+            {
+              "feature": "żaden",
+              "weight": -1.212019806629947
+            },
+            {
+              "feature": "który",
+              "weight": 1.1825854088269445
+            },
+            {
+              "feature": "nikt",
+              "weight": -1.1637031317323876
+            },
+            {
+              "feature": "nikt nie",
+              "weight": -1.1637031317323876
+            },
+            {
+              "feature": "która",
+              "weight": 1.1611030627366832
+            }
+          ]
+        },
+        "neutral": {
+          "class_index": 1,
+          "supports_class": [
+            {
+              "feature": "po",
+              "weight": 1.1755095798640547
+            },
+            {
+              "feature": "stroju",
+              "weight": 1.1201628363449323
+            },
+            {
+              "feature": "obok",
+              "weight": 1.1195954415654321
+            },
+            {
+              "feature": "na",
+              "weight": 1.0105033790839113
+            },
+            {
+              "feature": "pobliżu",
+              "weight": 0.9473229846025342
+            },
+            {
+              "feature": "jeden",
+              "weight": 0.8434892070045164
+            },
+            {
+              "feature": "kasku",
+              "weight": 0.8114543310553919
+            },
+            {
+              "feature": "czarny",
+              "weight": 0.7716676342055905
+            },
+            {
+              "feature": "ręce",
+              "weight": 0.7693016277686043
+            },
+            {
+              "feature": "zjeżdżalni",
+              "weight": 0.7562111234499509
+            },
+            {
+              "feature": "trampolinie",
+              "weight": 0.749162270948017
+            },
+            {
+              "feature": "za",
+              "weight": 0.7336709223177464
+            },
+            {
+              "feature": "na trampolinie",
+              "weight": 0.7320844535242371
+            },
+            {
+              "feature": "spodenkach",
+              "weight": 0.7304123841053225
+            },
+            {
+              "feature": "rowerze po",
+              "weight": 0.6946162368784226
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "nie",
+              "weight": -4.010950840792813
+            },
+            {
+              "feature": "chłopiec nurkuje",
+              "weight": -0.9022919206723351
+            },
+            {
+              "feature": "dwie kobiety",
+              "weight": -0.867236195497086
+            },
+            {
+              "feature": "są",
+              "weight": -0.850014574674794
+            },
+            {
+              "feature": "chłopiec zeskakuje",
+              "weight": -0.8358517873044664
+            },
+            {
+              "feature": "przejeżdża na",
+              "weight": -0.7981922790556673
+            },
+            {
+              "feature": "mężczyzna jedzie",
+              "weight": -0.7866766188275671
+            },
+            {
+              "feature": "dziecko",
+              "weight": -0.7390950082407125
+            },
+            {
+              "feature": "ptak nie",
+              "weight": -0.7339796738796303
+            },
+            {
+              "feature": "nie gra",
+              "weight": -0.7186460747013781
+            },
+            {
+              "feature": "osoba",
+              "weight": -0.7160402042413679
+            },
+            {
+              "feature": "przejeżdża",
+              "weight": -0.6887050513704857
+            },
+            {
+              "feature": "człowiek jedzie",
+              "weight": -0.6870202669507864
+            },
+            {
+              "feature": "człowiek",
+              "weight": -0.6807727582957109
+            },
+            {
+              "feature": "stoi",
+              "weight": -0.670762173290902
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "nie",
+              "weight": -4.010950840792813
+            },
+            {
+              "feature": "po",
+              "weight": 1.1755095798640547
+            },
+            {
+              "feature": "stroju",
+              "weight": 1.1201628363449323
+            },
+            {
+              "feature": "obok",
+              "weight": 1.1195954415654321
+            },
+            {
+              "feature": "na",
+              "weight": 1.0105033790839113
+            },
+            {
+              "feature": "pobliżu",
+              "weight": 0.9473229846025342
+            },
+            {
+              "feature": "chłopiec nurkuje",
+              "weight": -0.9022919206723351
+            },
+            {
+              "feature": "dwie kobiety",
+              "weight": -0.867236195497086
+            },
+            {
+              "feature": "są",
+              "weight": -0.850014574674794
+            },
+            {
+              "feature": "jeden",
+              "weight": 0.8434892070045164
+            },
+            {
+              "feature": "chłopiec zeskakuje",
+              "weight": -0.8358517873044664
+            },
+            {
+              "feature": "kasku",
+              "weight": 0.8114543310553919
+            },
+            {
+              "feature": "przejeżdża na",
+              "weight": -0.7981922790556673
+            },
+            {
+              "feature": "mężczyzna jedzie",
+              "weight": -0.7866766188275671
+            },
+            {
+              "feature": "czarny",
+              "weight": 0.7716676342055905
+            }
+          ]
+        },
+        "contradiction": {
+          "class_index": 2,
+          "supports_class": [
+            {
+              "feature": "nie",
+              "weight": 8.731692383173236
+            },
+            {
+              "feature": "nikt",
+              "weight": 1.4675954267395022
+            },
+            {
+              "feature": "nikt nie",
+              "weight": 1.4675954267395022
+            },
+            {
+              "feature": "żaden",
+              "weight": 1.371799108591418
+            },
+            {
+              "feature": "nie stoi",
+              "weight": 1.193891294089685
+            },
+            {
+              "feature": "nie gra",
+              "weight": 1.0873649124048579
+            },
+            {
+              "feature": "żadna",
+              "weight": 1.0585045612032968
+            },
+            {
+              "feature": "ptak nie",
+              "weight": 1.0033189123723825
+            },
+            {
+              "feature": "mężczyzna nie",
+              "weight": 0.8749879784507375
+            },
+            {
+              "feature": "chodniku",
+              "weight": 0.855800088762388
+            },
+            {
+              "feature": "nie grają",
+              "weight": 0.8282343624208185
+            },
+            {
+              "feature": "nie jedzie",
+              "weight": 0.8130654711267155
+            },
+            {
+              "feature": "nie przejeżdża",
+              "weight": 0.7829428780058071
+            },
+            {
+              "feature": "chłopiec nie",
+              "weight": 0.7698462076240015
+            },
+            {
+              "feature": "trzymając",
+              "weight": 0.7512027131742599
+            }
+          ],
+          "against_class": [
+            {
+              "feature": "jest",
+              "weight": -2.0553554120895234
+            },
+            {
+              "feature": "przez",
+              "weight": -1.0523200944270643
+            },
+            {
+              "feature": "stoją",
+              "weight": -0.8168213790720632
+            },
+            {
+              "feature": "są",
+              "weight": -0.799769509235186
+            },
+            {
+              "feature": "które",
+              "weight": -0.7937848336944565
+            },
+            {
+              "feature": "który",
+              "weight": -0.7687932431213872
+            },
+            {
+              "feature": "która",
+              "weight": -0.729797358486219
+            },
+            {
+              "feature": "trzyma",
+              "weight": -0.7198712838865046
+            },
+            {
+              "feature": "który jest",
+              "weight": -0.6873630985854206
+            },
+            {
+              "feature": "siedzą",
+              "weight": -0.6206562125882312
+            },
+            {
+              "feature": "skok",
+              "weight": -0.6152134603853544
+            },
+            {
+              "feature": "które są",
+              "weight": -0.6140706319515618
+            },
+            {
+              "feature": "razem",
+              "weight": -0.5986525366617688
+            },
+            {
+              "feature": "która jest",
+              "weight": -0.5897057555847028
+            },
+            {
+              "feature": "człowiek",
+              "weight": -0.5784261332038498
+            }
+          ],
+          "top_abs": [
+            {
+              "feature": "nie",
+              "weight": 8.731692383173236
+            },
+            {
+              "feature": "jest",
+              "weight": -2.0553554120895234
+            },
+            {
+              "feature": "nikt",
+              "weight": 1.4675954267395022
+            },
+            {
+              "feature": "nikt nie",
+              "weight": 1.4675954267395022
+            },
+            {
+              "feature": "żaden",
+              "weight": 1.371799108591418
+            },
+            {
+              "feature": "nie stoi",
+              "weight": 1.193891294089685
+            },
+            {
+              "feature": "nie gra",
+              "weight": 1.0873649124048579
+            },
+            {
+              "feature": "żadna",
+              "weight": 1.0585045612032968
+            },
+            {
+              "feature": "przez",
+              "weight": -1.0523200944270643
+            },
+            {
+              "feature": "ptak nie",
+              "weight": 1.0033189123723825
+            },
+            {
+              "feature": "mężczyzna nie",
+              "weight": 0.8749879784507375
+            },
+            {
+              "feature": "chodniku",
+              "weight": 0.855800088762388
+            },
+            {
+              "feature": "nie grają",
+              "weight": 0.8282343624208185
+            },
+            {
+              "feature": "stoją",
+              "weight": -0.8168213790720632
+            },
+            {
+              "feature": "nie jedzie",
+              "weight": 0.8130654711267155
+            }
+          ]
+        }
+      },
+      "training_run_id": "20261018T223939901461Z-cdsc_e_baseline_train-a073cdd4"
+    }
+  }
+}

@@ -15,7 +15,13 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch import Tensor
 from torch.utils.data import DataLoader, Dataset
 
-from neural.bilstm import BiLSTMClassifier, BiLSTMPredictProba, TaskMode
+from neural.bilstm import (
+    BiLSTMClassifier,
+    BiLSTMPredictProba,
+    TaskMode,
+    dataset_for_mode,
+    input_mode_for,
+)
 from neural.encoding import encode_pair
 from neural.tokenizer import tokenize
 from neural.vocab import Vocab
@@ -56,7 +62,7 @@ class TextClassDataset(Dataset[dict[str, Any]]):
         self.labels = frame["label"].astype(int).to_numpy()
         self.sequences: list[list[int]] = []
         for _, row in frame.iterrows():
-            if mode == "sst2":
+            if input_mode_for(mode) == "text":
                 tokens = tokenize(str(row["text"]))
                 self.sequences.append(vocab.encode(tokens, max_len=max_len))
             else:
@@ -96,7 +102,7 @@ def collate_batch(
 def build_vocab_from_frame(frame: pd.DataFrame, *, mode: TaskMode, min_freq: int) -> Vocab:
     """Build vocab from train frame text columns."""
     token_seqs: list[list[str]] = []
-    if mode == "sst2":
+    if input_mode_for(mode) == "text":
         for text in frame["text"].astype(str):
             token_seqs.append(tokenize(text))
     else:
@@ -127,8 +133,24 @@ def evaluate_loader(
     y_pred_arr: NDArray[np.int_] = np.asarray(y_pred, dtype=np.int_)
     return Metrics(
         accuracy=float(accuracy_score(y_true_arr, y_pred_arr)),
-        f1_macro=float(f1_score(y_true_arr, y_pred_arr, average="macro", zero_division=0)),
-        f1_weighted=float(f1_score(y_true_arr, y_pred_arr, average="weighted", zero_division=0)),
+        f1_macro=float(
+            f1_score(
+                y_true_arr,
+                y_pred_arr,
+                labels=list(range(model.classifier.out_features)),
+                average="macro",
+                zero_division=0,
+            )
+        ),
+        f1_weighted=float(
+            f1_score(
+                y_true_arr,
+                y_pred_arr,
+                labels=list(range(model.classifier.out_features)),
+                average="weighted",
+                zero_division=0,
+            )
+        ),
         n=len(y_true_arr),
     )
 
@@ -138,6 +160,7 @@ def train_bilstm(
     *,
     mode: TaskMode,
     label_names: dict[int, str],
+    dataset_id: str | None = None,
     hparams: dict[str, Any],
     seed: int,
     device: torch.device | None = None,
@@ -158,6 +181,13 @@ def train_bilstm(
     Returns:
         Fitted ``BiLSTMPredictProba`` and per-split metrics.
     """
+    spec = dataset_for_mode(mode, dataset_id)
+    selection_metric = hparams.get("selection_metric", "accuracy")
+    if selection_metric not in {"accuracy", "f1_macro"}:
+        raise ValueError("selection_metric must be accuracy or f1_macro")
+    if mode in {"text", "pair"}:
+        if label_names != spec.label_names or set(splits["train"].label) != set(label_names):
+            raise ValueError("Training labels must match the dataset schema")
     torch.manual_seed(seed)
     np.random.seed(seed)
     device = device or _resolve_device()
@@ -166,12 +196,14 @@ def train_bilstm(
     hidden_size = int(hparams.get("hidden_size", 128))
     num_layers = int(hparams.get("num_layers", 1))
     dropout = float(hparams.get("dropout", 0.3))
-    max_len = int(hparams.get("max_len", 64 if mode == "sst2" else 128))
+    max_len = int(hparams.get("max_len", 64 if input_mode_for(mode) == "text" else 128))
     min_freq = int(hparams.get("min_freq", 2))
     batch_size = int(hparams.get("batch_size", 64))
     lr = float(hparams.get("lr", 1e-3))
     epochs = int(hparams.get("epochs", 5))
     patience = int(hparams.get("patience", 2))
+    if min(max_len, min_freq, batch_size, epochs, patience) < 1:
+        raise ValueError("max_len, min_freq, batch_size, epochs and patience must be positive")
 
     vocab = build_vocab_from_frame(splits["train"], mode=mode, min_freq=min_freq)
     logger.info("%s vocab size=%d", mode, len(vocab))
@@ -205,6 +237,7 @@ def train_bilstm(
     best_state: dict[str, Tensor] | None = None
     best_val = -1.0
     stale = 0
+    history = []
 
     for epoch in range(1, epochs + 1):
         model.train()
@@ -231,8 +264,17 @@ def train_bilstm(
             avg_loss,
             val_metrics.accuracy,
         )
-        if val_metrics.accuracy > best_val:
-            best_val = val_metrics.accuracy
+        score = float(getattr(val_metrics, selection_metric))
+        history.append(
+            {
+                "epoch": epoch,
+                "train_loss": avg_loss,
+                "val_accuracy": val_metrics.accuracy,
+                "val_f1_macro": val_metrics.f1_macro,
+            }
+        )
+        if score > best_val:
+            best_val = score
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
             stale = 0
         else:
@@ -252,6 +294,9 @@ def train_bilstm(
         label_names=label_names,
         max_len=max_len,
         device=device,
+        dataset_id=spec.id,
+        training_history=history,
+        selection_metric=selection_metric,
     )
 
     split_names = eval_splits if eval_splits is not None else list(splits.keys())

@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "polemo2": {
+      "path": "data/processed/polemo2/train.parquet",
+      "sha256": "4d6372f11f27732501f61b1fecf290a85842cce1f245236341d3b1beb31b17ab",
+      "source_revision": "9843af31facd613eb091deaa4141df4331d4f918"
+    },
+    "cdsc_e": {
+      "path": "data/processed/cdsc_e/train.parquet",
+      "sha256": "5f2882855c475a70591fda4f1560a77f73f748d62601d52b98730dc0fc86136e",
+      "source_revision": "3baec930b2f10cc837af55dcbbeab240c6643ad2"
+    }
+  },
+  "examples": [
+    {
+      "dataset_id": "polemo2",
+      "example_id": "polemo2:train:2619",
+      "label": 1,
+      "excerpt": "Przyjemny , rodzinny Hotel z bardzo dobra kuchnia i przemiła obsługa Bardzo dogodne położenie blisko stoków narciarskich Tonale . Pokoje czyste i przestronne .",
+      "is_excerpt": true
+    },
+    {
+      "dataset_id": "polemo2",
+      "example_id": "polemo2:train:3464",
+      "label": 0,
+      "excerpt": "Zdecydowanie odradzam . Pokoje w rzeczywistosci nie mają nic wspólnego z tym co widzimy na stronie hotelu . Ja trafilam na malą ciemna klitke typu hotel pracowniczy * * .",
+      "is_excerpt": false
+    },
+    {
+      "dataset_id": "polemo2",
+      "example_id": "polemo2:train:2623",
+      "label": 2,
+      "excerpt": "Szczególnie w okresie po kryzysie hotele stały się aktywne we wprowadzaniu nowych opłat , czyli źródeł przychodów .",
+      "is_excerpt": true
+    },
+    {
+      "dataset_id": "polemo2",
+      "example_id": "polemo2:train:2625",
+      "label": 3,
+      "excerpt": "Śniadania dobre , ale nie zachwycające jak na polecane przez Michelin - choćby brak dobrego chleba . Jedynym minusem jest hałas , który może dobiegać z korytarza .",
+      "is_excerpt": true
+    },
+    {
+      "dataset_id": "cdsc_e",
+      "example_id": "cdsc_e:train:4",
+      "label": 0,
+      "premise": "Pies biegnie po trawie , a dalej stoją brązowe krowy .",
+      "hypothesis": "Pies przebiega po trawie obok stada brązowych krów ."
+    },
+    {
+      "dataset_id": "cdsc_e",
+      "example_id": "cdsc_e:train:0",
+      "label": 1,
+      "premise": "Chłopiec w bluzce w paski podskakuje wysoko obok brązowej fontanny .",
+      "hypothesis": "Chłopiec w czerwonych trampkach skacze wysoko do góry nieopodal fontanny ."
+    },
+    {
+      "dataset_id": "cdsc_e",
+      "example_id": "cdsc_e:train:7",
+      "label": 2,
+      "premise": "Mężczyzna z żółtą i białą reklamówką w ręce stoi na przystanku obok autobusu .",
+      "hypothesis": "Żaden mężczyzna nie stoi na przystanku autobusowym ."
+    }
+  ]
+}
