@@ -54,3 +54,5 @@ Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w check
 | 2026-10-15 | Streamlit usunięty (`demo/`) | Eksplorator React ma pełen parytet funkcji |
 
 Import 19.10.2026: użytkownik wykonał oba treningi CUDA w Colabie. Zweryfikowano archiwum, zgodność danych/kodu i checkpointy; wyniki są dostępne w UI. Selekcja: epoka 10/12 dla PolEmo i 7/10 dla CDSC-E. BiLSTM nie zastępuje silniejszego TF-IDF na PolEmo; w CDSC-E raportujemy poprawę macro-F1 przy nieco niższej accuracy. Wyniki pojedynczego seedu nie rozstrzygają istotności.
+
+Korekta zakresu na wyraźne polecenie użytkownika (19.10.2026): porównanie scratch/GloVe/fastText i bi-encoder B pozostają obowiązkowe. Wcześniejsza propozycja usunięcia ich przy rozszerzeniu PL jest wycofana. Spotkanie 2: obecne wyniki scratch A; do spotkania 3: wdrożenie i pierwsze porównania, 10–15.11 pełne eksperymenty. GloVe dla EN, fastText dla EN/PL, wariant B dla SNLI i CDSC-E. Nadal ograniczamy szeroki iloczyn pozostałych ablacji; terminy spotkań bez zmian.

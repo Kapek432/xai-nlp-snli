@@ -8,7 +8,7 @@ Prezentacja na 26.10.2026 zawiera trzy nowe slajdy: uzasadnienie replikacji PL, 
 - Seed 42, bez tuningu PL; źródła i run_id w `docs/PL - wyniki TF-IDF.md`. Nie deklarujemy istotności różnic.
 - BiLSTM PL: pełne treningi Colab zaimportowane i zweryfikowane 19.10.2026. Test: PolEmo accuracy 77,42%, macro-F1 0,758; CDSC-E 75,70%, 0,604. Seed 42; wybór epoki według walidacji. Szczegóły: [wyniki BiLSTM PL](PL%20-%20wyniki%20BiLSTM.md).
 - Limity: PolEmo 256, CDSC 128 tokenów. Długości wybrano na train/val; zachowujemy informację o obcięciu.
-- Kolejne spotkania: 09.11 (modele i XAI), 23.11 (oddanie). GloVe/fastText i bi-encoder są poza zakresem podstawowym.
+- Kolejne spotkania: 09.11 (modele i XAI), 23.11 (oddanie). Porównanie embeddingów scratch/GloVe/fastText i bi-encoder B są obowiązkową częścią kolejnego etapu.
 - Starsze notatki poniżej opisują dotychczasową część EN. Kolejność i aktualny status wyznacza plik `report/prezentacje/spotkanie2/spotkanie2.tex`.
 
 <!-- Wyniki aktualne na 2026-10-17; identyfikatory przebiegów w Spotkanie2 - outline.md. -->
@@ -175,11 +175,11 @@ Figura: `baseline_test_accuracy.png`, `snli_pair_vs_hypothesis.png`.
 ### 18. Kodowanie par SNLI — wariant A
 - Jedna sekwencja: `premise <sep> hypothesis`
 - Dlaczego A teraz: zgodne z harmonogramem, prostszy pipeline pod IG/LIME
-- **Dodatek poza zakresem podstawowym:** wariant B (dwa enkodery)
+- **Kolejny etap obowiązkowy:** wariant B (osobne kodowanie przesłanki i hipotezy)
 
 ### 19. Embeddingi
 - S1b: **scratch** (`nn.Embedding` od zera, słownik z train)
-- **Dodatek poza zakresem podstawowym:** porównanie GloVe/fastText
+- **Kolejny etap obowiązkowy:** porównanie scratch/GloVe/fastText
 - Hparams obu modeli po tuningu: dim 200, hidden 256, dropout 0.5, lr 0.001, 1 warstwa; do 12 epok / patience 3
 
 ### 20. Wyniki BiLSTM (po tuningu)
@@ -199,12 +199,12 @@ Figura główna: `tfidf_vs_bilstm_accuracy.png` (+ ewentualnie `bilstm_vs_tfidf_
 
 ### 22. Wnioski z fundamentu
 - SST-2: BiLSTM **0.806** vs TF-IDF **0.822** (−1.61 pp); wyższa walidacja BiLSTM nie przekłada się na lepszy test
-- SNLI: BiLSTM **0.626** vs para TF-IDF **0.620** (+0.55 pp); hyp-only **0.627**. Pojedynczy przebieg, bez testu istotności; DistilBERT EN i HerBERT PL w kolejnym etapie; GloVe/B poza zakresem podstawowym
+- SNLI: BiLSTM **0.626** vs para TF-IDF **0.620** (+0.55 pp); hyp-only **0.627**. Pojedynczy przebieg, bez testu istotności; DistilBERT EN i HerBERT PL w kolejnym etapie; GloVe/fastText i bi-encoder B w obowiązkowym kolejnym etapie
 - Hyp-only: artefakty widać **bez** głębokiego modelu
 - Etap 2 domknięty: lit + dane + 2 rodziny modeli + proste wyjaśnienie liniowe
 
 ### 23. Decyzje „freeze” + co świadomie odkładamy
-- Kolejny etap: DistilBERT EN, HerBERT PL i pełne XAI; GloVe/B poza zakresem podstawowym
+- Kolejny etap: DistilBERT EN, HerBERT PL i pełne XAI; GloVe/fastText i bi-encoder B w obowiązkowym kolejnym etapie
 - Zostaje na slajdzie jako most do Etapu 3
 
 ---

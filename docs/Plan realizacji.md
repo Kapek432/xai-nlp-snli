@@ -22,11 +22,11 @@ Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) 
 ## Bieżące priorytety wersji 4.0
 
 - Do 26.10: fundament EN/PL, rzeczywiste TF-IDF PL (wykonane), BiLSTM PL (trening i import wykonane); materiały spotkania 2.
-- Do 09.11: DistilBERT EN i HerBERT PL, metody XAI oraz pierwsza wierność.
-- 10–15.11: pełne eksperymenty i artefakty SNLI/CDSC-E.
+- Do 09.11: porównanie embeddingów i bi-encoder B EN/PL, DistilBERT EN i HerBERT PL, metody XAI oraz pierwsza wierność.
+- 10–15.11: pełne porównania embeddingów i A/B, eksperymenty i artefakty SNLI/CDSC-E.
 - Do 23.11: ograniczone ablacje, raport, demo i prezentacja końcowa.
 
-Po rozszerzeniu PL bi-encoder, porównanie GloVe/fastText i szeroki iloczyn ablacji są poza zakresem podstawowym. Starsze listy zadań EN poniżej pozostają materiałem referencyjnym; nie przywracają tych dodatków do obowiązkowej kolejki. Aktualny status: etapy 1–2 PL wykonane; etap 3 obejmuje już zaimportowane i zweryfikowane pełne wyniki BiLSTM PL. Następny etap: metody XAI i transformery.
+Korekta zakresu na polecenie użytkownika: bi-encoder B i porównanie scratch/GloVe/fastText są obowiązkowe, także po rozszerzeniu o PL. Zadania embeddingów oraz wariantu B w S2 pozostają aktywne. Ograniczamy tylko szeroki iloczyn pozostałych ablacji. Aktualny status: etapy 1–2 PL wykonane; etap 3 obejmuje już zaimportowane i zweryfikowane pełne wyniki BiLSTM PL. Następny etap: porównanie embeddingów, bi-encoder B, metody XAI i transformery.
 
 ## Pomysł projektu
 
@@ -213,8 +213,8 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | S2-3 | Wrapper `predict_proba` dla DistilBERT | Ten sam interfejs co baseline/BiLSTM |
 | S2-4 | Config: hiperparametry fine-tune’u, ziarna, ścieżki | Powtarzalny run z `configs/config.yaml` |
 | S2-5 | Uzupełnienie raportu: sekcja modeli | LaTeX z faktami |
-| S2-6 | BiLSTM: GloVe/fastText + fine-tune (porównanie ze scratch z S1b) | Tabela embedów w `results/` |
-| S2-7 | BiLSTM NLI wariant **B** (dwa enkodery) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
+| S2-6 | BiLSTM EN/PL: scratch vs GloVe EN i fastText EN/PL + fine-tune | Tabela embedów w `results/` |
+| S2-7 | BiLSTM NLI EN/PL wariant **B** (osobne kodowanie zdań) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
 | S2-8 | Aplikacja: DistilBERT w rejestrze modeli API; `model_distilbert` → `live` | Predykcja DistilBERT w Eksploratorze |
 
 

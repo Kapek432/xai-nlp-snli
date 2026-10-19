@@ -165,6 +165,16 @@ Zmiany w `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `TextInputs.tsx
 - Podświetlenia polskich znaków przez istniejący kontrakt offsetów Unicode; suma podsłów i tokeny specjalne sprawdzone w backendzie. Osobne testy dla powtórzeń i znaków spoza BMP, bo frontend operuje na UTF-16.
 - Postęp osobno EN/PL; dane demonstracyjne nadal wyraźnie opisane. Funkcja jest `live` dopiero po rzeczywistym wdrożeniu.
 
+## Korekta zakresu: embeddingi i bi-encoder B
+
+Na wyraźne polecenie użytkownika z 19.10.2026 nie usuwamy porównania embeddingów ani bi-encodera B. Są obowiązkowe obok pełnej ścieżki PL. Zastępuje to wcześniejszą propozycję ograniczenia tych elementów.
+
+- Embeddingi: scratch vs GloVe i fastText dla EN; scratch vs fastText dla PL. Nie zakładamy dostępności polskiego odpowiednika GloVe. Dokumentujemy źródło, wersję, licencję, wymiar, pokrycie słownika/OOV i aktualizowanie wag; stan obecny to wyłącznie scratch.
+- NLI: A = jedna sekwencja premise + SEP + hypothesis; B = osobne kodowanie zdań. Porównanie A/B wykonujemy dla SNLI i CDSC-E przy ustalonej konfiguracji embeddingów, bez pełnego iloczynu wszystkich wariantów.
+- Embeddingi porównujemy przy ustalonej architekturze A dla NLI; potem A/B przy tym samym embeddingu i protokole. Zachowujemy splity, seedy, budżet i selekcję wyłącznie na walidacji. Ewentualne różnice wymiaru/parametrów raportujemy jako ograniczenie porównania.
+- Każdy wariant otrzyma własny model ID, checkpoint, manifest i wiersze metryk; UI pokaże architekturę i embedding, a stan dostępności wynika z rzeczywistych artefaktów. Obecnych wyników scratch A nie zmieniamy w wyniki pozostałych wariantów.
+- Kryterium ukończenia: rzeczywiste treningi, accuracy/macro-F1, pokrycie/OOV i koszt, porównanie wyjaśnień w odpowiednich metodach XAI, tabele i dyskusja w raporcie. Kod, checkpointy i wyniki GloVe/fastText/B są jeszcze do wykonania.
+
 ## 8. Harmonogram do 23.11
 
 ### 19–25.10: S1-PL — fundament i aktualizacja #2
@@ -179,7 +189,8 @@ Zmiany w `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `TextInputs.tsx
 
 ### 27.10–01.11: S2 — modele obu języków
 
-- Dokończenie BiLSTM PL; fine-tuning dwóch DistilBERT EN i dwóch HerBERT PL.
+- BiLSTM scratch A EN/PL jest gotowy. Kolejny obowiązkowy zakres: porównanie scratch/GloVe/fastText (GloVe EN; fastText EN/PL) oraz bi-encoder B dla SNLI i CDSC-E.
+- Fine-tuning dwóch DistilBERT EN i dwóch HerBERT PL.
 - Mały wspólny budżet tuningu, early stopping, bez szesnastu konfiguracji na każdy nowy task.
 - Obsługa BPE i offsetów, wrapper transformera, testy attention, IG własne vs Captum na małej próbie.
 - Pierwsze pomiary pamięci i czasów XAI; decyzja o budżetach oparta na walidacji/pilotażu, nie na wyniku testowym.
@@ -190,11 +201,11 @@ Zmiany w `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `TextInputs.tsx
 - Testy poprawności RQ2, delete/mask, wspólne próbki 200/50 i wstępne comp/suff.
 - Porównanie metod w UI, eksport wyniku z metadanymi; smoke test obu języków i obu zadań.
 
-**09.11 — spotkanie 3:** wszystkie rodziny modeli EN/PL, działające metody, wyniki poprawności i pierwsza wierność. Jeśli koszt pełnego SHAP jest zbyt wysoki, pokazujemy kontrolowaną próbkę z podanym n i czasem.
+**09.11 — spotkanie 3:** wszystkie rodziny modeli EN/PL, pierwsze porównania embeddingów i A/B, działające metody, wyniki poprawności i pierwsza wierność. Jeśli koszt pełnego SHAP jest zbyt wysoki, pokazujemy kontrolowaną próbkę z podanym n i czasem.
 
 ### 10–15.11: S4 — eksperymenty i artefakty
 
-- Zamrożone runy, pozostałe seedy, bootstrap i sparowane porównania, pomiary kosztu.
+- Pełne porównania scratch/GloVe/fastText oraz NLI A/B dla EN/PL; zamrożone runy, pozostałe seedy, bootstrap i sparowane porównania, pomiary kosztu.
 - Diagnostyka SNLI/CDSC-E: hyp-only, M_H, podmiana przesłanki, analiza klasowa.
 - Uzupełnianie wyników i dyskusji w LaTeX równolegle z analizą, nie dopiero w ostatnim tygodniu.
 
@@ -209,12 +220,11 @@ Zmiany w `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `TextInputs.tsx
 
 ### Co usuwamy z obowiązkowego zakresu
 
-- BiLSTM bi-encoder B oraz porównanie GloVe/fastText; pozostaje scratch A dla obu języków.
 - Dodatkowe BERT-large, PLLuM, modele generatywne i wspólne XLM-R jako kolejna oś eksperymentu.
 - Pełny iloczyn baseline IG × agregacja × skala wyjścia × liczba kroków; pozostają kontrole poprawności i dwie małe analizy wrażliwości.
 - PolEmo-OUT, SICK/SICK_PL jako dodatkowy korpus i własny benchmark rationales PL.
 
-Szacunek planistyczny: samo dołożenie PL i migracja wspólnego pipeline'u to około **35–60 roboczogodzin zespołu**, ponad pozostałe zadania EN/XAI. To nie pomiar. Po pilotażu danych, transformera i SHAP trzeba ponownie oszacować koszt; pięć tygodni z tygodniowym rytmem prac jest znacznie ciaśniejsze niż stare sprinty 1,5–2 tygodnia.
+Szacunek planistyczny: samo dołożenie PL i migracja wspólnego pipeline'u to około **35–60 roboczogodzin zespołu**, ponad pozostałe zadania EN/XAI. To nie pomiar; ten pierwotny szacunek dotyczył rozszerzenia PL, bez przywróconych porównań embeddingów i wariantu B. Koszt pełnego zakresu wymaga ponownego oszacowania po pilotażu; pięć tygodni z tygodniowym rytmem prac jest znacznie ciaśniejsze niż stare sprinty 1,5–2 tygodnia.
 
 Jeżeli po pierwszym tygodniu nie mieszczą się dane+baseline+UI, ograniczamy najpierw dodatki i wielkość drogich próbek po udokumentowaniu zmiany. Pełna ścieżka PL pozostaje celem; rezygnacja z rodziny modeli lub metody wymaga jawnej korekty zakresu z użytkownikiem. Nie ukrywamy niepełnej macierzy.
 
@@ -229,7 +239,7 @@ Nie dokładamy kilkunastu slajdów do już obszernej prezentacji. Dodajemy trzy 
 3. **Nowy: „Polskie dane i modele”** PolEmo-IN: cztery klasy, 5783/723/722; CDSC-E: trzy klasy, 8000/1000/1000; TF-IDF, BiLSTM, HerBERT. Uwaga o kierunku CDSC i majority baseline.
 4. **Nowy: „Stan PL na dziś i najbliższe kroki”** Tylko rzeczywiście wykonane zadania, dostępne run_id i ewentualne wyniki. Brak wyników oznaczamy jako plan, bez liczb przykładowych przypominających pomiar.
 5. **Istniejący slajd aplikacji:** filtry języka/datasetu i prawdziwy screen PL po wdrożeniu; jeśli brak wdrożenia, opis planu bez udawanego ekranu gotowej funkcji.
-6. **Istniejący plan kolejnego etapu:** daty 09.11 i 23.11, oba języki, rezygnacja z GloVe/bi-encodera na rzecz PL.
+6. **Istniejący plan kolejnego etapu:** daty 09.11 i 23.11, oba języki, obowiązkowe porównanie embeddingów i bi-encoder B obok pełnej ścieżki PL.
 
 Dotychczasowe wyniki EN zachowują oznaczenia datasetu i runu. Budżet dodatkowej narracji: około 2–3 minuty; przy limicie wystąpienia skracamy szczegóły tuningu/przeglądu metod, przenosząc je do zapasu.
 

@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-18T23:12:54.240174+00:00",
+  "created_at_utc": "2026-10-19T07:29:31.497054+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -26,12 +26,12 @@
       "size": 804
     },
     "docs/Harmonogram.pdf": {
-      "sha256": "c69ca5fa027e71c5c234321e6503dea099c355d56df96432144bb0440cba3346",
-      "size": 39769
+      "sha256": "d3e4f7202e9d39e6ac460a27a54aaeb6deefe4ebcdd1862e9a1882f4f70f1b97",
+      "size": 39951
     },
     "docs/Harmonogram.tex": {
-      "sha256": "0a0c875535cfc60244cf453c0a9c25de000363dc5590d7819696adb1d46347ba",
-      "size": 8648
+      "sha256": "e60e7b7d40c479f41123698b73b8c7b989deb6f63288cecd2522095e79fae145",
+      "size": 8847
     },
     "docs/Implementacja PL - etap 3.md": {
       "sha256": "a21170365f9b9411e4d52c7898b9ca25780c93df0273a49bac43676c2fa5229c",
@@ -54,28 +54,36 @@
       "size": 3303
     },
     "docs/Plan realizacji.md": {
-      "sha256": "fcc4523df7bac091efc51f4a74e657b6cab8393363ca9352b0bcfc4324a48774",
-      "size": 22592
+      "sha256": "d15196a7fc875c4e0c7b0efcb733fa8be657f9e4a7c43142654c1f3c60451d7e",
+      "size": 22738
+    },
+    "docs/Plan rozszerzenia PL.md": {
+      "sha256": "af1a5eed0e2eda1ffe796332fea84f48d5a6ce82c70646dbcbdaf2eefd4b19b8",
+      "size": 30338
     },
     "docs/Spotkanie2 - outline.md": {
-      "sha256": "9cf4b93b25cd05059e5a868ecf8ae8dc233786edf25c8fff355855d1d6008c2c",
-      "size": 6021
+      "sha256": "57815d63a085f3c2d99350e7ab44911f4334fd500afb47d77a9dac18db01e8d2",
+      "size": 6099
     },
     "docs/Spotkanie2 - plan mówienia.md": {
-      "sha256": "198c2f3b58c197804d71680f715e2121b6b73a2d72b2b385e5550093f67fe1e8",
-      "size": 18098
+      "sha256": "e00318ea576b8370bf33f24baf88a2bec2511c93c531a710ce7646c3794a27de",
+      "size": 18206
     },
     "docs/Spotkanie2 - prezentacja zarys.md": {
-      "sha256": "e46dcea2e018402b24d4db57dd20427ede5075fb2ad944e91f1351e4c5a312b2",
-      "size": 11174
+      "sha256": "fdf13f4db257e998e11d67d06ddebb6836455f471f649799876f596c64863cea",
+      "size": 11299
     },
     "docs/Sprint1 - uruchomienie.md": {
       "sha256": "784b161222c5b1c97b32c3733a28ff8cc3013c42f02f23e3bcd024263a769454",
       "size": 7292
     },
+    "docs/Synteza - spotkanie 2.md": {
+      "sha256": "864e1d4262ca46fc23fb6112bb014f8606cd56fc44044723ca49d708615cb4e2",
+      "size": 3356
+    },
     "docs/decisions.md": {
-      "sha256": "fecaf25595073e02c77de4ae46a6c24e72e72c2697a4d2077c5e2ba13e93da12",
-      "size": 5650
+      "sha256": "4740876d2114b1b99895c23a2096635484883d2fc350806b97d25bdce386ac0f",
+      "size": 6135
     },
     "models/baselines/snli_hypothesis_only_tfidf_lr.joblib": {
       "sha256": "e857e05a9c8f628f5000416adc982ad58895f3b77817a17268ce13fa1fd13961",
@@ -110,16 +118,16 @@
       "size": 22435
     },
     "report/main.pdf": {
-      "sha256": "9e997aa5fde3daab53bf34b880feab2d6b3cb08561fc417265ca0cd59dad13ce",
-      "size": 135644
+      "sha256": "c8594e0ec2c11a9a38032f77c1e5df8814ea766957727ba494e07ea79b6b7553",
+      "size": 136001
     },
     "report/main.tex": {
       "sha256": "f1d5b88e890d62b3add0c6886b78afbb4432990a92101df097659d1f0dcc54c9",
       "size": 1391
     },
     "report/prezentacje/spotkanie2/README.md": {
-      "sha256": "db91e5cccb630525a2a4f240906b10dd3176641234022cc24cb88109d2fa840d",
-      "size": 2532
+      "sha256": "bc881495794d95eaf3b4515e9e99ffbc6200d45f4cb876b1470836e91607eda9",
+      "size": 2609
     },
     "report/prezentacje/spotkanie2/figures/app_explorer.png": {
       "sha256": "b78e98cccb9928c08dc02e229d5292dddcbcd5e3651c1d36355256bce61d719e",
@@ -134,24 +142,24 @@
       "size": 467344
     },
     "report/prezentacje/spotkanie2/spotkanie2.pdf": {
-      "sha256": "4766ec49b30a06ebc7c11ab16bc903fd40784c1aba63e2cd95cefee0631d8564",
-      "size": 1534472
+      "sha256": "17d582aa8c2023144da4790b9bd346080545b45d93d21514e17e3a88b1380096",
+      "size": 1534455
     },
     "report/prezentacje/spotkanie2/spotkanie2.tex": {
-      "sha256": "2f240aac759b9aaa3697f3119f4c0ef3f409f14e513934edf2ecf24bc826642b",
-      "size": 30195
+      "sha256": "82d6d212d7924e741fdfcf1af6fd7c9b7967d9a1e987bfa4daf3f662fa9187eb",
+      "size": 30182
     },
     "report/sections/cel_zakres.tex": {
-      "sha256": "9a63e5c38a14eab98bc59761e37c0d31e7deffea4da18c568d352f53b2dc513e",
-      "size": 3214
+      "sha256": "2e4897bcbb02ccf7f06e4794a9a99a9336928d234adf8493f1bf857be01c3224",
+      "size": 3282
     },
     "report/sections/dyskusja.tex": {
       "sha256": "f68854548a2b29788729bb5cca649cbe283345ba4c79554488f5112e3cc345a7",
       "size": 1499
     },
     "report/sections/metodologia.tex": {
-      "sha256": "60ff8a2a456eca57648b73cf6b786476a44e9b2fdd657f20554dd059a147fa16",
-      "size": 8953
+      "sha256": "0c06eee9ad3d3515e703c4a58b0bfcccfc99ee25d78c02ac5ab348d6b97b4216",
+      "size": 9277
     },
     "report/sections/stan_wiedzy.tex": {
       "sha256": "ae0de19c6e9e0c08a53cc4e59ae2ffa87ee870741b75c16baac39065a412ae2f",
@@ -346,9 +354,10 @@
       "size": 11565
     }
   },
-  "previous_snapshot": "results/presentation_snapshot_20261019_bilstm_pending.json",
+  "previous_snapshot": "results/presentation_snapshot_20261019_before_scope_restore.json",
   "polish_bilstm_training_runs": {
     "polemo2": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
     "cdsc_e": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18"
-  }
+  },
+  "scope_update": "GloVe/fastText comparisons and NLI bi-encoder B are required; planned for meeting 3, full comparisons 10-15 November; current metrics remain scratch A"
 }

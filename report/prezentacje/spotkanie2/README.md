@@ -43,8 +43,8 @@ Motyw sty: `report/Beamer_theme_AGH__3_/`.
 
 ## Aktualizacja EN/PL — 19.10.2026
 
-Prezentacja ma 38 slajdów, w tym trzy nowe o PL, RQ4 i harmonogram 26.10/09.11/23.11. Wyniki PL to rzeczywiste TF-IDF PolEmo oraz CDSC para/hipoteza wraz z majority i macro-F1. BiLSTM PL opisano jako kod/notebook gotowy do pełnego treningu przez użytkownika; nie dopisano fikcyjnych wyników.
+Prezentacja ma 39 slajdów, obejmuje RQ4 i harmonogram 26.10/09.11/23.11. Wyniki PL obejmują rzeczywiste TF-IDF oraz pełne treningi BiLSTM z Colaba, z majority i macro-F1. Porównanie embeddingów scratch/GloVe/fastText oraz wariant bi-encoder B pozostają obowiązkowym zakresem po spotkaniu 2; ich kod i wyniki są do wykonania.
 
-Bieżący snapshot w `results/presentation_snapshot.json` obejmuje źródła/PDF i oba runy TF-IDF PL. Snapshot z 17.10 zarchiwizowano jako `results/presentation_snapshot_20261017.json`; powyższy opis „Aktualny zestaw wyników (2026-10-17)” dotyczy historycznej części EN. Po imporcie pełnych wyników GPU trzeba uzupełnić slajdy i ponownie odświeżyć snapshot.
+Bieżący snapshot w `results/presentation_snapshot.json` obejmuje źródła/PDF oraz runy TF-IDF i BiLSTM PL. Snapshot z 17.10 zarchiwizowano jako `results/presentation_snapshot_20261017.json`; powyższy opis „Aktualny zestaw wyników (2026-10-17)” dotyczy historycznej części EN. Pełne wyniki GPU zaimportowano, a slajdy i snapshot odświeżono.
 
-Motyw Beamera emituje ostrzeżenia nullfont i ICC. Wykonano przegląd renderu wszystkich slajdów i oddzielnie nowych stron PL; nie wykryto obcięcia treści. GloVe/bi-encoder i szeroka siatka ablacji są poza zakresem podstawowym.
+Motyw Beamera emituje ostrzeżenia nullfont i ICC. Wykonano przegląd renderu wszystkich slajdów i oddzielnie nowych stron PL; nie wykryto obcięcia treści. GloVe/fastText i bi-encoder B pozostają obowiązkowym zakresem kolejnego etapu. Ograniczamy szeroką siatkę pozostałych ablacji.

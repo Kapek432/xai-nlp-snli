@@ -22,6 +22,6 @@ Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez
 \end{enumerate}
 
 \subsection{Zakres i założenia}
-Rdzeń obejmuje SST-2/SNLI (EN) oraz PolEmo2.0-IN/CDSC-E (PL), modele TF-IDF+LR, BiLSTM scratch i planowane transformery (DistilBERT EN, HerBERT PL). Metody XAI stosujemy w rodzinach, w których mają zastosowanie. Zachowujemy cztery klasy PolEmo oraz trzy klasy NLI. Zgodność z ludzkimi zaznaczeniami e-SNLI dotyczy wyłącznie EN. Wariant bi-encoder, porównanie GloVe/fastText i szeroka siatka ablacji są poza podstawowym zakresem po rozszerzeniu PL.
+Rdzeń obejmuje SST-2/SNLI (EN) oraz PolEmo2.0-IN/CDSC-E (PL), modele TF-IDF+LR, BiLSTM scratch i planowane transformery (DistilBERT EN, HerBERT PL). Metody XAI stosujemy w rodzinach, w których mają zastosowanie. Zachowujemy cztery klasy PolEmo oraz trzy klasy NLI. Zgodność z ludzkimi zaznaczeniami e-SNLI dotyczy wyłącznie EN. Obowiązkowy zakres obejmuje także wariant bi-encoder B dla NLI EN/PL oraz porównanie scratch/GloVe/fastText (GloVe EN, fastText EN/PL). Ograniczamy szeroką siatkę pozostałych ablacji.
 
 Stan na 19.10.2026: istnieją wyniki TF-IDF i BiLSTM dla obu zadań EN oraz PL. Pełne treningi PL wykonał użytkownik w Colabie, a checkpointy i metryki zaimportowano i zweryfikowano lokalnie. W raporcie nie przedstawiamy testów syntetycznych jako wyników badawczych.

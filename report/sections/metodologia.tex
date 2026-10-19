@@ -22,7 +22,7 @@ Trzy poziomy złożoności (DistilBERT w Sprint~2):
 
 \begin{enumerate}[leftmargin=*]
   \item \textbf{TF-IDF + regresja logistyczna} --- interpretowalny baseline. Dla SST-2: wektoryzacja tekstu. Dla SNLI: osobno model na parze (FeatureUnion z prefiksami \texttt{premise\_\_} / \texttt{hypothesis\_\_} i separatorem \texttt{<sep>}) oraz diagnostyczny model \emph{tylko na hipotezie} \cite{poliak2018}.
-  \item \textbf{BiLSTM} z embeddingami trenowanymi od zera (scratch). Dla NLI wariant~A: jedna sekwencja \texttt{premise <sep> hypothesis}. Wariant bi-encoder oraz porównanie embeddingów GloVe/fastText są odłożone poza zakres podstawowy po rozszerzeniu PL. CNN tylko awaryjnie, gdyby IG na LSTM okazało się problematyczne.
+  \item \textbf{BiLSTM} z embeddingami trenowanymi od zera (scratch). Dla NLI wariant~A: jedna sekwencja \texttt{premise <sep> hypothesis}. W kolejnym etapie realizujemy obowiązkowo wariant B: osobne kodowanie przesłanki i hipotezy, oraz porównanie embeddingów scratch z GloVe (EN) i fastText (EN/PL). Dotychczasowe wyniki dotyczą wyłącznie scratch A; nowe warianty wymagają osobnych treningów i ewaluacji. Embeddingi porównujemy przy ustalonej architekturze, a A/B przy tym samym embeddingu i protokole; raportujemy wymiar, pokrycie słownika i różnice liczby parametrów. CNN tylko awaryjnie, gdyby IG na LSTM okazało się problematyczne.
   \item \textbf{Transformery} --- planowany fine-tuning DistilBERT EN \cite{sanh2019} i HerBERT PL \cite{mroczkowski2021herbert}, osobno dla sentymentu i NLI. Różne architektury i pretrening są ograniczeniem porównań EN--PL.
 \end{enumerate}
 

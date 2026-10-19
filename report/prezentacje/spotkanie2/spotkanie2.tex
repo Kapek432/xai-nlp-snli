@@ -99,8 +99,8 @@
       \item Przegląd literatury $\rightarrow$ decyzje
       \item Dane EN oraz PolEmo2.0-IN/CDSC-E (PL)
       \item TF-IDF + LR (w tym hyp-only)
-      \item BiLSTM EN z embeddingami trenowanymi od zera
-        + tuning
+      \item BiLSTM EN/PL z embeddingami scratch
+        + tuning EN
         \begin{itemize}
           \item NLI: premisa i hipoteza w jednej sekwencji,
             rozdzielone \texttt{[SEP]}
@@ -110,9 +110,8 @@
     \column{0.45\textwidth}
     \textbf{Następne etapy:}
     \begin{itemize}
-      \item BiLSTM PL: pełne treningi Colab, checkpointy i metryki zweryfikowane
       \item DistilBERT EN i HerBERT PL
-      \item Bi-encoder i porównanie embeddingów poza zakresem podstawowym
+      \item Bi-encoder B i porównanie embeddingów: obowiązkowy kolejny etap
       \item Pełne metody XAI + wierność
     \end{itemize}
   \end{columns}
@@ -584,14 +583,14 @@
       \item jedna sekwencja: \texttt{premise <sep> hypothesis}
       \item prostsze pod XAI: jedna atrybucja na cały wejściowy ciąg,
         osobno dla tokenów premisy i hipotezy
-      \item dodatek poza zakresem podstawowym: wariant B
+      \item kolejny etap: wariant B (osobne kodowanie zdań)
     \end{itemize}
   \end{block}
 \end{frame}
 
 \begin{frame}{Embeddingi i trening EN}
   \begin{itemize}
-    \item \textbf{Embeddingi:} trenowane od zera (\texttt{nn.Embedding}); porównanie GloVe poza zakresem podstawowym
+    \item \textbf{Embeddingi:} trenowane od zera (\texttt{nn.Embedding}); porównanie scratch/GloVe/fastText w kolejnym etapie
     \item \textbf{Strojenie hiperparametrów:} lekki grid search (Colab GPU) po
       \texttt{embed\_dim} $\times$ \texttt{hidden} $\times$ \texttt{lr} $\times$ \texttt{dropout}
     \item \textbf{Trening końcowy:} maks. 12 epok, early stopping (\texttt{patience} = 3)
@@ -770,12 +769,12 @@
 \begin{frame}{Harmonogram po rozszerzeniu PL}
   \begin{itemize}
     \item \textbf{26.10 --- spotkanie 2:} fundament EN/PL: TF-IDF i BiLSTM, zweryfikowane wyniki i demo
-    \item \textbf{Do 09.11 --- spotkanie 3:} DistilBERT EN, HerBERT PL; IG, LIME, SHAP, rollout, testy i pierwsza wierność
-    \item \textbf{10--15.11:} pełne eksperymenty i artefakty SNLI/CDSC-E
+    \item \textbf{Do 09.11 --- spotkanie 3:} Embeddingi, bi-encoder B, DistilBERT EN i HerBERT PL; XAI, testy i pierwsza wierność
+    \item \textbf{10--15.11:} pełne porównania embeddingów i A/B; eksperymenty i artefakty NLI
     \item \textbf{Do 23.11 --- spotkanie 4:} raport, demo EN/PL, ograniczone ablacje i prezentacja końcowa
   \end{itemize}
   \begin{block}{Kontrola zakresu}
-    Odkładamy bi-encoder, porównanie GloVe/fastText i szeroką siatkę ablacji.
+    Realizujemy bi-encoder B i porównanie GloVe/fastText; ograniczamy szeroką siatkę pozostałych ablacji.
   \end{block}
 \end{frame}
 
