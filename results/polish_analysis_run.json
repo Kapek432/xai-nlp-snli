@@ -1,8 +1,8 @@
 {
-  "run_id": "20261019T080343403584Z-polish_analysis-e3f88329",
+  "run_id": "20261019T084230453888Z-polish_analysis-44737d63",
   "kind": "polish_analysis",
   "status": "completed",
-  "started_at": "2026-10-19T08:03:43.420531+00:00",
+  "started_at": "2026-10-19T08:42:30.469244+00:00",
   "seed": 42,
   "config": {
     "seed": 42,
@@ -662,73 +662,6 @@
       },
       "figures": [
         {
-          "name": "tfidf_vs_bilstm_accuracy.png",
-          "title": "Trafność: TF-IDF vs BiLSTM",
-          "language": "en",
-          "dataset_ids": [
-            "sst2",
-            "snli"
-          ]
-        },
-        {
-          "name": "bilstm_vs_tfidf_delta.png",
-          "title": "Różnica trafności BiLSTM - TF-IDF",
-          "language": "en",
-          "dataset_ids": [
-            "sst2",
-            "snli"
-          ]
-        },
-        {
-          "name": "baseline_test_accuracy.png",
-          "title": "Trafność baseline'ów na teście",
-          "language": "en",
-          "dataset_ids": [
-            "sst2",
-            "snli"
-          ]
-        },
-        {
-          "name": "snli_pair_vs_hypothesis.png",
-          "title": "SNLI: para vs tylko hipoteza",
-          "language": "en",
-          "dataset_ids": [
-            "snli"
-          ]
-        },
-        {
-          "name": "snli_hyponly_top_coefficients.png",
-          "title": "Top współczynniki modelu tylko hipoteza",
-          "language": "en",
-          "dataset_ids": [
-            "snli"
-          ]
-        },
-        {
-          "name": "snli_pair_segment_weight_share.png",
-          "title": "Udział wag premisy i hipotezy",
-          "language": "en",
-          "dataset_ids": [
-            "snli"
-          ]
-        },
-        {
-          "name": "sst2_class_features_positive.png",
-          "title": "SST-2: cechy klasy pozytywnej",
-          "language": "en",
-          "dataset_ids": [
-            "sst2"
-          ]
-        },
-        {
-          "name": "sst2_class_features_negative.png",
-          "title": "SST-2: cechy klasy negatywnej",
-          "language": "en",
-          "dataset_ids": [
-            "sst2"
-          ]
-        },
-        {
           "name": "sst2_class_distribution.png",
           "title": "SST-2: rozkład klas",
           "language": "en",
@@ -737,8 +670,106 @@
           ]
         },
         {
+          "name": "sst2_model_comparison.png",
+          "title": "SST-2: accuracy i macro-F1 modeli",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
+          "name": "sst2_baseline_metrics.png",
+          "title": "SST-2: metryki baseline",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
+          "name": "sst2_confusion_matrices.png",
+          "title": "SST-2: macierze pomyłek — test",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
           "name": "snli_class_distribution.png",
           "title": "SNLI: rozkład klas",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_model_comparison.png",
+          "title": "SNLI: accuracy i macro-F1 modeli",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_baseline_metrics.png",
+          "title": "SNLI: metryki baseline",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_confusion_matrices.png",
+          "title": "SNLI: macierze pomyłek — test",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "en_bilstm_splits.png",
+          "title": "BiLSTM EN: train / val / test",
+          "language": "en",
+          "dataset_ids": [
+            "sst2",
+            "snli"
+          ]
+        },
+        {
+          "name": "en_bilstm_vs_tfidf_delta.png",
+          "title": "EN: różnica BiLSTM − TF-IDF",
+          "language": "en",
+          "dataset_ids": [
+            "sst2",
+            "snli"
+          ]
+        },
+        {
+          "name": "sst2_class_features.png",
+          "title": "SST-2: cechy obu klas",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
+          "name": "snli_hyponly_class_features.png",
+          "title": "SNLI: cechy modelu tylko hipotezy",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_pair_segment_weight_share.png",
+          "title": "SNLI: udział wag premisy i hipotezy",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_pair_vs_hypothesis_metrics.png",
+          "title": "SNLI: para vs tylko hipoteza",
           "language": "en",
           "dataset_ids": [
             "snli"
@@ -892,8 +923,8 @@
     "datasets": "5.1.0",
     "transformers": "5.19.0"
   },
-  "git_revision": "86d560849feee97b28ecc7971e2dad340b06af3b",
-  "git_status": "M api/main.py\n M api/schemas.py\n M api/settings.py\n M configs/config.yaml\n M docs/Harmonogram.pdf\n M docs/Harmonogram.tex\n M report/prezentacje/spotkanie2/spotkanie2.tex\n M scripts/analyze_baseline_features.py\n M tests/test_api.py\n M web/src/lib/api.ts\n M web/src/lib/datasets.ts\n M web/src/pages/ProgressPage.tsx\n M web/src/pages/ResultsPage.tsx\n M web/tests/datasets.test.ts\n?? results/polish_analysis.json\n?? results/polish_analysis_run.json\n?? results/presentation_dataset_examples.json\n?? scripts/analyze_polish.py\n?? tests/test_analysis_scope.py",
+  "git_revision": "910e21c9dfe1d25c15c023a5c06103545f8cf8b9",
+  "git_status": "M api/main.py\n M configs/config.yaml\n M \"docs/Spotkanie2 - outline.md\"\n M \"docs/Spotkanie2 - plan m\\303\\263wienia.md\"\n M \"docs/Spotkanie2 - prezentacja zarys.md\"\n M report/prezentacje/spotkanie2/README.md\n M report/prezentacje/spotkanie2/spotkanie2.pdf\n M report/prezentacje/spotkanie2/spotkanie2.tex\n M results/polish_analysis_run.json\n M scripts/analyze_polish.py\n M tests/test_api.py\n M web/src/pages/ResultsPage.tsx\n?? results/en_majority_metrics.csv\n?? results/english_analysis.json\n?? results/english_analysis_run.json\n?? scripts/analyze_english.py",
   "inputs": {
     "data/processed/cdsc_e/summary.json": {
       "sha256": "7f0a54c5685e6ab055614e9f482a35bdb2050135387ad2a3a8331b78fa6dc517",
@@ -1010,8 +1041,8 @@
       "size": 79
     },
     "api/main.py": {
-      "sha256": "c4c582ae86a8ef525ccb95870b91dc32472d29bcabb5b0a5f757b69d4b4f7a64",
-      "size": 11281
+      "sha256": "a5d59e51d676ec390fe4aaaba573306c855308dec5057d8bcd29e0daa19163de",
+      "size": 11312
     },
     "api/registry.py": {
       "sha256": "75391487324c520748b06519d5144990b8626cb6026c745caf310a03f88f25ce",
@@ -1070,8 +1101,8 @@
       "size": 4751
     },
     "configs/config.yaml": {
-      "sha256": "079e4424b5ec628bd1c1e9019834bd603059a2124554f1de6c981ae785645ad5",
-      "size": 16016
+      "sha256": "a7356b0a7e83bb1c7d341043ce60dccc3fab515b029e9ad1f03a7f3531fa9d63",
+      "size": 16440
     },
     "data_io/__init__.py": {
       "sha256": "3058fbf991c6b69dafd9556db239a2de3284d8edda752451ee87e551e5323b56",
@@ -1193,9 +1224,13 @@
       "sha256": "e20e1d40ee6748a7ed1f83165f85f848549017291a617c09009c33dcee8d30f9",
       "size": 11629
     },
+    "scripts/analyze_english.py": {
+      "sha256": "07d8d2aff23e3937054f913166b0d402c99aaaea8fe366f9a9999f9daa4ebfec",
+      "size": 11019
+    },
     "scripts/analyze_polish.py": {
-      "sha256": "24fa5ba66c1b9e2f1ad58f9d6c36c84323e7327722abb765ed0b77218b372bfb",
-      "size": 11940
+      "sha256": "15791c82624bf4a1ca397c1396804ad6b5fe6e9c99b5548fd806527475857030",
+      "size": 12107
     },
     "scripts/package_colab_polish.py": {
       "sha256": "9edceb3a8ea430f5446d6d7f51ed8a515b4f9ce2dc0b9ed2e8a45266065ea88b",
@@ -1254,8 +1289,8 @@
       "size": 1120
     },
     "web/src/components/Layout.tsx": {
-      "sha256": "9ce2c33e5cf1787f70ad2783f66d0ce0e5c7df7358c879e883720a3ea6391839",
-      "size": 3610
+      "sha256": "6fe2c168fccdfdd7113eca776cee8aa6ce19eb1a884d2f0e19355c4439d73161",
+      "size": 3609
     },
     "web/src/components/LockedOverlay.tsx": {
       "sha256": "c5b74ef7f48c3069fc601ae76985fd742cf79b7f7e3013294520b65cf66797ad",
@@ -1414,18 +1449,18 @@
       "size": 3868
     },
     "web/src/pages/ResultsPage.tsx": {
-      "sha256": "553f9a98734106db17062574319ebb416e6bc382ee308bcacb51ef1a4050914b",
-      "size": 8038
+      "sha256": "73df30ab42e0534606d98d09208babf33151dd11afd688a134eac2f92ff9fc62",
+      "size": 8560
     }
   },
   "outputs": {
     "figures/cdsc_e_baseline_metrics.png": {
-      "sha256": "0bef1609e425c59b260993b880a0c139daf93f491009a42f7c15477782c2f6b4",
-      "size": 34146
+      "sha256": "a759cef24cc5d5f0220c0f4779ec41754aefeea21105c129fc069eba6ef8a923",
+      "size": 33010
     },
     "figures/cdsc_e_bilstm_history.png": {
-      "sha256": "9efb83c49b94e3df9b6cf518535b72a3173c2078c1e1407d835b756177d3573d",
-      "size": 63678
+      "sha256": "3b72cfcc494e60c38aa171b74c4854ac0b4e701a70f7acc22b1a686063197ef3",
+      "size": 60122
     },
     "figures/cdsc_e_class_distribution.png": {
       "sha256": "0f1c85fb000027923afffde683436732f12e9f39c8e10f437ff26e8e6cde073c",
@@ -1452,8 +1487,8 @@
       "size": 50055
     },
     "figures/cdsc_e_model_comparison.png": {
-      "sha256": "538afff59508445c87cfe40ea78f60c128b4cf3e2fa90c70044b62f25f7c9146",
-      "size": 35913
+      "sha256": "64d5f84f84b7694e2b626fbf918024e20e22568f706c4866ae445d4b93205583",
+      "size": 35159
     },
     "figures/cdsc_e_pair_class_features_contradiction.png": {
       "sha256": "d3aa533ef65c3f5bf9d0e2c793fbf112a247b0e93f3a006b88f41e52b856daab",
@@ -1484,24 +1519,24 @@
       "size": 54452
     },
     "figures/cdsc_e_pair_vs_hypothesis.png": {
-      "sha256": "906c949a6d9574661dd380574cacae4f09a468ced1fd1a405a9fa4f3dbac6bf4",
-      "size": 35297
+      "sha256": "376a6317a996c54bf87c92a6d17ca361502f80ac9e5b6eed04c6ca3ef365ad6a",
+      "size": 34168
     },
     "figures/pl_bilstm_splits.png": {
-      "sha256": "861b465bffbf1544d5ce7497205f1e352a77c7361a94295c514a25439d26c57b",
-      "size": 29997
+      "sha256": "1b01b800c15f5ee841ddf93f49c310612e05128551470d729ef0b1261ade1f74",
+      "size": 28674
     },
     "figures/pl_bilstm_vs_tfidf_delta.png": {
-      "sha256": "c5988eadd6ff4f9684940e14e9ed47490326dd29310de4870f6072b7353bf7c1",
-      "size": 32615
+      "sha256": "7a91833e493ffd8e90bc1a5dac08f69234a2157517741ccbc96d762ad8438353",
+      "size": 30865
     },
     "figures/polemo2_baseline_metrics.png": {
-      "sha256": "b408eead5827ec90257eb63201c8d9016ee452919376d5a1e22923a59f7fc40a",
-      "size": 31906
+      "sha256": "477fd04d93122f4d1b5eaf36745efc15eddf84d9096a103a64b659365e4ab9e7",
+      "size": 31013
     },
     "figures/polemo2_bilstm_history.png": {
-      "sha256": "d7dcad00fb2a0c0da34c8094b1e85f60110790a661eb3f7ba6f039565a0d22ea",
-      "size": 59883
+      "sha256": "b27e04eae0441ddc02014e0d9d3c3277d1e093b7be1717e219fdcc9d3a60fc75",
+      "size": 56549
     },
     "figures/polemo2_class_distribution.png": {
       "sha256": "8e4abb9252b460af8b09e259a60d8fb2e37601cb71c076f28dc274a79909a372",
@@ -1532,8 +1567,8 @@
       "size": 83533
     },
     "figures/polemo2_model_comparison.png": {
-      "sha256": "304e3a3da6b38fd76c642bdaa34e063114c1e7a4aa51ac80589ab35aa2bbdb2c",
-      "size": 33429
+      "sha256": "0ec103d2a24810f690cfe43b0f79ce468a89a9ee742196081d461c392d05237a",
+      "size": 32424
     },
     "polish_analysis.json": {
       "sha256": "1553fdbae0fc7255789b49715592db36ebd34a69093d68fc66f5647239ef233d",
@@ -1572,5 +1607,5 @@
     "figures/cdsc_e_pair_segment_weight_share.png": "results/figures/cdsc_e_pair_segment_weight_share.png",
     "polish_analysis.json": "results/polish_analysis.json"
   },
-  "finished_at": "2026-10-19T08:03:50.858018+00:00"
+  "finished_at": "2026-10-19T08:42:38.065251+00:00"
 }

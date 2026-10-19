@@ -163,6 +163,10 @@ export function ResultsPage() {
           ))}
         </TabsList>
       </Tabs>
+      <p className="mb-4 text-sm text-muted-foreground">
+        Model większościowy zawsze wybiera klasę najczęstszą w danych treningowych, niezależnie od tekstu.
+        To punkt odniesienia: pokazuje, ile można osiągnąć samym zgadywaniem dominującej klasy.
+      </p>
       <div className="mb-8 grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
@@ -188,9 +192,13 @@ export function ResultsPage() {
       {dataset && <>
         <h2 className="mb-2 font-heading text-lg font-semibold">Analiza datasetu — {dataset.title}</h2>
         <p className="mb-4 text-sm text-muted-foreground">
-          Rozkłady klas obejmują train, val i test. Wykresy modeli przedstawiają zapisane przebiegi z seedem 42,
+          Rozkłady klas obejmują train, val i test. Wykresy modeli przedstawiają zapisane wyniki,
           niezależnie od filtrów podziału i przebiegu powyżej.
         </p>
+        {language === "en" && <p className="mb-4 text-sm text-muted-foreground">
+          Dla EN dostępne są porównania train / val / test. Historia kolejnych epok nie została zapisana
+          w checkpointach, dlatego nie pokazujemy krzywych treningu.
+        </p>}
         <FigureGallery language={language} datasetId={dataset.id} />
       </>}
     </>

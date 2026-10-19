@@ -16,24 +16,26 @@ Po przykładach pokazujemy podziały i rozkłady klas obu języków. PolEmo: 578
 
 ## TF-IDF i analiza cech
 
-EN: SST-2 accuracy 82,22%; SNLI para 62,02%, tylko hipoteza 62,66%. PL: PolEmo accuracy 82,69%, macro-F1 0,786; CDSC-E para 76,00%, 0,519, tylko hipoteza 75,20%, 0,441. Dla CDSC-E zawsze przywołujemy majority 74,40%, macro-F1 0,284.
+EN: SST-2 accuracy 82,22%; SNLI para 62,02%, tylko hipoteza 62,66%. PL: PolEmo accuracy 82,69%, macro-F1 0,786; CDSC-E para 76,00%, 0,519, tylko hipoteza 75,20%, 0,441. Model większościowy zawsze wybiera najczęstszą klasę z train, bez analizy tekstu. Dla CDSC-E jest to neutral: accuracy 74,40%, macro-F1 28,44%. Ten punkt odniesienia pokazuje, dlaczego sama accuracy przy nierównych klasach może wprowadzać w błąd.
 
 Wagi cech są diagnostyką modelu liniowego. Dla PolEmo pokazujemy wszystkie cztery klasy; dla CDSC-E cechy modelu hipotezy i udział wag obu segmentów. Czerwony oznacza współczynnik przeciwny klasie, zielony wspierający. Są to współczynniki LR, a nie atrybucje każdego konkretnego wystąpienia słowa. Duży udział hipotezy w wagach nie dowodzi pomijania P przy konkretnej predykcji.
 
 ## BiLSTM
 
-Wspólna architektura scratch; NLI A skleja P i H separatorem. EN po tuningu ma embedding 200, hidden 256, dropout 0,5. PL: embedding 100, hidden 128, dropout 0,3, batch 48; wybór checkpointu przez macro-F1 na val. PolEmo limit 256 i epoka 10/12, CDSC-E limit 128 i epoka 7/10.
+Wspólna architektura uczy embeddingi od zera; NLI A skleja P i H separatorem. Wyjaśniamy rolę train (uczenie), val (dobór ustawień i wybór modelu) oraz testu (końcowa ocena). Duża luka train–val wskazuje ryzyko przeuczenia. Szczegółowe hiperparametry pozostają w dokumentacji treningów.
 
-PL test: PolEmo 77,42% accuracy i 0,758 macro-F1; CDSC-E 75,70% i 0,604. Obcięto 6,93% opinii testowych PolEmo, żadnej pary CDSC-E. Metryki testowe odtworzono z checkpointów na CPU. Testy syntetyczne nie są wynikami badawczymi.
+Obcięcie nie usuwa przykładu ze zbioru: model otrzymuje tylko tokeny mieszczące się w limicie. Ocena nadal obejmuje cały test, ale predykcja może nie uwzględniać ważnego fragmentu. Dla PolEmo dotyczy to 50 z 722 opinii (6,93%), dla CDSC-E żadnej pary. W NLI rozdział limitu między segmenty zależy od wersji kodowania.
+
+Obie tabele wyników mają kolumny Val acc., Val F1, Test acc., Test F1. F1 oznacza macro-F1; jednostką są procenty. Wykresy mają wspólne kolory i skale. PL test: PolEmo 77,42% accuracy i 75,80% macro-F1; CDSC-E 75,70% i 60,39%.
 
 ## Porównanie i błędy
 
-TF-IDF przewyższa BiLSTM na obu zadaniach sentymentu. CDSC-E: BiLSTM poprawia macro-F1 o 0,085, mimo accuracy niższej o 0,3 p.p. PolEmo: duża luka train–val, trudna klasa ambiguous (F1 BiLSTM 0,473). CDSC-E: recall entailment tylko 17,89%; macierz pokazuje częste przejście do neutral.
+TF-IDF przewyższa BiLSTM na obu zadaniach sentymentu. CDSC-E: BiLSTM poprawia macro-F1 o 0,085, mimo accuracy niższej o 0,3 p.p. PolEmo: duża luka train–val, trudna klasa ambiguous (F1 BiLSTM 0,473). CDSC-E: recall entailment tylko 17,89%; macierz pokazuje częste przejście do neutral. Pokazujemy też macierze SST-2 i SNLI, odtworzone z istniejących checkpointów i sprawdzone względem zapisanych metryk.
 
-To pojedynczy seed 42, bez rozstrzygnięcia istotności. Nie wybieramy konfiguracji na podstawie testu. Odróżniamy obserwację silnego baseline'u H od dowodu ignorowania P, który wymaga interwencji.
+Różnice wymagają potwierdzenia w kolejnych niezależnych treningach. Nie wybieramy konfiguracji na podstawie testu. Odróżniamy obserwację silnego baseline'u H od dowodu ignorowania P, który wymaga interwencji.
 
 ## Aplikacja i kolejne etapy
 
-Wyniki filtrujemy po języku i datasecie; galeria obejmuje analizę danego datasetu, a wykresy statyczne wskazują zapisane przebiegi. Mapa postępu obejmuje EN/PL, zbiory, HerBERT i warianty embeddingów/A–B. Przewidziana funkcja pozostaje zablokowana aż do implementacji.
+Wyniki filtrujemy po języku i datasecie; galeria obejmuje analizę danego datasetu, a wykresy statyczne wskazują zapisane przebiegi. Dla EN nie zachowała się historia kolejnych epok; pokazujemy dostępne wyniki train/val/test i nie wymyślamy krzywych treningu. Mapa postępu obejmuje EN/PL, zbiory, HerBERT i warianty embeddingów/A–B. Przewidziana funkcja pozostaje zablokowana aż do implementacji.
 
 Kolejne etapy: GloVe EN, fastText EN/PL, bi-encoder B dla NLI, DistilBERT i HerBERT, IG własne/Captum, LIME, SHAP i rollout, pełne eksperymenty oraz wszystkie cztery osie ablacji. Próby XAI do 1000 i 250 dla wolnych metod, treningi i pełna ewaluacja na 42/43/44, metody losowe na 101/102/103. Obecne pilotaże PL 200/50 zachowujemy; nie pokazujemy przyszłych eksperymentów jako wykonanych. Harmonogram prezentujemy etapami, bez dat.

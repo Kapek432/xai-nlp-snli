@@ -1,6 +1,6 @@
 # Spotkanie 2 — kolejność slajdów
 
-Źródłem kolejności jest `report/prezentacje/spotkanie2/spotkanie2.tex`. Prezentacja obejmuje jeden projekt EN/PL; przykłady, rozkłady klas i wyniki obu języków są zestawione w odpowiadających sobie sekcjach. Daty organizacyjne nie są wyświetlane.
+Źródłem kolejności jest `report/prezentacje/spotkanie2/spotkanie2.tex`. Tabele EN/PL mają wspólne kolumny i jednostki. Dane, przykłady oraz wyniki obu języków są zestawione w odpowiadających sobie sekcjach.
 
 1. Tytuł
 2. Plan prezentacji
@@ -19,7 +19,7 @@
 9. Artefakty hipotezy w NLI
 10. Attention is not Explanation (Jain & Wallace, 2019)
 11. Attention is not not Explanation (Wiegreffe & Pinter, 2019)
-12. Literatura -> decyzje — dlaczego tak?
+12. Literatura → decyzje — dlaczego tak?
 13. Decyzje metodologiczne — co i dlaczego
 
 ## Dane EN/PL
@@ -53,28 +53,30 @@
 ## BiLSTM
 
 36. Architektura BiLSTM
-37. Embeddingi i trening EN
-38. Embeddingi i trening PL
-39. Wyniki BiLSTM EN (po tuningu)
+37. Jak uczymy i oceniamy BiLSTM?
+38. Co oznacza obcięcie tekstu?
+39. Wyniki BiLSTM — EN
 40. Wyniki BiLSTM — PL
 
 ## Porównanie i wnioski
 
 41. TF-IDF vs BiLSTM — EN
 42. TF-IDF vs BiLSTM — PL
-43. Δ accuracy na teście
+43. Różnice BiLSTM − TF-IDF — EN
 44. Różnice BiLSTM − TF-IDF — PL
-45. PolEmo: analiza pomyłek
-46. CDSC-E: analiza pomyłek
-47. Wnioski z etapu fundamentów
+45. SST-2: analiza pomyłek
+46. PolEmo: analiza pomyłek
+47. SNLI: analiza pomyłek
+48. CDSC-E: analiza pomyłek
+49. Wnioski z etapu fundamentów
 
 ## Aplikacja
 
-48. Aplikacja: stan na Etap 2
-49. Aplikacja: postęp EN/PL
+50. Aplikacja: stan na Etap 2
+51. Aplikacja: postęp EN/PL
 
 ## Kolejne etapy
 
-50. Harmonogram projektu
-51. Pełny protokół EN/PL: kolejny etap
-52. Podsumowanie
+52. Harmonogram projektu
+53. Pełny protokół EN/PL: kolejny etap
+54. Podsumowanie

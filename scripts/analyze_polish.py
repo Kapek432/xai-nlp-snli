@@ -31,6 +31,11 @@ from scripts.analyze_baseline_features import (
 
 COLORS = ["#4C78A8", "#F58518", "#54A24B", "#B279A2"]
 MODEL_LABELS = {
+    "sst2_tfidf_lr": "TF-IDF + LR",
+    "snli_tfidf_lr": "TF-IDF para",
+    "snli_hypothesis_only_tfidf_lr": "TF-IDF tylko H",
+    "sst2_bilstm": "BiLSTM",
+    "snli_bilstm": "BiLSTM",
     "tfidf_polemo2": "TF-IDF + LR",
     "tfidf_cdsc_e_pair": "TF-IDF para",
     "tfidf_cdsc_e_hypothesis": "TF-IDF tylko H",
@@ -55,7 +60,7 @@ def metric_chart(rows, path, title):
     ax.set_xticks(x, [MODEL_LABELS.get(r.model, "Większościowy") for r in rows])
     ax.set_ylim(0, 108)
     ax.set_ylabel("%")
-    ax.set_title(title + " · test · seed 42")
+    ax.set_title(title + " · test")
     ax.legend(loc="upper right")
     ax.grid(axis="y", alpha=0.2)
     save(fig, path)
@@ -63,7 +68,7 @@ def metric_chart(rows, path, title):
 
 def feature_grid(report, path, title):
     labels = list(report["classes"])
-    cols = 2 if len(labels) == 4 else 3
+    cols = 2 if len(labels) == 4 else min(3, len(labels))
     fig, axes = plt.subplots(
         2 if len(labels) == 4 else 1,
         cols,
@@ -192,10 +197,10 @@ def main():
             axes[1].plot(
                 [h["epoch"] for h in history], [h["val_f1_macro"] for h in history], marker="o"
             )
-            axes[1].set_title("Val macro-F1 · selekcja epoki")
+            axes[1].set_title("Walidacja · macro-F1")
             for ax in axes:
                 ax.set_xlabel("Epoka")
-            fig.suptitle(f"{spec.title} · BiLSTM · seed 42")
+            fig.suptitle(f"{spec.title} · BiLSTM")
             save(fig, out / f"{d}_bilstm_history.png")
             fig, axes = plt.subplots(1, 2, figsize=(10, 4))
             baseline = json.loads((results / f"{d}_baseline_report.json").read_text())
@@ -242,7 +247,7 @@ def main():
             ax.set_xlabel("")
             ax.tick_params(axis="x", rotation=0)
             ax.legend(["Accuracy", "Macro-F1"])
-        fig.suptitle("BiLSTM PL · train/val/test · seed 42")
+        fig.suptitle("BiLSTM PL · train/val/test")
         save(fig, out / "pl_bilstm_splits.png")
         fig, ax = plt.subplots(figsize=(8, 4))
         x = np.arange(2)
@@ -259,8 +264,8 @@ def main():
         ax.axhline(0, c="black", lw=0.8)
         ax.set_ylabel("Różnica (p.p.)")
         ax.set_ylim(-7, 12)
-        ax.set_title("BiLSTM − TF-IDF · test · seed 42")
-        ax.legend()
+        ax.set_title("BiLSTM − TF-IDF · test")
+        ax.legend(loc="upper right")
         save(fig, out / "pl_bilstm_vs_tfidf_delta.png")
         payload = run.directory / "polish_analysis.json"
         payload.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

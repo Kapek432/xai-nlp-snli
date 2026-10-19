@@ -41,6 +41,7 @@ ModelInput = str | tuple[str, str]
 Explainer = Callable[[PredictProbaModel, ModelInput, int], Explanation]
 
 METRIC_FILES = (
+    "en_majority_metrics.csv",
     "baseline_metrics.csv",
     "bilstm_metrics.csv",
     "polemo2_baseline_metrics.csv",

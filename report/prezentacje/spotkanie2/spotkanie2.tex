@@ -484,20 +484,20 @@ Szczególnie w okresie po kryzysie hotele stały się aktywne we wprowadzaniu no
 \end{frame}
 
 \begin{frame}{Podziały i rozkłady klas --- PL}
-\centering\footnotesize
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Zbiór & Train & Val & Test \\
-\midrule
-PolEmo2.0-IN & 5783 & 723 & 722 \\
-CDSC-E & 8000 & 1000 & 1000 \\
-\bottomrule
-\end{tabular}
-\begin{columns}[T]
-\column{0.49\textwidth}\figornote{polemo2_class_distribution.png}{1}
-\column{0.49\textwidth}\figornote{cdsc_e_class_distribution.png}{1}
-\end{columns}
-\scriptsize Oficjalne splity; CDSC-E: neutral = 74,4\% testu. Accuracy raportujemy z macro-F1 i majority.
+  \centering\footnotesize
+  \begin{tabular}{@{}lrrrp{0.32\linewidth}@{}}
+    \toprule
+    Zbiór & Train & Val & Test & Uwagi \\
+    \midrule
+    PolEmo-IN & 5\,783 & 723 & 722 & oficjalne splity; 4 klasy \\
+    CDSC-E & 8\,000 & 1\,000 & 1\,000 & oficjalne splity; 3 klasy \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \column{0.48\textwidth}\figornote{polemo2_class_distribution.png}{0.95}
+    \column{0.48\textwidth}\figornote{cdsc_e_class_distribution.png}{0.95}
+  \end{columns}
 \end{frame}
 
 \begin{frame}{Podział danych: co sprawdziliśmy?}
@@ -553,47 +553,35 @@ CDSC-E & 8000 & 1000 & 1000 \\
 \end{frame}
 
 \begin{frame}{Wyniki TF-IDF + LR --- EN}
-  \centering
-  \begin{tabular}{@{}lc@{}}
-    \toprule
-    Model & Test accuracy \\
-    \midrule
-    SST-2 & \textbf{0.822} \\
-    SNLI para (P+H) & \textbf{0.620} \\
-    SNLI \textbf{tylko hipoteza} & \textbf{0.627} \\
-    \bottomrule
-  \end{tabular}
-  \vspace{0.6em}
-  \begin{alertblock}{Wniosek}
-    Hyp-only osiąga podobną trafność jak model pary. To sygnał do dalszej analizy artefaktów, a nie dowód pomijania przesłanki przez model pary.
-  \end{alertblock}
+\centering\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Zbiór & Model & Accuracy & Macro-F1 \\\midrule
+SST-2 & TF-IDF + LR & 82,22\% & 82,15\% \\
+SST-2 & Większościowy & 50,92\% & 33,74\% \\
+SNLI & Para & 62,02\% & 61,97\% \\
+SNLI & Tylko hipoteza & 62,66\% & 62,63\% \\
+SNLI & Większościowy & 34,28\% & 17,02\% \\
+\bottomrule\end{tabular}
+\begin{block}{Co oznacza „większościowy”?}\small Zawsze przewiduje najczęstszą klasę z danych treningowych, bez analizowania tekstu. To punkt odniesienia dla właściwych modeli.\end{block}
+\small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
 \begin{frame}{Wyniki TF-IDF + LR --- PL}
-  \centering
-  \begin{tabular}{@{}llrr@{}}
-    \toprule
-    Dataset & Model & Accuracy & Macro-F1 \\
-    \midrule
-    PolEmo-IN & TF-IDF + LR & 82,69\% & 78,61\% \\
-    PolEmo-IN & Większościowy & 41,55\% & 14,68\% \\
-    CDSC-E & Para & 76,0\% & 51,86\% \\
-    CDSC-E & Tylko hipoteza & 75,2\% & 44,08\% \\
-    CDSC-E & Większościowy & 74,4\% & 28,44\% \\
-    \bottomrule
-  \end{tabular}
-  \vspace{0.6em}
-  \begin{itemize}\small
-    \item Seed 42; test: PolEmo 722, CDSC-E 1000; konfiguracja bez tuningu PL
-    \item Wysoka accuracy CDSC-E wymaga odniesienia do majority i macro-F1
-    \item To sygnał diagnostyczny, bez dowodu ignorowania przesłanki
-  \end{itemize}
-  {\tiny Źródło: results/polemo2\_baseline\_metrics.csv oraz cdsc\_e\_baseline\_metrics.csv.}
+\centering\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Zbiór & Model & Accuracy & Macro-F1 \\\midrule
+PolEmo-IN & TF-IDF + LR & 82,69\% & 78,61\% \\
+PolEmo-IN & Większościowy & 41,55\% & 14,68\% \\
+CDSC-E & Para & 76,00\% & 51,86\% \\
+CDSC-E & Tylko hipoteza & 75,20\% & 44,08\% \\
+CDSC-E & Większościowy & 74,40\% & 28,44\% \\
+\bottomrule\end{tabular}
+\begin{block}{Co oznacza „większościowy”?}\small Zawsze przewiduje najczęstszą klasę z danych treningowych, bez analizowania tekstu. To punkt odniesienia dla właściwych modeli.\end{block}
+\small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
 \begin{frame}{Metryki baseline --- EN}
-  \centering
-  \figornote{baseline_test_accuracy.png}{0.80}
+\begin{columns}[T]\column{0.49\textwidth}\figornote{sst2_baseline_metrics.png}{1}\column{0.49\textwidth}\figornote{snli_baseline_metrics.png}{1}\end{columns}
 \end{frame}
 
 \begin{frame}{Metryki baseline --- PL}
@@ -604,8 +592,7 @@ CDSC-E & 8000 & 1000 & 1000 \\
 \end{frame}
 
 \begin{frame}{SNLI: para vs hyp-only}
-  \centering
-  \figornote{snli_pair_vs_hypothesis.png}{0.80}
+\centering\figornote{snli_pair_vs_hypothesis_metrics.png}{.85}
 \end{frame}
 
 \begin{frame}{CDSC-E: para vs tylko hipoteza}
@@ -614,14 +601,7 @@ CDSC-E & 8000 & 1000 & 1000 \\
 \end{frame}
 
 \begin{frame}{SST-2 --- cechy per klasa}
-  \begin{columns}[c]
-    \column{0.48\textwidth}
-      \centering\footnotesize positive\\
-      \figornote{sst2_class_features_positive.png}{0.92}
-    \column{0.48\textwidth}
-      \centering\footnotesize negative\\
-      \figornote{sst2_class_features_negative.png}{0.92}
-  \end{columns}
+\centering\figornote{sst2_class_features.png}{.9}
 \end{frame}
 
 \begin{frame}{PolEmo2.0-IN --- cechy czterech klas}
@@ -630,14 +610,7 @@ CDSC-E & 8000 & 1000 & 1000 \\
 \end{frame}
 
 \begin{frame}{SNLI hyp-only --- artefakty leksykalne}
-  \begin{itemize}\setlength\itemsep{0.2em}
-    \item \textbf{entailment:} person, people, something, outdoors, human\ldots
-    \item \textbf{neutral:} for, tall, to, sad, new\ldots
-    \item \textbf{contradiction:} no, cat, nobody, alone, sleeping\ldots
-  \end{itemize}
-  \vspace{0.2em}
-  \centering
-  \figornote{snli_hyponly_class_features_contradiction.png}{0.34}
+\centering\figornote{snli_hyponly_class_features.png}{.97}
 \end{frame}
 
 \begin{frame}{CDSC-E: cechy modelu tylko hipotezy}
@@ -674,7 +647,7 @@ CDSC-E & 8000 & 1000 & 1000 \\
         \item \textbf{Masked mean pool:} średnia po stanach ukrytych
           z pominięciem tokenów \texttt{[PAD]}
         \item \textbf{Linear:} warstwa wyjściowa, 2 klasy (SST-2)
-          lub 3 klasy (SNLI)
+          3 klasy (SNLI i CDSC-E) lub 4 klasy (PolEmo)
       \end{itemize}
     \item \textbf{Miejsce w eksperymencie:} poziom średni,
       między bag-of-words (TF-IDF + LR) a DistilBERT
@@ -693,77 +666,50 @@ CDSC-E & 8000 & 1000 & 1000 \\
   \end{block}
 \end{frame}
 
-\begin{frame}{Embeddingi i trening EN}
-  \begin{itemize}
-    \item \textbf{Embeddingi:} trenowane od zera (\texttt{nn.Embedding}); porównanie scratch/GloVe/fastText w kolejnym etapie
-    \item \textbf{Strojenie hiperparametrów:} lekki grid search (Colab GPU) po
-      \texttt{embed\_dim} $\times$ \texttt{hidden} $\times$ \texttt{lr} $\times$ \texttt{dropout}
-    \item \textbf{Trening końcowy:} maks. 12 epok, early stopping (\texttt{patience} = 3)
-    \item \textbf{Wybór modelu:} najlepsza konfiguracja według accuracy na zbiorze walidacyjnym
-  \end{itemize}
-
-  \vspace{0.8em}
-  \begin{center}
-    \small
-    \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{@{}l *{4}{c}@{}}
-      \toprule
-      \textbf{Zadanie} & \textbf{emb} & \textbf{hidden} & \textbf{lr} & \textbf{dropout} \\
-      \midrule
-      SST-2 & 200 & 256 & 0.001 & 0.5 \\
-      SNLI  & 200 & 256 & 0.001 & 0.5 \\
-      \bottomrule
-    \end{tabular}
-
-    \vspace{0.3em}
-    {\scriptsize Najlepsze konfiguracje z grid searcha; seed 42, GPU Tesla T4.}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Embeddingi i trening PL}
-\begin{itemize}
-\item BiLSTM scratch: embedding 100, hidden 128, dropout 0,3, lr 0,001, batch 48
-\item Maksymalnie 12 epok; patience 3; selekcja przez macro-F1 na val
-\item PolEmo: limit 256 tokenów; najlepsza epoka 10/12
-\item CDSC-E: limit 128; najlepsza epoka 7/10 (early stopping)
-\item PolEmo: obcięto 6,93\% testu; CDSC-E: 0\%
+\begin{frame}{Jak uczymy i oceniamy BiLSTM?}
+\begin{itemize}\setlength\itemsep{.7em}
+\item \textbf{Embeddingi} zamieniają tokeny na wektory liczb. W pokazanych modelach uczymy je razem z BiLSTM od zera.
+\item \textbf{Train:} model uczy się rozpoznawać klasy na przykładach.
+\item \textbf{Walidacja:} dobieramy ustawienia i wybieramy model, który dobrze działa na niewidzianych przykładach.
+\item \textbf{Test:} oceniamy wybrany model na osobnym zbiorze, bez dalszego dopasowywania.
+\item Duża przewaga wyniku treningowego nad walidacyjnym może oznaczać \textbf{przeuczenie}: zapamiętywanie danych zamiast uogólniania.
 \end{itemize}
-{\scriptsize Długość wejścia ustalona na train/val. Pełne treningi CUDA; metryki testu odtworzone na CPU.}
 \end{frame}
 
-\begin{frame}{Wyniki BiLSTM EN (po tuningu)}
-  \centering
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    Task & Val & Test \\
-    \midrule
-    SST-2 & 0.927 & \textbf{0.806} \\
-    SNLI & 0.637 & \textbf{0.626} \\
-    \bottomrule
-  \end{tabular}
-  \vspace{0.4em}
-  \figornote{bilstm_splits_bars.png}{0.82}
+\begin{frame}{Co oznacza obcięcie tekstu?}
+\begin{itemize}\setlength\itemsep{.7em}
+\item \textbf{Token} to fragment tekstu przetwarzany przez model; w naszym BiLSTM odpowiada jednostce tokenizatora słownego.
+\item Model ma ograniczoną długość wejścia. Gdy tekst jest dłuższy, część tokenów \textbf{nie trafia do modelu}.
+\item Przykład pozostaje w teście. Predykcję i metryki liczymy na podstawie widocznego fragmentu, a nie całego tekstu.
+\item Dla par NLI sposób podziału limitu między zdania wpływa na to, ile przesłanki i hipotezy model zobaczy.
+\end{itemize}
+\begin{block}{Jak często dotyczy to polskich danych testowych?}
+PolEmo: 50 z 722 opinii (6,93\%). CDSC-E: żadna z 1000 par (0\%). Utrata fragmentu tekstu może ukryć informację potrzebną do decyzji.
+\end{block}
+\end{frame}
+
+\begin{frame}{Wyniki BiLSTM --- EN}
+\centering\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Zbiór & Val acc. & Val F1 & Test acc. & Test F1 \\\midrule
+SST-2 & 92,68\% & 92,58\% & 80,62\% & 80,59\% \\
+SNLI & 63,73\% & 63,57\% & 62,57\% & 62,33\% \\
+\bottomrule\end{tabular}\par\smallskip{\scriptsize F1 oznacza macro-F1; wszystkie wartości w procentach.}\par
+\figornote{en_bilstm_splits.png}{.74}
 \end{frame}
 
 \begin{frame}{Wyniki BiLSTM --- PL}
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Dataset & Val acc. & Val F1 & Test acc. & Test F1 \\
-\midrule
-PolEmo-IN & 0,772 & 0,752 & 0,774 & 0,758 \\
-CDSC-E & 0,763 & 0,625 & 0,757 & 0,604 \\
-\bottomrule
-\end{tabular}
-\figornote{pl_bilstm_splits.png}{.74}\par\smallskip
-{\scriptsize Seed 42; najlepsza epoka według macro-F1 na val.}
+\centering\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Zbiór & Val acc. & Val F1 & Test acc. & Test F1 \\\midrule
+PolEmo-IN & 77,18\% & 75,20\% & 77,42\% & 75,80\% \\
+CDSC-E & 76,30\% & 62,50\% & 75,70\% & 60,39\% \\
+\bottomrule\end{tabular}\par\smallskip{\scriptsize F1 oznacza macro-F1; wszystkie wartości w procentach.}\par
+\figornote{pl_bilstm_splits.png}{.74}
 \end{frame}
 
 \section{Porównanie i wnioski}
 
 \begin{frame}{TF-IDF vs BiLSTM --- EN}
-  \centering
-  \figornote{tfidf_vs_bilstm_accuracy.png}{0.95}
+\begin{columns}[T]\column{0.49\textwidth}\figornote{sst2_model_comparison.png}{1}\column{0.49\textwidth}\figornote{snli_model_comparison.png}{1}\end{columns}
 \end{frame}
 
 \begin{frame}{TF-IDF vs BiLSTM --- PL}
@@ -777,14 +723,8 @@ CDSC-E & 0,763 & 0,625 & 0,757 & 0,604 \\
 \end{itemize}
 \end{frame}
 
-\begin{frame}{$\Delta$ accuracy na teście}
-  \centering
-  \figornote{bilstm_vs_tfidf_delta.png}{0.52}
-  \vspace{0.2em}
-  \begin{itemize}\setlength\itemsep{0.15em}
-    \item SST-2: \textbf{-1.61\,pp} (0.822 $\to$ 0.806)
-    \item SNLI: \textbf{+0.55\,pp} (0.620 $\to$ 0.626)
-  \end{itemize}
+\begin{frame}{Różnice BiLSTM − TF-IDF --- EN}
+\centering\figornote{en_bilstm_vs_tfidf_delta.png}{.78}
 \end{frame}
 
 \begin{frame}{Różnice BiLSTM − TF-IDF --- PL}
@@ -792,9 +732,17 @@ CDSC-E & 0,763 & 0,625 & 0,757 & 0,604 \\
 \figornote{pl_bilstm_vs_tfidf_delta.png}{.78}
 \end{frame}
 
+\begin{frame}{SST-2: analiza pomyłek}
+\centering\figornote{sst2_confusion_matrices.png}{.88}
+\end{frame}
+
 \begin{frame}{PolEmo: analiza pomyłek}
 \centering
 \figornote{polemo2_confusion_matrices.png}{.88}
+\end{frame}
+
+\begin{frame}{SNLI: analiza pomyłek}
+\centering\figornote{snli_confusion_matrices.png}{.88}
 \end{frame}
 
 \begin{frame}{CDSC-E: analiza pomyłek}
@@ -809,7 +757,7 @@ CDSC-E & 0,763 & 0,625 & 0,757 & 0,604 \\
 \item \textbf{CDSC-E:} macro-F1 BiLSTM 0,604 wobec 0,519 TF-IDF; recall entailment tylko 17,89\%
 \item \textbf{PolEmo:} najtrudniejsza klasa ambiguous (F1 BiLSTM 0,473)
 \item Wagi cech i wyniki hyp-only uzasadniają test interwencyjny, ale go nie zastępują
-\item Jeden seed: różnice nie rozstrzygają istotności
+\item Różnice wymagają potwierdzenia w kolejnych niezależnych treningach
 \end{itemize}
 \end{frame}
 
@@ -866,13 +814,9 @@ CDSC-E & 0,763 & 0,625 & 0,757 & 0,604 \\
     \item \textbf{XAI:} do 1000 przykładów na dataset; cały test, gdy mniejszy
     \item SST-2: 872; SNLI: 1000; PolEmo: 722; CDSC-E: 1000
     \item \textbf{Wolne metody:} wspólna, zagnieżdżona próba 250
-    \item \textbf{Treningi i pełne XAI:} seedy 42/43/44; metody losowe: 101/102/103 na checkpoint
+    \item \textbf{Treningi i pełne XAI:} kilka niezależnych treningów i powtórzeń metod losowych
     \item \textbf{Ablacje:} agregacja, baseline IG, logit/probability, liczba kroków IG; pełna ustalona siatka
-    \item Zachowujemy porównanie embeddingów, A/B i budżet tuningu
   \end{itemize}
-  \begin{block}{Stan obecny a plan}
-    Obecne wyniki: seed 42. Pełne powtórzenia XAI i ablacje są do wykonania, z osobnymi manifestami.
-  \end{block}
 \end{frame}
 
 \begin{frame}{Podsumowanie}

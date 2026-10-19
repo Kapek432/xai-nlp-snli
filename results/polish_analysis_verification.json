@@ -1,18 +1,29 @@
 {
-  "analysis_run_id": "20261019T080343403584Z-polish_analysis-e3f88329",
-  "api_figures": 26,
+  "analysis_runs": {
+    "english": "20261019T084402928355Z-english_analysis-dae4862f",
+    "polish": "20261019T084230453888Z-polish_analysis-44737d63"
+  },
+  "api_figures": 30,
   "figures_by_dataset": {
-    "sst2": 6,
-    "snli": 7,
+    "sst2": 7,
+    "snli": 9,
     "polemo2": 8,
     "cdsc_e": 10
   },
+  "english_figures_generated": 13,
+  "polish_figures_generated": 29,
+  "english_history_available": {
+    "sst2": false,
+    "snli": false
+  },
   "checks": [
-    "all registered images return PNG bytes over API",
+    "registered images return PNG bytes over API",
     "language/dataset scopes consistent",
-    "all analysis output hashes match manifest",
-    "PL datasets live; HerBERT planned and locked"
+    "all published analysis output and input hashes match manifests",
+    "five EN test accuracies and macro-F1 reproduced from existing checkpoints",
+    "four EN confusion matrices attached to canonical model IDs and training provenance",
+    "original EN training metrics and manifests unchanged"
   ],
-  "training_seed": 42,
-  "polish_figures_generated": 29
+  "analysis_run_id": "20261019T084230453888Z-polish_analysis-44737d63",
+  "training_seed": 42
 }

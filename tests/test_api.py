@@ -318,3 +318,15 @@ def test_figures_keep_explicit_language_and_dataset_scope(settings: AppSettings)
     assert rows[1]["dataset_ids"] == ["sst2"]
     assert client.get(rows[0]["url"]).status_code == 200
     assert client.get("/api/figures/not-registered.png").status_code == 404
+
+
+def test_read_english_majority_metrics_preserves_baseline_scope(tmp_path):
+    (tmp_path / "en_majority_metrics.csv").write_text(
+        "model,dataset_id,language,task_type,family,hypothesis_only,split,accuracy,"
+        "f1_macro,f1_weighted,n,run_id,seed\n"
+        "sst2_majority,sst2,en,sentiment,majority,False,test,0.5,0.33,0.33,10,en-analysis,42\n"
+    )
+    rows = read_metrics(tmp_path)
+    assert len(rows) == 1
+    assert rows[0].family == "majority" and rows[0].dataset_id == "sst2"
+    assert rows[0].run_id == "en-analysis"

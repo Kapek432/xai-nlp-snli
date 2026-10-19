@@ -17,7 +17,7 @@ Seed 42. Źródła: kanoniczne CSV i manifesty w `results/`. Pojedynczy przebieg
 
 TF-IDF przewyższa BiLSTM w sentymencie. W CDSC-E macro-F1 BiLSTM rośnie, ale recall entailment to 17,89%; przewaga neutral wymaga raportowania majority i wyników klasowych. W PolEmo widać przeuczenie i trudność ambiguous. Silne wagi cech H i wyniki hyp-only są diagnostyką, nie dowodem ignorowania P.
 
-Wykresy PL obejmują rozkłady klas, cechy LR, para vs hipoteza, udział wag segmentów, metryki, pomyłki i historię treningu. Analiza ma własny manifest; nie zmienia wyników EN. Przykłady na slajdach pochodzą z rzeczywistych rekordów train.
+Wykresy EN/PL obejmują rozkłady klas, cechy LR, para vs hipoteza, udział wag segmentów, metryki, pomyłki oraz wyniki train/val/test. Historia kolejnych epok jest dostępna dla PL; dla EN nie zachowała się w checkpointach. Analizy mają osobne manifesty, a metryki testowe EN odtworzono z modeli bez ponownego treningu. Przykłady na slajdach pochodzą z rzeczywistych rekordów train.
 
 ## Kolejne etapy
 
