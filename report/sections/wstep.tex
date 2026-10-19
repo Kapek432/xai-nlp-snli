@@ -1,9 +1,10 @@
 \section{Wstęp}\label{sec:wstep}
 
 \subsection{Motywacja}
-Wierność wyjaśnienia zależy od modelu, danych i sposobu ewaluacji. Rozszerzenie protokołu z języka angielskiego na polski pozwala sprawdzić przenoszalność obserwacji w zadaniach sentymentu i NLI. Wykorzystujemy polskie zasoby z ludzkimi etykietami opisane w literaturze \cite{rybak2020klej,kocon2019polemo,wroblewska2017cdsc}.
+Lokalne metody wyjaśnialności przypisują fragmentom tekstu ważność względem decyzji modelu. Ich ocena wymaga rozróżnienia między wiernością zachowaniu modelu a zgodnością z intuicją człowieka \cite{jacovi2020}. Wynik zależy przy tym od modelu, danych i sposobu ewaluacji. Porównanie sentymentu i wnioskowania z języka naturalnego w języku angielskim i polskim pozwala zbadać, czy obserwowane rankingi metod utrzymują się w różnych zadaniach i zbiorach danych. Polskie zasoby obejmują ręcznie anotowane opinie oraz pary zdań z etykietami relacji semantycznych \cite{rybak2020klej,kocon2019polemo,wroblewska2017cdsc}.
 
-\subsection{Wkład projektu}
-Szczegółowe pytania badawcze i hipotezy robocze przedstawiono w podrozdz.~\ref{sec:rq}.
+\subsection{Wkład pracy}
+Proponowany protokół łączy porównanie metod atrybucji dla modeli o różnej złożoności z kontrolą poprawności ich implementacji oraz analizą zależności modeli NLI od hipotezy. Wspólny protokół uwzględnia wpływ punktu odniesienia, agregacji ważności i sposobu perturbowania tekstu. Pytania badawcze i hipotezy robocze przedstawiono w podrozdz.~\ref{sec:rq}.
 
 \subsection{Struktura dokumentu}
+Rozdział~\ref{sec:stan-wiedzy} przedstawia podstawy teoretyczne i dotychczasowe badania, a rozdział~\ref{sec:cel-zakres} określa pytania badawcze. Dane i protokół eksperymentów opisano w rozdziale~\ref{sec:metodologia}. Wyniki zawiera rozdział~\ref{sec:wyniki}; ich interpretację, ograniczenia i wnioski przedstawiono w rozdziałach~\ref{sec:dyskusja} i~\ref{sec:wnioski}.
