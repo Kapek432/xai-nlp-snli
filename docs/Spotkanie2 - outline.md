@@ -68,7 +68,7 @@
 46. PolEmo: analiza pomyłek
 47. SNLI: analiza pomyłek
 48. CDSC-E: analiza pomyłek
-49. Wnioski z etapu fundamentów
+49. Wnioski z dotychczasowych wyników
 
 ## Aplikacja
 

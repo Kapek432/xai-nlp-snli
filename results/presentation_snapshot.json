@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-19T14:18:02.954631+00:00",
+  "created_at_utc": "2026-10-19T14:37:19.415437+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -86,8 +86,8 @@
       "size": 30907
     },
     "docs/Spotkanie2 - outline.md": {
-      "sha256": "617ed80df6b8216ba0b8034ffc984f4e7029181ebb51a6cab073d9ee54afae08",
-      "size": 2239
+      "sha256": "c1eb215c42048995e645a1d59b8788ceab26b4de996348939e29c92f0164ef15",
+      "size": 2245
     },
     "docs/Spotkanie2 - plan mówienia.md": {
       "sha256": "e4e85f0fc0b3805d8934a33946d638071071b3522c98dec13e597e817c38075e",
@@ -174,12 +174,12 @@
       "size": 67215
     },
     "report/prezentacje/spotkanie2/spotkanie2.pdf": {
-      "sha256": "525d19d0adafdd4704d0d0b6d43171c64ff16f67bda0d2f93a7dd8d3688d991d",
-      "size": 1863814
+      "sha256": "e5cd7291115d222e3861c74db1a3a46ad3c4f27135b5e4f3d047b7366a49994e",
+      "size": 1863077
     },
     "report/prezentacje/spotkanie2/spotkanie2.tex": {
-      "sha256": "b4b7ca60fe0a7e190f571fd15cc34620804b442fe12dc583ca1b8f2151d84f8d",
-      "size": 31347
+      "sha256": "6c1747dc3f5e02161c0731b74141a5fdd063d14499e74c849dddf4e5b802bcff",
+      "size": 30996
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "22e1ecc065e185457328691243075978414b3bd648832cce658cdadaf538f2b6",
