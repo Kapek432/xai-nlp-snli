@@ -102,7 +102,7 @@ używają fontspec (Tectonic lub XeLaTeX).
 
 Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.
 
-Analizy EN odtwarza `uv run python scripts/analyze_english.py`: sprawdza metryki istniejących checkpointów, tworzy macierze pomyłek, metryki większościowe i wykresy analogiczne do PL. Historia epok EN nie jest dostępna; wyniki train/val/test pozostają porównywalne. Manifest: `results/english_analysis_run.json`.
+Analizy EN odtwarza `uv run python scripts/analyze_english.py`: sprawdza metryki istniejących checkpointów, tworzy macierze pomyłek, metryki większościowe i wykresy analogiczne do PL. Galeria EN/PL pokazuje wspólny zestaw analiz bez krzywych kolejnych epok; porównania train/val/test pozostają dostępne. Manifest: `results/english_analysis_run.json`.
 
 Analizy PL odtwarza `uv run python scripts/analyze_polish.py`: rozkłady klas,
 metryki, cechy LR, para vs hipoteza, macierze pomyłek i historia BiLSTM.

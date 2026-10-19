@@ -36,6 +36,6 @@ Różnice wymagają potwierdzenia w kolejnych niezależnych treningach. Nie wybi
 
 ## Aplikacja i kolejne etapy
 
-Wyniki filtrujemy po języku i datasecie; galeria obejmuje analizę danego datasetu, a wykresy statyczne wskazują zapisane przebiegi. Dla EN nie zachowała się historia kolejnych epok; pokazujemy dostępne wyniki train/val/test i nie wymyślamy krzywych treningu. Mapa postępu obejmuje EN/PL, zbiory, HerBERT i warianty embeddingów/A–B. Przewidziana funkcja pozostaje zablokowana aż do implementacji.
+Wyniki filtrujemy po języku i datasecie; galeria obejmuje analizę danego datasetu, a wykresy statyczne wskazują zapisane przebiegi. Dla spójności galeria obu języków pomija krzywe kolejnych epok; pokazujemy porównania train/val/test. Mapa postępu obejmuje EN/PL, zbiory, HerBERT i warianty embeddingów/A–B. Przewidziana funkcja pozostaje zablokowana aż do implementacji.
 
 Kolejne etapy: GloVe EN, fastText EN/PL, bi-encoder B dla NLI, DistilBERT i HerBERT, IG własne/Captum, LIME, SHAP i rollout, pełne eksperymenty oraz wszystkie cztery osie ablacji. Próby XAI do 1000 i 250 dla wolnych metod, treningi i pełna ewaluacja na 42/43/44, metody losowe na 101/102/103. Obecne pilotaże PL 200/50 zachowujemy; nie pokazujemy przyszłych eksperymentów jako wykonanych. Harmonogram prezentujemy etapami, bez dat.

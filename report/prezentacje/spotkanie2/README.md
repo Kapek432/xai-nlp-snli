@@ -6,7 +6,7 @@ Prezentacja EN/PL ma 54 slajdy. Dane i wyniki obu języków są zestawione w tyc
 
 - Kolejność: `docs/Spotkanie2 - outline.md`; notatki: `docs/Spotkanie2 - plan mówienia.md`.
 - EN: `uv run python scripts/analyze_english.py` odtwarza predykcje istniejących checkpointów i sprawdza accuracy oraz macro-F1 względem zapisanych wyników. Tworzy macierze pomyłek, metryki większościowe wyznaczone na train oraz 13 wykresów. Starszy wykres udziału wag pochodzą z notebooka i `scripts/analyze_baseline_features.py`.
-- EN: `results/english_analysis.json` zapisuje weryfikację metryk, macierze i dostępność historii; `results/english_analysis_run.json` dokumentuje wejścia, wyjścia i źródła. Historii kolejnych epok EN nie zapisano, więc nie odtwarzamy jej z końcowych checkpointów.
+- EN: `results/english_analysis.json` zapisuje weryfikację metryk, macierze i dostępność historii; `results/english_analysis_run.json` dokumentuje wejścia, wyjścia i źródła. Galeria EN/PL pomija krzywe kolejnych epok i zachowuje wspólne porównania train/val/test.
 - PL: `uv run python scripts/analyze_polish.py` generuje 29 wykresów z istniejących modeli, raportów i zweryfikowanych danych. Nie trenuje modeli i nie nadpisuje figur EN.
 - Wymagane lokalne checkpointy i dane są poza Git; najpierw odtwórz/skopiuj je zgodnie z głównym README.
 - `results/polish_analysis.json` zawiera liczebności klas, cechy i identyfikatory treningów. `results/polish_analysis_run.json` oraz pełny katalog runu dokumentują hashe wejść, wyjść i źródeł.

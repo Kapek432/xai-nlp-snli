@@ -195,10 +195,6 @@ export function ResultsPage() {
           Rozkłady klas obejmują train, val i test. Wykresy modeli przedstawiają zapisane wyniki,
           niezależnie od filtrów podziału i przebiegu powyżej.
         </p>
-        {language === "en" && <p className="mb-4 text-sm text-muted-foreground">
-          Dla EN dostępne są porównania train / val / test. Historia kolejnych epok nie została zapisana
-          w checkpointach, dlatego nie pokazujemy krzywych treningu.
-        </p>}
         <FigureGallery language={language} datasetId={dataset.id} />
       </>}
     </>

@@ -3,12 +3,12 @@
     "english": "20261019T084402928355Z-english_analysis-dae4862f",
     "polish": "20261019T084230453888Z-polish_analysis-44737d63"
   },
-  "api_figures": 30,
+  "api_figures": 28,
   "figures_by_dataset": {
     "sst2": 7,
     "snli": 9,
-    "polemo2": 8,
-    "cdsc_e": 10
+    "polemo2": 7,
+    "cdsc_e": 9
   },
   "english_figures_generated": 13,
   "polish_figures_generated": 29,

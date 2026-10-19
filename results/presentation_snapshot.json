@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-19T08:45:27.247710+00:00",
+  "created_at_utc": "2026-10-19T08:50:42.005592+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -14,8 +14,8 @@
   "historical_snapshot": "results/presentation_snapshot_20261017.json",
   "artifacts": {
     "README.md": {
-      "sha256": "003113fdc86df0877d9dae1e905335de48f627a95d02004d2a832836a5855bf5",
-      "size": 5685
+      "sha256": "e56ad9a9140dcbea870c203786b759eade4d1c157a9bdfe3bae88e8df088531b",
+      "size": 5724
     },
     "api/main.py": {
       "sha256": "a5d59e51d676ec390fe4aaaba573306c855308dec5057d8bcd29e0daa19163de",
@@ -30,8 +30,8 @@
       "size": 3866
     },
     "configs/config.yaml": {
-      "sha256": "a7356b0a7e83bb1c7d341043ce60dccc3fab515b029e9ad1f03a7f3531fa9d63",
-      "size": 16440
+      "sha256": "2acf1fa89a9ce139bad5193acf9dc587fbd9f8b17692f1e14fcaa194a0d44460",
+      "size": 16192
     },
     "data_io/sst2.py": {
       "sha256": "e0f846caa6191aea6babf58862531b13ef32a4dd634e37e409897f0f5429893e",
@@ -62,8 +62,8 @@
       "size": 3271
     },
     "docs/PL - analizy.md": {
-      "sha256": "6bd1fdd5ef18dcfeaf800ff54d4b7dc2b85bf87bb755c0e0848021f1a68ae357",
-      "size": 1835
+      "sha256": "6ac59015806ea1fbaf40f4c84462facdfa865274ec14c140bb61aa1b3717f513",
+      "size": 2003
     },
     "docs/PL - przygotowanie danych.md": {
       "sha256": "324a2bac7005aec0384a8be7b59b907c067a65f086bcd6daa50292f34f37f9af",
@@ -90,8 +90,8 @@
       "size": 2239
     },
     "docs/Spotkanie2 - plan mówienia.md": {
-      "sha256": "c92e93bfd33c84953b5596182e309318e69ae0c851b1d2cb19e1aa728538959b",
-      "size": 4689
+      "sha256": "e4e85f0fc0b3805d8934a33946d638071071b3522c98dec13e597e817c38075e",
+      "size": 4665
     },
     "docs/Spotkanie2 - prezentacja zarys.md": {
       "sha256": "b0c228193c949deb404671ce7d9e55a04a3368ff5169fa0c8f7ef86f3cb5c47d",
@@ -102,8 +102,8 @@
       "size": 7292
     },
     "docs/Synteza - spotkanie 2.md": {
-      "sha256": "b6387dfdcf3223afdea6146ec73bcb592a0cfc2a45ef3b362f252f0a7a6686bc",
-      "size": 2119
+      "sha256": "babdef1bb492f139a6bde22b815349f1074eeb3fafd06543f5ea76acc50f08de",
+      "size": 2120
     },
     "docs/decisions.md": {
       "sha256": "8ad5361670162a25e47f3c70a55153fd7744bbdec136cb7d663a1759bf301f83",
@@ -150,8 +150,8 @@
       "size": 1391
     },
     "report/prezentacje/spotkanie2/README.md": {
-      "sha256": "8b274ce71e6222e115a0f3053f01a94b1dc1673d8ebad55c0b17eaa428e75e79",
-      "size": 2651
+      "sha256": "67cf4ab4e54618be0e7a2a014f3d928afdc15790cea8130c5804787ec8e38b1d",
+      "size": 2649
     },
     "report/prezentacje/spotkanie2/figures/app_explorer.png": {
       "sha256": "b78e98cccb9928c08dc02e229d5292dddcbcd5e3651c1d36355256bce61d719e",
@@ -210,8 +210,8 @@
       "size": 6084
     },
     "results/analysis_figures_verification.json": {
-      "sha256": "5cef737f9a53b47a91cfb8e96afee49fbde7269af5b56847728434c4d48f3671",
-      "size": 833
+      "sha256": "2a5422d5d5f12aebd0289388765033d21d90102f8101e9ed4dddac38540c7eb8",
+      "size": 832
     },
     "results/baseline_explanations.json": {
       "sha256": "51814096d14de11c80ad11fc2c08947542e7a46f28962c2f90f6bbe6f71fb04f",
@@ -562,8 +562,8 @@
       "size": 52838
     },
     "results/polish_analysis_verification.json": {
-      "sha256": "4315ec6b836d39555acff99b481ff53a4ae70f22b806498ee97f5b843241d13b",
-      "size": 928
+      "sha256": "2dafae7936380e415650d477274ec7345d75588f7c68037f0c7f46fc1d0aaea1",
+      "size": 927
     },
     "results/polish_bilstm_import.json": {
       "sha256": "5a591e24954af62e4c895fe75c431fe2dab480ab7061d433fcd16bcd5b787400",
@@ -626,8 +626,8 @@
       "size": 3868
     },
     "web/src/pages/ResultsPage.tsx": {
-      "sha256": "73df30ab42e0534606d98d09208babf33151dd11afd688a134eac2f92ff9fc62",
-      "size": 8560
+      "sha256": "4a1c52ea65904201143369bdd961696a71686a0026f1d1afcc5031258d7aba31",
+      "size": 8287
     },
     "web/tests/datasets.test.ts": {
       "sha256": "5bea683e8284da421909e29bb9c7cef7a50b7a62228894dae6ee8a97dae2eaff",
@@ -646,5 +646,6 @@
   "english_history_available": {
     "sst2": false,
     "snli": false
-  }
+  },
+  "gallery_policy": "Same EN/PL analyses; no per-epoch training curves; train/val/test comparisons retained; 28 registered figures"
 }

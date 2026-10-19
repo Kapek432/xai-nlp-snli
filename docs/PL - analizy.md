@@ -14,3 +14,5 @@ Uruchom w repozytorium `uv run python scripts/analyze_polish.py`. Wymagane są l
 Wykresy opisują aktualne treningi z seedem 42 i pełne testy jakości modeli. Nie stanowią pełnej ewaluacji XAI ani kilku seedów. Cechy LR to współczynniki modelu, a nie gotowe atrybucje wystąpień słów; udziały wag H/P nie zastępują interwencji.
 
 Każda figura w katalogu API ma jawny język i listę datasetów. W Wynikach wybierz EN/PL i dataset. Galeria analiz jest niezależna od filtrów splitu i runu tabeli; dotyczy zapisanych przebiegów wskazanych w opisach. Porównania obejmujące oba polskie datasety mają oba identyfikatory. Backend trzeba uruchomić ponownie po zmianie katalogu konfiguracji. EN figury i wyniki nie są nadpisywane przez skrypt PL.
+
+Galeria UI prezentuje wspólny zestaw analiz EN/PL bez krzywych kolejnych epok. Surowa historia PL i wygenerowane wykresy pozostają w artefaktach treningu i analizy.
