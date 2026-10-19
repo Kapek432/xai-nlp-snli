@@ -1,8 +1,8 @@
 # Dziennik decyzji metodologicznych
 
 Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu
-(sentyment i NLI, te same rodziny modeli i metody XAI; ograniczone kosztowne
-ablacje). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej.
+(sentyment i NLI, te same rodziny modeli i metody XAI; pełne ablacje,
+pierwotne rozmiary prób i kilka seedów). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej.
 Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11,
 23.11.2026. Szczegóły: [plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
 
@@ -55,4 +55,6 @@ Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w check
 
 Import 19.10.2026: użytkownik wykonał oba treningi CUDA w Colabie. Zweryfikowano archiwum, zgodność danych/kodu i checkpointy; wyniki są dostępne w UI. Selekcja: epoka 10/12 dla PolEmo i 7/10 dla CDSC-E. BiLSTM nie zastępuje silniejszego TF-IDF na PolEmo; w CDSC-E raportujemy poprawę macro-F1 przy nieco niższej accuracy. Wyniki pojedynczego seedu nie rozstrzygają istotności.
 
-Korekta zakresu na wyraźne polecenie użytkownika (19.10.2026): porównanie scratch/GloVe/fastText i bi-encoder B pozostają obowiązkowe. Wcześniejsza propozycja usunięcia ich przy rozszerzeniu PL jest wycofana. Spotkanie 2: obecne wyniki scratch A; do spotkania 3: wdrożenie i pierwsze porównania, 10–15.11 pełne eksperymenty. GloVe dla EN, fastText dla EN/PL, wariant B dla SNLI i CDSC-E. Nadal ograniczamy szeroki iloczyn pozostałych ablacji; terminy spotkań bez zmian.
+Korekta zakresu na wyraźne polecenie użytkownika (19.10.2026): porównanie scratch/GloVe/fastText i bi-encoder B pozostają obowiązkowe. Wcześniejsza propozycja usunięcia ich przy rozszerzeniu PL jest wycofana. Spotkanie 2: obecne wyniki scratch A; do spotkania 3: wdrożenie i pierwsze porównania, 10–15.11 pełne eksperymenty. GloVe dla EN, fastText dla EN/PL, wariant B dla SNLI i CDSC-E. Kolejna korekta użytkownika przywraca także pełne ablacje, próbki i kilka seedów; terminy spotkań bez zmian.
+
+Ostateczna korekta zakresu użytkownika (19.10.2026): PL niczego nie ucina. Przywrócono pełne cztery osie ablacji, próbki XAI do 1000/250, pełną ewaluację na trzech seedach treningów 42/43/44 oraz powtórzenia metod losowych 101/102/103. Nie redukujemy tuningu z powodu PL. Dawne 200/50 i wyniki z seedem 42 zachowujemy jako pilotaż; pełne próbki i eksperymenty są do wykonania. Zastępuje to wcześniejsze ograniczenia zakresu; terminy spotkań bez zmian.

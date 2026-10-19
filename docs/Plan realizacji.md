@@ -10,7 +10,7 @@ wersja_planu: 4.0
 # Plan realizacji projektu (wersja 4.0 — EN/PL)
 
 > Aktualizacja zakresu 2026-10-19: przyjęto rozszerzenie EN/PL. Nowy zakres,
-> terminy i ograniczenie ablacji opisuje [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+> terminy i pełny zakres eksperymentów opisuje [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
 > Poniższy dokument zachowuje dotychczasowy plan EN; w razie rozbieżności
 > dotyczących zakresu i terminów obowiązuje nowy plan. Status pierwszego etapu:
 > [Implementacja PL](Implementacja%20PL%20-%20etap%201.md).
@@ -24,9 +24,9 @@ Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) 
 - Do 26.10: fundament EN/PL, rzeczywiste TF-IDF PL (wykonane), BiLSTM PL (trening i import wykonane); materiały spotkania 2.
 - Do 09.11: porównanie embeddingów i bi-encoder B EN/PL, DistilBERT EN i HerBERT PL, metody XAI oraz pierwsza wierność.
 - 10–15.11: pełne porównania embeddingów i A/B, eksperymenty i artefakty SNLI/CDSC-E.
-- Do 23.11: ograniczone ablacje, raport, demo i prezentacja końcowa.
+- Do 23.11: pełne ablacje, raport, demo i prezentacja końcowa.
 
-Korekta zakresu na polecenie użytkownika: bi-encoder B i porównanie scratch/GloVe/fastText są obowiązkowe, także po rozszerzeniu o PL. Zadania embeddingów oraz wariantu B w S2 pozostają aktywne. Ograniczamy tylko szeroki iloczyn pozostałych ablacji. Aktualny status: etapy 1–2 PL wykonane; etap 3 obejmuje już zaimportowane i zweryfikowane pełne wyniki BiLSTM PL. Następny etap: porównanie embeddingów, bi-encoder B, metody XAI i transformery.
+Korekta zakresu na polecenie użytkownika: bi-encoder B i porównanie scratch/GloVe/fastText są obowiązkowe, także po rozszerzeniu o PL. Zadania embeddingów oraz wariantu B w S2 pozostają aktywne. Zachowujemy pełną siatkę ablacji, pierwotne rozmiary prób i kilka seedów; PL rozszerza zakres. Aktualny status: etapy 1–2 PL wykonane; etap 3 obejmuje już zaimportowane i zweryfikowane pełne wyniki BiLSTM PL. Następny etap: porównanie embeddingów, bi-encoder B, metody XAI i transformery.
 
 ## Pomysł projektu
 

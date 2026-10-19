@@ -29,7 +29,7 @@ Wybór jest zapisywany w metadanych. Adapter nie interpretuje przekazanej opcji 
 
 W `data/processed/<dataset>/` powstają pliki Parquet train, val, test, test_explain, test_explain_slow oraz `summary.json`. Każdy przykład ma ID zależne od datasetu, splitu i pozycji w przypiętej rewizji; CDSC zachowuje dodatkowo źródłowy `pair_ID`.
 
-Próbki wyjaśnień mają domyślnie 200/50 przykładów (ustawienia w configu), są deterministyczne, proporcjonalne do klas i zagnieżdżone; każda obserwowana klasa ma przynajmniej jeden przykład. Gdy cały split jest mniejszy, zachowujemy go w całości. Zbyt mała próbka, by objąć wszystkie obserwowane klasy, powoduje błąd.
+Nowe przygotowania mają domyślnie do 1000/250 przykładów (ustawienia w configu), są deterministyczne, proporcjonalne do klas i zagnieżdżone; każda obserwowana klasa ma przynajmniej jeden przykład. Gdy cały split jest mniejszy, zachowujemy go w całości. Zbyt mała próbka, by objąć wszystkie obserwowane klasy, powoduje błąd.
 
 Sprawdzamy niepuste teksty, znane etykiety, wszystkie klasy w treningu i brak identycznych wejść między splitami. Dla NLI kontrola dotyczy całej pary — nie dowodzi rozłączności pojedynczych zdań ani obrazów źródłowych.
 
@@ -55,3 +55,5 @@ API udostępnia katalog `/api/datasets` oraz pola `dataset_id`, `task_type`, `la
 W eksploratorze wybierz Polski → Sentyment/NLI → dataset → model. Zmiana datasetu lub modelu czyści pole tekstowe i poprzednie wyniki. Są cztery etykiety PolEmo, polskie przykłady i atrybucje LR. Strona wyników ma filtry języka, datasetu i runu oraz macro-F1 obok accuracy. Przycisk „Odśwież modele/wyniki” wczytuje stan po nowym treningu.
 
 Etapy 1–2 przetestowano na rzeczywistych danych i lokalnych checkpointach. Wyniki i ograniczenia: [TF-IDF PL — pierwsze wyniki](PL%20-%20wyniki%20TF-IDF.md). BiLSTM PL ma [notebook Colab](PL%20-%20BiLSTM%20Colab.md) oraz [zweryfikowane wyniki pełnych treningów](PL%20-%20wyniki%20BiLSTM.md). Pełny zakres: [plan rozszerzenia](Plan%20rozszerzenia%20PL.md).
+
+Aktualizacja zakresu: dotychczasowe lokalne próbki 200/50 pozostają pilotażem. Pełne próbki 722/250 dla PolEmo i 1000/250 dla CDSC-E wymagają osobnego przygotowania, np. z `--output data/processed/polish-full-v1`, oraz jawnej konfiguracji ścieżek kolejnych runów. Ta zmiana nie regeneruje istniejących danych i nie aktualizuje historycznych metryk.

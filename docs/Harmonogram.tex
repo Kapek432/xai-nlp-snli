@@ -45,11 +45,11 @@ Projekt obejmuje także sprawdzenie, czy wyjaśnienia potrafią ujawnić, na czy
 
 \begin{itemize}
   \item \textbf{Zadania:} analiza sentymentu (klasyfikacja pojedynczego tekstu) oraz wnioskowanie z języka naturalnego, NLI (klasyfikacja pary zdań: wynikanie, sprzeczność, neutralność).
-  \item \textbf{Zbiory danych:} SST-2 i SNLI/e-SNLI (EN), PolEmo2.0-IN i CDSC-E (PL). PolEmo zachowuje cztery klasy. CDSC-E: przesłanka B, hipoteza A, po audycie kierunku. Dla PL próbki 200/50 przykładów. Stały, niewielki podzbiór testowy do wyjaśnień (rzędu 500--1000 przykładów) oraz mniejszy podzbiór dla wolnych metod (SHAP).
+  \item \textbf{Zbiory danych:} SST-2 i SNLI/e-SNLI (EN), PolEmo2.0-IN i CDSC-E (PL). PolEmo zachowuje cztery klasy. CDSC-E: przesłanka B, hipoteza A, po audycie kierunku. Pełne próbki XAI do 1000 przykładów (cały test, jeśli mniejszy) oraz 250 dla wolnych metod. Obecne PL 200/50 to pilotaż; większe próbki wymagają osobnej wersji.
   \item \textbf{Modele:} trzy poziomy złożoności: baseline interpretowalny (TF-IDF z regresją logistyczną), BiLSTM (lub CNN) na embeddingach oraz transformer (planowany DistilBERT EN i HerBERT PL). Dla NLI dodatkowo diagnostyczny baseline wykorzystujący wyłącznie hipotezę.
   \item \textbf{Metody wyjaśnialności:} Integrated Gradients (własna implementacja oraz Captum), LIME, SHAP oraz attention rollout (tylko transformer). Punkty odniesienia: ważności losowe, occlusion, gradient $\times$ wejście oraz wagi baseline'u, które dla modelu liniowego dają dokładne atrybucje.
   \item \textbf{Ocena wyjaśnień:} rdzeń stanowi wierność względem modelu (\emph{comprehensiveness} i \emph{sufficiency}) przy dwóch strategiach usuwania słów, z przedziałami ufności. Ponadto analiza artefaktów hipotezy w SNLI/CDSC-E oraz zgodność z ludzkimi adnotacjami (e-SNLI) na podstawie zaznaczonych słów; dodatek e-SNLI dotyczy wyłącznie EN.
-  \item \textbf{Ablacje:} ograniczone analizy agregacji i baseline IG oraz kontrole poprawności. Bi-encoder B i porównanie scratch/GloVe/fastText należą do obowiązkowego zakresu. Ograniczamy pełną siatkę pozostałych ablacji.
+  \item \textbf{Ablacje:} agregacja, baseline IG, logit vs prawdopodobieństwo i liczba kroków IG; pełna zadeklarowana siatka oraz kontrole poprawności. Bi-encoder B i porównanie scratch, GloVe i fastText należą do obowiązkowego zakresu. Trzy seedy treningów i pełna ewaluacja XAI; osobne powtórzenia metod losowych.
   \item \textbf{Rezultat końcowy:} kod źródłowy implementacji, dokumentacja w \LaTeX{} w formie zbliżonej do artykułu naukowego oraz uruchomione demo.
 \end{itemize}
 
@@ -69,7 +69,7 @@ Udział hipotezy $H$ w wyjaśnieniu pary (przesłanka $P$, hipoteza $H$) z ważn
 Ponieważ hipoteza jest zwykle krótsza od przesłanki, raportujemy także średnią ważność na słowo osobno dla $H$ i $P$. Niezależny test interwencyjny polega na podmianie przesłanki na losową i porównaniu predykcji. Analizujemy go osobno dla każdej etykiety, ponieważ losowa przesłanka opisuje zwykle inną scenę, a w SNLI oznacza to sprzeczność lub neutralność: dla wynikania dobry model powinien zmienić predykcję, a dla sprzeczności i neutralności brak zmiany bywa poprawny. Dodatkowo mierzymy wrażliwość na przesłankę, uśrednioną po $R$ losowych przesłankach, $\Delta_{\mathrm{prem}} = p(\hat{y} \mid P, H) - \frac{1}{R}\sum_{r=1}^{R} p(\hat{y} \mid P'_r, H)$, a AUROC mierzy, na ile $M_H$ przewiduje niską wrażliwość.
 
 \section{Harmonogram}
-Terminy robocze podane przez użytkownika: spotkanie 2 --- 26.10.2026, spotkanie 3 --- 09.11.2026, spotkanie 4 --- 23.11.2026. Pracujemy w tygodniowych oknach; realizujemy PL, porównanie embeddingów i bi-encoder B; ograniczamy szeroką siatkę pozostałych ablacji.
+Terminy robocze podane przez użytkownika: spotkanie 2 --- 26.10.2026, spotkanie 3 --- 09.11.2026, spotkanie 4 --- 23.11.2026. Pracujemy w tygodniowych oknach; PL rozszerza pełny zakres: embeddingi, bi-encoder B, wszystkie ablacje, pierwotne rozmiary prób i kilka seedów.
 
 \paragraph{Stan na 19.10.2026.} Działają TF-IDF i BiLSTM EN/PL oraz UI EN/PL. Oba pełne treningi BiLSTM PL z Colaba zaimportowano i zweryfikowano. Test macro-F1: PolEmo 0,758, CDSC-E 0,604. Następny etap: XAI i transformery.
 

@@ -771,10 +771,24 @@
     \item \textbf{26.10 --- spotkanie 2:} fundament EN/PL: TF-IDF i BiLSTM, zweryfikowane wyniki i demo
     \item \textbf{Do 09.11 --- spotkanie 3:} Embeddingi, bi-encoder B, DistilBERT EN i HerBERT PL; XAI, testy i pierwsza wierność
     \item \textbf{10--15.11:} pełne porównania embeddingów i A/B; eksperymenty i artefakty NLI
-    \item \textbf{Do 23.11 --- spotkanie 4:} raport, demo EN/PL, ograniczone ablacje i prezentacja końcowa
+    \item \textbf{Do 23.11 --- spotkanie 4:} raport, demo EN/PL, pełne ablacje i prezentacja końcowa
   \end{itemize}
   \begin{block}{Kontrola zakresu}
-    Realizujemy bi-encoder B i porównanie GloVe/fastText; ograniczamy szeroką siatkę pozostałych ablacji.
+    Polski rozszerza projekt: zachowujemy embeddingi, bi-encoder B, pełne ablacje, rozmiary prób i kilka seedów.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Pełny protokół EN/PL: kolejny etap}
+  \begin{itemize}
+    \item \textbf{XAI:} do 1000 przykładów na dataset; cały test, gdy mniejszy
+    \item SST-2: 872; SNLI: 1000; PolEmo: 722; CDSC-E: 1000
+    \item \textbf{Wolne metody:} wspólna, zagnieżdżona próba 250
+    \item \textbf{Treningi i pełne XAI:} seedy 42/43/44; metody losowe: 101/102/103 na checkpoint
+    \item \textbf{Ablacje:} agregacja, baseline IG, logit/probability, liczba kroków IG; pełna ustalona siatka
+    \item Zachowujemy porównanie embeddingów, A/B i budżet tuningu
+  \end{itemize}
+  \begin{block}{Stan obecny a plan}
+    Obecne wyniki: seed 42, PL próbki 200/50. Pełne próby i eksperymenty są do wykonania, z osobnymi manifestami.
   \end{block}
 \end{frame}
 

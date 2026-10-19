@@ -3,15 +3,16 @@
 seed: 42
 
 data:
+  # Full XAI sizes for NEW preparations; keep existing 200/50 pilot artifacts immutable.
   polemo2:
     # Pin a full dataset commit SHA before preparation; never default to moving main.
     revision: 9843af31facd613eb091deaa4141df4331d4f918
-    explain_subset_size: 200
-    slow_subset_size: 50
+    explain_subset_size: 1000
+    slow_subset_size: 250
   cdsc_e:
     revision: 3baec930b2f10cc837af55dcbbeab240c6643ad2
-    explain_subset_size: 200
-    slow_subset_size: 50
+    explain_subset_size: 1000
+    slow_subset_size: 250
     # Pair direction is intentionally not defaulted: use --premise-column after audit.
   sst2:
     val_fraction_from_train: 0.1

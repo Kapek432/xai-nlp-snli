@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-10-19T07:29:31.497054+00:00",
+  "created_at_utc": "2026-10-19T07:35:43.702707+00:00",
   "display_date": "2026-10-19 Europe/Warsaw",
   "training_runs": {
     "baseline": "20261017T175206866494Z-baseline_train-ab9222db",
@@ -17,6 +17,10 @@
       "sha256": "863d5468c0f20083faee05e26b8162f3a4626f23a64c75268ce77924921f3dd0",
       "size": 4982
     },
+    "configs/config.yaml": {
+      "sha256": "060916c9e6b65d917b0b52709cf1176a2bc659884e3649802471514d26c79eee",
+      "size": 12356
+    },
     "data_io/sst2.py": {
       "sha256": "e0f846caa6191aea6babf58862531b13ef32a4dd634e37e409897f0f5429893e",
       "size": 4182
@@ -26,12 +30,12 @@
       "size": 804
     },
     "docs/Harmonogram.pdf": {
-      "sha256": "d3e4f7202e9d39e6ac460a27a54aaeb6deefe4ebcdd1862e9a1882f4f70f1b97",
-      "size": 39951
+      "sha256": "ed47cc49f903d559f86230645b6e8afc4ae93cd9a517b782cb1865cb85007798",
+      "size": 40186
     },
     "docs/Harmonogram.tex": {
-      "sha256": "e60e7b7d40c479f41123698b73b8c7b989deb6f63288cecd2522095e79fae145",
-      "size": 8847
+      "sha256": "53c9ca0f974f0be47fa53ea762688e1b2ab3cad96e868a72b601e48823e736ab",
+      "size": 8949
     },
     "docs/Implementacja PL - etap 3.md": {
       "sha256": "a21170365f9b9411e4d52c7898b9ca25780c93df0273a49bac43676c2fa5229c",
@@ -46,44 +50,48 @@
       "size": 3271
     },
     "docs/PL - przygotowanie danych.md": {
-      "sha256": "1d6ac8b65cdb302621810a11bcc456749c99df4f4b7e165098ed43019d5271b8",
-      "size": 5039
+      "sha256": "324a2bac7005aec0384a8be7b59b907c067a65f086bcd6daa50292f34f37f9af",
+      "size": 5403
     },
     "docs/PL - wyniki BiLSTM.md": {
       "sha256": "8bb2b465cbf3997766d653c0e4472276b74aee3d76b92c9009d47463b8408402",
       "size": 3303
     },
+    "docs/PL - wyniki TF-IDF.md": {
+      "sha256": "9db832f46d15a85795c720d08dfa4a4c9fb46b1b7ed3b6b654c74b9b10265ebb",
+      "size": 2142
+    },
     "docs/Plan realizacji.md": {
-      "sha256": "d15196a7fc875c4e0c7b0efcb733fa8be657f9e4a7c43142654c1f3c60451d7e",
-      "size": 22738
+      "sha256": "d02acc22dfab5d0f44207a4397b0f4ba658658cda0597d5e442836ad20272202",
+      "size": 22785
     },
     "docs/Plan rozszerzenia PL.md": {
-      "sha256": "af1a5eed0e2eda1ffe796332fea84f48d5a6ce82c70646dbcbdaf2eefd4b19b8",
-      "size": 30338
+      "sha256": "84dce8053a94d4933d939397c83dd42ceca39619370abd961ce6c785bd8f5a9c",
+      "size": 31457
     },
     "docs/Spotkanie2 - outline.md": {
-      "sha256": "57815d63a085f3c2d99350e7ab44911f4334fd500afb47d77a9dac18db01e8d2",
-      "size": 6099
+      "sha256": "1d7ef47c8ca9db568d43497860ed4f85af7e499fc4872d8c87c2c7c4be2a5743",
+      "size": 6309
     },
     "docs/Spotkanie2 - plan mówienia.md": {
-      "sha256": "e00318ea576b8370bf33f24baf88a2bec2511c93c531a710ce7646c3794a27de",
-      "size": 18206
+      "sha256": "4879efcfe3df03b2fce1de0442565e250d319c5e455af614c439b7df7777323f",
+      "size": 18416
     },
     "docs/Spotkanie2 - prezentacja zarys.md": {
-      "sha256": "fdf13f4db257e998e11d67d06ddebb6836455f471f649799876f596c64863cea",
-      "size": 11299
+      "sha256": "517a8521e3308fd038702e89754ebc0ba68f262a99ff97c7aeb197083bd199e9",
+      "size": 11509
     },
     "docs/Sprint1 - uruchomienie.md": {
       "sha256": "784b161222c5b1c97b32c3733a28ff8cc3013c42f02f23e3bcd024263a769454",
       "size": 7292
     },
     "docs/Synteza - spotkanie 2.md": {
-      "sha256": "864e1d4262ca46fc23fb6112bb014f8606cd56fc44044723ca49d708615cb4e2",
-      "size": 3356
+      "sha256": "585674526aae05d06967bde932853e5398f3145151eea4acf8726e780821e4e5",
+      "size": 3566
     },
     "docs/decisions.md": {
-      "sha256": "4740876d2114b1b99895c23a2096635484883d2fc350806b97d25bdce386ac0f",
-      "size": 6135
+      "sha256": "8ad5361670162a25e47f3c70a55153fd7744bbdec136cb7d663a1759bf301f83",
+      "size": 6662
     },
     "models/baselines/snli_hypothesis_only_tfidf_lr.joblib": {
       "sha256": "e857e05a9c8f628f5000416adc982ad58895f3b77817a17268ce13fa1fd13961",
@@ -118,16 +126,16 @@
       "size": 22435
     },
     "report/main.pdf": {
-      "sha256": "c8594e0ec2c11a9a38032f77c1e5df8814ea766957727ba494e07ea79b6b7553",
-      "size": 136001
+      "sha256": "ace6dda4ff89d81a1b7cb32f42d89ef42e642052dc7ef37d32adb0f43af84a0c",
+      "size": 136925
     },
     "report/main.tex": {
       "sha256": "f1d5b88e890d62b3add0c6886b78afbb4432990a92101df097659d1f0dcc54c9",
       "size": 1391
     },
     "report/prezentacje/spotkanie2/README.md": {
-      "sha256": "bc881495794d95eaf3b4515e9e99ffbc6200d45f4cb876b1470836e91607eda9",
-      "size": 2609
+      "sha256": "1e4df2b701fdcbd77e754f4fc5304513afd92ba528f6b142e3f8e766bc33dc25",
+      "size": 2650
     },
     "report/prezentacje/spotkanie2/figures/app_explorer.png": {
       "sha256": "b78e98cccb9928c08dc02e229d5292dddcbcd5e3651c1d36355256bce61d719e",
@@ -142,24 +150,24 @@
       "size": 467344
     },
     "report/prezentacje/spotkanie2/spotkanie2.pdf": {
-      "sha256": "17d582aa8c2023144da4790b9bd346080545b45d93d21514e17e3a88b1380096",
-      "size": 1534455
+      "sha256": "a5a434bb834ad75f51530e5acb0c978adc593d5d2c36ae7697169be026a4b15b",
+      "size": 1537642
     },
     "report/prezentacje/spotkanie2/spotkanie2.tex": {
-      "sha256": "82d6d212d7924e741fdfcf1af6fd7c9b7967d9a1e987bfa4daf3f662fa9187eb",
-      "size": 30182
+      "sha256": "db8a63e386f476731e4aedbb13ab425b38f3245273cd4062a11de92dc3e6ae7d",
+      "size": 30944
     },
     "report/sections/cel_zakres.tex": {
-      "sha256": "2e4897bcbb02ccf7f06e4794a9a99a9336928d234adf8493f1bf857be01c3224",
-      "size": 3282
+      "sha256": "da4b4d3ae5f00550cc35ba775010dd465af2a1e8735d911ed2b79230631b2a19",
+      "size": 3323
     },
     "report/sections/dyskusja.tex": {
       "sha256": "f68854548a2b29788729bb5cca649cbe283345ba4c79554488f5112e3cc345a7",
       "size": 1499
     },
     "report/sections/metodologia.tex": {
-      "sha256": "0c06eee9ad3d3515e703c4a58b0bfcccfc99ee25d78c02ac5ab348d6b97b4216",
-      "size": 9277
+      "sha256": "2186b9ed5d70292a9d9d838b9ece684e1bd6acd541f1fa83b994c634b8bbb6fe",
+      "size": 10211
     },
     "report/sections/stan_wiedzy.tex": {
       "sha256": "ae0de19c6e9e0c08a53cc4e59ae2ffa87ee870741b75c16baac39065a412ae2f",
@@ -354,10 +362,10 @@
       "size": 11565
     }
   },
-  "previous_snapshot": "results/presentation_snapshot_20261019_before_scope_restore.json",
+  "previous_snapshot": "results/presentation_snapshot_20261019_before_full_protocol.json",
   "polish_bilstm_training_runs": {
     "polemo2": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
     "cdsc_e": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18"
   },
-  "scope_update": "GloVe/fastText comparisons and NLI bi-encoder B are required; planned for meeting 3, full comparisons 10-15 November; current metrics remain scratch A"
+  "scope_update": "PL adds to full EN scope: all four ablation axes and declared grid; full XAI sizes up to 1000/250; model and full XAI seeds 42/43/44; stochastic-method seeds 101/102/103; no tuning cuts. Full experiments pending; existing 200/50 and seed42 results retained as pilot."
 }

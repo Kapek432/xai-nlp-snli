@@ -1,13 +1,13 @@
-# Rozszerzenie projektu o język polski — propozycja do przeglądu
+# Rozszerzenie projektu o język polski — pełny zakres EN/PL
 
-Data: 2026-10-19. Status: plan rozszerzenia; opisane niżej zmiany kodu, slajdów i raportu nie są jeszcze wdrożone.
+Data: 2026-10-19. Status: obowiązujący plan po korekcie użytkownika. Dane, TF-IDF, BiLSTM scratch i UI EN/PL są wdrożone; pełne eksperymenty XAI, ablacje, embeddingi i wariant B pozostają do wykonania. Rozszerzenie o polski nie zmniejsza pierwotnego zakresu.
 
 ## 1. Ustalenia i cel
 
 Użytkownik potwierdził:
 
 - Pełną ścieżkę polską: sentyment i NLI, te same rodziny modeli oraz metody XAI co dla angielskiego.
-- Utrzymanie terminu przez ograniczenie kosztownych ablacji.
+- Pełny dotychczasowy zakres także po dodaniu PL: wszystkie ablacje, pierwotne rozmiary prób i kilka seedów. Wcześniejszą zgodę na ograniczenia zastępuje obecna decyzja użytkownika.
 - Oryginalne cztery klasy polskiego sentymentu.
 - Spotkanie 2 za tydzień, następne co dwa tygodnie.
 
@@ -28,13 +28,11 @@ Celem jest zbadanie, czy obserwacje dotyczące wierności wyjaśnień i zależno
 
 Wniosek: nie dokładamy języka do ukończonego pipeline'u XAI. Najpierw tworzymy wspólny pipeline, aby nie implementować go dwukrotnie.
 
-## 3. Warianty i rekomendacja
+## 3. Obowiązujący wariant: rozszerzenie bez cięcia zakresu
 
-**A. Pełna ścieżka, kontrolowany budżet — wybrana.** Dwa zadania PL, TF-IDF, BiLSTM i transformer, wszystkie metody w zakresie ich zastosowania, mniejsze stałe próbki drogich obliczeń. Ograniczamy poboczne warianty modeli i ablacje.
+Użytkownik potwierdził dostępność czasu i realizację pełnego planu. Język polski dodaje zadania do istniejącej macierzy; nie zastępuje wcześniejszych eksperymentów i nie uzasadnia redukcji liczby przykładów, seedów, ablacji ani budżetu tuningu. Wcześniejszy wariant z mniejszymi próbami i ograniczonymi ablacjami jest wycofany.
 
-**B. Pilotaż PL.** Baseline i jeden transformer, wybrane XAI. Mniejszy koszt, ale nie realizuje zaakceptowanej symetrii zakresu.
-
-**C. Pełne podwojenie wszystkich eksperymentów.** Zachowanie całej dotychczasowej listy ablacji, dodatkowych embeddingów i architektur. Przy pięciu tygodniach zwiększa ryzyko niedokończenia raportu i ewaluacji; nie rekomenduję.
+Dotychczasowe prace z seedem 42 i próbami 200/50 są pilotażem. Ich manifesty, checkpointy i wyniki pozostają historycznie poprawne; pełna ewaluacja otrzyma osobne wersje prób i runów. Każda przyszła redukcja zakresu wymaga decyzji użytkownika.
 
 ## 4. Dane
 
@@ -80,7 +78,7 @@ Dlaczego: rodzimy polski zasób, podobny rodzaj tekstów do SNLI i bezpośrednie
 
 ## 5. Modele i macierz metod
 
-Dla każdego z czterech datasetów: **TF-IDF + LR, BiLSTM scratch, transformer**. Dodatkowo TF-IDF tylko hipotezy dla obu datasetów NLI. Daje to **12 modeli głównych + 2 diagnostyczne** na ziarno. Dotychczasowe pięć checkpointów EN można zachować jako istniejące przebiegi, po kontroli zgodności protokołu.
+Dla każdego z czterech datasetów: **TF-IDF + LR, BiLSTM scratch, transformer**. Dodatkowo TF-IDF tylko hipotezy dla obu datasetów NLI. Daje to **12 modeli głównych + 2 diagnostyczne** na ziarno przed dodaniem obowiązkowych wariantów embeddingów i architektury B; ta liczba nie jest limitem pełnej macierzy. Dotychczasowe pięć checkpointów EN można zachować jako istniejące przebiegi, po kontroli zgodności protokołu.
 
 - EN: planowany DistilBERT, osobny fine-tuning na SST-2 i SNLI.
 - PL: rekomendowany **[HerBERT-base-cased](https://huggingface.co/allegro/herbert-base-cased)** [P4], osobny fine-tuning na PolEmo i CDSC-E. To bazowy model językowy, nie gotowy klasyfikator obu zadań.
@@ -103,20 +101,20 @@ RQ1–RQ3 pozostają. Rozszerzamy ich opis o język i dataset. Dodajemy **RQ4: �
 ### Budżet i uczciwe porównanie
 
 - Pełny oficjalny test do oceny jakości modeli; do strojenia wyłącznie walidacja.
-- Stały `test_explain`: **200 przykładów/dataset**, stratyfikacja, zapisane ID. Dotychczasowy SNLI-1000 zachowujemy; nowa próba 200 jest jego wersjonowanym podzbiorem. Daje to wspólny poziom raportowania XAI.
-- Stały `test_explain_slow`: **50 przykładów/dataset**, podzbiór poprzedniej próby. Wszystkie metody porównujemy także na tej samej pięćdziesiątce, gdy SHAP/occlusion nie obejmują 200.
-- Wszystkie klasy zachowane; zapisujemy rzeczywiste liczebności. W CDSC-E próbka 50 ma niewiele sprzeczności — nie opieramy mocnych wniosków klasowych na tej próbie.
+- Pełny `test_explain`: **min(1000, liczba przykładów testowych)** na dataset: SST-2 872, SNLI 1000, PolEmo 722, CDSC-E 1000. Stratyfikacja i zapisane ID; SNLI-1000 zachowujemy. Wszystkie dostępne metody porównujemy na tej samej próbie w danym wariancie ewaluacji. Nie zwiększamy liczebności przez duplikowanie przykładów.
+- Pełny `test_explain_slow`: **250 przykładów/dataset**, zagnieżdżony w pełnym `test_explain`, zgodnie z pierwotnym budżetem wolnych metod EN. Wszystkie metody porównujemy także na wspólnej próbie 250. Istniejące PL 200/50 zachowujemy jako pilotaż; nowe próbki przygotujemy w osobnym katalogu, z nowymi hashami, bez nadpisania manifestów dawnych treningów.
+- Wszystkie klasy zachowane; zapisujemy rzeczywiste liczebności i przedziały ufności per klasa. Zwiększenie próby nie usuwa niezbalansowania CDSC-E.
 - Główna ocena XAI obejmuje wszystkie wylosowane przykłady; rozbicie poprawne/błędne jest dodatkowe. Stała klasa docelowa to predykcja na niezmienionym wejściu.
 - Comprehensiveness/sufficiency dla k = 1, 5, 10, 20, 50% słów; delete i mask jako obowiązkowa kontrola protokołu. Maskowanie jest właściwe dla danego modelu i jawnie opisane; nie traktujemy znacznika OOV w LR jak natywnego tokenu maski transformera.
 - Bootstrap 95% CI (1000 resampli) i sparowane różnice metod na wspólnych przykładach. Przy zależnych parach rozważamy resampling grup źródłowych, jeśli są znane. Bootstrap po przykładach nie mierzy niepewności treningu.
-- Pilotaż seed 42, docelowo trzy seedy 42/43/44 dla modeli głównych przy zamrożonej konfiguracji. Jakość modeli raportowana ze zmiennością między seedami; XAI na seed 42, replikacja najważniejszego kontrastu na pozostałych jako priorytet przed pobocznymi ablacjami. Nie deklarujemy stabilności XAI między treningami bez tej replikacji.
+- **Trzy seedy treningów: 42/43/44**, dla pełnej zaplanowanej macierzy modeli i wariantów EN/PL przy konfiguracji ustalonej na walidacji. Pełna ewaluacja XAI i ablacji na każdym checkpointcie, a nie tylko replikacja wybranego kontrastu. Dla każdej metody losowej trzy niezależne seedy **101/102/103** na checkpoint; metody deterministyczne nie są sztucznie powtarzane na tym samym modelu. Oddzielnie raportujemy zmienność treningu i metody; powtórzenia tego samego przykładu nie są niezależnymi obserwacjami w bootstrapie.
 - Pilotaż czasów na 10 przykładach o różnych długościach przed pełnym uruchomieniem. Zapis czasu, sprzętu, wywołań modelu, parametrów metody i truncation.
 
 ### Polski i jednostka wyjaśnienia
 
 - Agregacja do słów przez identyfikatory słów/offsety oryginalnego tekstu i segmenty, bez heurystyki samego `##`. HerBERT stosuje BPE [karta modelu]; obecne `common/words.py` zakłada WordPiece.
 - Ustalenie jednej definicji słowa do perturbacji i k%; test polskich znaków, interpunkcji, powtórzeń, granic P/H i tokenów specjalnych.
-- Domyślna agregacja sum; pojedyncza ablacja sum vs mean na małej próbie. Wyjaśnienie i ewaluacja dotyczą wyłącznie tekstu faktycznie widzianego przez model.
+- Domyślna agregacja sum; pełna ablacja agregacji (sum/mean/max), baseline IG, skali logit/probability oraz liczby kroków IG. Siatkę i wartości zamrażamy na walidacji przed testem, obejmując także kombinacje czynników tam, gdzie mają zastosowanie. Wyjaśnienie i ewaluacja dotyczą wyłącznie tekstu faktycznie widzianego przez model. Kontrole zupełności i zgodności z Captum nie zastępują tabel ablacji.
 - Dla długich opinii limit wejścia dobieramy na train/val; plan początkowy 256 tokenów, kontrola do 512 po pomiarze pamięci i pokrycia. UI wskazuje fragment obcięty i procent tokenów poza wejściem. Zmiana limitu jest częścią wersji eksperymentu.
 
 ### Artefakty NLI
@@ -170,7 +168,7 @@ Zmiany w `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `TextInputs.tsx
 Na wyraźne polecenie użytkownika z 19.10.2026 nie usuwamy porównania embeddingów ani bi-encodera B. Są obowiązkowe obok pełnej ścieżki PL. Zastępuje to wcześniejszą propozycję ograniczenia tych elementów.
 
 - Embeddingi: scratch vs GloVe i fastText dla EN; scratch vs fastText dla PL. Nie zakładamy dostępności polskiego odpowiednika GloVe. Dokumentujemy źródło, wersję, licencję, wymiar, pokrycie słownika/OOV i aktualizowanie wag; stan obecny to wyłącznie scratch.
-- NLI: A = jedna sekwencja premise + SEP + hypothesis; B = osobne kodowanie zdań. Porównanie A/B wykonujemy dla SNLI i CDSC-E przy ustalonej konfiguracji embeddingów, bez pełnego iloczynu wszystkich wariantów.
+- NLI: A = jedna sekwencja premise + SEP + hypothesis; B = osobne kodowanie zdań. Porównanie A/B wykonujemy dla SNLI i CDSC-E przy ustalonej konfiguracji embeddingów. Wszystkie zadeklarowane porównania pozostają obowiązkowe; dokładną macierz zamrażamy przed testami.
 - Embeddingi porównujemy przy ustalonej architekturze A dla NLI; potem A/B przy tym samym embeddingu i protokole. Zachowujemy splity, seedy, budżet i selekcję wyłącznie na walidacji. Ewentualne różnice wymiaru/parametrów raportujemy jako ograniczenie porównania.
 - Każdy wariant otrzyma własny model ID, checkpoint, manifest i wiersze metryk; UI pokaże architekturę i embedding, a stan dostępności wynika z rzeczywistych artefaktów. Obecnych wyników scratch A nie zmieniamy w wyniki pozostałych wariantów.
 - Kryterium ukończenia: rzeczywiste treningi, accuracy/macro-F1, pokrycie/OOV i koszt, porównanie wyjaśnień w odpowiednich metodach XAI, tabele i dyskusja w raporcie. Kod, checkpointy i wyniki GloVe/fastText/B są jeszcze do wykonania.
@@ -191,14 +189,14 @@ Na wyraźne polecenie użytkownika z 19.10.2026 nie usuwamy porównania embeddin
 
 - BiLSTM scratch A EN/PL jest gotowy. Kolejny obowiązkowy zakres: porównanie scratch/GloVe/fastText (GloVe EN; fastText EN/PL) oraz bi-encoder B dla SNLI i CDSC-E.
 - Fine-tuning dwóch DistilBERT EN i dwóch HerBERT PL.
-- Mały wspólny budżet tuningu, early stopping, bez szesnastu konfiguracji na każdy nowy task.
+- Tuning z porównywalnym budżetem EN/PL; zachowujemy wcześniejszy zakres poszukiwania, w tym grid BiLSTM. Polski nie stanowi powodu zmniejszenia liczby konfiguracji. Early stopping i wybór wyłącznie na walidacji.
 - Obsługa BPE i offsetów, wrapper transformera, testy attention, IG własne vs Captum na małej próbie.
 - Pierwsze pomiary pamięci i czasów XAI; decyzja o budżetach oparta na walidacji/pilotażu, nie na wyniku testowym.
 
 ### 02–08.11: S3 — XAI i pierwsza ewaluacja
 
 - IG, LIME, SHAP, rollout oraz punkty odniesienia w odpowiednich rodzinach modeli.
-- Testy poprawności RQ2, delete/mask, wspólne próbki 200/50 i wstępne comp/suff.
+- Testy poprawności RQ2, delete/mask, pełne wersjonowane próbki do 1000/250 i kilka seedów i wstępne comp/suff.
 - Porównanie metod w UI, eksport wyniku z metadanymi; smoke test obu języków i obu zadań.
 
 **09.11 — spotkanie 3:** wszystkie rodziny modeli EN/PL, pierwsze porównania embeddingów i A/B, działające metody, wyniki poprawności i pierwsza wierność. Jeśli koszt pełnego SHAP jest zbyt wysoki, pokazujemy kontrolowaną próbkę z podanym n i czasem.
@@ -211,22 +209,20 @@ Na wyraźne polecenie użytkownika z 19.10.2026 nie usuwamy porównania embeddin
 
 ### 16–22.11: S5 — synteza i oddanie
 
-- Jedna mała ablacja agregacji i kontrola baseline IG; e-SNLI EN na ustalonej próbie.
+- Pełne ablacje: agregacja, baseline IG, logit vs probability i liczba kroków IG, wraz z kombinacjami w zadeklarowanej siatce i powtórzeniami na kilku seedach; e-SNLI EN na ustalonej próbie.
 - Wnioski RQ1–RQ4, ograniczenia porównań EN/PL, końcowe wykresy/UI.
 - Kompilacja i wizualna kontrola PDF raportu, harmonogramu i slajdów; reprodukcja małego przebiegu.
 - Zamrożenie wyników do 19.11; 20–22.11 na poprawki, demo i próbę prezentacji.
 
 **23.11 — spotkanie 4:** kod, raport, prezentacja, demo EN/PL i opis odtwarzania wyników.
 
-### Co usuwamy z obowiązkowego zakresu
+### Alternatywy, które nie były obowiązkowym zakresem
 
 - Dodatkowe BERT-large, PLLuM, modele generatywne i wspólne XLM-R jako kolejna oś eksperymentu.
-- Pełny iloczyn baseline IG × agregacja × skala wyjścia × liczba kroków; pozostają kontrole poprawności i dwie małe analizy wrażliwości.
+- Żadna z czterech pierwotnych osi ablacji nie jest wyłączona. Pełna siatka obowiązuje w rodzinach modeli i metodach, w których czynniki mają zastosowanie.
 - PolEmo-OUT, SICK/SICK_PL jako dodatkowy korpus i własny benchmark rationales PL.
 
-Szacunek planistyczny: samo dołożenie PL i migracja wspólnego pipeline'u to około **35–60 roboczogodzin zespołu**, ponad pozostałe zadania EN/XAI. To nie pomiar; ten pierwotny szacunek dotyczył rozszerzenia PL, bez przywróconych porównań embeddingów i wariantu B. Koszt pełnego zakresu wymaga ponownego oszacowania po pilotażu; pięć tygodni z tygodniowym rytmem prac jest znacznie ciaśniejsze niż stare sprinty 1,5–2 tygodnia.
-
-Jeżeli po pierwszym tygodniu nie mieszczą się dane+baseline+UI, ograniczamy najpierw dodatki i wielkość drogich próbek po udokumentowaniu zmiany. Pełna ścieżka PL pozostaje celem; rezygnacja z rodziny modeli lub metody wymaga jawnej korekty zakresu z użytkownikiem. Nie ukrywamy niepełnej macierzy.
+Dotychczasowy szacunek 35–60 roboczogodzin dotyczył samego dołożenia PL, nie pełnej macierzy. Po korekcie użytkownika nie używamy tego szacunku jako podstawy cięcia zakresu. Terminy spotkań pozostają bez zmian; pomiary czasu służą planowaniu i raportowaniu kosztów. Jeśli pojawi się problem wykonawczy, zgłaszamy go użytkownikowi zamiast samodzielnie zmniejszać zakres.
 
 ## 9. Jak zmieniamy prezentację na spotkanie 2
 
@@ -252,7 +248,7 @@ Po kompilacji odświeżamy snapshot prezentacji z nowym czasem i hashami, zachow
 - `docs/Plan realizacji.md`: wersja 4.0, nowy zakres, terminy i zadania S1-PL–S5; wspólna kolejka dla dwóch osób nadal obowiązuje.
 - `docs/Harmonogram.tex`: tytuł EN/PL, dane i modele, RQ4, zadania PL w istniejących pięciu etapach, konkretne daty spotkań. Etap 2 nie jest w całości zamknięty dla nowo dodanego PL.
 - `docs/Harmonogram - wyjaśnienia.md`: opis BPE/offsetów, czterech klas PolEmo, niezbalansowania CDSC i ograniczeń wnioskowania o języku.
-- `docs/decisions.md`: nowy wpis z 19.10 zastępujący decyzję „Polski poza zakresem”; pozostawienie historii i wskazanie nowej decyzji. Osobne wpisy o czterech klasach, HerBERT, budżecie i odłożonych ablacjach.
+- `docs/decisions.md`: nowy wpis z 19.10 zastępujący decyzję „Polski poza zakresem”; pozostawienie historii i wskazanie nowej decyzji. Osobne wpisy o czterech klasach, HerBERT, budżecie i pełnym zakresie ablacji.
 - `README.md`: zakres EN/PL, przygotowanie datasetów, wybór konfiguracji, odtwarzanie nowych runów. Instrukcje uruchomienia skryptów dodajemy po implementacji ich rzeczywistej składni.
 - `report/main.tex`: nowy tytuł, bez deklarowania gotowych wyników PL.
 - `report/sections/wstep.tex`: motywacja polskiego rozszerzenia i charakter replikacji.

@@ -23,6 +23,6 @@ TF-IDF PolEmo przewyższa klasę większościową w obu metrykach. W CDSC-E wyso
 
 To wyniki jednego seedu i konfiguracji domyślnej. Nie oszacowano jeszcze zmienności między treningami ani istotności różnic. Nie porównujemy ich wprost z accuracy SST-2/SNLI jako miary wpływu języka: inne są dane, rozkłady klas i długości tekstów.
 
-Podzbiory wyjaśnień są stałe: 200 oraz zagnieżdżone 50 przykładów na dataset. Do wolniejszych metod XAI w CDSC-E w próbce 50 są tylko trzy sprzeczności — wnioski o tej klasie będą ograniczone.
+Podzbiory wyjaśnień w tych historycznych przebiegach to pilotaż: 200 oraz zagnieżdżone 50 przykładów na dataset. Pełny plan przewiduje osobne wersje do 1000/250, bez zastępowania tych wyników. Do wolniejszych metod XAI w CDSC-E w próbce 50 są tylko trzy sprzeczności — wnioski o tej klasie będą ograniczone.
 
 Pełne raporty klasowe i macierze pomyłek są w `results/<dataset>_baseline_report.json`. Checkpointy i pełne źródła przebiegów pozostają poza Git; małe metryki, raporty i manifesty są w repozytorium. Część daty w run_id jest w UTC; podane wyżej daty opisowe odnoszą się do Europe/Warsaw.
