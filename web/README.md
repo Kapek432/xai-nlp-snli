@@ -19,3 +19,8 @@ Eksplorator obsługuje wybór EN/PL, sentyment/NLI i datasetu na podstawie
 checkpointy po uruchomieniu treningów PL. Wyniki można filtrować po języku,
 zbiorze danych i runie; wykres porównuje accuracy i macro-F1 w obrębie jednego datasetu.
 Instrukcja treningu: [`docs/PL - przygotowanie danych.md`](../docs/PL%20-%20przygotowanie%20danych.md).
+
+Galeria analiz filtruje wykresy po metadanych języka i datasetu (`/api/figures`).
+PL: `uv run python scripts/analyze_polish.py` w katalogu repozytorium. Wykresy
+statyczne opisują zapisane przebiegi, niezależnie od filtrów tabeli metryk.
+Postęp uwzględnia zbiory EN/PL i planowany HerBERT, embeddingi oraz bi-encoder.

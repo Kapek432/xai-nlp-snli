@@ -1,0 +1,18 @@
+{
+  "analysis_run_id": "20261019T080343403584Z-polish_analysis-e3f88329",
+  "api_figures": 26,
+  "figures_by_dataset": {
+    "sst2": 6,
+    "snli": 7,
+    "polemo2": 8,
+    "cdsc_e": 10
+  },
+  "checks": [
+    "all registered images return PNG bytes over API",
+    "language/dataset scopes consistent",
+    "all analysis output hashes match manifest",
+    "PL datasets live; HerBERT planned and locked"
+  ],
+  "training_seed": 42,
+  "polish_figures_generated": 29
+}

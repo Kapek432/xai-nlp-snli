@@ -285,3 +285,36 @@ def test_bilstm_polish_predict_reports_truncation(tmp_path):
         "truncated": True,
     }
     assert len(result.json()["probabilities"]) == 4
+
+
+def test_figures_keep_explicit_language_and_dataset_scope(settings: AppSettings):
+    from dataclasses import replace
+
+    figures_dir = settings.results_dir / "figures"
+    figures_dir.mkdir()
+    for name in ("shared.png", "sentiment.png"):
+        (figures_dir / name).write_bytes(b"png")
+    scoped = replace(
+        settings,
+        figures=[
+            {
+                "name": "shared.png",
+                "title": "PL comparison",
+                "language": "pl",
+                "dataset_ids": ["polemo2", "cdsc_e"],
+            },
+            {
+                "name": "sentiment.png",
+                "title": "English",
+                "language": "en",
+                "dataset_ids": ["sst2"],
+            },
+        ],
+    )
+    client = TestClient(create_app(scoped, ModelRegistry(scoped.models)))
+    rows = client.get("/api/figures").json()
+    assert rows[0]["language"] == "pl"
+    assert rows[0]["dataset_ids"] == ["polemo2", "cdsc_e"]
+    assert rows[1]["dataset_ids"] == ["sst2"]
+    assert client.get(rows[0]["url"]).status_code == 200
+    assert client.get("/api/figures/not-registered.png").status_code == 404

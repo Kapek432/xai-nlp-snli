@@ -149,7 +149,7 @@ app:
       stage: 2
       status: live
       title: Eksplorator
-      description: Predykcja i wyjaśnienie dla własnego zdania lub pary NLI.
+      description: Predykcja i wyjaśnienie sentymentu lub pary NLI w języku angielskim i polskim.
     - id: results
       stage: 2
       status: live
@@ -164,22 +164,42 @@ app:
       stage: 2
       status: live
       title: Para vs tylko hipoteza
-      description: Ta sama para SNLI w modelu pełnym i w modelu widzącym tylko hipotezę.
+      description: Ta sama para SNLI lub CDSC-E w modelu pełnym i modelu widzącym tylko hipotezę.
     - id: model_tfidf
       stage: 2
       status: live
       title: TF-IDF + LR
-      description: Interpretowalny baseline liniowy.
+      description: Interpretowalny baseline dla SST-2, SNLI, PolEmo2.0-IN i CDSC-E.
     - id: model_bilstm
       stage: 2
       status: live
       title: BiLSTM
-      description: Model pośredniej złożoności (embeddingi trenowane od zera).
+      description: BiLSTM scratch dla obu zadań EN/PL; warianty embeddingów i bi-encoder w kolejnym etapie.
     - id: model_distilbert
       stage: 3
       status: locked
       title: DistilBERT
       description: Transformer po fine-tuningu na SST-2 i SNLI.
+    - id: datasets_en_pl
+      stage: 2
+      status: live
+      title: Dane EN/PL
+      description: SST-2 i SNLI (angielski), PolEmo2.0-IN i CDSC-E (polski); sentyment i NLI.
+    - id: model_herbert
+      stage: 3
+      status: locked
+      title: HerBERT
+      description: Polski transformer po fine-tuningu na PolEmo2.0-IN i CDSC-E.
+    - id: pretrained_embeddings
+      stage: 3
+      status: locked
+      title: Embeddingi GloVe / fastText
+      description: Porównanie ze scratch — GloVe EN, fastText EN/PL.
+    - id: biencoder
+      stage: 3
+      status: locked
+      title: Bi-encoder B
+      description: Osobne kodowanie przesłanki i hipotezy; porównanie z wariantem A dla SNLI i CDSC-E.
     - id: method_linear_weights
       stage: 2
       status: live
@@ -238,8 +258,8 @@ app:
     - id: artifacts
       stage: 4
       status: locked
-      title: Artefakty SNLI
-      description: Udział hipotezy M_H, test podmiany przesłanki, przykłady łatwe vs trudne.
+      title: Artefakty NLI — EN/PL
+      description: SNLI i CDSC-E — udział hipotezy M_H, podmiana przesłanki, przykłady łatwe i trudne.
     - id: esnli_agreement
       stage: 5
       status: locked
@@ -263,16 +283,18 @@ app:
     - {id: bilstm_snli, task: snli, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/snli.pt, train_hint: "uv run python scripts/train_bilstm.py"}
     - {id: distilbert_sst2, task: sst2, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
     - {id: distilbert_snli, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
+    - {id: herbert_polemo2, task: polemo2, family: herbert, feature: model_herbert, title: "HerBERT", path: null, train_hint: "Etap 3"}
+    - {id: herbert_cdsc_e, task: cdsc_e, family: herbert, feature: model_herbert, title: "HerBERT", path: null, train_hint: "Etap 3"}
   # Which explanation method applies to which model family.
   methods:
     - {id: linear_weights, feature: method_linear_weights, families: [tfidf]}
-    - {id: ig, feature: method_ig, families: [bilstm, distilbert]}
-    - {id: lime, feature: method_lime, families: [tfidf, bilstm, distilbert]}
-    - {id: shap, feature: method_shap, families: [tfidf, bilstm, distilbert]}
-    - {id: attention_rollout, feature: method_attention_rollout, families: [distilbert]}
-    - {id: occlusion, feature: method_occlusion, families: [tfidf, bilstm, distilbert]}
-    - {id: grad_x_input, feature: method_grad_x_input, families: [bilstm, distilbert]}
-    - {id: random, feature: method_random, families: [tfidf, bilstm, distilbert]}
+    - {id: ig, feature: method_ig, families: [bilstm, distilbert, herbert]}
+    - {id: lime, feature: method_lime, families: [tfidf, bilstm, distilbert, herbert]}
+    - {id: shap, feature: method_shap, families: [tfidf, bilstm, distilbert, herbert]}
+    - {id: attention_rollout, feature: method_attention_rollout, families: [distilbert, herbert]}
+    - {id: occlusion, feature: method_occlusion, families: [tfidf, bilstm, distilbert, herbert]}
+    - {id: grad_x_input, feature: method_grad_x_input, families: [bilstm, distilbert, herbert]}
+    - {id: random, feature: method_random, families: [tfidf, bilstm, distilbert, herbert]}
   examples:
     polemo2:
       - "Bardzo dobry hotel, czysto i wygodnie. Polecam."
@@ -291,14 +313,32 @@ app:
       - {premise: "A man plays guitar on stage.", hypothesis: "A man is sleeping in his bed."}
       - {premise: "Two dogs run through a snowy field.", hypothesis: "Nobody is outside."}
   figures:
-    - {name: tfidf_vs_bilstm_accuracy.png, title: "Trafność: TF-IDF vs BiLSTM"}
-    - {name: bilstm_vs_tfidf_delta.png, title: "Różnica trafności BiLSTM - TF-IDF"}
-    - {name: baseline_test_accuracy.png, title: "Trafność baseline'ów na teście"}
-    - {name: snli_pair_vs_hypothesis.png, title: "SNLI: para vs tylko hipoteza"}
-    - {name: snli_hyponly_top_coefficients.png, title: "Top współczynniki modelu tylko hipoteza"}
-    - {name: snli_pair_segment_weight_share.png, title: "Udział wag premisy i hipotezy"}
-    - {name: sst2_class_features_positive.png, title: "SST-2: cechy klasy pozytywnej"}
-    - {name: sst2_class_features_negative.png, title: "SST-2: cechy klasy negatywnej"}
+    - {name: tfidf_vs_bilstm_accuracy.png, title: "Trafność: TF-IDF vs BiLSTM", language: en, dataset_ids: [sst2, snli]}
+    - {name: bilstm_vs_tfidf_delta.png, title: "Różnica trafności BiLSTM - TF-IDF", language: en, dataset_ids: [sst2, snli]}
+    - {name: baseline_test_accuracy.png, title: "Trafność baseline'ów na teście", language: en, dataset_ids: [sst2, snli]}
+    - {name: snli_pair_vs_hypothesis.png, title: "SNLI: para vs tylko hipoteza", language: en, dataset_ids: [snli]}
+    - {name: snli_hyponly_top_coefficients.png, title: "Top współczynniki modelu tylko hipoteza", language: en, dataset_ids: [snli]}
+    - {name: snli_pair_segment_weight_share.png, title: "Udział wag premisy i hipotezy", language: en, dataset_ids: [snli]}
+    - {name: sst2_class_features_positive.png, title: "SST-2: cechy klasy pozytywnej", language: en, dataset_ids: [sst2]}
+    - {name: sst2_class_features_negative.png, title: "SST-2: cechy klasy negatywnej", language: en, dataset_ids: [sst2]}
+    - {name: sst2_class_distribution.png, title: "SST-2: rozkład klas", language: en, dataset_ids: [sst2]}
+    - {name: snli_class_distribution.png, title: "SNLI: rozkład klas", language: en, dataset_ids: [snli]}
+    - {name: polemo2_class_distribution.png, title: "PolEmo2.0-IN: rozkład klas", language: pl, dataset_ids: [polemo2]}
+    - {name: polemo2_model_comparison.png, title: "PolEmo2.0-IN: accuracy i macro-F1 modeli", language: pl, dataset_ids: [polemo2]}
+    - {name: polemo2_confusion_matrices.png, title: "PolEmo2.0-IN: macierze pomyłek — test", language: pl, dataset_ids: [polemo2]}
+    - {name: polemo2_bilstm_history.png, title: "PolEmo2.0-IN: historia treningu BiLSTM", language: pl, dataset_ids: [polemo2]}
+    - {name: cdsc_e_class_distribution.png, title: "CDSC-E: rozkład klas", language: pl, dataset_ids: [cdsc_e]}
+    - {name: cdsc_e_model_comparison.png, title: "CDSC-E: accuracy i macro-F1 modeli", language: pl, dataset_ids: [cdsc_e]}
+    - {name: cdsc_e_confusion_matrices.png, title: "CDSC-E: macierze pomyłek — test", language: pl, dataset_ids: [cdsc_e]}
+    - {name: cdsc_e_bilstm_history.png, title: "CDSC-E: historia treningu BiLSTM", language: pl, dataset_ids: [cdsc_e]}
+    - {name: pl_bilstm_splits.png, title: "BiLSTM PL: train / val / test", language: pl, dataset_ids: [polemo2, cdsc_e]}
+    - {name: pl_bilstm_vs_tfidf_delta.png, title: "PL: różnica BiLSTM − TF-IDF", language: pl, dataset_ids: [polemo2, cdsc_e]}
+    - {name: polemo2_class_features.png, title: "PolEmo2.0-IN: cechy czterech klas", language: pl, dataset_ids: [polemo2]}
+    - {name: cdsc_e_hyponly_class_features.png, title: "CDSC-E: cechy modelu tylko hipotezy", language: pl, dataset_ids: [cdsc_e]}
+    - {name: cdsc_e_pair_segment_weight_share.png, title: "CDSC-E: udział wag premisy i hipotezy", language: pl, dataset_ids: [cdsc_e]}
+    - {name: cdsc_e_pair_vs_hypothesis.png, title: "CDSC-E: para vs tylko hipoteza", language: pl, dataset_ids: [cdsc_e]}
+    - {name: polemo2_baseline_metrics.png, title: "PolEmo2.0-IN: metryki baseline", language: pl, dataset_ids: [polemo2]}
+    - {name: cdsc_e_baseline_metrics.png, title: "CDSC-E: metryki baseline", language: pl, dataset_ids: [cdsc_e]}
 
 paths:
   data_raw: data/raw

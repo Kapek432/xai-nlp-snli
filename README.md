@@ -101,3 +101,9 @@ i [instrukcja eksportu/importu](docs/PL%20-%20BiLSTM%20Colab.md). Pełne wyniki 
 używają fontspec (Tectonic lub XeLaTeX).
 
 Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.
+
+Analizy PL odtwarza `uv run python scripts/analyze_polish.py`: rozkłady klas,
+metryki, cechy LR, para vs hipoteza, macierze pomyłek i historia BiLSTM.
+Skrypt korzysta z zapisanych danych/modeli i nie uruchamia treningu. Wykresy
+pojawiają się w Wynikach po wyborze języka i datasetu.
+[Opis analiz PL](docs/PL%20-%20analizy.md) obejmuje odtworzenie i interpretację wykresów.

@@ -123,3 +123,5 @@ class FigureOut(BaseModel):
     name: str
     title: str
     url: str
+    language: Language = "en"
+    dataset_ids: list[str] = Field(default_factory=list)

@@ -25,6 +25,7 @@ import type { MetricRow, Language } from "@/lib/api"
 import { OptionSelect } from "@/components/OptionSelect"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { figuresForDataset } from "@/lib/datasets"
 import { useDatasets, useFigures, useMetrics } from "@/lib/queries"
 
 const SPLITS = ["test", "val", "train"] as const
@@ -95,12 +96,13 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
   )
 }
 
-function FigureGallery() {
-  const { data: figures = [] } = useFigures()
+function FigureGallery({ language, datasetId }: { language: Language; datasetId: string }) {
+  const { data: allFigures = [] } = useFigures()
+  const figures = figuresForDataset(allFigures, language, datasetId)
   if (!figures.length) {
     return (
       <p className="text-sm text-muted-foreground">
-        Brak wykresów w results/figures (uruchom notebook prezentacyjny).
+        Brak zapisanych wykresów dla tego datasetu.
       </p>
     )
   }
@@ -138,7 +140,7 @@ export function ResultsPage() {
       <PageHeader
         title="Wyniki modeli"
         featureId="results"
-        description="Trafność i F1 modeli bazowych (TF-IDF + LR, model tylko na hipotezie, BiLSTM) z plików w results/."
+        description="Trafność i macro-F1 modeli EN/PL oraz analiza rozkładów klas, cech i błędów."
       />
       <div className="mb-4 flex flex-wrap items-end gap-4">
         <Tabs value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
@@ -183,7 +185,14 @@ export function ResultsPage() {
           </CardContent>
         </Card>
       </div>
-      {language === "en" && <><h2 className="mb-3 font-heading text-lg font-semibold">Wykresy z dotychczasowej analizy EN</h2><FigureGallery /></>}
+      {dataset && <>
+        <h2 className="mb-2 font-heading text-lg font-semibold">Analiza datasetu — {dataset.title}</h2>
+        <p className="mb-4 text-sm text-muted-foreground">
+          Rozkłady klas obejmują train, val i test. Wykresy modeli przedstawiają zapisane przebiegi z seedem 42,
+          niezależnie od filtrów podziału i przebiegu powyżej.
+        </p>
+        <FigureGallery language={language} datasetId={dataset.id} />
+      </>}
     </>
   )
 }

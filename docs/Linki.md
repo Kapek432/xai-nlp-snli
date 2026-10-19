@@ -16,3 +16,4 @@ Claude z kontekstem: https://claude.ai/share/7dd34245-59c5-4b63-9f63-9635b022168
 - [Instrukcja BiLSTM Colab](PL%20-%20BiLSTM%20Colab.md)
 - [Notebook treningowy](../notebooks/03_colab_train_polish_bilstm.ipynb)
 - [Pełne wyniki BiLSTM PL](PL%20-%20wyniki%20BiLSTM.md)
+- [Analizy danych i modeli PL](PL%20-%20analizy.md)

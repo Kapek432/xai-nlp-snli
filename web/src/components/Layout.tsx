@@ -28,7 +28,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/wyniki", label: "Wyniki modeli", featureId: "results", icon: BarChart3Icon },
   { to: "/porownanie", label: "Porównanie metod", featureId: "method_comparison", icon: LayersIcon },
   { to: "/wiernosc", label: "Wierność", featureId: "faithfulness", icon: GaugeIcon },
-  { to: "/artefakty", label: "Artefakty SNLI", featureId: "artifacts", icon: ScaleIcon },
+  { to: "/artefakty", label: "Artefakty NLI", featureId: "artifacts", icon: ScaleIcon },
   { to: "/esnli", label: "Zgodność e-SNLI", featureId: "esnli_agreement", icon: HighlighterIcon },
   { to: "/ablacje", label: "Ablacje", featureId: "ablations", icon: FlaskConicalIcon },
   { to: "/postep", label: "Postęp", featureId: "progress", icon: MapIcon },

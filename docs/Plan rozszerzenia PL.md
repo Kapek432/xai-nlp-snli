@@ -224,24 +224,19 @@ Na wyraźne polecenie użytkownika z 19.10.2026 nie usuwamy porównania embeddin
 
 Dotychczasowy szacunek 35–60 roboczogodzin dotyczył samego dołożenia PL, nie pełnej macierzy. Po korekcie użytkownika nie używamy tego szacunku jako podstawy cięcia zakresu. Terminy spotkań pozostają bez zmian; pomiary czasu służą planowaniu i raportowaniu kosztów. Jeśli pojawi się problem wykonawczy, zgłaszamy go użytkownikowi zamiast samodzielnie zmniejszać zakres.
 
-## 9. Jak zmieniamy prezentację na spotkanie 2
+## 9. Prezentacja na spotkanie 2
 
-Główne źródło: `report/prezentacje/spotkanie2/spotkanie2.tex`.
+Źródło: `report/prezentacje/spotkanie2/spotkanie2.tex`. Materiał przedstawia jeden projekt EN/PL, bez narracji o zmianach wcześniejszych wersji. Nie wyświetla dat organizacyjnych; harmonogram podaje etapy i ich rezultaty.
 
-Nie dokładamy kilkunastu slajdów do już obszernej prezentacji. Dodajemy trzy zasadnicze slajdy i aktualizujemy istniejące:
+- Wspólny cel i RQ1–RQ4, potem literatura i decyzje metodologiczne.
+- Dane: tabela czterech datasetów, sąsiadujące przykłady SST-2/PolEmo i SNLI/CDSC-E, podziały i rozkłady klas EN/PL.
+- TF-IDF: sąsiadujące wyniki i wykresy EN/PL, analiza cech wszystkich klas, para vs hipoteza i udział wag segmentów.
+- BiLSTM: wspólna architektura, jawnie rozdzielone protokoły treningu EN/PL, sąsiadujące wyniki i wykresy.
+- Porównanie i wnioski: accuracy z macro-F1, macierze pomyłek PL, ograniczenia pojedynczego seedu i diagnostyka hipotezy bez wniosku przyczynowego.
+- Aplikacja: rzeczywiste funkcje i analizy EN/PL oraz mapa postępu obejmująca HerBERT i planowane warianty.
+- Kolejne etapy: pełne eksperymenty, kilka seedów, wszystkie ablacje i oddanie; bez dat spotkań na slajdach.
 
-1. **Cel/tytuł/RQ:** nowy tytuł EN/PL; RQ4 oraz rozdzielenie obecnych wyników EN od rozszerzenia PL.
-2. **Nowy: „Dlaczego polski?”** Replikacja protokołu, odmiana i segmentacja podsłów, brak założenia przenoszalności rankingu XAI. Język jest jedną z różnic, a nie izolowaną przyczyną.
-3. **Nowy: „Polskie dane i modele”** PolEmo-IN: cztery klasy, 5783/723/722; CDSC-E: trzy klasy, 8000/1000/1000; TF-IDF, BiLSTM, HerBERT. Uwaga o kierunku CDSC i majority baseline.
-4. **Nowy: „Stan PL na dziś i najbliższe kroki”** Tylko rzeczywiście wykonane zadania, dostępne run_id i ewentualne wyniki. Brak wyników oznaczamy jako plan, bez liczb przykładowych przypominających pomiar.
-5. **Istniejący slajd aplikacji:** filtry języka/datasetu i prawdziwy screen PL po wdrożeniu; jeśli brak wdrożenia, opis planu bez udawanego ekranu gotowej funkcji.
-6. **Istniejący plan kolejnego etapu:** daty 09.11 i 23.11, oba języki, obowiązkowe porównanie embeddingów i bi-encoder B obok pełnej ścieżki PL.
-
-Dotychczasowe wyniki EN zachowują oznaczenia datasetu i runu. Budżet dodatkowej narracji: około 2–3 minuty; przy limicie wystąpienia skracamy szczegóły tuningu/przeglądu metod, przenosząc je do zapasu.
-
-Aktualizujemy także `docs/Spotkanie2 - outline.md`, `docs/Spotkanie2 - plan mówienia.md`, `docs/Spotkanie2 - prezentacja zarys.md`, `docs/Synteza - spotkanie 2.md` i README prezentacji. TeX jest źródłem kolejności slajdów; notatki dopasowujemy do finalnej wersji.
-
-Po kompilacji odświeżamy snapshot prezentacji z nowym czasem i hashami, zachowując pochodzenie liczb EN. Sam update slajdów nie wymaga ponownego treningu EN. Historyczny snapshot archiwizujemy zamiast nadpisywać jego datę.
+Wykresy PL odtwarza `scripts/analyze_polish.py` z lokalnych danych, checkpointów i raportów. Przykłady zachowują ID i pochodzenie w `results/presentation_dataset_examples.json`. Aktualizujemy outline, plan mówienia, zarys i syntezę zgodnie z finalną kolejnością TeX. Snapshot obejmuje źródła, PDF, figury i manifest analizy; poprzedni snapshot pozostaje historyczny.
 
 ## 10. Aktualizacja LaTeX i pozostałej dokumentacji
 

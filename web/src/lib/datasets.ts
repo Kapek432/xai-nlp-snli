@@ -21,3 +21,10 @@ const LABELS: Record<string, string> = {
   entailment: "Wynikanie", contradiction: "Sprzeczność",
 }
 export const labelText = (label: string): string => LABELS[label] ?? label
+
+/** A shared chart may belong to several datasets, but never to another language. */
+export function figuresForDataset<T extends { language: string; dataset_ids: string[] }>(
+  figures: T[], language: string, datasetId: string,
+): T[] {
+  return figures.filter(f => f.language === language && f.dataset_ids.includes(datasetId))
+}

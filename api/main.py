@@ -297,9 +297,9 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
     @app.get("/api/figures")
     def figures() -> list[FigureOut]:
         return [
-            FigureOut(name=name, title=title, url=f"/api/figures/{name}")
-            for name, title in figure_titles.items()
-            if (figures_dir / name).exists()
+            FigureOut(**item, url=f"/api/figures/{item['name']}")
+            for item in settings.figures
+            if (figures_dir / item["name"]).exists()
         ]
 
     @app.get("/api/figures/{name}")

@@ -1,17 +1,17 @@
-# Prezentacja — Spotkanie 2 (Beamer AGH)
+# Prezentacja — Spotkanie 2
 
-Szkielet slajdów Etapu 2 na motywie AGH.
+Prezentacja EN/PL ma 52 slajdy. Dane i wyniki obu języków są zestawione w tych samych sekcjach: dane/przykłady/rozkłady klas, TF-IDF, BiLSTM, porównanie, aplikacja i kolejne etapy. Nie wyświetla dat organizacyjnych ani narracji o dodawaniu polskiego do wcześniejszej wersji.
 
-## Ważne
+## Źródła i odtworzenie
 
-- **Nie używamy** grafik z `report/Beamer_theme_AGH__3_/img/` (logo innego wydziału).
-- Motyw AGH i tak rysuje znak AGH TikZ-em; `\logo{}` i `\titlegraphic{}` są puste.
-- Figury biorą się z `results/figures/` (ścieżka względna z tego katalogu).
-- Zrzuty aplikacji (`app_*.png`) są w `figures/` w tym katalogu.
-
-## Przed kompilacją
-
-Upewnij się, że masz PNG w `results/figures/` (notebook + `analyze_baseline_features.py`).
+- Kolejność: `docs/Spotkanie2 - outline.md`; notatki: `docs/Spotkanie2 - plan mówienia.md`.
+- EN: `notebooks/01_sprint1_presentation.ipynb` i `scripts/analyze_baseline_features.py`.
+- PL: `uv run python scripts/analyze_polish.py` generuje 29 wykresów z istniejących modeli, raportów i zweryfikowanych danych. Nie trenuje modeli i nie nadpisuje figur EN.
+- Wymagane lokalne checkpointy i dane są poza Git; najpierw odtwórz/skopiuj je zgodnie z głównym README.
+- `results/polish_analysis.json` zawiera liczebności klas, cechy i identyfikatory treningów. `results/polish_analysis_run.json` oraz pełny katalog runu dokumentują hashe wejść, wyjść i źródeł.
+- Przykłady PL: `results/presentation_dataset_examples.json`; rzeczywiste ID train, fragmenty oraz sumy źródeł. W PolEmo etykieta dotyczy dokumentu.
+- Obecne wyniki EN/PL pochodzą z seedu 42. Pełne powtórzenia, XAI i ablacje pozostają planem.
+- Zrzuty aplikacji `figures/app_progress_models.png` i `app_progress_plan.png` przedstawiają aktualny postęp EN/PL.
 
 ## Kompilacja
 
@@ -20,31 +20,4 @@ cd report/prezentacje/spotkanie2
 tectonic spotkanie2.tex
 ```
 
-PDF: `spotkanie2.pdf` w tym katalogu.
-
-## Edycja treści
-
-Zarys merytoryczny: `docs/Spotkanie2 - prezentacja zarys.md`.  
-Motyw sty: `report/Beamer_theme_AGH__3_/`.
-
-## Aktualny zestaw wyników (2026-10-17)
-
-- Baseline: `20261017T175206866494Z-baseline_train-ab9222db`.
-- BiLSTM: `20261017T183108918622Z-bilstm_train-e87bd014`.
-- Seed: 42; nowy grupowy podział SST-2 (60 610 / 6739 / 872).
-- Metryki, modele, notebook, figury, źródło i PDF mają zapis hashy w
-  `results/presentation_snapshot.json`. Zapis opisuje stan w chwili weryfikacji;
-  po ponownym treningu lub edycji trzeba go odświeżyć.
-- Zrzuty `figures/app_*.png` pochodzą z aktualnego UI. TeX pokazuje czytelne
-  fragmenty pełnych zrzutów przez `trim`/`clip`; przy zrzucie w innym rozmiarze
-  należy ponownie dobrać granice kadrowania.
-- Podczas weryfikacji frontend działał na `http://127.0.0.1:5180/`, ponieważ
-  port 5173 był zajęty przez inną aplikację. API: `http://127.0.0.1:8000/`.
-
-## Aktualizacja EN/PL — 19.10.2026
-
-Prezentacja ma 40 slajdów, obejmuje RQ4 i harmonogram 26.10/09.11/23.11. Wyniki PL obejmują rzeczywiste TF-IDF oraz pełne treningi BiLSTM z Colaba, z majority i macro-F1. Porównanie embeddingów scratch/GloVe/fastText oraz wariant bi-encoder B pozostają obowiązkowym zakresem po spotkaniu 2; ich kod i wyniki są do wykonania.
-
-Bieżący snapshot w `results/presentation_snapshot.json` obejmuje źródła/PDF oraz runy TF-IDF i BiLSTM PL. Snapshot z 17.10 zarchiwizowano jako `results/presentation_snapshot_20261017.json`; powyższy opis „Aktualny zestaw wyników (2026-10-17)” dotyczy historycznej części EN. Pełne wyniki GPU zaimportowano, a slajdy i snapshot odświeżono.
-
-Motyw Beamera emituje ostrzeżenia nullfont i ICC. Wykonano przegląd renderu wszystkich slajdów i oddzielnie nowych stron PL; nie wykryto obcięcia treści. GloVe/fastText i bi-encoder B pozostają obowiązkowym zakresem kolejnego etapu. Pełne ablacje, pierwotne rozmiary prób i kilka seedów pozostają obowiązkowe dla EN/PL.
+Motyw AGH pochodzi z `report/Beamer_theme_AGH__3_/`; nie używamy grafik z jego katalogu `img/` (inny wydział). Figury analizy są czytane z `results/figures/`, zrzuty aplikacji z lokalnego `figures/`. Motyw emituje ostrzeżenia nullfont/ICC; sprawdzamy render PDF. Hashy aktualnych materiałów szukaj w `results/presentation_snapshot.json`; poprzednie snapshoty pozostają historyczne.

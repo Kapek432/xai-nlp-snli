@@ -126,6 +126,8 @@ export interface Figure {
   name: string
   title: string
   url: string
+  language: Language
+  dataset_ids: string[]
 }
 
 export class ApiError extends Error {

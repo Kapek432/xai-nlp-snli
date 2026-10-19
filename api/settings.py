@@ -54,7 +54,7 @@ class AppSettings:
     models: dict[str, ModelSpec]
     methods: dict[str, MethodSpec]
     examples: dict[str, list[Any]]
-    figures: list[dict[str, str]]
+    figures: list[dict[str, Any]]
     results_dir: Path
 
     def is_live(self, feature_id: str) -> bool:

@@ -30,3 +30,15 @@ test('four sentiment labels stay distinct in the Polish UI', () => {
   assert.equal(labelText('entailment'), 'Wynikanie')
   assert.equal(labelText('future-label'), 'future-label')
 })
+
+test('figure scope uses language and dataset metadata including shared comparisons', async () => {
+  const { figuresForDataset } = await import('../src/lib/datasets.ts')
+  const figures = [
+    { name: 'opaque', language: 'pl', dataset_ids: ['polemo2', 'cdsc_e'] },
+    { name: 'polemo2_fake', language: 'en', dataset_ids: ['sst2'] },
+    { name: 'nli', language: 'pl', dataset_ids: ['cdsc_e'] },
+  ]
+  assert.deepEqual(figuresForDataset(figures, 'pl', 'polemo2').map(f => f.name), ['opaque'])
+  assert.deepEqual(figuresForDataset(figures, 'pl', 'cdsc_e').map(f => f.name), ['opaque', 'nli'])
+  assert.deepEqual(figuresForDataset(figures, 'en', 'sst2').map(f => f.name), ['polemo2_fake'])
+})

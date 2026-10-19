@@ -1,0 +1,1576 @@
+{
+  "run_id": "20261019T080343403584Z-polish_analysis-e3f88329",
+  "kind": "polish_analysis",
+  "status": "completed",
+  "started_at": "2026-10-19T08:03:43.420531+00:00",
+  "seed": 42,
+  "config": {
+    "seed": 42,
+    "data": {
+      "polemo2": {
+        "revision": "9843af31facd613eb091deaa4141df4331d4f918",
+        "explain_subset_size": 1000,
+        "slow_subset_size": 250
+      },
+      "cdsc_e": {
+        "revision": "3baec930b2f10cc837af55dcbbeab240c6643ad2",
+        "explain_subset_size": 1000,
+        "slow_subset_size": 250
+      },
+      "sst2": {
+        "val_fraction_from_train": 0.1,
+        "use_validation_as_test": true
+      },
+      "snli": {
+        "drop_unlabeled": true,
+        "explain_subset_size": 1000,
+        "shap_subset_size": 250,
+        "train_subset_size": 50000
+      }
+    },
+    "baselines": {
+      "defaults": {
+        "polemo2": {
+          "max_features": 30000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        },
+        "cdsc_e": {
+          "max_features": 30000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        },
+        "sst2": {
+          "max_features": 50000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        },
+        "snli_pair": {
+          "max_features": 30000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        },
+        "snli_hypothesis": {
+          "max_features": 30000,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "C": 1.0
+        }
+      },
+      "tuning": {
+        "enabled": true,
+        "C": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "ngram_range": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "max_features": [
+          20000,
+          30000
+        ]
+      },
+      "examples": {
+        "top_k_features": 12,
+        "sst2": {
+          "curated": [
+            "This movie was absolutely wonderful and full of heart.",
+            "A dull, predictable mess that wastes every minute.",
+            "Not a bad film, but it never quite takes off."
+          ],
+          "from_test": {
+            "n": 5,
+            "seed": 42,
+            "split": "test"
+          }
+        },
+        "snli": {
+          "curated": [],
+          "from_test": {
+            "n": 5,
+            "seed": 42,
+            "split": "test_explain"
+          }
+        }
+      }
+    },
+    "model": {
+      "distilbert_checkpoint": "distilbert-base-uncased-finetuned-sst-2-english"
+    },
+    "bilstm": {
+      "defaults": {
+        "embed_dim": 100,
+        "hidden_size": 128,
+        "num_layers": 1,
+        "dropout": 0.3,
+        "min_freq": 2,
+        "batch_size": 64,
+        "lr": 0.001,
+        "epochs": 12,
+        "patience": 3
+      },
+      "sst2": {
+        "max_len": 64
+      },
+      "polemo2": {
+        "max_len": 256,
+        "batch_size": 48,
+        "selection_metric": "f1_macro"
+      },
+      "cdsc_e": {
+        "max_len": 128,
+        "batch_size": 48,
+        "selection_metric": "f1_macro"
+      },
+      "snli": {
+        "max_len": 128,
+        "batch_size": 48
+      },
+      "tuning": {
+        "enabled": true,
+        "epochs": 4,
+        "patience": 2,
+        "embed_dim": [
+          100,
+          200
+        ],
+        "hidden_size": [
+          128,
+          256
+        ],
+        "lr": [
+          0.001,
+          0.0005
+        ],
+        "dropout": [
+          0.2,
+          0.5
+        ]
+      }
+    },
+    "explain": {
+      "ig": {
+        "backend": "captum",
+        "n_steps": 50,
+        "baseline": "pad"
+      },
+      "lime": {
+        "num_samples": 500
+      },
+      "shap": {
+        "max_evals": 200
+      }
+    },
+    "eval": {
+      "faithfulness": {
+        "removal": "delete",
+        "k_percents": [
+          1,
+          5,
+          10,
+          20,
+          50
+        ]
+      },
+      "bootstrap": {
+        "n_resamples": 1000,
+        "confidence": 0.95
+      }
+    },
+    "app": {
+      "stages": [
+        {
+          "id": 1,
+          "title": "Harmonogram",
+          "meeting": "Spotkanie 1",
+          "status": "done"
+        },
+        {
+          "id": 2,
+          "title": "Fundament",
+          "meeting": "Spotkanie 2",
+          "status": "current"
+        },
+        {
+          "id": 3,
+          "title": "Metody XAI",
+          "meeting": "Spotkanie 3",
+          "status": "planned"
+        },
+        {
+          "id": 4,
+          "title": "Wyniki",
+          "meeting": "przed spotkaniem 4",
+          "status": "planned"
+        },
+        {
+          "id": 5,
+          "title": "Oddanie",
+          "meeting": "Spotkanie 4",
+          "status": "planned"
+        }
+      ],
+      "features": [
+        {
+          "id": "explorer",
+          "stage": 2,
+          "status": "live",
+          "title": "Eksplorator",
+          "description": "Predykcja i wyjaśnienie sentymentu lub pary NLI w języku angielskim i polskim."
+        },
+        {
+          "id": "results",
+          "stage": 2,
+          "status": "live",
+          "title": "Wyniki modeli",
+          "description": "Trafność i F1 modeli bazowych oraz wykresy z results/."
+        },
+        {
+          "id": "progress",
+          "stage": 2,
+          "status": "live",
+          "title": "Postęp",
+          "description": "Mapa etapów projektu i funkcji odblokowanych na spotkaniach."
+        },
+        {
+          "id": "pair_vs_hyponly",
+          "stage": 2,
+          "status": "live",
+          "title": "Para vs tylko hipoteza",
+          "description": "Ta sama para SNLI lub CDSC-E w modelu pełnym i modelu widzącym tylko hipotezę."
+        },
+        {
+          "id": "model_tfidf",
+          "stage": 2,
+          "status": "live",
+          "title": "TF-IDF + LR",
+          "description": "Interpretowalny baseline dla SST-2, SNLI, PolEmo2.0-IN i CDSC-E."
+        },
+        {
+          "id": "model_bilstm",
+          "stage": 2,
+          "status": "live",
+          "title": "BiLSTM",
+          "description": "BiLSTM scratch dla obu zadań EN/PL; warianty embeddingów i bi-encoder w kolejnym etapie."
+        },
+        {
+          "id": "model_distilbert",
+          "stage": 3,
+          "status": "locked",
+          "title": "DistilBERT",
+          "description": "Transformer po fine-tuningu na SST-2 i SNLI."
+        },
+        {
+          "id": "datasets_en_pl",
+          "stage": 2,
+          "status": "live",
+          "title": "Dane EN/PL",
+          "description": "SST-2 i SNLI (angielski), PolEmo2.0-IN i CDSC-E (polski); sentyment i NLI."
+        },
+        {
+          "id": "model_herbert",
+          "stage": 3,
+          "status": "locked",
+          "title": "HerBERT",
+          "description": "Polski transformer po fine-tuningu na PolEmo2.0-IN i CDSC-E."
+        },
+        {
+          "id": "pretrained_embeddings",
+          "stage": 3,
+          "status": "locked",
+          "title": "Embeddingi GloVe / fastText",
+          "description": "Porównanie ze scratch — GloVe EN, fastText EN/PL."
+        },
+        {
+          "id": "biencoder",
+          "stage": 3,
+          "status": "locked",
+          "title": "Bi-encoder B",
+          "description": "Osobne kodowanie przesłanki i hipotezy; porównanie z wariantem A dla SNLI i CDSC-E."
+        },
+        {
+          "id": "method_linear_weights",
+          "stage": 2,
+          "status": "live",
+          "title": "Wagi LR (współczynnik x TF-IDF)",
+          "description": "Dokładne atrybucje modelu liniowego."
+        },
+        {
+          "id": "method_ig",
+          "stage": 3,
+          "status": "locked",
+          "title": "Integrated Gradients",
+          "description": "Całkowanie gradientów po embeddingach (własna implementacja + Captum)."
+        },
+        {
+          "id": "method_lime",
+          "stage": 3,
+          "status": "locked",
+          "title": "LIME",
+          "description": "Lokalny model zastępczy na perturbacjach słów."
+        },
+        {
+          "id": "method_shap",
+          "stage": 3,
+          "status": "locked",
+          "title": "SHAP",
+          "description": "Wartości Shapleya dla słów (aproksymacja)."
+        },
+        {
+          "id": "method_attention_rollout",
+          "stage": 3,
+          "status": "locked",
+          "title": "Attention rollout",
+          "description": "Przepływ uwagi przez warstwy transformera."
+        },
+        {
+          "id": "method_occlusion",
+          "stage": 3,
+          "status": "locked",
+          "title": "Occlusion",
+          "description": "Spadek predykcji po zasłonięciu słowa."
+        },
+        {
+          "id": "method_grad_x_input",
+          "stage": 3,
+          "status": "locked",
+          "title": "Gradient x wejście",
+          "description": "Iloczyn embeddingu i gradientu."
+        },
+        {
+          "id": "method_random",
+          "stage": 3,
+          "status": "locked",
+          "title": "Losowe ważności",
+          "description": "Dolna granica w metrykach wierności."
+        },
+        {
+          "id": "method_comparison",
+          "stage": 3,
+          "status": "locked",
+          "title": "Porównanie metod",
+          "description": "Heatmapy wszystkich metod dla jednego przykładu obok siebie."
+        },
+        {
+          "id": "faithfulness_preview",
+          "stage": 3,
+          "status": "locked",
+          "title": "Comp/suff dla przykładu",
+          "description": "Comprehensiveness i sufficiency liczone na żywo dla wybranego przykładu."
+        },
+        {
+          "id": "faithfulness",
+          "stage": 4,
+          "status": "locked",
+          "title": "Wierność",
+          "description": "Krzywe comp/suff vs k z 95% CI, obie strategie usuwania, czasy metod."
+        },
+        {
+          "id": "artifacts",
+          "stage": 4,
+          "status": "locked",
+          "title": "Artefakty NLI — EN/PL",
+          "description": "SNLI i CDSC-E — udział hipotezy M_H, podmiana przesłanki, przykłady łatwe i trudne."
+        },
+        {
+          "id": "esnli_agreement",
+          "stage": 5,
+          "status": "locked",
+          "title": "Zgodność z e-SNLI",
+          "description": "Precision/recall/IoU wyjaśnień względem ludzkich zaznaczeń."
+        },
+        {
+          "id": "ablations",
+          "stage": 5,
+          "status": "locked",
+          "title": "Ablacje",
+          "description": "Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG."
+        }
+      ],
+      "models": [
+        {
+          "id": "bilstm_polemo2",
+          "task": "polemo2",
+          "family": "bilstm",
+          "feature": "model_bilstm",
+          "title": "BiLSTM",
+          "path": "models/bilstm/polemo2.pt",
+          "train_hint": "uv run python scripts/train_polish_bilstm.py --dataset polemo2"
+        },
+        {
+          "id": "bilstm_cdsc_e",
+          "task": "cdsc_e",
+          "family": "bilstm",
+          "feature": "model_bilstm",
+          "title": "BiLSTM",
+          "path": "models/bilstm/cdsc_e.pt",
+          "train_hint": "uv run python scripts/train_polish_bilstm.py --dataset cdsc_e"
+        },
+        {
+          "id": "tfidf_polemo2",
+          "task": "polemo2",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR",
+          "path": "models/baselines/polemo2_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_polish_baselines.py --dataset polemo2"
+        },
+        {
+          "id": "tfidf_cdsc_e_pair",
+          "task": "cdsc_e",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR (para)",
+          "path": "models/baselines/cdsc_e_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"
+        },
+        {
+          "id": "tfidf_cdsc_e_hypothesis",
+          "task": "cdsc_e",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR (tylko hipoteza)",
+          "hypothesis_only": true,
+          "path": "models/baselines/cdsc_e_hypothesis_only_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"
+        },
+        {
+          "id": "tfidf_sst2",
+          "task": "sst2",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR",
+          "path": "models/baselines/sst2_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_baselines.py"
+        },
+        {
+          "id": "tfidf_snli_pair",
+          "task": "snli",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR (para)",
+          "path": "models/baselines/snli_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_baselines.py"
+        },
+        {
+          "id": "tfidf_snli_hypothesis",
+          "task": "snli",
+          "family": "tfidf",
+          "feature": "model_tfidf",
+          "title": "TF-IDF + LR (tylko hipoteza)",
+          "hypothesis_only": true,
+          "path": "models/baselines/snli_hypothesis_only_tfidf_lr.joblib",
+          "train_hint": "uv run python scripts/train_baselines.py"
+        },
+        {
+          "id": "bilstm_sst2",
+          "task": "sst2",
+          "family": "bilstm",
+          "feature": "model_bilstm",
+          "title": "BiLSTM",
+          "path": "models/bilstm/sst2.pt",
+          "train_hint": "uv run python scripts/train_bilstm.py"
+        },
+        {
+          "id": "bilstm_snli",
+          "task": "snli",
+          "family": "bilstm",
+          "feature": "model_bilstm",
+          "title": "BiLSTM",
+          "path": "models/bilstm/snli.pt",
+          "train_hint": "uv run python scripts/train_bilstm.py"
+        },
+        {
+          "id": "distilbert_sst2",
+          "task": "sst2",
+          "family": "distilbert",
+          "feature": "model_distilbert",
+          "title": "DistilBERT",
+          "path": null,
+          "train_hint": "Sprint 2"
+        },
+        {
+          "id": "distilbert_snli",
+          "task": "snli",
+          "family": "distilbert",
+          "feature": "model_distilbert",
+          "title": "DistilBERT",
+          "path": null,
+          "train_hint": "Sprint 2"
+        },
+        {
+          "id": "herbert_polemo2",
+          "task": "polemo2",
+          "family": "herbert",
+          "feature": "model_herbert",
+          "title": "HerBERT",
+          "path": null,
+          "train_hint": "Etap 3"
+        },
+        {
+          "id": "herbert_cdsc_e",
+          "task": "cdsc_e",
+          "family": "herbert",
+          "feature": "model_herbert",
+          "title": "HerBERT",
+          "path": null,
+          "train_hint": "Etap 3"
+        }
+      ],
+      "methods": [
+        {
+          "id": "linear_weights",
+          "feature": "method_linear_weights",
+          "families": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "ig",
+          "feature": "method_ig",
+          "families": [
+            "bilstm",
+            "distilbert",
+            "herbert"
+          ]
+        },
+        {
+          "id": "lime",
+          "feature": "method_lime",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert",
+            "herbert"
+          ]
+        },
+        {
+          "id": "shap",
+          "feature": "method_shap",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert",
+            "herbert"
+          ]
+        },
+        {
+          "id": "attention_rollout",
+          "feature": "method_attention_rollout",
+          "families": [
+            "distilbert",
+            "herbert"
+          ]
+        },
+        {
+          "id": "occlusion",
+          "feature": "method_occlusion",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert",
+            "herbert"
+          ]
+        },
+        {
+          "id": "grad_x_input",
+          "feature": "method_grad_x_input",
+          "families": [
+            "bilstm",
+            "distilbert",
+            "herbert"
+          ]
+        },
+        {
+          "id": "random",
+          "feature": "method_random",
+          "families": [
+            "tfidf",
+            "bilstm",
+            "distilbert",
+            "herbert"
+          ]
+        }
+      ],
+      "examples": {
+        "polemo2": [
+          "Bardzo dobry hotel, czysto i wygodnie. Polecam.",
+          "Obsługa była nieuprzejma, a pokój brudny. Nie polecam.",
+          "Pokój był czysty, ale hałas i obsługa bardzo rozczarowały."
+        ],
+        "cdsc_e": [
+          {
+            "premise": "Chłopiec w żółtej kurtce zeskakuje z dużego głazu.",
+            "hypothesis": "Chłopiec zeskakuje."
+          },
+          {
+            "premise": "Dwa psy biegają po trawie.",
+            "hypothesis": "Żaden pies nie biega."
+          },
+          {
+            "premise": "Mężczyzna czyta książkę w parku.",
+            "hypothesis": "Mężczyzna jest lekarzem."
+          }
+        ],
+        "sst2": [
+          "This movie was absolutely wonderful and full of heart.",
+          "A dull, predictable mess that wastes every minute.",
+          "Not a bad film, but it never quite takes off."
+        ],
+        "snli": [
+          {
+            "premise": "A man plays guitar on stage.",
+            "hypothesis": "Someone is performing music."
+          },
+          {
+            "premise": "A man plays guitar on stage.",
+            "hypothesis": "A man is sleeping in his bed."
+          },
+          {
+            "premise": "Two dogs run through a snowy field.",
+            "hypothesis": "Nobody is outside."
+          }
+        ]
+      },
+      "figures": [
+        {
+          "name": "tfidf_vs_bilstm_accuracy.png",
+          "title": "Trafność: TF-IDF vs BiLSTM",
+          "language": "en",
+          "dataset_ids": [
+            "sst2",
+            "snli"
+          ]
+        },
+        {
+          "name": "bilstm_vs_tfidf_delta.png",
+          "title": "Różnica trafności BiLSTM - TF-IDF",
+          "language": "en",
+          "dataset_ids": [
+            "sst2",
+            "snli"
+          ]
+        },
+        {
+          "name": "baseline_test_accuracy.png",
+          "title": "Trafność baseline'ów na teście",
+          "language": "en",
+          "dataset_ids": [
+            "sst2",
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_pair_vs_hypothesis.png",
+          "title": "SNLI: para vs tylko hipoteza",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_hyponly_top_coefficients.png",
+          "title": "Top współczynniki modelu tylko hipoteza",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "snli_pair_segment_weight_share.png",
+          "title": "Udział wag premisy i hipotezy",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "sst2_class_features_positive.png",
+          "title": "SST-2: cechy klasy pozytywnej",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
+          "name": "sst2_class_features_negative.png",
+          "title": "SST-2: cechy klasy negatywnej",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
+          "name": "sst2_class_distribution.png",
+          "title": "SST-2: rozkład klas",
+          "language": "en",
+          "dataset_ids": [
+            "sst2"
+          ]
+        },
+        {
+          "name": "snli_class_distribution.png",
+          "title": "SNLI: rozkład klas",
+          "language": "en",
+          "dataset_ids": [
+            "snli"
+          ]
+        },
+        {
+          "name": "polemo2_class_distribution.png",
+          "title": "PolEmo2.0-IN: rozkład klas",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2"
+          ]
+        },
+        {
+          "name": "polemo2_model_comparison.png",
+          "title": "PolEmo2.0-IN: accuracy i macro-F1 modeli",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2"
+          ]
+        },
+        {
+          "name": "polemo2_confusion_matrices.png",
+          "title": "PolEmo2.0-IN: macierze pomyłek — test",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2"
+          ]
+        },
+        {
+          "name": "polemo2_bilstm_history.png",
+          "title": "PolEmo2.0-IN: historia treningu BiLSTM",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2"
+          ]
+        },
+        {
+          "name": "cdsc_e_class_distribution.png",
+          "title": "CDSC-E: rozkład klas",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "cdsc_e_model_comparison.png",
+          "title": "CDSC-E: accuracy i macro-F1 modeli",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "cdsc_e_confusion_matrices.png",
+          "title": "CDSC-E: macierze pomyłek — test",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "cdsc_e_bilstm_history.png",
+          "title": "CDSC-E: historia treningu BiLSTM",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "pl_bilstm_splits.png",
+          "title": "BiLSTM PL: train / val / test",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2",
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "pl_bilstm_vs_tfidf_delta.png",
+          "title": "PL: różnica BiLSTM − TF-IDF",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2",
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "polemo2_class_features.png",
+          "title": "PolEmo2.0-IN: cechy czterech klas",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2"
+          ]
+        },
+        {
+          "name": "cdsc_e_hyponly_class_features.png",
+          "title": "CDSC-E: cechy modelu tylko hipotezy",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "cdsc_e_pair_segment_weight_share.png",
+          "title": "CDSC-E: udział wag premisy i hipotezy",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "cdsc_e_pair_vs_hypothesis.png",
+          "title": "CDSC-E: para vs tylko hipoteza",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        },
+        {
+          "name": "polemo2_baseline_metrics.png",
+          "title": "PolEmo2.0-IN: metryki baseline",
+          "language": "pl",
+          "dataset_ids": [
+            "polemo2"
+          ]
+        },
+        {
+          "name": "cdsc_e_baseline_metrics.png",
+          "title": "CDSC-E: metryki baseline",
+          "language": "pl",
+          "dataset_ids": [
+            "cdsc_e"
+          ]
+        }
+      ]
+    },
+    "paths": {
+      "data_raw": "data/raw",
+      "data_processed": "data/processed",
+      "models": "models",
+      "results": "results"
+    }
+  },
+  "versions": {
+    "python": "3.12.12",
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "datasets": "5.1.0",
+    "transformers": "5.19.0"
+  },
+  "git_revision": "86d560849feee97b28ecc7971e2dad340b06af3b",
+  "git_status": "M api/main.py\n M api/schemas.py\n M api/settings.py\n M configs/config.yaml\n M docs/Harmonogram.pdf\n M docs/Harmonogram.tex\n M report/prezentacje/spotkanie2/spotkanie2.tex\n M scripts/analyze_baseline_features.py\n M tests/test_api.py\n M web/src/lib/api.ts\n M web/src/lib/datasets.ts\n M web/src/pages/ProgressPage.tsx\n M web/src/pages/ResultsPage.tsx\n M web/tests/datasets.test.ts\n?? results/polish_analysis.json\n?? results/polish_analysis_run.json\n?? results/presentation_dataset_examples.json\n?? scripts/analyze_polish.py\n?? tests/test_analysis_scope.py",
+  "inputs": {
+    "data/processed/cdsc_e/summary.json": {
+      "sha256": "7f0a54c5685e6ab055614e9f482a35bdb2050135387ad2a3a8331b78fa6dc517",
+      "size": 1779
+    },
+    "data/processed/cdsc_e/test.parquet": {
+      "sha256": "533ccd443d200be5ede881c7127061d45fd20e0a71f1ed07df4a6eb6fbd82b75",
+      "size": 53970
+    },
+    "data/processed/cdsc_e/test_explain.parquet": {
+      "sha256": "4cb3ecae2baa56440cff1b0f82c2d75926e18db7049d6273e256e9cd70869f06",
+      "size": 20827
+    },
+    "data/processed/cdsc_e/test_explain_slow.parquet": {
+      "sha256": "db6b4263a49712c3b5440d1ff58734a21f5a81058bca389a40fb3717ecbe36ef",
+      "size": 9649
+    },
+    "data/processed/cdsc_e/train.parquet": {
+      "sha256": "5f2882855c475a70591fda4f1560a77f73f748d62601d52b98730dc0fc86136e",
+      "size": 415754
+    },
+    "data/processed/cdsc_e/val.parquet": {
+      "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+      "size": 55507
+    },
+    "data/processed/polemo2/summary.json": {
+      "sha256": "0cda3b8c307cf6a85d0d44dcd29451c3f8e73648b50b4a8b467ce5e6a5d36d84",
+      "size": 1884
+    },
+    "data/processed/polemo2/test.parquet": {
+      "sha256": "47a1d04b4ae341b81294b9e9fc4332c80f7f357c7ab82312436a5f273e340949",
+      "size": 387944
+    },
+    "data/processed/polemo2/test_explain.parquet": {
+      "sha256": "515c0bf6cfe9046a82c7fb50fa6e5941dbbadb56a645d4608d6356c620f002a9",
+      "size": 118368
+    },
+    "data/processed/polemo2/test_explain_slow.parquet": {
+      "sha256": "e0d762a410a909dd70aced2353c7238eb7d070b398a5a351fec1fed75870cd93",
+      "size": 34952
+    },
+    "data/processed/polemo2/train.parquet": {
+      "sha256": "4d6372f11f27732501f61b1fecf290a85842cce1f245236341d3b1beb31b17ab",
+      "size": 3160923
+    },
+    "data/processed/polemo2/val.parquet": {
+      "sha256": "4a09271cd58994e32d07f3adb116be05eb600a6de9c6f5b8369898b1a92b498d",
+      "size": 393834
+    },
+    "models/baselines/cdsc_e_hypothesis_only_tfidf_lr.joblib": {
+      "sha256": "7be528d983412169aa86e4af892e0fd39de273d9becdd906ba865a39aa6ded6e",
+      "size": 797653
+    },
+    "models/baselines/cdsc_e_tfidf_lr.joblib": {
+      "sha256": "c475e74f6e2d6dd2cabb95cbead9689d3431626726975aaa9285f34ce3727aea",
+      "size": 1588660
+    },
+    "models/baselines/polemo2_tfidf_lr.joblib": {
+      "sha256": "75180762211f08e8270fed518c7cad70ad5bfe1661c9ca487fc7c88bf7669e02",
+      "size": 2162637
+    },
+    "results/cdsc_e_baseline_metrics.csv": {
+      "sha256": "5cfb6250659b086cce7ef60c6901ef6fee95f269faf42dc95d4c64d8f8bd362e",
+      "size": 2632
+    },
+    "results/cdsc_e_baseline_report.json": {
+      "sha256": "07fc9c4b930ac17e64719a7cddd970e49de6dff0ab5e78b64ce801911eef4458",
+      "size": 21004
+    },
+    "results/cdsc_e_baseline_train_run.json": {
+      "sha256": "1aea70efea42993eb3329d6c826c55994c30c2ff163cd9e06152e441851726f2",
+      "size": 34199
+    },
+    "results/cdsc_e_bilstm_metrics.csv": {
+      "sha256": "6be5d80af4f474a79f0d7032f16be33841e180cfd37dbae5de50313e5ad56816",
+      "size": 916
+    },
+    "results/cdsc_e_bilstm_report.json": {
+      "sha256": "92c8824cc6128e43947d7431b9014121011e0a5e8cf2549af04738fc8bdedb1d",
+      "size": 9370
+    },
+    "results/cdsc_e_bilstm_train_run.json": {
+      "sha256": "b5adc16cd143d8859cc96f1bcfd834729531091885d239c6b281fad568b1b958",
+      "size": 26057
+    },
+    "results/polemo2_baseline_metrics.csv": {
+      "sha256": "88bfb05a1a2622aae1649bacaabdf615a7d6115d629255d2102c06975adb91e9",
+      "size": 1924
+    },
+    "results/polemo2_baseline_report.json": {
+      "sha256": "d1314dd06baa29b869e21dde61cfc08e72e4810631e63eeb1849e7a441bd24ed",
+      "size": 17014
+    },
+    "results/polemo2_baseline_train_run.json": {
+      "sha256": "7af61e410c7554c20c85290b4fc0b2758b4355a14a21fab9483795344227679e",
+      "size": 33707
+    },
+    "results/polemo2_bilstm_metrics.csv": {
+      "sha256": "a1893481567831f4c98e3277fcce4e84abb598be1341a38b0bd1e1c79673f1b3",
+      "size": 1001
+    },
+    "results/polemo2_bilstm_report.json": {
+      "sha256": "bc7e9717e3b89e5d4fa52a89e85c0530f2d48e1e2987717a0a7db827571bf059",
+      "size": 11502
+    },
+    "results/polemo2_bilstm_train_run.json": {
+      "sha256": "b95699ab12720b5d8b2622ca25a6f1c7a1a50f61724945ce0626d0c680ea3dac",
+      "size": 26083
+    }
+  },
+  "source_fingerprints": {
+    "api/__init__.py": {
+      "sha256": "e97ba3dae484af1353393b73dc408ec7d30106d7f0b6f349e14abd362f2d7130",
+      "size": 79
+    },
+    "api/main.py": {
+      "sha256": "c4c582ae86a8ef525ccb95870b91dc32472d29bcabb5b0a5f757b69d4b4f7a64",
+      "size": 11281
+    },
+    "api/registry.py": {
+      "sha256": "75391487324c520748b06519d5144990b8626cb6026c745caf310a03f88f25ce",
+      "size": 2727
+    },
+    "api/schemas.py": {
+      "sha256": "5670ea089193a0b552cdb3daf6250e178fa993e855b66b704aaee30d95ea1fb9",
+      "size": 2346
+    },
+    "api/settings.py": {
+      "sha256": "4906effac1d2d80c8a44960efa536ac1ca9c2720f427c6656f5cd512b1c03156",
+      "size": 3866
+    },
+    "baselines/__init__.py": {
+      "sha256": "cc8bb8acda3e0160e1bf56660ddceb46e8d38117e68b397c9c5e6e2d7257475b",
+      "size": 274
+    },
+    "baselines/examples.py": {
+      "sha256": "564de63f87e730eca5dfc90b21ac44f49bd2fde5b57dd5af135f68317367291d",
+      "size": 3149
+    },
+    "baselines/polish_training.py": {
+      "sha256": "ac3a912edf82619ef1a714b53574ffa1c9cb1b8c38edccd6b9df5cec7c7b7d04",
+      "size": 5163
+    },
+    "baselines/tfidf_lr.py": {
+      "sha256": "3b31972c1cb0eba8b30d52a9be112d8eaae825a133243849f52ddb24d98e4a77",
+      "size": 16432
+    },
+    "common/__init__.py": {
+      "sha256": "7a33992c9f4d3aeb8b19df050dc846d1b4f8d8cb293ced31e494884397182c97",
+      "size": 387
+    },
+    "common/config.py": {
+      "sha256": "9095275cca60c53fbf2b589c5f33e54a12cfe5ecff4ba4d2e7cf0ad273177bab",
+      "size": 968
+    },
+    "common/interface.py": {
+      "sha256": "b184b66b0623ddb6b35943f9d64601d731c4ca9e2594e3d497c63d6c7936298a",
+      "size": 2113
+    },
+    "common/runs.py": {
+      "sha256": "4ef5c027540dd629710707863d4de5a659bff6aa09caa123e98ae096da8be177",
+      "size": 9499
+    },
+    "common/seed.py": {
+      "sha256": "a36ab5c6ef719886e3f58c3ee7ac9fdd2e2a76ede25b6ffa70290d6774748493",
+      "size": 782
+    },
+    "common/tasks.py": {
+      "sha256": "07e947b355d99a8a96046a81a472905978ed75559d79eb009f1d8948af278e05",
+      "size": 1437
+    },
+    "common/words.py": {
+      "sha256": "482a0b917991eb34c2dcd1adaa438c0356cbab6c306da695210d6bc3c8b8cc52",
+      "size": 4751
+    },
+    "configs/config.yaml": {
+      "sha256": "079e4424b5ec628bd1c1e9019834bd603059a2124554f1de6c981ae785645ad5",
+      "size": 16016
+    },
+    "data_io/__init__.py": {
+      "sha256": "3058fbf991c6b69dafd9556db239a2de3284d8edda752451ee87e551e5323b56",
+      "size": 275
+    },
+    "data_io/cdsc_e.py": {
+      "sha256": "3efecf97fcf1964294a52c1a05556483c0373a7d704186ded54b8e32073366fa",
+      "size": 2191
+    },
+    "data_io/polemo2.py": {
+      "sha256": "1be4e63ae8fc82a2727947a7faee9d9a6b26b4306bce35bc1eb6c7c3815c2a26",
+      "size": 1678
+    },
+    "data_io/polish.py": {
+      "sha256": "1d0e9586901106a7720e0d74b00abd206fc382b2068ef94ad0cfda37cab6e6cf",
+      "size": 5201
+    },
+    "data_io/prepared.py": {
+      "sha256": "dac19fade721157274e6fd79862707826ab9cd84b44c0e574574108ff2f9ef71",
+      "size": 1880
+    },
+    "data_io/snli.py": {
+      "sha256": "b8b896be8e7e7fa21376ccd3a7da0abd3cc37158a48be8ec5ed8732f374c3baf",
+      "size": 5821
+    },
+    "data_io/sst2.py": {
+      "sha256": "e0f846caa6191aea6babf58862531b13ef32a4dd634e37e409897f0f5429893e",
+      "size": 4182
+    },
+    "data_io/validation.py": {
+      "sha256": "0b096201a34655c485927c427568b67e1d8e598ad74034c264c39ee71ddc4f2c",
+      "size": 804
+    },
+    "eval/__init__.py": {
+      "sha256": "974df5b7a282d760d54f1dd3d336b6af36af462c8865f344e815944757727642",
+      "size": 84
+    },
+    "eval/agreement.py": {
+      "sha256": "469da0d8d2f4ddebfbbde45dd0c97e52df1af96848f518da215230c41d34541c",
+      "size": 1063
+    },
+    "eval/artifacts.py": {
+      "sha256": "c2d000ba07cf7360863625a40df9f57d8ae195c0aef22e3b6ab48b5a6bb8e2c2",
+      "size": 1066
+    },
+    "eval/faithfulness.py": {
+      "sha256": "8da81b9c44dd5675d5bf7bdb7d3cf259949638e80ee59a6a71c6a942469b0731",
+      "size": 2251
+    },
+    "eval/stability.py": {
+      "sha256": "7e27196a236cc17e0ee87a4bb8ddda7148e8cbb574a1eaac7e33ca9de658420a",
+      "size": 604
+    },
+    "explain/__init__.py": {
+      "sha256": "a39531720a9a54efebb30e0551010c0ca6c9ea778bdde3f500ffcd855a9a3a58",
+      "size": 90
+    },
+    "explain/attention.py": {
+      "sha256": "45ee11aff300374b546c9a47215d6e7e5e9f1e10810a6960de08bb4dd1d6f05e",
+      "size": 977
+    },
+    "explain/grad_x_input.py": {
+      "sha256": "fb5d009d66a29389c097f16568bbe54392198b6f41e862a51e881773fb436d1f",
+      "size": 1055
+    },
+    "explain/ig.py": {
+      "sha256": "876fad9a46e5cc0f3007210bd1ee87ced1fed344d0fb9682ec4226dc04a5de64",
+      "size": 1427
+    },
+    "explain/lime_expl.py": {
+      "sha256": "e16c993f511b2e42e13ddfdf20c77088970ba702bf3ee7129f83e12824f2799e",
+      "size": 1007
+    },
+    "explain/occlusion.py": {
+      "sha256": "6f877113b65fca2171debfa7da243c443c3040c87b7681c14f5ace824b12d160",
+      "size": 1148
+    },
+    "explain/random_baseline.py": {
+      "sha256": "eccd5658aff9ef2dc8357955a44a8230fefa617b1db9d6afa755ddfdd0e527b4",
+      "size": 938
+    },
+    "explain/shap_expl.py": {
+      "sha256": "88384237868449e763d5c94d3f6b49dc43858ccef1004860f3693049a0390424",
+      "size": 1007
+    },
+    "neural/__init__.py": {
+      "sha256": "58d037c303ed4ef4a8c48e18fea96b9236fa3215a936e04ca135fb290b1a30da",
+      "size": 288
+    },
+    "neural/bilstm.py": {
+      "sha256": "b52ee5dd1f7b565d507855a1bb83b3b77ab6cf4bbc1ecd826530c3c99f0abbe8",
+      "size": 8658
+    },
+    "neural/encoding.py": {
+      "sha256": "54894864d47de397e69ed0f932e4edf5f031d5763a6abed03b6bfe19331704e5",
+      "size": 1346
+    },
+    "neural/polish_training.py": {
+      "sha256": "e3dc4242d702a8bac207202073c60bc7aff2c638d27de7565e45238513383d86",
+      "size": 5355
+    },
+    "neural/tokenizer.py": {
+      "sha256": "d95c56ac3e77e812f6ab7698b8b6c391f45048f0334eef578804543a041d7ef8",
+      "size": 623
+    },
+    "neural/training.py": {
+      "sha256": "fbbb25fe8d91d5d6e70c9e54cdfdb40474bd35363b58bc553e96b72eae00df03",
+      "size": 10879
+    },
+    "neural/vocab.py": {
+      "sha256": "1d5c963ae2b56141cfc304496f267ce1f54d160010f72a41a0e1d19b4695cb5f",
+      "size": 2978
+    },
+    "pyproject.toml": {
+      "sha256": "8e1f674aa106442903e7e17f931cde48ebd93cd5b591da6fde8f81c8eebd87d8",
+      "size": 1252
+    },
+    "scripts/analyze_baseline_features.py": {
+      "sha256": "e20e1d40ee6748a7ed1f83165f85f848549017291a617c09009c33dcee8d30f9",
+      "size": 11629
+    },
+    "scripts/analyze_polish.py": {
+      "sha256": "24fa5ba66c1b9e2f1ad58f9d6c36c84323e7327722abb765ed0b77218b372bfb",
+      "size": 11940
+    },
+    "scripts/package_colab_polish.py": {
+      "sha256": "9edceb3a8ea430f5446d6d7f51ed8a515b4f9ce2dc0b9ed2e8a45266065ea88b",
+      "size": 1817
+    },
+    "scripts/prepare_data.py": {
+      "sha256": "b60580b2f911f3321c394835dbd25d32b735898fffde0551d37921a32448c460",
+      "size": 1495
+    },
+    "scripts/prepare_polish_data.py": {
+      "sha256": "4359c2b78fa808b5f4597a8fc82d1cabc818061e008bea24c4e20211e04d6565",
+      "size": 2493
+    },
+    "scripts/train_baselines.py": {
+      "sha256": "853082736dfc7afa9d58c5d26e744bcab54e2fc1a87e57b06bcb73f98ac3732f",
+      "size": 9311
+    },
+    "scripts/train_bilstm.py": {
+      "sha256": "7f1a905399423bb2912b117b780fa3ef57174a214b91e8298f0eb7c2f2b7ebd0",
+      "size": 6795
+    },
+    "scripts/train_polish_baselines.py": {
+      "sha256": "cb62e6e3457ad73e1948bc59e8c773f82d44dbc73d91ebcc23e65f04fa92b897",
+      "size": 991
+    },
+    "scripts/train_polish_bilstm.py": {
+      "sha256": "9a50f39045eec84c47d8bb777ee0442b944cff189f3dce2ef8d8a2bdfe851f64",
+      "size": 1381
+    },
+    "scripts/tune_baselines.py": {
+      "sha256": "7d7b1413a8078311753b721f8443d951da6822763462210fdee7c066ef2a0267",
+      "size": 6266
+    },
+    "scripts/tune_bilstm.py": {
+      "sha256": "ab370b6129eb252fa1aed8a88a796749990edfce687cbe505c98ea9ed745eae1",
+      "size": 8634
+    },
+    "uv.lock": {
+      "sha256": "dc11d86b31553750adf97aa15355da89a2d8ad225bdcff4964f420958a557622",
+      "size": 678528
+    },
+    "web/package-lock.json": {
+      "sha256": "611f296e80aa2b75db97ceb709c7c661e1a52ccbe58944739940555f78287455",
+      "size": 284515
+    },
+    "web/package.json": {
+      "sha256": "b3591645c6b14253297aff8326987f4dec009b29bcba48a608d2f6fa0449cb9c",
+      "size": 953
+    },
+    "web/src/App.tsx": {
+      "sha256": "9e61d18417c093c84fe5a30b65a598504949f4419d34c9714947ed6931485039",
+      "size": 1141
+    },
+    "web/src/components/HighlightedText.tsx": {
+      "sha256": "f7044090aee1339e4d9086a4e09e461cd86342101c507e2da408842b20dbe1b3",
+      "size": 1120
+    },
+    "web/src/components/Layout.tsx": {
+      "sha256": "9ce2c33e5cf1787f70ad2783f66d0ce0e5c7df7358c879e883720a3ea6391839",
+      "size": 3610
+    },
+    "web/src/components/LockedOverlay.tsx": {
+      "sha256": "c5b74ef7f48c3069fc601ae76985fd742cf79b7f7e3013294520b65cf66797ad",
+      "size": 2112
+    },
+    "web/src/components/OptionSelect.tsx": {
+      "sha256": "d0a010f3e15e85c7cde113d4d9c6d243c27da94a527d6aa889329e30a67f8137",
+      "size": 1253
+    },
+    "web/src/components/ResultPanel.tsx": {
+      "sha256": "fe72b89d2a66bd0f1e0b7c4c787b270375b85e99ffbc72aaa1e0265dc4fd912c",
+      "size": 4729
+    },
+    "web/src/components/SectionCard.tsx": {
+      "sha256": "78b91d0b4be40949bb468af0e1713dbebbf57181fde4b86fe9804185e8e08a7e",
+      "size": 1072
+    },
+    "web/src/components/SimpleTable.tsx": {
+      "sha256": "e0d059d9a2f8d0e3e436c05192f2283cb268b93e1886263b44da6cf47634a9fe",
+      "size": 1057
+    },
+    "web/src/components/StageBadge.tsx": {
+      "sha256": "448cc994227aa60c037d74faeebbc31099b59243d16df3c49d381b245902c229",
+      "size": 717
+    },
+    "web/src/components/TextInputs.tsx": {
+      "sha256": "73c57ecc609b0fc6a57a1777bfc4a810be94e025cf881b525ef6b6a9dae59e54",
+      "size": 2922
+    },
+    "web/src/components/charts.tsx": {
+      "sha256": "76871a458d6b8baebc078c564b2304781d2c14084cbea2f5e0b6e5a52ac48a98",
+      "size": 2652
+    },
+    "web/src/components/ui/alert.tsx": {
+      "sha256": "798218fddd9446e86b9e9e53a80a86c0026c3e0f9f68ffdcd1c2d902fa115043",
+      "size": 2047
+    },
+    "web/src/components/ui/badge.tsx": {
+      "sha256": "ac24435d9954a37fd7e72815e565fc9b68ffc2170cf221a7042cb529ba041e9d",
+      "size": 1864
+    },
+    "web/src/components/ui/button.tsx": {
+      "sha256": "eff75f2b1fdf9b57e57f472f63679a411826224ab361ed221dd5ccf8152cd027",
+      "size": 3384
+    },
+    "web/src/components/ui/card.tsx": {
+      "sha256": "4442c75caf2dcd6c7ff92867f7a3cc48c5b9cf7e27fbaff328f144b4db688942",
+      "size": 2629
+    },
+    "web/src/components/ui/label.tsx": {
+      "sha256": "a161d8098e6114f3b2d66c52693878e9f82f41ba075f47cc576186a2f5ef68d2",
+      "size": 591
+    },
+    "web/src/components/ui/select.tsx": {
+      "sha256": "9c38fdc65b426ae8153b9a0898a802240c0c6ff3e0658ec32af30d89cc80d77c",
+      "size": 6664
+    },
+    "web/src/components/ui/separator.tsx": {
+      "sha256": "e2f6737a9ea8231bfd2ae948bbe394295e659e15deddbf9257d6442436327518",
+      "size": 629
+    },
+    "web/src/components/ui/skeleton.tsx": {
+      "sha256": "8110bba70d0cb9fe968c0b7bd092ad12258caef40b028b4a87f402bdab907faf",
+      "size": 275
+    },
+    "web/src/components/ui/slider.tsx": {
+      "sha256": "b21b703b5638323a3e930c0b45edb230343c75f331ab49553842c365292fb34a",
+      "size": 1852
+    },
+    "web/src/components/ui/table.tsx": {
+      "sha256": "24c4df80dbf8a12cfd1f9b13f9d874b79b117c756b69f9e787c625d3a88b4b88",
+      "size": 2387
+    },
+    "web/src/components/ui/tabs.tsx": {
+      "sha256": "46069535413cb62f09985be5f8ac19c446e1d9c680e3dfe1103bda977bf637ef",
+      "size": 3571
+    },
+    "web/src/components/ui/textarea.tsx": {
+      "sha256": "fa0ce5e86f2d8315e120edcddf036f9c7d1c764fb3252576e42450786932c662",
+      "size": 841
+    },
+    "web/src/components/ui/tooltip.tsx": {
+      "sha256": "c54cb0cba3c7c55afe79f6be83f65d9698280d6fe3408d1d2005c06000cfda7f",
+      "size": 2110
+    },
+    "web/src/index.css": {
+      "sha256": "5afc22e0e462b6d797edc8750c1d256083af910b5e9999001963ee48c4183f60",
+      "size": 4557
+    },
+    "web/src/lib/api.ts": {
+      "sha256": "46afcc49ab8c90b6af6396357251dec9791a438ea4a931c6bcb1cb4bdd95970b",
+      "size": 4419
+    },
+    "web/src/lib/datasets.ts": {
+      "sha256": "58f82611829d60f42b708490b070f3bd997d70518fc804da6770b6203f5bda2e",
+      "size": 1316
+    },
+    "web/src/lib/format.ts": {
+      "sha256": "39366b065b9ce01b7498d44fc9dad67cb15539170a6b682a2c97999a4e1fc8f2",
+      "size": 82
+    },
+    "web/src/lib/highlights.ts": {
+      "sha256": "a153dab80df0ec615544b1784e5613b27fa52b32827a0bb88f57780d33d09289",
+      "size": 1541
+    },
+    "web/src/lib/queries.ts": {
+      "sha256": "cd5afeb1033c8a61dddb594c1948015e34eac72b6c0ea2bf5879aa0a21e00e0d",
+      "size": 1103
+    },
+    "web/src/lib/run.ts": {
+      "sha256": "8e450614aab5888bdf815fabccbeae3b42d7a808bb52e860764390935dd63093",
+      "size": 608
+    },
+    "web/src/lib/utils.ts": {
+      "sha256": "14300d758170c270c75b057f38fedb3793a5920ea872f0477e29fb131185e8a7",
+      "size": 24
+    },
+    "web/src/main.tsx": {
+      "sha256": "dcd7fad9157f90ef9f468d4dce0b894385a2a3a43983c9d8fa8b5309a3bd8932",
+      "size": 628
+    },
+    "web/src/mocks/attributions.ts": {
+      "sha256": "3ebd593ef06987e30112df50324a40ebb1c6579d77678942c0be1177bf46a8da",
+      "size": 578
+    },
+    "web/src/mocks/stages.ts": {
+      "sha256": "0b4dfbe634a7cc66468a607364e2311b4319334b73b8f1db45d4115ddb8678b5",
+      "size": 3659
+    },
+    "web/src/pages/AblationsPage.tsx": {
+      "sha256": "6137084dca6d20ece00f525c17c17fa82b799a5fbf2075e847d7565ecf169859",
+      "size": 1960
+    },
+    "web/src/pages/ArtifactsPage.tsx": {
+      "sha256": "1d57a477aa6b91ae84c1e826e6af7be11c8b59358b48bff30359606495963408",
+      "size": 6674
+    },
+    "web/src/pages/EsnliPage.tsx": {
+      "sha256": "42faf9036b9103e726c282ebdaae93e1462d2b2528202a0d9823a00cdd16210d",
+      "size": 2572
+    },
+    "web/src/pages/ExplorerPage.tsx": {
+      "sha256": "26875d1d1642f75d13654371ac5585c06eec082721abf54968e8c189bbff90c4",
+      "size": 7261
+    },
+    "web/src/pages/FaithfulnessPage.tsx": {
+      "sha256": "b4dbdee363ea7a8a55513e0047cbb2f24ee60d6fb5ede7c053e7a52f5d842b5e",
+      "size": 2613
+    },
+    "web/src/pages/MethodComparisonPage.tsx": {
+      "sha256": "fd78772031117777b86a3853831cfe5920975760e8199ca4994c0d10baa87cde",
+      "size": 2020
+    },
+    "web/src/pages/ProgressPage.tsx": {
+      "sha256": "66a9535fd8429964f2f78383866693db40ce5e4c9f183487947636af206dea3a",
+      "size": 3868
+    },
+    "web/src/pages/ResultsPage.tsx": {
+      "sha256": "553f9a98734106db17062574319ebb416e6bc382ee308bcacb51ef1a4050914b",
+      "size": 8038
+    }
+  },
+  "outputs": {
+    "figures/cdsc_e_baseline_metrics.png": {
+      "sha256": "0bef1609e425c59b260993b880a0c139daf93f491009a42f7c15477782c2f6b4",
+      "size": 34146
+    },
+    "figures/cdsc_e_bilstm_history.png": {
+      "sha256": "9efb83c49b94e3df9b6cf518535b72a3173c2078c1e1407d835b756177d3573d",
+      "size": 63678
+    },
+    "figures/cdsc_e_class_distribution.png": {
+      "sha256": "0f1c85fb000027923afffde683436732f12e9f39c8e10f437ff26e8e6cde073c",
+      "size": 33387
+    },
+    "figures/cdsc_e_confusion_matrices.png": {
+      "sha256": "958fd3dcea5ab62d69cfd875021a8560f28262ef850b506c2f675a86e8bde46f",
+      "size": 69737
+    },
+    "figures/cdsc_e_hyponly_class_features.png": {
+      "sha256": "d97c6183c31553a50e837be57c49e9106204d5a26dff1e9499f95894589d8d44",
+      "size": 70208
+    },
+    "figures/cdsc_e_hyponly_class_features_contradiction.png": {
+      "sha256": "ea5ced340ba3a20cff51eae8b213e9c8737d86d9e8e88a8c4125012f1109c4b2",
+      "size": 44538
+    },
+    "figures/cdsc_e_hyponly_class_features_entailment.png": {
+      "sha256": "db329e51ec6ac4c9d22d8ae929ecb6f6af1f0a5ba59df23090dd4e73ff16b1e9",
+      "size": 44833
+    },
+    "figures/cdsc_e_hyponly_class_features_neutral.png": {
+      "sha256": "b84b948947ffc1ca160b04501b1e67e2cf8983799bba0ed047074e6a4657b4de",
+      "size": 50055
+    },
+    "figures/cdsc_e_model_comparison.png": {
+      "sha256": "538afff59508445c87cfe40ea78f60c128b4cf3e2fa90c70044b62f25f7c9146",
+      "size": 35913
+    },
+    "figures/cdsc_e_pair_class_features_contradiction.png": {
+      "sha256": "d3aa533ef65c3f5bf9d0e2c793fbf112a247b0e93f3a006b88f41e52b856daab",
+      "size": 65217
+    },
+    "figures/cdsc_e_pair_class_features_entailment.png": {
+      "sha256": "13d15ca9ec0da885b60a44eaaf62107179180764f1c3926d676de86b05ae33d5",
+      "size": 63749
+    },
+    "figures/cdsc_e_pair_class_features_neutral.png": {
+      "sha256": "cb332468337c0e7551f324634a67c08baffd11b91419b6344c3c3faba4e59469",
+      "size": 64471
+    },
+    "figures/cdsc_e_pair_hypothesis_features_contradiction.png": {
+      "sha256": "77d3968de8a103d3b916ca3b2cd37829f96de352f05136896201535d24958eee",
+      "size": 48018
+    },
+    "figures/cdsc_e_pair_hypothesis_features_entailment.png": {
+      "sha256": "a0cc6f483152c939263e4570b91556f50e345380e3325844168010c98edcad66",
+      "size": 46446
+    },
+    "figures/cdsc_e_pair_hypothesis_features_neutral.png": {
+      "sha256": "267b408e98fded4a12a391a9f37621595c4a2e22b89ef5ecf3e70e84b9eafa95",
+      "size": 46399
+    },
+    "figures/cdsc_e_pair_segment_weight_share.png": {
+      "sha256": "46e4ae10912b44544eb70f0a20a437d8820cc54552c54f72ea75afa9b1ff7914",
+      "size": 54452
+    },
+    "figures/cdsc_e_pair_vs_hypothesis.png": {
+      "sha256": "906c949a6d9574661dd380574cacae4f09a468ced1fd1a405a9fa4f3dbac6bf4",
+      "size": 35297
+    },
+    "figures/pl_bilstm_splits.png": {
+      "sha256": "861b465bffbf1544d5ce7497205f1e352a77c7361a94295c514a25439d26c57b",
+      "size": 29997
+    },
+    "figures/pl_bilstm_vs_tfidf_delta.png": {
+      "sha256": "c5988eadd6ff4f9684940e14e9ed47490326dd29310de4870f6072b7353bf7c1",
+      "size": 32615
+    },
+    "figures/polemo2_baseline_metrics.png": {
+      "sha256": "b408eead5827ec90257eb63201c8d9016ee452919376d5a1e22923a59f7fc40a",
+      "size": 31906
+    },
+    "figures/polemo2_bilstm_history.png": {
+      "sha256": "d7dcad00fb2a0c0da34c8094b1e85f60110790a661eb3f7ba6f039565a0d22ea",
+      "size": 59883
+    },
+    "figures/polemo2_class_distribution.png": {
+      "sha256": "8e4abb9252b460af8b09e259a60d8fb2e37601cb71c076f28dc274a79909a372",
+      "size": 41126
+    },
+    "figures/polemo2_class_features.png": {
+      "sha256": "a0248967e6051064d65744082bb3ac01637bd723d8d346d407833e1abd1546b3",
+      "size": 90355
+    },
+    "figures/polemo2_class_features_ambiguous.png": {
+      "sha256": "77a4de865c50ccaf9e56448249f71083fe189aae9faf2cd09535a4e388931a60",
+      "size": 47370
+    },
+    "figures/polemo2_class_features_negative.png": {
+      "sha256": "174dd73c300d5f235ba7974931e5fc726425e774fbf8bb9509aea65a0015a050",
+      "size": 45388
+    },
+    "figures/polemo2_class_features_neutral.png": {
+      "sha256": "d82eae3aa84de431efe5d458efb315384c7e534b25f18af4e6cfaff2a1d15c44",
+      "size": 42338
+    },
+    "figures/polemo2_class_features_positive.png": {
+      "sha256": "39813761bf69e2d7e0ee42b3b74b4926119e6acf8dab13136609fef14226b301",
+      "size": 46809
+    },
+    "figures/polemo2_confusion_matrices.png": {
+      "sha256": "a5b342f25c6e1ef057f31f739daa51fab27a2c816b3995c3788d71a33ed5b3c3",
+      "size": 83533
+    },
+    "figures/polemo2_model_comparison.png": {
+      "sha256": "304e3a3da6b38fd76c642bdaa34e063114c1e7a4aa51ac80589ab35aa2bbdb2c",
+      "size": 33429
+    },
+    "polish_analysis.json": {
+      "sha256": "1553fdbae0fc7255789b49715592db36ebd34a69093d68fc66f5647239ef233d",
+      "size": 74724
+    }
+  },
+  "published_paths": {
+    "figures/cdsc_e_pair_class_features_entailment.png": "results/figures/cdsc_e_pair_class_features_entailment.png",
+    "figures/cdsc_e_hyponly_class_features_entailment.png": "results/figures/cdsc_e_hyponly_class_features_entailment.png",
+    "figures/cdsc_e_hyponly_class_features_contradiction.png": "results/figures/cdsc_e_hyponly_class_features_contradiction.png",
+    "figures/cdsc_e_bilstm_history.png": "results/figures/cdsc_e_bilstm_history.png",
+    "figures/cdsc_e_hyponly_class_features_neutral.png": "results/figures/cdsc_e_hyponly_class_features_neutral.png",
+    "figures/pl_bilstm_splits.png": "results/figures/pl_bilstm_splits.png",
+    "figures/cdsc_e_pair_class_features_contradiction.png": "results/figures/cdsc_e_pair_class_features_contradiction.png",
+    "figures/cdsc_e_pair_hypothesis_features_neutral.png": "results/figures/cdsc_e_pair_hypothesis_features_neutral.png",
+    "figures/cdsc_e_confusion_matrices.png": "results/figures/cdsc_e_confusion_matrices.png",
+    "figures/polemo2_class_features_ambiguous.png": "results/figures/polemo2_class_features_ambiguous.png",
+    "figures/polemo2_class_distribution.png": "results/figures/polemo2_class_distribution.png",
+    "figures/cdsc_e_hyponly_class_features.png": "results/figures/cdsc_e_hyponly_class_features.png",
+    "figures/polemo2_class_features_neutral.png": "results/figures/polemo2_class_features_neutral.png",
+    "figures/polemo2_baseline_metrics.png": "results/figures/polemo2_baseline_metrics.png",
+    "figures/cdsc_e_class_distribution.png": "results/figures/cdsc_e_class_distribution.png",
+    "figures/pl_bilstm_vs_tfidf_delta.png": "results/figures/pl_bilstm_vs_tfidf_delta.png",
+    "figures/cdsc_e_model_comparison.png": "results/figures/cdsc_e_model_comparison.png",
+    "figures/polemo2_confusion_matrices.png": "results/figures/polemo2_confusion_matrices.png",
+    "figures/cdsc_e_baseline_metrics.png": "results/figures/cdsc_e_baseline_metrics.png",
+    "figures/polemo2_class_features_negative.png": "results/figures/polemo2_class_features_negative.png",
+    "figures/polemo2_bilstm_history.png": "results/figures/polemo2_bilstm_history.png",
+    "figures/polemo2_model_comparison.png": "results/figures/polemo2_model_comparison.png",
+    "figures/cdsc_e_pair_hypothesis_features_entailment.png": "results/figures/cdsc_e_pair_hypothesis_features_entailment.png",
+    "figures/polemo2_class_features_positive.png": "results/figures/polemo2_class_features_positive.png",
+    "figures/cdsc_e_pair_hypothesis_features_contradiction.png": "results/figures/cdsc_e_pair_hypothesis_features_contradiction.png",
+    "figures/cdsc_e_pair_vs_hypothesis.png": "results/figures/cdsc_e_pair_vs_hypothesis.png",
+    "figures/cdsc_e_pair_class_features_neutral.png": "results/figures/cdsc_e_pair_class_features_neutral.png",
+    "figures/polemo2_class_features.png": "results/figures/polemo2_class_features.png",
+    "figures/cdsc_e_pair_segment_weight_share.png": "results/figures/cdsc_e_pair_segment_weight_share.png",
+    "polish_analysis.json": "results/polish_analysis.json"
+  },
+  "finished_at": "2026-10-19T08:03:50.858018+00:00"
+}
