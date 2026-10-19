@@ -511,9 +511,7 @@ Szczególnie w okresie po kryzysie hotele stały się aktywne we wprowadzaniu no
       z ich drzew składniowych; losowanie wierszy nie zapewnia niezależności.
     \item \textbf{Protokół podziału:} grupujemy identyczne teksty przed podziałem,
       stratyfikujemy grupy i zachowujemy oryginalne etykiety.
-    \item \textbf{PL:} oficjalne splity, przypięte rewizje i sumy kontrolne; CDSC-E: B jako P, A jako H.
-    \item \textbf{Granica kontroli:} różne frazy mogą mieć wspólne zdanie źródłowe.
-      Rozłączność według zdań źródłowych nie została potwierdzona.
+    \item \textbf{PL:} oficjalne splity; \textbf{CDSC-E:} B jako P, A jako H.
   \end{itemize}
 \end{frame}
 
@@ -562,7 +560,6 @@ SNLI & Para & 62,02\% & 61,97\% \\
 SNLI & Tylko hipoteza & 62,66\% & 62,63\% \\
 SNLI & Większościowy & 34,28\% & 17,02\% \\
 \bottomrule\end{tabular}
-\begin{block}{Co oznacza „większościowy”?}\small Zawsze przewiduje najczęstszą klasę z danych treningowych, bez analizowania tekstu. To punkt odniesienia dla właściwych modeli.\end{block}
 \small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
@@ -576,7 +573,6 @@ CDSC-E & Para & 76,00\% & 51,86\% \\
 CDSC-E & Tylko hipoteza & 75,20\% & 44,08\% \\
 CDSC-E & Większościowy & 74,40\% & 28,44\% \\
 \bottomrule\end{tabular}
-\begin{block}{Co oznacza „większościowy”?}\small Zawsze przewiduje najczęstszą klasę z danych treningowych, bez analizowania tekstu. To punkt odniesienia dla właściwych modeli.\end{block}
 \small Podobna trafność pary i samej hipotezy uzasadnia dalsze testy zależności od przesłanki.
 \end{frame}
 
@@ -630,7 +626,6 @@ CDSC-E & Większościowy & 74,40\% & 28,44\% \\
 \begin{frame}{CDSC-E: premisa i hipoteza w wagach}
 \centering
 \figornote{cdsc_e_pair_segment_weight_share.png}{.85}
-\scriptsize Udziały współczynników LR opisują cechy, nie są dowodem ignorowania przesłanki.
 \end{frame}
 
 \section{BiLSTM}
