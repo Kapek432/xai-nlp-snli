@@ -13,7 +13,7 @@ Autorzy zauważają, że wyjaśnianie klasyfikatorów dla pojedynczego tekstu je
 
 ## Metoda
 
-- **Model (sekcja 2):** zamrożone embeddingi GloVe → wspólny LSTM osobno dla premisy i hipotezy (niezależne kodowanie zdań) → macierz attention między tokenami premisy i hipotezy (projekcja `f_attend`, iloczyn skalarny, normalizacja liniowa L1, nie softmax) → klasyfikator `f_cls` na uwagowych stanach końcowych obu zdań. Dokładność ok. 81% (podana dla modelu z progowanym attention).
+- **Model (sekcja 2):** zamrożone embeddingi GloVe -> wspólny LSTM osobno dla premisy i hipotezy (niezależne kodowanie zdań) -> macierz attention między tokenami premisy i hipotezy (projekcja `f_attend`, iloczyn skalarny, normalizacja liniowa L1, nie softmax) -> klasyfikator `f_cls` na uwagowych stanach końcowych obu zdań. Dokładność ok. 81% (podana dla modelu z progowanym attention).
 - **Wyjaśnienie z attention (sekcja 3):** tokeny, dla których tanh(a) ≥ τ (próg τ). Wartość τ nie jest podana w tekście.
 - **MIL (3.1):** trzy regularyzatory dodane do straty, zaadaptowane z Rei i Søgaard 2018 (zero-shot tagging):
     - R1: entropia rozkładów attention (kara za rozkłady równomierne, czyli zachęta do rzadkości),
@@ -47,7 +47,7 @@ Tabela 1 (F1, %, premisa / hipoteza; czas na instancję):
 - **Czas:** metody black-box ok. trzy rzędy wielkości wolniejsze (0,01 s vs 64 s dla LIME). To argument praktyczny za metodami wbudowanymi w model.
 - **Attention słabo zgadza się z miarami ważności**, co autorzy łączą z równoległą pracą Jain i Wallace 2019.
 - **Anchors zachowują się inaczej niż LIME na tym samym modelu** (niski recall dla premisy, bliższe temu, na co model „patrzy"), czyli metody black-box nie są wymienne.
-- **Baseline nadzorowany:** wysoka precyzja, niski recall. Uczy się przewidywać częste słowa z podświetleń (man, woman, dog, people), a nie słowa specyficzne dla instancji. Autorzy wiążą to ze sposobem budowy SNLI (jedna premisa → trzy hipotezy, w ok. 60% z 250 przejrzanych par fraza podmiotowa była całkiem lub częściowo wspólna). Te słowa nie pokrywały się z cechami silnie skorelowanymi z etykietą (Poliak i in., Gururangan i in.).
+- **Baseline nadzorowany:** wysoka precyzja, niski recall. Uczy się przewidywać częste słowa z podświetleń (man, woman, dog, people), a nie słowa specyficzne dla instancji. Autorzy wiążą to ze sposobem budowy SNLI (jedna premisa -> trzy hipotezy, w ok. 60% z 250 przejrzanych par fraza podmiotowa była całkiem lub częściowo wspólna). Te słowa nie pokrywały się z cechami silnie skorelowanymi z etykietą (Poliak i in., Gururangan i in.).
 
 ## Ograniczenia
 

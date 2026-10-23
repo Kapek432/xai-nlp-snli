@@ -2329,9 +2329,9 @@
       "Te leksemy to kandydaci na artefakty adnotacji; skuteczność modelu tylko na hipotezie należy odczytać z aktualnego baseline_metrics.csv."
     ],
     "snli_pair": [
-      "entailment: top-50 → H=1.00 / P=0.00; cały słownik → H=0.56 / P=0.44.",
-      "neutral: top-50 → H=1.00 / P=0.00; cały słownik → H=0.56 / P=0.44.",
-      "contradiction: top-50 → H=0.98 / P=0.02; cały słownik → H=0.56 / P=0.44.",
+      "entailment: top-50 -> H=1.00 / P=0.00; cały słownik -> H=0.56 / P=0.44.",
+      "neutral: top-50 -> H=1.00 / P=0.00; cały słownik -> H=0.56 / P=0.44.",
+      "contradiction: top-50 -> H=0.98 / P=0.02; cały słownik -> H=0.56 / P=0.44.",
       "Udziały powyżej opisują wagi cech każdego segmentu. Nie dowodzą, że model pomija przesłankę w konkretnym przykładzie; wymaga to osobnego testu interwencyjnego."
     ]
   }

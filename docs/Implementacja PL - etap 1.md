@@ -19,7 +19,7 @@ Cel tego etapu: przygotowanie polskich danych i kontraktu metadanych bez narusze
 - [x] Oddzielny CLI `scripts/prepare_polish_data.py`: wybór datasetu, rewizja, jawny kierunek CDSC, limit próbek; domyślnie tylko PolEmo.
 - [x] API: `/api/datasets`, addytywne metadane modeli/predykcji/metryk, walidacja wejścia według zadania zamiast nazwy zbioru; legacy CSV dalej obsługiwane.
 - [x] Konfiguracja i dokumentacja: dane PL i instrukcja uruchomienia, faktyczny status etapu.
-- [x] Weryfikacja: nowe testy RED→GREEN, pełny pytest, ruff, kontrola diffu.
+- [x] Weryfikacja: nowe testy RED->GREEN, pełny pytest, ruff, kontrola diffu.
 
 ## Interfejsy
 

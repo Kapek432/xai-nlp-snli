@@ -247,7 +247,7 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
             predicted_index=predicted,
             predicted_label=labels[predicted],
             input_coverage=(
-                model.input_coverage([item])[0] if hasattr(model, "input_coverage") else None
+                model.input_coverage([item])[0] if hasattr(model, "input_coverage") else None # type: ignore
             ),
         )
 

@@ -39,7 +39,7 @@ Modele ML są w większości czarnymi skrzynkami, a użytkownik, który ma na ic
 ## Ograniczenia
 
 - **Wierność oceniana tylko na modelach interpretowalnych** (z „złotym" zbiorem cech), a dla złożonych modeli nie ma żadnej niezależnej weryfikacji. Eksperymenty zaufania opierają się na sztucznie wybranych „niegodnych zaufania" cechach.
-- **Wyjaśnienie przez słowa jako obecne/nieobecne** nie uchwyci zachowań, które nie sprowadzają się do tej reprezentacji (przykład autorów: sepia → „retro" na superpikselach). Rzadki model liniowy może nie być wierny, jeśli model jest silnie nieliniowy nawet lokalnie. Autorzy proponują szacować wierność na próbkach Z, ale tego nie robią.
+- **Wyjaśnienie przez słowa jako obecne/nieobecne** nie uchwyci zachowań, które nie sprowadzają się do tej reprezentacji (przykład autorów: sepia -> „retro" na superpikselach). Rzadki model liniowy może nie być wierny, jeśli model jest silnie nieliniowy nawet lokalnie. Autorzy proponują szacować wierność na próbkach Z, ale tego nie robią.
 - **Parametry nieeksplorowane:** K stałe, kernel width σ i liczba próbek N dobierane w ramach hiperparametrów, bez analizy wrażliwości. Losowość próbkowania uważana za mało groźną dzięki ważeniu (bez pomiaru stabilności).
 - **Baseline'y są słabe/stare:** parzen i greedy. Brak porównania z innymi metodami (IG, SHAP powstały później).
 - **Koszt:** dla obrazów ok. 10 min na predykcję.

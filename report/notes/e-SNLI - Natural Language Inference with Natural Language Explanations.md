@@ -39,7 +39,7 @@ To praca o danych, więc „metoda" to **protokół zbierania adnotacji** (Amazo
 - **Wyjaśnienie przed etykietą:** trafność spada do ok. 81,6-81,7%, a poprawność wyjaśnień rośnie do 49,8% (seq2seq) i 64,27% (z attention).
 - **Reprezentacje:** e-InferSent istotnie lepszy od InferSent na 4 zadaniach SentEval, gorszy na jednym. Sama autoenkodowa baseline pogarsza wynik.
 - **Transfer:** zyski w trafności bardzo małe (SICK-E 53,54 vs 53,27; MultiNLI 57,16 vs 57,00). Poprawne wyjaśnienia 30,64% na SICK-E i tylko 1,92% na MultiNLI.
-- **Uwaga do pracy związanej:** autorzy uznają ekstrakcyjne wyjaśnienia (podzbiór słów) i attention za niewystarczające dla NLI, bo nie uchwytują asymetrii relacji (np. „woman → person", a nie odwrotnie). Zdanie o tym, że miękkie attention często nie wskazuje wejść zrozumiałych dla człowieka, jest tu tezą bez własnego dowodu.
+- **Uwaga do pracy związanej:** autorzy uznają ekstrakcyjne wyjaśnienia (podzbiór słów) i attention za niewystarczające dla NLI, bo nie uchwytują asymetrii relacji (np. „woman -> person", a nie odwrotnie). Zdanie o tym, że miękkie attention często nie wskazuje wejść zrozumiałych dla człowieka, jest tu tezą bez własnego dowodu.
 
 ## Ograniczenia
 
@@ -70,7 +70,7 @@ Konkretnie:
     - **contradiction:** oba zdania muszą mieć podświetlenia. Wniosek: zgodność liczymy osobno dla premisy i hipotezy, z uwzględnieniem etykiety, i nie traktujemy braku podświetlenia jako błędu metody.
 - **Wpływ instrukcji „nie podświetlaj powtórzeń":** słowa wspólne w obu zdaniach są rzadziej podświetlane. To może zniekształcać zgodność dla metod, które według modelu słusznie je wskazują (zob. notatki o Madsen i in. i Thorne i in. o nakładaniu się słów). Przy interpretacji wyników traktować to jako możliwe wyjaśnienie niskiej zgodności, nie jako pewnik, i najlepiej sprawdzić na przykładzie.
 - **Zadanie dla metryk wierności:** praca potwierdza, że podświetlenia e-SNLI to wiarygodność dla człowieka, więc w dokumentacji trzymać rozdział: wierność (ERASER) to rdzeń, zgodność z e-SNLI to osobna oś (zgodnie z rozróżnieniem _faithful_ vs _plausible_ z notatki o Wiegreffe i Pinter).
-- **Argument do dyskusji o ograniczeniach atrybucji na poziomie słów:** autorzy zauważają, że wektor ważności słów nie rozróżnia kierunku relacji (woman → person vs person → woman). To uzasadnia, dlaczego w sekcji ograniczeń wspomnimy, że ważności na poziomie słów nie opisują relacji między parami słów w NLI.
+- **Argument do dyskusji o ograniczeniach atrybucji na poziomie słów:** autorzy zauważają, że wektor ważności słów nie rozróżnia kierunku relacji (woman -> person vs person -> woman). To uzasadnia, dlaczego w sekcji ograniczeń wspomnimy, że ważności na poziomie słów nie opisują relacji między parami słów w NLI.
 - **Szacunki jakości danych do dokumentacji:** 9,62% błędów w próbce 1000 (entailment 19,55%) warto podać przy opisie danych jako zastrzeżenie. Dotyczy wyjaśnień tekstowych, więc nie przenosić wprost na jakość podświetleń.
 - **Tło do sekcji stanu wiedzy:** zbiór, który łączy NLI z ludzkimi wyjaśnieniami, oraz propozycja autorów, żeby podświetlenia służyły do nadzoru i oceny modeli attention i metod post-hoc. Pracą, która to realizuje, jest Thorne i in. 2019 (osobna notatka).
 - **Poza zakresem:** generowanie wyjaśnień w języku naturalnym, reprezentacje zdań i transfer nie wchodzą do naszego projektu.

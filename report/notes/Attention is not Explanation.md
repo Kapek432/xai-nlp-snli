@@ -15,7 +15,7 @@ W NLP często zakłada się (wprost lub domyślnie), że wagi attention pokazuj�
 
 To nie jest nowa metoda wyjaśniania, tylko zestaw testów diagnostycznych dla attention.
 
-- **Model:** embedding → enkoder (głównie BiLSTM, dla kontrastu „average": embedding + projekcja liniowa + ReLU, a w materiale dodatkowym CNN) → attention nad stanami ukrytymi → warstwa gęsta. Dwie funkcje podobieństwa: addytywna (Bahdanau) i skalowany iloczyn skalarny. Dla SNLI attention liczone jest nad słowami przesłanki, z zapytaniem (query) z reprezentacji hipotezy.
+- **Model:** embedding -> enkoder (głównie BiLSTM, dla kontrastu „average": embedding + projekcja liniowa + ReLU, a w materiale dodatkowym CNN) -> attention nad stanami ukrytymi -> warstwa gęsta. Dwie funkcje podobieństwa: addytywna (Bahdanau) i skalowany iloczyn skalarny. Dla SNLI attention liczone jest nad słowami przesłanki, z zapytaniem (query) z reprezentacji hipotezy.
 - **Korelacja z ważnością cech (sekcja 4.1, Alg. 1):**
     - gradient wyjścia po wejściu (słowo = suma po słowniku z indykatorem), wartość bezwzględna. **Graf obliczeń jest odcięty na module attention**, czyli gradient pokazuje zmianę predykcji przy _ustalonym_ attention (dodatek B uzasadnia to tym, że tak odpowiada się na pytanie „co jeśli lekko zmienię słowo, a uwaga na nie się nie zmieni"),
     - leave-one-out (LOO): TVD między predykcją z usuniętym słowem a oryginalną,

@@ -10,7 +10,7 @@ Jak przypisać predykcję sieci głębokiej jej cechom wejściowym (atrybucja), 
 
 ## Metoda
 
-- **Definicja atrybucji:** dla sieci F: R^n → [0,1], wejścia x i **baseline'u** x′ atrybucja to wektor, w którym a_i jest wkładem cechy x_i w predykcję F(x). Baseline modeluje „brak przyczyny" (intuicja kontrfaktyczna).
+- **Definicja atrybucji:** dla sieci F: R^n -> [0,1], wejścia x i **baseline'u** x′ atrybucja to wektor, w którym a_i jest wkładem cechy x_i w predykcję F(x). Baseline modeluje „brak przyczyny" (intuicja kontrfaktyczna).
 - **Dwa aksjomaty podstawowe:**
     - _Sensitivity(a):_ jeśli wejście i baseline różnią się jedną cechą i mają różne predykcje, to ta cecha dostaje niezerową atrybucję. Naruszają ją zwykłe gradienty (np. w obszarze nasycenia ReLU gradient jest zerowy mimo zmiany wyniku), a także deconvolution i guided backpropagation.
     - _Implementation Invariance:_ dwie funkcjonalnie równoważne sieci muszą dać identyczne atrybucje. Naruszają ją DeepLIFT i LRP, bo dyskretne gradienty nie spełniają reguły łańcuchowej (kontrprzykład w dodatku B).
@@ -27,7 +27,7 @@ Eksperymenty mają charakter jakościowy (demonstracje), bez metryk ilościowych
 
 - GoogLeNet / ImageNet (porównanie z gradient × obraz),
 - retinopatia cukrzycowa (sieć Gulshana i in.),
-- **klasyfikacja pytań** (CNN Kim 2014 na WikiTableQuestions, baseline = zerowy embedding): atrybucje zgadzają się z regułami typu „how many", odkrywają nowe („total number" → odpowiedź liczbowa) i ujawniają niepożądane korelacje („charles" jako wskaźnik pytania tak/nie),
+- **klasyfikacja pytań** (CNN Kim 2014 na WikiTableQuestions, baseline = zerowy embedding): atrybucje zgadzają się z regułami typu „how many", odkrywają nowe („total number" -> odpowiedź liczbowa) i ujawniają niepożądane korelacje („charles" jako wskaźnik pytania tak/nie),
 - **tłumaczenie maszynowe** (LSTM, Wu i in. 2016): atrybucje wyrównują tokeny wyjścia z wejściem, baseline to wyzerowane embeddingi wszystkich tokenów **oprócz znaczników początku i końca**, liczba kroków 100-1000 (sieć silnie nieliniowa),
 - model chemiczny (grafowy), gdzie atrybucje pomogły wykryć błąd w architekturze (atomy o tym samym typie i liczbie wiązań dostawały identyczne atrybucje).
 

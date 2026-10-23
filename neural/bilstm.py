@@ -39,7 +39,7 @@ def dataset_for_mode(mode: TaskMode, dataset_id: str | None) -> DatasetSpec:
 
 
 class BiLSTMClassifier(nn.Module):
-    """Embedding → BiLSTM → masked mean pool → linear classifier."""
+    """Embedding -> BiLSTM -> masked mean pool -> linear classifier."""
 
     def __init__(
         self,

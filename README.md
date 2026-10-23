@@ -1,8 +1,8 @@
 # XAI w NLP: porównanie metod i artefakty SNLI
 
-Projekt ze Studio Projektowego: lokalne metody wyjaśnialności (Integrated Gradients, LIME, SHAP, attention rollout) na SST-2 i SNLI, z analizą artefaktów hipotezy.
+Projekt z przedmiotu Studio Projektowego: lokalne metody wyjaśnialności (Integrated Gradients, LIME, SHAP, attention rollout) na SST-2 i SNLI na językach angielskim, oraz osobne dane na językach polskim, z analizą artefaktów hipotezy.
 
-Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli) (wydzielone z monorepo semestru; root gita = ten katalog).
+Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli)
 
 Wymagania: **Python 3.11+**, [uv](https://github.com/astral-sh/uv).
 
@@ -33,7 +33,7 @@ baselines/        # TF-IDF + LR
 neural/           # BiLSTM (scratch; GloVe/B później)
 api/              # FastAPI: modele, wyjaśnienia, wyniki, flagi etapów
 web/              # aplikacja React (Vite + TS + Tailwind + shadcn/ui)
-explain/          # metody XAI (szkielety → pełna logika w Sprint 3)
+explain/          # metody XAI (szkielety -> pełna logika w Sprint 3)
 eval/             # wierność, zgoda, stabilność, artefakty
 data/             # raw/ i processed/ (poza gitem poza .gitkeep)
 models/           # checkpointy (poza gitem)

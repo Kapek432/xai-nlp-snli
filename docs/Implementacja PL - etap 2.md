@@ -6,7 +6,7 @@ Zakres zaakceptowany 19.10.2026: neutralne tryby modeli, rzeczywisty trening TF-
 - [x] `baselines/polish_training.py`, `scripts/train_polish_baselines.py`: walidacja przygotowanych danych, run manifest, checkpointy i metryki oddzielnie per dataset, majority baseline i metryki klasowe.
 - [x] Rzeczywisty PolEmo: przypięcie rewizji, audyt i trening. CDSC: audyt kierunku minimum 20 par wynikania przed przygotowaniem i treningiem; przy niespójności zapisujemy przeszkodę zamiast zgadywać.
 - [x] API/config: modele i przykłady PL, odczyt oddzielnych plików metryk PL, zachowanie EN.
-- [x] UI: język → zadanie → dataset, cztery klasy, tekst/pary na podstawie metadanych, reset kontekstu i ukrycie spóźnionych wyników; filtry datasetu i runu na stronie wyników.
+- [x] UI: język -> zadanie -> dataset, cztery klasy, tekst/pary na podstawie metadanych, reset kontekstu i ukrycie spóźnionych wyników; filtry datasetu i runu na stronie wyników.
 - [x] Testy backendu i logiki selekcji UI, build/lint, manualne sprawdzenie aplikacji i aktualizacja instrukcji/statusu.
 
 Nie zmieniamy dotychczasowych wyników ani treningów EN. Brak checkpointu PL jest widoczny jako brak checkpointu, nie jako gotowy wynik. Pozostałe metody XAI i BiLSTM PL pozostają następnymi etapami pełnego planu.

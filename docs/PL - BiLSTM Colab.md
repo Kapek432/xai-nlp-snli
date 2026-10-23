@@ -14,8 +14,8 @@ Powstaje `results/large/polish_colab_input.zip`: aktualny kod, konfiguracja i zw
 
 ## Colab
 
-1. Otwórz `notebooks/03_colab_train_polish_bilstm.ipynb` w Google Colab (File → Upload notebook).
-2. Runtime → Change runtime type → GPU.
+1. Otwórz `notebooks/03_colab_train_polish_bilstm.ipynb` w Google Colab (File -> Upload notebook).
+2. Runtime -> Change runtime type -> GPU.
 3. Uruchom komórki kolejno. W komórce upload wgraj `polish_colab_input.zip`.
 4. Notebook sprawdza GPU i fingerprinty, trenuje oba datasety, pokazuje historię oraz metryki, następnie pobiera `polish_bilstm_outputs.zip`.
 

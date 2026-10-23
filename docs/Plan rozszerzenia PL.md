@@ -154,7 +154,7 @@ Zmiany w `api/settings.py`, `api/schemas.py`, `api/registry.py`, `api/main.py`:
 
 Zmiany w `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `TextInputs.tsx`, `ResultsPage.tsx`, `ArtifactsPage.tsx`, `FaithfulnessPage.tsx`, `EsnliPage.tsx`, `ProgressPage.tsx`:
 
-- Wybór **język → zadanie → dataset → model → metoda**; etykiety interfejsu pozostają polskie. Język danych i język interfejsu to osobne rzeczy.
+- Wybór **język -> zadanie -> dataset -> model -> metoda**; etykiety interfejsu pozostają polskie. Język danych i język interfejsu to osobne rzeczy.
 - Zmiana datasetu czyści stare wejście, predykcję i niezgodne wybory; wyniki spóźnionego requestu nie trafiają do nowego kontekstu.
 - Przykłady PL, cztery prawdopodobieństwa PolEmo, polskie nazwy etykiet przy zachowanych kanonicznych ID.
 - Filtry datasetu, runu i seedu w wynikach/wierności. Bez wspólnego słupka accuracy sugerującego równoważność SST-2 i PolEmo.

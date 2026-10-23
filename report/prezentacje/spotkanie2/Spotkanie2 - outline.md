@@ -19,7 +19,7 @@
 9. Artefakty hipotezy w NLI
 10. Attention is not Explanation (Jain & Wallace, 2019)
 11. Attention is not not Explanation (Wiegreffe & Pinter, 2019)
-12. Literatura → decyzje — dlaczego tak?
+12. Literatura -> decyzje — dlaczego tak?
 13. Decyzje metodologiczne — co i dlaczego
 
 ## Dane EN/PL

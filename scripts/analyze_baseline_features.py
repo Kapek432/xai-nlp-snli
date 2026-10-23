@@ -193,8 +193,8 @@ def _write_notes(report: dict[str, Any]) -> dict[str, list[str]]:
         top = block["segment_abs_share_top50"]
         all_share = block["segment_abs_share_all"]
         notes["snli_pair"].append(
-            f"{label}: top-50 → H={top['hypothesis']:.2f} / P={top['premise']:.2f}; "
-            f"cały słownik → H={all_share['hypothesis']:.2f} / P={all_share['premise']:.2f}."
+            f"{label}: top-50 -> H={top['hypothesis']:.2f} / P={top['premise']:.2f}; "
+            f"cały słownik -> H={all_share['hypothesis']:.2f} / P={all_share['premise']:.2f}."
         )
     notes["snli_pair"].append(
         "Udziały powyżej opisują wagi cech każdego segmentu. Nie dowodzą, że model "

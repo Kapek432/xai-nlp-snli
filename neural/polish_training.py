@@ -20,7 +20,7 @@ from neural.training import train_bilstm
 
 def input_length_report(frame: pd.DataFrame, *, task_type: str, max_len: int) -> dict[str, Any]:
     if task_type == "sentiment":
-        lengths = frame.text.map(lambda text: len(tokenize(text)))
+        lengths = frame.text.map(lambda text: len(tokenize(text))) # type: ignore
     else:
         lengths = frame.apply(
             lambda row: len(tokenize(row.premise)) + len(tokenize(row.hypothesis)) + 1,

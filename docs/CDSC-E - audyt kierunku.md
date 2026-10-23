@@ -6,7 +6,7 @@ Decyzja: **przesłanka = sentence_B, hipoteza = sentence_A**. Kanoniczne etykiet
 
 Uzasadnienie: publikacja [Wróblewska i Krasnowska-Kieraś, 2017, s. 788](https://aclanthology.org/P17-1073.pdf) definiuje wynikanie jako „b entails a”. Sprawdzono pierwsze 25 par treningowych oznaczonych ENTAILMENT oraz pierwsze 25 takich par z długością B większą niż 1,7 długości A. Wiele pierwszych przykładów to parafrazy i nie rozstrzyga kierunku; pary asymetryczne pozwalają go ustalić.
 
-Pary wskazujące B → A (źródłowe `pair_ID`, wszystkie w train):
+Pary wskazujące B -> A (źródłowe `pair_ID`, wszystkie w train):
 
 - 49 — szczegółowy opis łodzi motorowej implikuje płynięcie łodzią.
 - 108 — opis ubrania i skoku z kamienia implikuje skok chłopca z głazu.

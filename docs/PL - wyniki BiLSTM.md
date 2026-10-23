@@ -26,6 +26,6 @@ Limity długości wybrano na train/val przed treningiem. Powyższe pokrycie test
 - CDSC-E: `20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18`.
 - Metryki: `results/{polemo2,cdsc_e}_bilstm_metrics.csv`; raporty zawierają historię, macierze pomyłek i pokrycie każdego splitu.
 - Modele: `models/bilstm/{polemo2,cdsc_e}.pt`; pełne przebiegi: `results/runs/<run_id>/`. Te duże artefakty są lokalne i ignorowane przez Git; źródłowy ZIP pozostaje w Downloads.
-- UI: Eksplorator → PL → dataset → BiLSTM; Wyniki → PL → dataset/run → test. BiLSTM udostępnia predykcję; kolejne metody XAI są nadal osobnym etapem.
+- UI: Eksplorator -> PL -> dataset -> BiLSTM; Wyniki -> PL -> dataset/run -> test. BiLSTM udostępnia predykcję; kolejne metody XAI są nadal osobnym etapem.
 
 Następnie: analiza błędów, implementacja i walidacja IG oraz metod perturbacyjnych, a równolegle przygotowanie treningów transformerów DistilBERT EN / HerBERT PL. Nie dostrajamy modeli na zaobserwowanych wynikach testu.

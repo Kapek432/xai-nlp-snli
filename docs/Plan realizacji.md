@@ -92,7 +92,7 @@ Zamiast prostego demo na końcu: **pełna aplikacja od spotkania 2** (React + Fa
 
 - **Backend** `api/` (FastAPI): `/api/capabilities`, `/api/models`, `/api/predict`, `/api/explain`, `/api/metrics`, `/api/figures/{name}`. Modele przez wspólny `PredictProbaModel`.
 - **Frontend** `web/` (Vite + React + TypeScript + Tailwind + shadcn/ui + Recharts): Eksplorator, Porównanie metod, Wierność, Artefakty SNLI, Wyniki, Postęp.
-- **Odblokowanie** = implementacja + zmiana `status: locked` → `live` w configu. Modele i metody w Eksploratorze odblokowują się bez zmian we frontendzie (wystarczy backend w `api/`); w widokach-atrapach (`web/src/mocks/`) podmienia się dane przykładowe na prawdziwe z `results/`.
+- **Odblokowanie** = implementacja + zmiana `status: locked` -> `live` w configu. Modele i metody w Eksploratorze odblokowują się bez zmian we frontendzie (wystarczy backend w `api/`); w widokach-atrapach (`web/src/mocks/`) podmienia się dane przykładowe na prawdziwe z `results/`.
 
 | Etap | Funkcje w aplikacji |
 | --- | --- |
@@ -110,9 +110,9 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | --- | --- | --- | --- |
 | **S0** | zrobione | Setup + prototyp | Prototyp DistilBERT HF + IG Captum + LIME; testy `words`; README |
 | **S1** | do **spotkania 2** | **Etap 2 komplet:** dane, lit, TF-IDF (+ hyp-only), **BiLSTM/CNN**, decyzje, **aplikacja (S1c)** | Modele bazowe działają, wagi LR, aplikacja z mapą etapów, **slajdy #2** |
-| **S2** | po #2 → środek cyklu | Start Etapu 3: DistilBERT | Fine-tune DistilBERT (oba zadania), wrapper `predict_proba`, DistilBERT w aplikacji |
+| **S2** | po #2 -> środek cyklu | Start Etapu 3: DistilBERT | Fine-tune DistilBERT (oba zadania), wrapper `predict_proba`, DistilBERT w aplikacji |
 | **S3** | do **spotkania 3** | Etap 3: XAI + wierność | Metody, testy RQ2, pierwsze comp/suff, odblokowane metody w aplikacji, **slajdy #3** |
-| **S4** | po #3 → środek cyklu | Etap 4: pełne eksperymenty | Macierz, bootstrap, czasy, artefakty ($M_H$, interwencja), Wierność + Artefakty w aplikacji |
+| **S4** | po #3 -> środek cyklu | Etap 4: pełne eksperymenty | Macierz, bootstrap, czasy, artefakty ($M_H$, interwencja), Wierność + Artefakty w aplikacji |
 | **S5** | do **spotkania 4** | Etap 5: oddanie | Ablacje, dodatek, raport, e-SNLI w aplikacji, **prezentacja końcowa** |
 
 
@@ -138,7 +138,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | S0-1 | Struktura repo (`configs/`, `common/`, `explain/`, `eval/`, `data/`, `models/`, `results/`, `tests/`, `notebooks/`) + `.gitignore` + zależności (`pyproject.toml` / uv, ewentualnie `requirements.txt`) | Czyste środowisko instaluje się poprawnie |
 | S0-2 | `common/interface.py`: protokół `predict_proba`, klasa `Explanation` (słowo, ważność, premisa/hipoteza, metadane)                                                                                       | Importowalny interfejs                    |
-| S0-3 | `common/words.py` + testy: agregacja WordPiece → słowa (suma / średnia / max), wykluczanie tokenów specjalnych                                                                                          | `uv run pytest` przechodzi na `words`     |
+| S0-3 | `common/words.py` + testy: agregacja WordPiece -> słowa (suma / średnia / max), wykluczanie tokenów specjalnych                                                                                          | `uv run pytest` przechodzi na `words`     |
 | S0-4 | Szkielety `explain/*` i `eval/*` (sygnatury + docstringi; IG: `backend=own|captum`; faithfulness: `removal=delete|mask`)                                                                                | Moduły się importują                      |
 | S0-5 | `notebooks/00_prototype.ipynb`: DistilBERT SST-2 z HF, 5–10 zdań, IG (Captum) + LIME, podświetlenia, czas                                                                                               | Notebook end-to-end                       |
 | S0-6 | README + startowe wpisy w `docs/decisions.md`                                                                                                                                                           | Nowy członek ogarnia projekt z README     |
@@ -177,7 +177,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | --- | --- | --- | --- |
 | S1-9 | BiLSTM scratch: SST-2 — trening, checkpoint | Accuracy/F1 w `results/bilstm_metrics.csv`; `models/bilstm/sst2.pt` | ✓ |
 | S1-10 | BiLSTM SNLI wariant **A** (`<sep>`) | j.w. (`snli.pt`) | ✓ |
-| S1-11 | Wrapper `predict_proba` dla BiLSTM | `neural/bilstm.py` → `PredictProbaModel` | ✓ |
+| S1-11 | Wrapper `predict_proba` dla BiLSTM | `neural/bilstm.py` -> `PredictProbaModel` | ✓ |
 | S1-12 | Porównanie TF-IDF vs BiLSTM + outline #2 | `docs/Spotkanie2 - outline.md` | ✓ |
 | S1-13 | Materiał na **spotkanie 2** | Lit + baseline’y + BiLSTM + wagi + decyzje | ✓ (slajdy do złożenia) |
 
@@ -213,7 +213,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | S2-5 | Uzupełnienie raportu: sekcja modeli | LaTeX z faktami |
 | S2-6 | BiLSTM EN/PL: scratch vs GloVe EN i fastText EN/PL + fine-tune | Tabela embedów w `results/` |
 | S2-7 | BiLSTM NLI EN/PL wariant **B** (osobne kodowanie zdań) + porównanie z A | Metryki A vs B; wpis w `decisions.md` |
-| S2-8 | Aplikacja: DistilBERT w rejestrze modeli API; `model_distilbert` → `live` | Predykcja DistilBERT w Eksploratorze |
+| S2-8 | Aplikacja: DistilBERT w rejestrze modeli API; `model_distilbert` -> `live` | Predykcja DistilBERT w Eksploratorze |
 
 
 **Gotowe:** trzy rodziny modeli działają; metody XAI w S3.
@@ -222,7 +222,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 
 
 
-## Sprint 3 — XAI + wierność → spotkanie 3
+## Sprint 3 — XAI + wierność -> spotkanie 3
 
 **Cel:** metody, testy poprawności (RQ2), pierwsze liczby wierności.
 
@@ -236,9 +236,9 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | S3-5 | Attention rollout (transformer)                                                                 | Ważności z rollout                                |
 | S3-6 | Punkty odniesienia: random, occlusion, grad × input                                             | Porównywalne z metodami                           |
 | S3-7 | Faithfulness: comp/suff, kilka $k$, dwie strategie usuwania, bootstrap                          | Pierwsze tabele (min. DistilBERT × SST-2 komplet) |
-| S3-8 | Agregacja podsłów → słowa podpięta przed porównaniem                                            | Jedna granularność                                |
+| S3-8 | Agregacja podsłów -> słowa podpięta przed porównaniem                                            | Jedna granularność                                |
 | S3-9 | Materiał na **spotkanie 3**                                                                     | Metody + RQ2 + pierwsze liczby                    |
-| S3-10 | Aplikacja: metody w `/api/explain`, wyjaśnienia BiLSTM, Porównanie metod → `live`             | Heatmapy metod obok siebie w przeglądarce         |
+| S3-10 | Aplikacja: metody w `/api/explain`, wyjaśnienia BiLSTM, Porównanie metod -> `live`             | Heatmapy metod obok siebie w przeglądarce         |
 
 
 **Gotowe na #3:** pipeline XAI, dowód poprawności IG, pierwsze wyniki ilościowe.
@@ -262,7 +262,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | S4-6 | Test interwencyjny: podmiana $P$; per etykieta; $\Delta_{\text{prem}}$; AUROC | Ostrożne wnioski („zależność od H”) |
 | S4-7 | Łatwe vs trudne (pewność hyp-only)                                            | Trafność i $M_H$ w obu grupach      |
 | S4-8 | Sekcja wyników w LaTeX                                                        | `wyniki.tex` z liczbami             |
-| S4-9 | Aplikacja: strony Wierność i Artefakty SNLI na danych z `results/` → `live`   | Krzywe comp/suff, $M_H$, podmiana P |
+| S4-9 | Aplikacja: strony Wierność i Artefakty SNLI na danych z `results/` -> `live`   | Krzywe comp/suff, $M_H$, podmiana P |
 
 
 **Gotowe:** pełne wyniki + rdzeń RQ3; ablacje i packing na S5.
@@ -271,7 +271,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 
 
 
-## Sprint 5 — oddanie → spotkanie 4
+## Sprint 5 — oddanie -> spotkanie 4
 
 **Cel:** ablacje, jeden dodatek, raport, dopracowana aplikacja, prezentacja.
 
@@ -282,7 +282,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 | S5-2 | Jeden dodatek (decyzja S1-2): stabilność **albo** e-SNLI     | Wyniki + akapit w raporcie  |
 | S5-3 | Raport LaTeX kompletny; weryfikacja wpisów `SPRAWDZIC` w bib | PDF jak artykuł             |
 | S5-4 | README + skrypty odtwarzania tabel z `results/`              | Odtwarzalne kluczowe tabele |
-| S5-5 | Aplikacja: e-SNLI highlights + ablacje → `live`; dopracowanie | Wszystkie funkcje `live`    |
+| S5-5 | Aplikacja: e-SNLI highlights + ablacje -> `live`; dopracowanie | Wszystkie funkcje `live`    |
 | S5-6 | Prezentacja końcowa + próba                                  | Materiał na #4              |
 | S5-7 | Porządki repo (`decisions.md`, sandbox poza ścieżką główną)  | Czytelne repo               |
 
@@ -335,15 +335,15 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 
 | Obszar | Wcześniej | Teraz (3.1) |
 | --- | --- | --- |
-| Organizacja | Etapy → sprinty | Sprinty **zmapowane 1:1 na etapy harmonogramu** |
+| Organizacja | Etapy -> sprinty | Sprinty **zmapowane 1:1 na etapy harmonogramu** |
 | Etap 2 / #2 | S1 bez BiLSTM (błąd) | **S1a + S1b** = baseline’y **i** BiLSTM/CNN przed #2 |
 | Etap 3 | BiLSTM+DistilBERT w S2 | S2 = DistilBERT; S3 = metody XAI |
-| Podział pracy | A/B → kolejka | Bez zmian (kolejka) |
-| Setup | pip → uv | Bez zmian |
+| Podział pracy | A/B -> kolejka | Bez zmian (kolejka) |
+| Setup | pip -> uv | Bez zmian |
 
 
 
 
 ## Następny krok
 
-**Następne:** S1c (aplikacja) + slajdy #2 z outline (slajd „Aplikacja: stan i mapa postępu”); po #2 → S2 (DistilBERT + GloVe + bi-encoder B + DistilBERT w aplikacji).
+**Następne:** S1c (aplikacja) + slajdy #2 z outline (slajd „Aplikacja: stan i mapa postępu”); po #2 -> S2 (DistilBERT + GloVe + bi-encoder B + DistilBERT w aplikacji).

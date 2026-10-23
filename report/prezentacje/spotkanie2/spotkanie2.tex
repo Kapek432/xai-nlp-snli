@@ -158,13 +158,20 @@
 
 \begin{frame}{Dlaczego wybraliśmy metody lokalne?}
   \begin{itemize}
-    \item \textbf{Przeglądy} (np. Saleem et al.\ 2022):
+    \item \textbf{Saleem et al.\ 2022:}
       głównie interpretacja \emph{globalna}
       $\rightarrow$ inny cel niż nasz
+      \par{\scriptsize\textcolor{gray}{\emph{Explaining deep neural networks:
+      A survey on the global interpretation methods}}}
     \vspace{0.5em}
     \item \textbf{Madsen, Atanasova:}
       \begin{itemize}
         \item jak \emph{porównywać} metody wyjaśniania
+          \par{\scriptsize\textcolor{gray}{Madsen et al.\ 2022:
+          \emph{Post-hoc Interpretability for Neural NLP: A Survey}}}
+          \par{\scriptsize\textcolor{gray}{Atanasova et al.\ 2020:
+          \emph{A Diagnostic Study of Explainability Techniques
+          for Text Classification}}}
         \item uwaga: wyniki z różnych prac trudno zestawić,
           bo ewaluacja jest \emph{niespójna}
       \end{itemize}
@@ -185,8 +192,10 @@
 
 \begin{frame}{Jak oceniać wyjaśnienia --- ERASER}
   \begin{itemize}
-    \item \textbf{DeYoung et al.\ (ERASER):} benchmark do oceny
+    \item \textbf{DeYoung et al.\ 2020 (ERASER):} benchmark do oceny
       wyjaśnień w NLP
+      \par{\scriptsize\textcolor{gray}{\emph{ERASER: A Benchmark to
+      Evaluate Rationalized NLP Models}}}
     \vspace{0.5em}
     \item \textbf{Pytanie:} czy wyjaśnienie jest \emph{wierne}
       (\emph{faithfulness}), czyli czy wskazane słowa naprawdę
@@ -218,8 +227,10 @@
       to metody maskujące (LIME, SHAP) są \emph{faworyzowane}\\
       $\rightarrow$ wynik zależy od sposobu pomiaru
     \vspace{0.5em}
-    \item \textbf{Madsen i in.:} niespójna ewaluacja\\
+    \item \textbf{Madsen et al.\ 2022:} niespójna ewaluacja\\
       $\rightarrow$ trudno porównać wyniki z różnych prac
+      \par{\scriptsize\textcolor{gray}{\emph{Post-hoc Interpretability
+      for Neural NLP: A Survey}}}
   \end{itemize}
   \vspace{0.6em}
   \begin{alertblock}{Nasza odpowiedź (Etap 3)}
@@ -237,6 +248,10 @@
     \item \textbf{Gururangan et al.\ (2018), Poliak et al.\ (2018):}
       model widzący \emph{tylko hipotezę} (bez premisy) i tak
       bije losowość na SNLI ($\sim$67--69\% w literaturze)
+      \par{\scriptsize\textcolor{gray}{Gururangan et al.\ 2018:
+      \emph{Annotation Artifacts in Natural Language Inference Data}}}
+      \par{\scriptsize\textcolor{gray}{Poliak et al.\ 2018:
+      \emph{Hypothesis Only Baselines in Natural Language Inference}}}
     \vspace{0.5em}
     \item \textbf{Przyczyna:} schematy adnotacji w hipotezach
       \begin{itemize}
@@ -797,7 +812,7 @@ CDSC-E & 76,30\% & 62,50\% & 75,70\% & 60,39\% \\
 \item \textbf{Etap 2 — Fundament:} dane EN/PL, TF-IDF i BiLSTM, wyniki i demo
 \item \textbf{Etap 3 — Modele i XAI:} embeddingi, bi-encoder B, DistilBERT i HerBERT; metody i testy poprawności
 \item \textbf{Etap 4 — Eksperymenty:} porównania, wierność, artefakty SNLI/CDSC-E, kilka seedów
-\item \textbf{Etap 5 — Oddanie:} pełne ablacje, e-SNLI EN, raport, demo i prezentacja
+\item \textbf{Etap 5 — Oddanie:} pełne ablacje, e-SNLI EN, raport, demo i pełna dokumentacja
 \end{itemize}
 \end{frame}
 

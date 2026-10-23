@@ -10,7 +10,7 @@ Autorzy (Fraunhofer HHI, TU Berlin) przedstawiają przegląd metod wyjaśniania 
 
 ## Metoda
 
-- **Wyjaśnienie lokalne (sekcja II):** model f: R^d → R przybliżony lokalnie liniowo wokół punktu odniesienia (_root point_): R_i = [∇f(x̃)]_i · (x_i − x̃_i). Trudności dla głębokich sieci: wielkoskalowa i rozproszona natura reprezentacji, **„shattered gradient"** (gradient przypomina szum, liczba nieciągłości rośnie wykładniczo z głębokością) oraz szukanie punktu odniesienia, który nie jest przykładem adwersarialnym.
+- **Wyjaśnienie lokalne (sekcja II):** model f: R^d -> R przybliżony lokalnie liniowo wokół punktu odniesienia (_root point_): R_i = [∇f(x̃)]_i · (x_i − x̃_i). Trudności dla głębokich sieci: wielkoskalowa i rozproszona natura reprezentacji, **„shattered gradient"** (gradient przypomina szum, liczba nieciągłości rośnie wykładniczo z głębokością) oraz szukanie punktu odniesienia, który nie jest przykładem adwersarialnym.
 - **Cztery rodziny metod (sekcja III):**
     - _Interpretable Local Surrogates_ (LIME, LORE, Anchors): lokalny model liniowy dopasowany na rozkładzie wokół x, wkłady R_i = v_i x_i,
     - _Occlusion Analysis_: R_i = f(x) − f(x ⊙ (1 − m_i)). Wartości Shapleya i Kernel SHAP są ujęte jako rozszerzenie occlusion (wiele wzorców okluzji, nie jedna cecha naraz),

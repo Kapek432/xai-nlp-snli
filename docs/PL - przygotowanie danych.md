@@ -52,7 +52,7 @@ Skrypt weryfikuje SHA-256 przygotowanych splitów, zapisuje niezależny przebieg
 
 API udostępnia katalog `/api/datasets` oraz pola `dataset_id`, `task_type`, `language` w modelach, predykcjach i metrykach. Pole `task` pozostaje ID datasetu. Katalog opisuje zakres, a gotowość checkpointów wynika z `/api/models`.
 
-W eksploratorze wybierz Polski → Sentyment/NLI → dataset → model. Zmiana datasetu lub modelu czyści pole tekstowe i poprzednie wyniki. Są cztery etykiety PolEmo, polskie przykłady i atrybucje LR. Strona wyników ma filtry języka, datasetu i runu oraz macro-F1 obok accuracy. Przycisk „Odśwież modele/wyniki” wczytuje stan po nowym treningu.
+W eksploratorze wybierz Polski -> Sentyment/NLI -> dataset -> model. Zmiana datasetu lub modelu czyści pole tekstowe i poprzednie wyniki. Są cztery etykiety PolEmo, polskie przykłady i atrybucje LR. Strona wyników ma filtry języka, datasetu i runu oraz macro-F1 obok accuracy. Przycisk „Odśwież modele/wyniki” wczytuje stan po nowym treningu.
 
 Etapy 1–2 przetestowano na rzeczywistych danych i lokalnych checkpointach. Wyniki i ograniczenia: [TF-IDF PL — pierwsze wyniki](PL%20-%20wyniki%20TF-IDF.md). BiLSTM PL ma [notebook Colab](PL%20-%20BiLSTM%20Colab.md) oraz [zweryfikowane wyniki pełnych treningów](PL%20-%20wyniki%20BiLSTM.md). Pełny zakres: [plan rozszerzenia](Plan%20rozszerzenia%20PL.md).
 

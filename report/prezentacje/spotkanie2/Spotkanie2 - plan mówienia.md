@@ -10,7 +10,7 @@ Przy literaturze wyjaśniamy różnicę między wiernością modelowi a wiarygod
 
 ## Dane EN/PL
 
-Pokazujemy SST-2 i PolEmo razem jako sentyment, potem SNLI i CDSC-E jako NLI. Polskie fragmenty są prawdziwymi przykładami train; w PolEmo etykieta dotyczy całego dokumentu, nie tylko pokazanego fragmentu. Dla CDSC-E trzymamy kierunek B → A: B jest przesłanką, A hipotezą.
+Pokazujemy SST-2 i PolEmo razem jako sentyment, potem SNLI i CDSC-E jako NLI. Polskie fragmenty są prawdziwymi przykładami train; w PolEmo etykieta dotyczy całego dokumentu, nie tylko pokazanego fragmentu. Dla CDSC-E trzymamy kierunek B -> A: B jest przesłanką, A hipotezą.
 
 Po przykładach pokazujemy podziały i rozkłady klas obu języków. PolEmo: 5783/723/722, cztery klasy; CDSC-E: 8000/1000/1000, neutral stanowi 74,4% testu. Rozłączność identycznych tekstów/par nie dowodzi niezależności wszystkich zdań lub obrazów źródłowych. e-SNLI dostarcza highlights tylko dla EN.
 

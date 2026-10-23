@@ -36,7 +36,7 @@ Powstaje:
 
 ## 3. (Opcjonalnie) lekki tuning TF-IDF + LR
 
-Grid z `configs/config.yaml` → `baselines.tuning` (parametry `C`, `ngram_range`, `max_features`), wybór po **accuracy na val**.
+Grid z `configs/config.yaml` -> `baselines.tuning` (parametry `C`, `ngram_range`, `max_features`), wybór po **accuracy na val**.
 
 ```bash
 uv run python scripts/tune_baselines.py

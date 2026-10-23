@@ -171,7 +171,7 @@ def train_bilstm(
     Args:
         splits: Mapping with at least ``train`` and ``val`` (``test`` optional).
         mode: ``sst2`` or ``snli``.
-        label_names: Class index → name.
+        label_names: Class index -> name.
         hparams: Model/optim hyperparameters from config.
         seed: RNG seed.
         device: Torch device; auto-detected when omitted.
