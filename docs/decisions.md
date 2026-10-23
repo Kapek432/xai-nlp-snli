@@ -1,20 +1,10 @@
 # Dziennik decyzji metodologicznych
 
-Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu
-(sentyment i NLI, te same rodziny modeli i metody XAI; pełne ablacje,
-pierwotne rozmiary prób i kilka seedów). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej.
-Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11,
-23.11.2026. Szczegóły: [plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu (sentyment i NLI, te same rodziny modeli i metody XAI; pełne ablacje, pierwotne rozmiary prób i kilka seedów). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej. Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11, 23.11.2026. Szczegóły: [plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
 
-Etap 1 implementacji: katalog datasetów, adaptery PolEmo2.0-IN i CDSC-E,
-osobne przygotowanie danych PL oraz metadane API.
+Etap 1 implementacji: katalog datasetów, adaptery PolEmo2.0-IN i CDSC-E, osobne przygotowanie danych PL oraz metadane API.
 
-Etap 2 (19.10.2026): ukończono audyt CDSC-E — B jest przesłanką, A hipotezą;
-szczegóły w [audycie kierunku](CDSC-E%20-%20audyt%20kierunku.md). Przygotowano
-rzeczywiste splity i wytrenowano TF-IDF PolEmo oraz CDSC para/hipoteza (seed 42,
-bez tuningu). Neutralne tryby modeli zachowują zgodność legacy checkpointów EN.
-UI obsługuje oba języki i filtry datasetu/runu. Accuracy uzupełnia macro-F1 oraz
-baseline większościowy; [wyniki](PL%20-%20wyniki%20TF-IDF.md).
+Etap 2 (19.10.2026): ukończono audyt CDSC-E — B jest przesłanką, A hipotezą; szczegóły w [audycie kierunku](CDSC-E%20-%20audyt%20kierunku.md). Przygotowano rzeczywiste splity i wytrenowano TF-IDF PolEmo oraz CDSC para/hipoteza (seed 42, bez tuningu). Neutralne tryby modeli zachowują zgodność legacy checkpointów EN. UI obsługuje oba języki i filtry datasetu/runu. Accuracy uzupełnia macro-F1 oraz baseline większościowy; [wyniki](PL%20-%20wyniki%20TF-IDF.md).
 
 Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w checkpointach. Dla PL wybór epoki przez macro-F1 na val, PolEmo max_len=256, CDSC=128 na podstawie train/val. Użytkownik wykonał notebook Colab GPU; wyniki zaimportowano i zweryfikowano. Prezentacja, harmonogram i raport zawierają teraz pełne metryki PL.
 

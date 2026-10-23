@@ -5,8 +5,7 @@ tags:
   - projekt
 data: 2026-10-05
 ---
-Harmonogram w Overleafie: https://www.overleaf.com/project/6ac40d3d20107d87f7e8dfc5
-Claude z kontekstem: https://claude.ai/share/7dd34245-59c5-4b63-9f63-9635b022168a
+Harmonogram w Overleafie: https://www.overleaf.com/project/6ac40d3d20107d87f7e8dfc5 Claude z kontekstem: https://claude.ai/share/7dd34245-59c5-4b63-9f63-9635b022168a
 # Rozszerzenie PL — materiały z 19.10.2026
 
 - [KLEJ, ACL 2020](https://aclanthology.org/2020.acl-main.111/)

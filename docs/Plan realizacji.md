@@ -1,9 +1,7 @@
 ---
 
 ## tags:
-data: 2026-10-13
-ostatnia_aktualizacja: 2026-10-19
-wersja_planu: 4.0
+data: 2026-10-13 ostatnia_aktualizacja: 2026-10-19 wersja_planu: 4.0
 
 ---
 

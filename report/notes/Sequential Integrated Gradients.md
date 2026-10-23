@@ -14,13 +14,11 @@ Metody ścieżkowe, takie jak Integrated Gradients (IG), interpolują jednocześ
 ## Metoda
 
 - **Definicja:** dla słowa $x_i$ baseline $x'^i$ to całe zdanie $x$, w którym tylko pozycja $i$ jest zastąpiona embeddingiem `<mask>`:
-    $$\mathrm{SIG}_{ij}(x) = (x_{ij} - x'^i_{ij}) \int_0^1 \frac{\partial F\big(x'^i + \alpha\,(x - x'^i)\big)}{\partial x_{ij}}\, d\alpha$$
-    Całkę przybliża się sumą Riemanna (jak w IG).
+    $$\mathrm{SIG}_{ij}(x) = (x_{ij} - x'^i_{ij}) \int_0^1 \frac{\partial F\big(x'^i + \alpha\,(x - x'^i)\big)}{\partial x_{ij}}\, d\alpha$$ Całkę przybliża się sumą Riemanna (jak w IG).
 - **Agregacja:** suma po wymiarach embeddingu $j$, potem normalizacja wyniku przez $\lVert \mathrm{SIG} \rVert$ (rodzaj normy nie jest podany):
     $$\mathrm{SIG}_i(x) = \frac{\sum_j \mathrm{SIG}_{ij}}{\lVert \mathrm{SIG} \rVert}$$
 - **Aksjomaty:** implementation invariance, completeness tylko w wersji per słowo:
-    $$\sum_j \mathrm{SIG}_{ij}(x) = F(x) - F(x'^i)$$
-    Globalnie $\sum_{ij} \mathrm{SIG}_{ij} \neq F(x) - F(\bar{x})$, gdzie $\bar{x}$ to wejście w całości zastąpione baseline'em. Sensitivity wynika z completeness. Symetria zachodzi po wymiarach embeddingu jednego słowa, ale nie w ogólności (kontrprzykład w dodatku A).
+    $$\sum_j \mathrm{SIG}_{ij}(x) = F(x) - F(x'^i)$$ Globalnie $\sum_{ij} \mathrm{SIG}_{ij} \neq F(x) - F(\bar{x})$, gdzie $\bar{x}$ to wejście w całości zastąpione baseline'em. Sensitivity wynika z completeness. Symetria zachodzi po wymiarach embeddingu jednego słowa, ale nie w ogólności (kontrprzykład w dodatku A).
 - **Baseline "mask" zamiast "pad":** uzasadnienie jest intuicyjne: embedding `<PAD>` nie jest trenowany, więc może leżeć arbitralnie blisko jednych słów i daleko od innych, a `<MASK>` był trenowany do zastępowania dowolnych słów. Dla modeli bez tokenu mask (np. GPT-2) trzeba użyć "pad".
 - **Koszt:** osobna ścieżka dla każdego słowa, więc ok. $N$ razy więcej obliczeń niż IG ($N$ to liczba słów). Autor proponuje mniej kroków interpolacji.
 - **Dodatek C:** twierdzenie, że ścieżka nie musi być monotoniczna (wbrew założeniu Sanyal i Ren 2021), bo można użyć całki Riemanna-Stieltjesa (za Lundstrom i in. 2022).

@@ -16,19 +16,19 @@ Zbiory NLI zakładają, że etykieta (entailment / neutral / contradiction) wyni
 To nie jest metoda wyjaśniania, tylko diagnostyka zbioru danych.
 
 - **Model:** zmodyfikowany InferSent (Conneau i in., 2017): BiLSTM, max-pooling po stanach ukrytych, MLP klasyfikujący. Zmiana polega na tym, że na wejściu jest wyłącznie hipoteza (Fig. 1b), bez przesłanki.
-    
+
 - **Wejście i trening:** tokenizacja NLTK, 300-wymiarowe GloVe (840 mld tokenów, Common Crawl), dla słów nieznanych wektor OOV z GloVe. SGD, początkowy learning rate 0,1, zanik 0,99, maksymalnie 20 epok. Wczesne zatrzymanie: gdy dokładność na dev spada, learning rate dzielony przez 5, koniec treningu przy learning rate < 10^-5.
-    
+
 - **Analiza słów "give-away" (sekcja 6.1):** dla każdego słowa $w$ i etykiety $l$ liczą
-    
+
     $$p(l \mid w) = \frac{\text{count}(w, l)}{\text{count}(w)}$$
-    
+
     Jeśli rozkład jest silnie skośny, słowo może zdradzać etykietę. Krzywe (Fig. 2) pokazują, ile zdań zawiera przynajmniej jedno słowo z $p(l \mid w) \geq x$ dla pewnej etykiety, przy zmiennym progu $x$.
-    
+
 - **Analiza gramatyczności (6.3):** ręczne oznaczenie 200 zdań z FN+ (po 50 w czterech grupach: etykieta prawdziwa x predykcja modelu).
-    
+
 - **Analiza semantyki leksykalnej (6.4):** rozbicie wyników na 16 własności proto-ról w SPR (Tabela 4).
-    
+
 
 ## Dane i konfiguracja eksperymentów
 

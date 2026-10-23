@@ -17,8 +17,7 @@ Po Jain i Wallace (2019) rozpowszechniło się podejście "agreement as evaluati
 To nie jest nowa metoda wyjaśniania, tylko przegląd empiryczny istniejących.
 
 - **Definicje:** wyjaśnienie to wektor ważności tokenów, który daje ranking. Zgodność dwóch metod $A$ i $B$ to średnia po instancjach korelacji Kendalla:
-  $$\mathrm{agreement}(A,B) = \frac{1}{|X|}\sum_{x \in X} \tau\big(r_A(x),\, r_B(x)\big), \qquad \tau = \frac{C - D}{\binom{n}{2}}$$
-  gdzie $C$ i $D$ to liczby par zgodnych i niezgodnych (wzór dla rankingów bez remisów, autorzy nie podają, którego wariantu $\tau$ użyli). Spearman i Pearson dały podobne wyniki (przypis, wyników nie pokazano).
+  $$\mathrm{agreement}(A,B) = \frac{1}{|X|}\sum_{x \in X} \tau\big(r_A(x),\, r_B(x)\big), \qquad \tau = \frac{C - D}{\binom{n}{2}}$$ gdzie $C$ i $D$ to liczby par zgodnych i niezgodnych (wzór dla rankingów bez remisów, autorzy nie podają, którego wariantu $\tau$ użyli). Spearman i Pearson dały podobne wyniki (przypis, wyników nie pokazano).
 - **Metody atrybucji (Captum):** LIME (tokeny jako cechy, maskowanie, 1000 próbek), Integrated Gradients, DeepLIFT, Grad-SHAP (oparty na IG), Deep-SHAP (oparty na DeepLIFT). Gdzie to ma sens, baseline to token **pad**. Nie podano, jak agregowano atrybucje z wymiarów embeddingu do tokenów.
 - **Attention:**
     - DistilBERT: **attention rollout** (Abnar i Zuidema) liczony dla tokenu `[CLS]` z ostatniej warstwy. Surowe wagi głowic odrzucono, bo informacja miesza się między warstwami (Brunner i in.). W dodatku B także attention flow, tylko bez IMDb (zbyt kosztowne),

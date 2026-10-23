@@ -25,16 +25,16 @@ $$\Delta_{JS} = \mathrm{JS}\big(p, q_{{i^_}}\big) - \mathrm{JS}\big(p, q_{{r}}\b
 oraz tabele kontyngencji flipów (czy usunięcie $i^*$ zmienia decyzję, czy usunięcie $r$ zmienia decyzję). Jeśli attention działa, $\Delta_{JS}$ powinno być dodatnie, a przypadki, gdy flip wywołuje tylko $r$, powinny być rzadkie.
 
 - **Test zbioru wag (sekcja 5):** elementy są usuwane od góry rankingu, aż decyzja się zmieni. Mierzony jest ułamek usuniętych elementów. Porównywane są cztery rankingi:
-    
+
     1. attention (malejąco według wag),
     2. losowy,
     3. gradient funkcji decyzyjnej po wagach attention, z funkcją decyzyjną $d(x) = \dfrac{\exp(\max_i x_i)}{\sum_i \exp x_i}$,
     4. iloczyn gradientu i wagi attention.
-    
+
     Autorzy nie traktują gradientu jako wzorca prawdy. Jest to tylko alternatywny porządek, który pozwala znaleźć mniejsze zbiory zmieniające decyzję. Wzorcem idealnym byłby minimalny zbiór, ale przeszukanie wszystkich podzbiorów jest wykładnicze.
-    
+
 - **Wykluczenia (sekcja 5.3):** instancje, dla których decyzja nie zmienia się nawet po usunięciu wszystkich elementów (wtedy wyjściem warstwy jest wektor zerowy), oraz instancje o długości sekwencji 1.
-    
+
 
 ## Dane i konfiguracja eksperymentów
 
@@ -83,27 +83,27 @@ Testowane są tylko **ostatnie warstwy attention**. Warianty:
 Konkretnie:
 
 - **Tło i motywacja:** drugi niezależny głos (obok Jain i Wallace) przeciw traktowaniu surowego attention jako wyjaśnienia. Razem z Abnar i Zuidema oraz Bastings i Filippova grupa „attention" ma już cztery notatki, więc akapit syntezy można napisać (warto jednak przeczytać choć jedną odpowiedź, np. Wiegreffe i Pinter, żeby nie był jednostronny).
-    
+
 - **Zastrzeżenie przy cytowaniu:** praca dotyczy HAN/FLAN z attention addytywnym na RNN i CNN, bez transformerów. Mamy attention rollout tylko dla DistilBERT. Wnioskować można „ostrożność wobec attention jako wyjaśnienia", ale nie „rollout nie działa".
-    
+
 - **Mieszanie informacji w enkoderze (spójność z innymi notatkami):** wynik conv vs rnn vs noenc jest zbieżny z obserwacją Jain i Wallace (enkoder „average" ma wyższą korelację z gradientami) i z argumentem Bastings i Filippova (reprezentacje, nad którymi liczone jest attention, już mieszają informację). W transformerze kontekst jest globalny od pierwszej warstwy, więc ta hipoteza przewiduje, że surowe attention będzie tam jeszcze słabsze, a rollout próbuje to częściowo naprawić (Abnar i Zuidema). To hipoteza do sprawdzenia na naszych krzywych, nie wynik pracy.
-    
+
 - **Pomysł do analizy (do rozważenia, nie decyzja):** miara „ułamek usuniętych elementów do zmiany decyzji" (decision flip) jest uzupełnieniem comprehensiveness z ERASER, bo nie wymaga ustalania $k$ z góry. Zastrzeżenia:
-    
+
     - dla SST-2 (2 klasy) flip jest znacznie łatwiejszy niż w pracy (5-10 klas), a dla SNLI (3 klasy) pośredni, więc wartości nie będą porównywalne z autorami,
     - tu usuwamy słowa wejściowe, a nie reprezentacje po enkoderze, więc to inny test, a efekt OOD przy usuwaniu słów (Hooker i in., por. notatka Bastings i Filippova) nadal obowiązuje.
 - **Różnica w gradientach (ważne przy porównaniach):**
-    
+
     - Serrano i Smith liczą gradient funkcji decyzyjnej po **wagach attention**,
     - Jain i Wallace liczą gradient po **wejściu** z odciętym grafem na attention,
     - nasze IG z Captum działa na **embeddingach**, a gradient przepływa przez attention.
-    
+
     Trzech wartości nie wolno utożsamiać ani porównywać wprost z naszymi wynikami (wniosek z porównania opisów, nie z pracy).
-    
+
 - **Dane:** potwierdza, że wnioski o attention warto sprawdzać na kilku zbiorach, ale żadnego z naszych zbiorów (SST-2, SNLI) ta praca nie używa.
-    
+
 - **Kolejność zadań:** wskazuje też, że ocena ważności zależy od tego, na której warstwie i które elementy usuwamy. W dokumentacji warto zapisać, że ocena wierności ERASER usuwa słowa wejściowe, a nie reprezentacje pośrednie.
-    
+
 
 ## Cytaty (krótkie, ze stronami)
 

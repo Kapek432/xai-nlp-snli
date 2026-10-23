@@ -17,8 +17,7 @@ Istniejące metody wyjaśniania transformerów opierają się niemal wyłącznie
 
 - **Mapy istotności:** dla każdej pary kolejnych oddziaływań utrzymuje się macierz $R$. Dla self-attention $R^{ss}$ jest inicjalizowana macierzą jednostkową (przed attention każdy token zawiera tylko siebie), dla oddziaływań dwumodalnych $R^{sq}$ zerami.
 - **Uśrednienie głów ważone gradientem** (wspólne z [5], ale tu na surowym attention, bez LRP):
-    $$\bar{A} = \mathbb{E}_h\big((\nabla A \odot A)^+\big), \qquad \nabla A = \frac{\partial y_t}{\partial A}$$
-    gdzie $y_t$ to wyjście dla klasy $t$, $\odot$ to iloczyn Hadamarda, $(\cdot)^+$ zeruje wartości ujemne, a $\mathbb{E}_h$ to średnia po głowach. Uzasadnienie: głowy różnią się ważnością (Voita i in. 2019), więc zwykła średnia zniekształca mapę.
+    $$\bar{A} = \mathbb{E}_h\big((\nabla A \odot A)^+\big), \qquad \nabla A = \frac{\partial y_t}{\partial A}$$ gdzie $y_t$ to wyjście dla klasy $t$, $\odot$ to iloczyn Hadamarda, $(\cdot)^+$ zeruje wartości ujemne, a $\mathbb{E}_h$ to średnia po głowach. Uzasadnienie: głowy różnią się ważnością (Voita i in. 2019), więc zwykła średnia zniekształca mapę.
 - **Aktualizacja dla self-attention** (reguły 6-7): $R^{ss} \leftarrow R^{ss} + \bar{A}\,R^{ss}$. Residual jest uwzględniony przez sam dodatek poprzedniej wartości $R$ (w pracy wskazują na podobieństwo do dodania macierzy jednostkowej u Abnara i Zuidemy), a nie przez mieszankę $0.5\,W + 0.5\,I$ z renormalizacją.
 - **Reguły dwumodalne** (10-11): z normalizacją wierszy części $\hat{R}^{xx} = R^{xx} - I$ do sumy 1, żeby wpływ kontekstu i wpływ własny tokenu były porównywalne. Dla naszego projektu (tylko self-attention) te reguły nie są potrzebne.
 - **Odczyt dla klasyfikacji:** wiersz tokenu [CLS] w odpowiedniej macierzy $R$ daje istotność per token.

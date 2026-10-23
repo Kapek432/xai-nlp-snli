@@ -1,7 +1,6 @@
 # Fundament PL — plan implementacji
 
-Specyfikacja: [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
-Branch: `codex/polish-extension`. Realizacja w bieżącym checkoutcie na życzenie użytkownika.
+Specyfikacja: [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md). Branch: `codex/polish-extension`. Realizacja w bieżącym checkoutcie na życzenie użytkownika.
 
 Cel tego etapu: przygotowanie polskich danych i kontraktu metadanych bez naruszenia działających modeli EN. Trening i przełącznik języka w UI następują po tym etapie.
 

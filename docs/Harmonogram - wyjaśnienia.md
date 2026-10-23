@@ -121,8 +121,7 @@ Notatki pomocnicze do prezentacji harmonogramu projektu "Wyjaśnialność sieci 
 - **Przykład:** premisa "Mężczyzna śpi na ławce w parku", hipoteza "Ktoś biega wokół jeziora", etykieta sprzeczność, zaznaczenia: "śpi" i "biega", NLE: "Osoba nie może jednocześnie spać i biegać."
 - **Liczebność (z karty zbioru na Hugging Face, orientacyjnie):** trening ok. 549 tys., walidacja ok. 9,8 tys., test ok. 9,8 tys. Czyli prawie cały SNLI, bez par bez etykiety. W treningu jest 1 wyjaśnienie na przykład, w walidacji i teście po 3 od różnych annotatorów.
 - **Zastosowania:** modele samo-wyjaśniające się, czyli generujące wynik w postaci
-  $$(P, H) \longrightarrow (\text{etykieta},\ \text{wyjaśnienie})$$
-  oraz (u nas) ocena zgodności wyjaśnień XAI z ludzkimi zaznaczeniami.
+  $$(P, H) \longrightarrow (\text{etykieta},\ \text{wyjaśnienie})$$ oraz (u nas) ocena zgodności wyjaśnień XAI z ludzkimi zaznaczeniami.
 
 ### 1.4 Porównanie zbiorów
 
@@ -141,11 +140,9 @@ Notatki pomocnicze do prezentacji harmonogramu projektu "Wyjaśnialność sieci 
 ### 2.1 Baseline: TF-IDF + regresja logistyczna
 
 - **TF-IDF:** waga słowa rośnie z jego częstością w dokumencie i maleje z liczbą dokumentów, w których występuje:
-  $$\text{tfidf}(t, d) = \text{tf}(t, d) \cdot \log\frac{N}{\text{df}(t)}$$
-  (scikit-learn używa wygładzonej wersji i normalizacji L2).
+  $$\text{tfidf}(t, d) = \text{tf}(t, d) \cdot \log\frac{N}{\text{df}(t)}$$ (scikit-learn używa wygładzonej wersji i normalizacji L2).
 - **Regresja logistyczna:** model liniowy w przestrzeni cech. Dla dwóch klas:
-  $$p(y = 1 \mid x) = \sigma(\mathbf{w}^\top \mathbf{x} + b), \qquad \sigma(z) = \frac{1}{1 + e^{-z}}$$
-  a dla wielu klas (NLI) $z_c = \mathbf{w}_c^\top \mathbf{x} + b_c$ i softmax.
+  $$p(y = 1 \mid x) = \sigma(\mathbf{w}^\top \mathbf{x} + b), \qquad \sigma(z) = \frac{1}{1 + e^{-z}}$$ a dla wielu klas (NLI) $z_c = \mathbf{w}_c^\top \mathbf{x} + b_c$ i softmax.
 - **Dlaczego jest w projekcie:** jest przezroczysty. Wpływ słowa $i$ na logit klasy $c$ wynosi dokładnie $w_{c,i}\, x_i$, więc znamy "prawdziwe" atrybucje i możemy testować na nich IG, LIME i SHAP (sekcja 4).
 - **NLI:** cechy premisy i hipotezy tworzymy osobno (konkatenacja dwóch wektorów TF-IDF). Model nie widzi interakcji między zdaniami, więc w praktyce działa głównie jak model samej hipotezy i ma wyraźnie niższą trafność niż dla sentymentu. To oczekiwane.
 - **Wariant diagnostyczny:** TF-IDF + regresja logistyczna **tylko na hipotezie** (sekcja 6).
@@ -186,8 +183,7 @@ Oba należą do rodziny Transformerów. BERT wyznaczył nowy standard dokładno�
 
 - **Budowa ucznia:** ta sama struktura co BERT-Base, ale **6 warstw zamiast 12** (inicjalizacja co drugą warstwą nauczyciela). Usunięto NSP, a także embeddingi segmentów i pooler.
 - **Potrójna funkcja straty:**
-  $$\mathcal{L} = \mathcal{L}_{\text{dist}} + \mathcal{L}_{\text{MLM}} + \mathcal{L}_{\cos}$$
-  (w pracy jako ważona suma). Tutaj $\mathcal{L}_{\text{dist}}$ dopasowuje rozkład ucznia do nauczyciela, $\mathcal{L}_{\text{MLM}}$ to zwykła entropia krzyżowa na prawdziwych etykietach MLM, a $\mathcal{L}_{\cos}$ wymusza podobne ułożenie stanów ukrytych (odległość kosinusowa).
+  $$\mathcal{L} = \mathcal{L}_{\text{dist}} + \mathcal{L}_{\text{MLM}} + \mathcal{L}_{\cos}$$ (w pracy jako ważona suma). Tutaj $\mathcal{L}_{\text{dist}}$ dopasowuje rozkład ucznia do nauczyciela, $\mathcal{L}_{\text{MLM}}$ to zwykła entropia krzyżowa na prawdziwych etykietach MLM, a $\mathcal{L}_{\cos}$ wymusza podobne ułożenie stanów ukrytych (odległość kosinusowa).
 - **Temperatura softmaxu $T$:** miękkie etykiety wygładza się wzorem
   $$p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
 
@@ -227,8 +223,7 @@ $$\mathrm{IG}_i(x) = (x_i - x_i') \int_0^1 \frac{\partial F\big(x' + \alpha\,(x 
 **Aksjomaty i właściwości:**
 
 - **Zupełność** (_completeness_): suma atrybucji jest równa różnicy wyjść,
-  $$\sum_i \mathrm{IG}_i(x) = F(x) - F(x')$$
-  To daje prosty test poprawności implementacji.
+  $$\sum_i \mathrm{IG}_i(x) = F(x) - F(x')$$ To daje prosty test poprawności implementacji.
 - **Czułość** (_sensitivity_): jeśli zmiana jednej cechy zmienia wyjście, ta cecha dostaje niezerową atrybucję.
 - **Niezmienniczość implementacyjna:** dwa funkcjonalnie równoważne modele dają te same atrybucje.
 - **Zalety:** uzasadnienie matematyczne, tańsze niż metody próbkujące.
@@ -519,8 +514,7 @@ Dla słowa $W$ złożonego z podsłów $t_1, \dots, t_k$ o ważnościach $A(t_j)
 $$F(x) = z_c \qquad \text{albo} \qquad F(x) = p_c = \frac{e^{z_c}}{\sum_k e^{z_k}}$$
 
 - **Nasycenie softmaxu:** gdy model jest bardzo pewny ($p_c \approx 1$), pochodna
-  $$\frac{\partial p_c}{\partial z_c} = p_c\,(1 - p_c) \to 0$$
-  więc gradienty znikają i klasyczny gradient (oraz IG przy małej liczbie kroków) przydziela słowom ważność bliską zeru mimo ich wpływu.
+  $$\frac{\partial p_c}{\partial z_c} = p_c\,(1 - p_c) \to 0$$ więc gradienty znikają i klasyczny gradient (oraz IG przy małej liczbie kroków) przydziela słowom ważność bliską zeru mimo ich wpływu.
 - **Interakcje międzyklasowe:** softmax normalizuje po klasach, a $\partial p_c / \partial z_k = -p_c\, p_k$ dla $k \ne c$, więc $p_c$ zależy też od spadku poparcia dla innych klas, co wnosi szum.
 - **Logity** są bardziej liniowe i lepiej pasują do założeń IG.
 
