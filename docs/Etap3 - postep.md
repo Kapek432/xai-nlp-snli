@@ -63,6 +63,10 @@ Decyzja wykonawcza: wykonujemy pionowy test P1 -> IG na istniejącym BiLSTM prze
 
 ## Następne pakiety
 
+Przygotowano [notebook i paczkę Colab Etapu 3](Etap3%20-%20Colab%20GPU.md). Runner obsługuje jawne CUDA i porównanie z CPU, a wynik trafia do osobnego `results/gpu_checks/`. Eksporter wymaga wykonanego testu CUDA bez skipa i zgodnych manifestów/hashy pełnego przebiegu. Lokalnie sprawdzono kod i ścieżkę CPU; faktyczne wykonanie GPU w Colabie oraz weryfikacja pobranego archiwum pozostają oczekujące.
+
+Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pominięty; lint i `git diff --check` bez błędów. Notebook ma poprawny schemat i kompilujące się komórki Python. Runner CPU przeszedł kontrolę czterech checkpointów z krokiem diagnostycznym 2 w osobnym katalogu tymczasowym. Walidator eksportu sprawdził również 113 plików historii tego rzeczywistego przebiegu CPU. Przegląd wskazał konflikt z obcym pakietem `tests` i brak kontroli kopii źródeł w eksporcie; oba przypadki odtworzono testami, a następnie poprawiono. Pozostaje rzeczywiste uruchomienie na GPU.
+
 - [ ] Dokończyć P0: macierz modeli/wariantów i rejestr runów, konfiguracja seedów oraz siatka ablacji zamrażana na walidacji.
 - [ ] P1: infrastruktura i adapter BiLSTM są wdrożone; pozostają kontrole rzeczywistych tokenizerów transformerów w P2 i GPU CUDA.
 - [ ] P2: wrapper i treningi DistilBERT/HerBERT.
