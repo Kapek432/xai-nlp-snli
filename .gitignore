@@ -26,6 +26,7 @@ models/**
 !models/.gitkeep
 results/large/
 results/runs/
+results/experiments/
 results/figures/
 results/gpu_checks/runs/
 results/gpu_checks/figures/

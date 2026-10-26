@@ -1,0 +1,3069 @@
+{
+  "schema_version": 1,
+  "protocol_id": "stage3_v1",
+  "status": "planned",
+  "final_evaluation_allowed": false,
+  "ablation_status": "pending_validation",
+  "counts": {
+    "variants": 25,
+    "training_jobs": 75,
+    "ig_ablation_candidates": 72
+  },
+  "variants": [
+    {
+      "variant_id": "sst2--tfidf--text--none",
+      "dataset_id": "sst2",
+      "family": "tfidf",
+      "architecture": "text",
+      "embedding": "none",
+      "methods": [
+        {
+          "method": "linear_weights",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "sst2--bilstm--text--scratch",
+      "dataset_id": "sst2",
+      "family": "bilstm",
+      "architecture": "text",
+      "embedding": "scratch",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "sst2--bilstm--text--glove",
+      "dataset_id": "sst2",
+      "family": "bilstm",
+      "architecture": "text",
+      "embedding": "glove",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "sst2--bilstm--text--fasttext",
+      "dataset_id": "sst2",
+      "family": "bilstm",
+      "architecture": "text",
+      "embedding": "fasttext",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "sst2--distilbert--text--pretrained",
+      "dataset_id": "sst2",
+      "family": "distilbert",
+      "architecture": "text",
+      "embedding": "pretrained",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "attention_rollout",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--tfidf--pair--none",
+      "dataset_id": "snli",
+      "family": "tfidf",
+      "architecture": "pair",
+      "embedding": "none",
+      "methods": [
+        {
+          "method": "linear_weights",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--tfidf--hypothesis--none",
+      "dataset_id": "snli",
+      "family": "tfidf",
+      "architecture": "hypothesis",
+      "embedding": "none",
+      "methods": [
+        {
+          "method": "linear_weights",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--bilstm--a--scratch",
+      "dataset_id": "snli",
+      "family": "bilstm",
+      "architecture": "a",
+      "embedding": "scratch",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--bilstm--a--glove",
+      "dataset_id": "snli",
+      "family": "bilstm",
+      "architecture": "a",
+      "embedding": "glove",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--bilstm--a--fasttext",
+      "dataset_id": "snli",
+      "family": "bilstm",
+      "architecture": "a",
+      "embedding": "fasttext",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--bilstm--b--scratch",
+      "dataset_id": "snli",
+      "family": "bilstm",
+      "architecture": "b",
+      "embedding": "scratch",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--bilstm--b--glove",
+      "dataset_id": "snli",
+      "family": "bilstm",
+      "architecture": "b",
+      "embedding": "glove",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--bilstm--b--fasttext",
+      "dataset_id": "snli",
+      "family": "bilstm",
+      "architecture": "b",
+      "embedding": "fasttext",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "snli--distilbert--pair--pretrained",
+      "dataset_id": "snli",
+      "family": "distilbert",
+      "architecture": "pair",
+      "embedding": "pretrained",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "attention_rollout",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "polemo2--tfidf--text--none",
+      "dataset_id": "polemo2",
+      "family": "tfidf",
+      "architecture": "text",
+      "embedding": "none",
+      "methods": [
+        {
+          "method": "linear_weights",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "polemo2--bilstm--text--scratch",
+      "dataset_id": "polemo2",
+      "family": "bilstm",
+      "architecture": "text",
+      "embedding": "scratch",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "polemo2--bilstm--text--fasttext",
+      "dataset_id": "polemo2",
+      "family": "bilstm",
+      "architecture": "text",
+      "embedding": "fasttext",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "polemo2--herbert--text--pretrained",
+      "dataset_id": "polemo2",
+      "family": "herbert",
+      "architecture": "text",
+      "embedding": "pretrained",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "attention_rollout",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--tfidf--pair--none",
+      "dataset_id": "cdsc_e",
+      "family": "tfidf",
+      "architecture": "pair",
+      "embedding": "none",
+      "methods": [
+        {
+          "method": "linear_weights",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--tfidf--hypothesis--none",
+      "dataset_id": "cdsc_e",
+      "family": "tfidf",
+      "architecture": "hypothesis",
+      "embedding": "none",
+      "methods": [
+        {
+          "method": "linear_weights",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--bilstm--a--scratch",
+      "dataset_id": "cdsc_e",
+      "family": "bilstm",
+      "architecture": "a",
+      "embedding": "scratch",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--bilstm--a--fasttext",
+      "dataset_id": "cdsc_e",
+      "family": "bilstm",
+      "architecture": "a",
+      "embedding": "fasttext",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--bilstm--b--scratch",
+      "dataset_id": "cdsc_e",
+      "family": "bilstm",
+      "architecture": "b",
+      "embedding": "scratch",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--bilstm--b--fasttext",
+      "dataset_id": "cdsc_e",
+      "family": "bilstm",
+      "architecture": "b",
+      "embedding": "fasttext",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "variant_id": "cdsc_e--herbert--pair--pretrained",
+      "dataset_id": "cdsc_e",
+      "family": "herbert",
+      "architecture": "pair",
+      "embedding": "pretrained",
+      "methods": [
+        {
+          "method": "ig",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "lime",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "shap",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "method": "attention_rollout",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "occlusion",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "grad_x_input",
+          "method_seeds": [
+            null
+          ]
+        },
+        {
+          "method": "random",
+          "method_seeds": [
+            101,
+            102,
+            103
+          ]
+        }
+      ]
+    }
+  ],
+  "training_jobs": [
+    {
+      "experiment_id": "stage3_v1--train--8f8dcb318401b2531025bc1e2caf2d4ad6f4e6ed8e6dcaac85e544b821cca39a",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "tfidf",
+        "architecture": "text",
+        "embedding": "none"
+      },
+      "variant_id": "sst2--tfidf--text--none",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--7411974af5d7cbd2c26b37220b67e7c2e99db99ec6607a3155ba75a735e71ae3",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "tfidf",
+        "architecture": "text",
+        "embedding": "none"
+      },
+      "variant_id": "sst2--tfidf--text--none",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--436e04132dabb50e1226fc17a2049bc2fbaacfe4f3ee517189669ab1c4a60cd1",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "tfidf",
+        "architecture": "text",
+        "embedding": "none"
+      },
+      "variant_id": "sst2--tfidf--text--none",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--cc532d9dc34f1babc1e68904cf8d324e6a706e231053ee2de21192362e92d42d",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "scratch"
+      },
+      "variant_id": "sst2--bilstm--text--scratch",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e39c4e2d9f4162f932fac565fc7dc8df678dce87deb752f1da3f454466cbf6dd",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "scratch"
+      },
+      "variant_id": "sst2--bilstm--text--scratch",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--1ee3bb8eded195df49333e8e7ae0ed8a8757833e9009452a2ea976cce378e498",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "scratch"
+      },
+      "variant_id": "sst2--bilstm--text--scratch",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--d78d6b1e054913f0ddd4e4cc26fe7013c4c4dce80ff230ca359f4e026e234602",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "glove"
+      },
+      "variant_id": "sst2--bilstm--text--glove",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b42fb6d743a4682462c9f78e69a64542abc649a34e59d2984fcd2f15b8644fba",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "glove"
+      },
+      "variant_id": "sst2--bilstm--text--glove",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e3f20606e79292cb8760ed763be46230f42a6b52f2ba09a8309194da0f485538",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "glove"
+      },
+      "variant_id": "sst2--bilstm--text--glove",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--90eb9d3189026307b7cb878f774d7ac4e724e514e1c7edc05dfae197682562c9",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "fasttext"
+      },
+      "variant_id": "sst2--bilstm--text--fasttext",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--42db53b4f0e7709dadf2437191ab78956560c96113b5d7345ebd4c5350ee70d8",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "fasttext"
+      },
+      "variant_id": "sst2--bilstm--text--fasttext",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--327378db578458f0401cd99a142db7cf79f1063bbb03e3e208fdd9603abaffba",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "fasttext"
+      },
+      "variant_id": "sst2--bilstm--text--fasttext",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--2b7d91eb675d11f636431ca5f5f65005e4a086baeb01897ac420b910e5c6faed",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "distilbert",
+        "architecture": "text",
+        "embedding": "pretrained"
+      },
+      "variant_id": "sst2--distilbert--text--pretrained",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b1d83f2090791bc500ff7341570c0c959066e54f79be7aabe5e11baaf57caf1f",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "distilbert",
+        "architecture": "text",
+        "embedding": "pretrained"
+      },
+      "variant_id": "sst2--distilbert--text--pretrained",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--fcb8a11c8c73ebd448d704505b622952495d33cb75173143e919066d0c5b9511",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "sst2",
+        "family": "distilbert",
+        "architecture": "text",
+        "embedding": "pretrained"
+      },
+      "variant_id": "sst2--distilbert--text--pretrained",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--17c19946113127aa2f3f3e13d3da67e17e5851f704c0fb011b6af34fcf465ddb",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "tfidf",
+        "architecture": "pair",
+        "embedding": "none"
+      },
+      "variant_id": "snli--tfidf--pair--none",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b35db0df1d30d27a1fb87f16ce2683a5382bc9183b373e8770a47d3c394ca35a",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "tfidf",
+        "architecture": "pair",
+        "embedding": "none"
+      },
+      "variant_id": "snli--tfidf--pair--none",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--849cc2df97698bb70b85f49bd56fde7ca1b5c570b44370d4d2b35add716967d6",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "tfidf",
+        "architecture": "pair",
+        "embedding": "none"
+      },
+      "variant_id": "snli--tfidf--pair--none",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e79242b693ac9f4f08384aa37a2088586f13eeda8c5b361c3fc86df7ac4c3fd7",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "tfidf",
+        "architecture": "hypothesis",
+        "embedding": "none"
+      },
+      "variant_id": "snli--tfidf--hypothesis--none",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--3a425c2f78c6dfd25d68989ee2f875c0b1686e3a96c8ff7a6e2a07e72ff63b6f",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "tfidf",
+        "architecture": "hypothesis",
+        "embedding": "none"
+      },
+      "variant_id": "snli--tfidf--hypothesis--none",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--aa960a0c3078877bf75fdf3a26b0caa6a7aed99f9024779e2fd86c321b44dfa2",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "tfidf",
+        "architecture": "hypothesis",
+        "embedding": "none"
+      },
+      "variant_id": "snli--tfidf--hypothesis--none",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--9d5e7ee5650ddbf91778368430e4f244dc20b7dc0cbc2a4f981d573fd0d5cafe",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "scratch"
+      },
+      "variant_id": "snli--bilstm--a--scratch",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--7b548128f268810b94b523e22fa5fa9afdf0a8b333ec92ca63dcb35fb57e251a",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "scratch"
+      },
+      "variant_id": "snli--bilstm--a--scratch",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--371a8cc5b4bb08c786c316d43f2f354cfb1d535427fd4a9946c8b1c8b06ada99",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "scratch"
+      },
+      "variant_id": "snli--bilstm--a--scratch",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--22ad68bfa31725035d4d1cccfa90fb96ee235a1d9c2f247a75f0c89e732e4ad6",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "glove"
+      },
+      "variant_id": "snli--bilstm--a--glove",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e333a222841dc989adf0ecd395ffd488972f4015a90f6070270e90f74b7ae17c",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "glove"
+      },
+      "variant_id": "snli--bilstm--a--glove",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--730e1bbf61810d494163ee8e74abd42833f55a134c370b483bfa7ee5e8119ed5",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "glove"
+      },
+      "variant_id": "snli--bilstm--a--glove",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--dab2b18537db3275e688813b4bcbb1b530cbae20815efeff577f65956c0929f5",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "fasttext"
+      },
+      "variant_id": "snli--bilstm--a--fasttext",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--8c8569eb604371caa9e9714245966fc923de0fd1499b9fe957bed205982f0280",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "fasttext"
+      },
+      "variant_id": "snli--bilstm--a--fasttext",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--1a091f9e57bf0ade6b7e45c8e4a1898cf4b76e1e3049b6310913b3bbc57b4b71",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "fasttext"
+      },
+      "variant_id": "snli--bilstm--a--fasttext",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--60bbfe9f30302131008686f2424506968dc2e88159772f0e66762db74e4abf20",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "scratch"
+      },
+      "variant_id": "snli--bilstm--b--scratch",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--ba03ef5ebca456d868e9509ebc4494147eeb3bbc45e3ed73cfb3ddf712d7b818",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "scratch"
+      },
+      "variant_id": "snli--bilstm--b--scratch",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--1ff109e075ef625994a853b84dd79eaf4e669b569fee7ee222ec79973aa3b3f3",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "scratch"
+      },
+      "variant_id": "snli--bilstm--b--scratch",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--3f9bd640b48c732cabbd7170bc7dee7f0056ace014e44c6d2aea2ff28bd77bad",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "glove"
+      },
+      "variant_id": "snli--bilstm--b--glove",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--86b78545fdd95133c48b83465e07f04e5d8362c8900b879be1fde7368768f0eb",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "glove"
+      },
+      "variant_id": "snli--bilstm--b--glove",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b8e67d43c79bebb06bd6573404df8315dc340825ab985866a643e302af1545ec",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "glove"
+      },
+      "variant_id": "snli--bilstm--b--glove",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--49ef6de610cc68dd4a77fe704fd4936755e4741fb79d1b21cc39240bbcf36ca1",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "fasttext"
+      },
+      "variant_id": "snli--bilstm--b--fasttext",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--546aea2388c9ed4a19a93781e30ce4fe8c4389c5397baac77708461c7acba1f6",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "fasttext"
+      },
+      "variant_id": "snli--bilstm--b--fasttext",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--72c557fb995f6dc2eaca44546f101df13073821eaced652b72e37d4e1483732c",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "fasttext"
+      },
+      "variant_id": "snli--bilstm--b--fasttext",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--8003be6c9ae3b41dd1139f6b323a8f5e0e65a29aea9765b102c7ed997d5f5d32",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "distilbert",
+        "architecture": "pair",
+        "embedding": "pretrained"
+      },
+      "variant_id": "snli--distilbert--pair--pretrained",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--367d2af9a6dfc63e39777c57d2fe4fed2bcb4b6c4b735ed7d71e134fd0c258c2",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "distilbert",
+        "architecture": "pair",
+        "embedding": "pretrained"
+      },
+      "variant_id": "snli--distilbert--pair--pretrained",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--d3288fa80b03a40d7ebda0988b47c43ce58a142fa8587655520f5f3802c2795c",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "snli",
+        "family": "distilbert",
+        "architecture": "pair",
+        "embedding": "pretrained"
+      },
+      "variant_id": "snli--distilbert--pair--pretrained",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--a622079265d19b77a5db68e31d32452d6d418b6044016dda84d5efd464b125f2",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "tfidf",
+        "architecture": "text",
+        "embedding": "none"
+      },
+      "variant_id": "polemo2--tfidf--text--none",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--54e8cce30e98c92ae616e28df33ccc6f383ada5d1b9c7b13bef00fa38b7fea38",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "tfidf",
+        "architecture": "text",
+        "embedding": "none"
+      },
+      "variant_id": "polemo2--tfidf--text--none",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--622973cb2324c15c2a844fe703570dae926e46ff67cdd2d65964ddb5abafc43a",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "tfidf",
+        "architecture": "text",
+        "embedding": "none"
+      },
+      "variant_id": "polemo2--tfidf--text--none",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--6b69e4241cf415ef255333f0c9656ec4d151085046547cc083645735728590be",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "scratch"
+      },
+      "variant_id": "polemo2--bilstm--text--scratch",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--4a4210a06c32a90581867c0dba14eece0a7be83641f680dacddf28b2d86ba9ee",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "scratch"
+      },
+      "variant_id": "polemo2--bilstm--text--scratch",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--14d3940df2d43b775c34c11e5629b663f2167df25d4aba9fe8055e177373d4da",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "scratch"
+      },
+      "variant_id": "polemo2--bilstm--text--scratch",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--c2eeadf3c9dd52bfe1169c72c5a6534a65d36f17406bfcb24d327a04428903fe",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "fasttext"
+      },
+      "variant_id": "polemo2--bilstm--text--fasttext",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b454cc8ca5fb33ef3f3215472dedbeec1678b741b6d98f6ef2cc8ac4aeb18ce8",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "fasttext"
+      },
+      "variant_id": "polemo2--bilstm--text--fasttext",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--59d78b7565bca4e0760b1faef63d8d72e2067687e818c5c2f8022dbe0353b148",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "bilstm",
+        "architecture": "text",
+        "embedding": "fasttext"
+      },
+      "variant_id": "polemo2--bilstm--text--fasttext",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--a47892730bde4cf99767fcf300e77887174dbf2822cc06e48e8b419c63a3b9f8",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "herbert",
+        "architecture": "text",
+        "embedding": "pretrained"
+      },
+      "variant_id": "polemo2--herbert--text--pretrained",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--6c42dfd81fd494ff7738ef784f0e77f1293f1ab9929228d14feb6b125fe3d1f8",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "herbert",
+        "architecture": "text",
+        "embedding": "pretrained"
+      },
+      "variant_id": "polemo2--herbert--text--pretrained",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--61041fbff4cfb3a24c2ecb6c44b50298f38440dcadeb21075a19bb0157c93bf4",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "polemo2",
+        "family": "herbert",
+        "architecture": "text",
+        "embedding": "pretrained"
+      },
+      "variant_id": "polemo2--herbert--text--pretrained",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--37575ab8232ff66a0106f91825f5eac131a8b01da2db4dc31a66f02c88bd0ece",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "tfidf",
+        "architecture": "pair",
+        "embedding": "none"
+      },
+      "variant_id": "cdsc_e--tfidf--pair--none",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b17fc4436d9aa12283ca6829edf2541e5ddb2033476895842633df67e85b367b",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "tfidf",
+        "architecture": "pair",
+        "embedding": "none"
+      },
+      "variant_id": "cdsc_e--tfidf--pair--none",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--f97ee4b6218b2573e5a768e4956638e5e2eeb77f80b970b76c530989c8607bba",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "tfidf",
+        "architecture": "pair",
+        "embedding": "none"
+      },
+      "variant_id": "cdsc_e--tfidf--pair--none",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--fae0fd037bf7213f5d2758d49f96b543c70ba17b7e13a8fe51eaf235c263dde8",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "tfidf",
+        "architecture": "hypothesis",
+        "embedding": "none"
+      },
+      "variant_id": "cdsc_e--tfidf--hypothesis--none",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--17a4f47e77962d2332333ab67c0f56cbaba702268563050ab82118c88684bb84",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "tfidf",
+        "architecture": "hypothesis",
+        "embedding": "none"
+      },
+      "variant_id": "cdsc_e--tfidf--hypothesis--none",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--ad1c7d7e3e99087b6fc71b8294d1562376c31d02f3add632fa12077920fdae88",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "tfidf",
+        "architecture": "hypothesis",
+        "embedding": "none"
+      },
+      "variant_id": "cdsc_e--tfidf--hypothesis--none",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--ee6afb492c2d3fc9beef627223b2085375e27dfebaa18d44464385db47bd96e0",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "scratch"
+      },
+      "variant_id": "cdsc_e--bilstm--a--scratch",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--b4ab423586dc2851d9bcf1d08eb6df8643ccf57dbe60feb6eecc3d9241ae675f",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "scratch"
+      },
+      "variant_id": "cdsc_e--bilstm--a--scratch",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--4d3cd6f7f7a25836abed51f980cfe2e1f59e44ba277e14f8dfe222513519e0d9",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "scratch"
+      },
+      "variant_id": "cdsc_e--bilstm--a--scratch",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--93e10b1977b8463e5cf630aa0b1405af6a6195c81db664864974805351756b6c",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "fasttext"
+      },
+      "variant_id": "cdsc_e--bilstm--a--fasttext",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e89ec2fcdf33376d5beadf952e512224cffefad76f9c7fd8236ce5c1194ac474",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "fasttext"
+      },
+      "variant_id": "cdsc_e--bilstm--a--fasttext",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e82ad4875dca2898b850546cd6b92a680c4e87b75e91e643743e9cf7aa6a51bc",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "a",
+        "embedding": "fasttext"
+      },
+      "variant_id": "cdsc_e--bilstm--a--fasttext",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--31702a088858a1b814ab7686e2214ee085da971c15cc7c12025add62a91f41d3",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "scratch"
+      },
+      "variant_id": "cdsc_e--bilstm--b--scratch",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--debf5ed20e196ba1d68b6f126acc6476d43c7e714ef11f95b379cdd1eab79219",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "scratch"
+      },
+      "variant_id": "cdsc_e--bilstm--b--scratch",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--5bcaefb6df4ca0038b7bf97f70c11b4539567e3d1417ee799741f44e393654f8",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "scratch"
+      },
+      "variant_id": "cdsc_e--bilstm--b--scratch",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--5a6a1926ffed98cf6beec02607944ecb028f4182c23c62667f7c62a8a0ed2814",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "fasttext"
+      },
+      "variant_id": "cdsc_e--bilstm--b--fasttext",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--813ee7f537ade436fefc1c6a1696f6004d1aab9fb31f35a45b036c379171beb4",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "fasttext"
+      },
+      "variant_id": "cdsc_e--bilstm--b--fasttext",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e3589cbaa248fbf0fba025b4e2d43f5468f38e3e2117762267dd520e100b9c62",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "bilstm",
+        "architecture": "b",
+        "embedding": "fasttext"
+      },
+      "variant_id": "cdsc_e--bilstm--b--fasttext",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--4646058e13ad196f79556d7221af694eb0803a9d8d89357f51f621a87e2cf8c5",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "herbert",
+        "architecture": "pair",
+        "embedding": "pretrained"
+      },
+      "variant_id": "cdsc_e--herbert--pair--pretrained",
+      "training_seed": 42,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--af77c0316a7c1786b9af9e8385ae614ad71ac1c7eb92652db2b7f1e192cb63bf",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "herbert",
+        "architecture": "pair",
+        "embedding": "pretrained"
+      },
+      "variant_id": "cdsc_e--herbert--pair--pretrained",
+      "training_seed": 43,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    },
+    {
+      "experiment_id": "stage3_v1--train--e1db1b0d1964eb650122f0f4e8008df28086050f7a6bb415312b78f6cc3247a0",
+      "protocol_id": "stage3_v1",
+      "variant": {
+        "dataset_id": "cdsc_e",
+        "family": "herbert",
+        "architecture": "pair",
+        "embedding": "pretrained"
+      },
+      "variant_id": "cdsc_e--herbert--pair--pretrained",
+      "training_seed": 44,
+      "phase": "train",
+      "method": null,
+      "method_seed": null,
+      "cohort_id": null,
+      "checkpoint_sha256": null,
+      "parameters": {}
+    }
+  ],
+  "ig_ablation_candidates": [
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "sum",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "mean",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "max",
+      "baseline": "pad",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "max",
+      "baseline": "zero",
+      "score": "probability",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "logit",
+      "n_steps": 128
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 16
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 32
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 64
+    },
+    {
+      "aggregation": "max",
+      "baseline": "mean_training_embedding",
+      "score": "probability",
+      "n_steps": 128
+    }
+  ],
+  "notes": [
+    "Jobs are planned definitions; training and validation selection are separate.",
+    "XAI requires a checkpoint hash; deterministic methods have no method seed.",
+    "Candidate IG axes require implementation and validation before final evaluation.",
+    "All applicable methods are also compared on the shared slow cohort."
+  ]
+}

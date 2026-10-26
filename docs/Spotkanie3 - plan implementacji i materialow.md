@@ -58,7 +58,7 @@ Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzen
 
 - [ ] Zapisać dokładną macierz modeli, embeddingów, A/B, seedów i metod oraz siatkę czterech ablacji. Brakujące wartości ustalać na walidacji; nie dziedziczyć przypadkowych ustawień prototypu jako decyzji badawczej.
 - [x] Przygotować wersjonowane próbki pełne i slow bez modyfikacji danych dawnych runów. Zapisać ID, hashe, liczebności klas i relację zagnieżdżenia. Wersja lokalna: `data/processed/xai/full_v1/`; podsumowanie: `results/explain_subsets_summary.json`.
-- [ ] Ustalić identyfikator wariantu oraz układ checkpointów/metryk dla wielu runów, wykorzystując istniejący `ExperimentRun`. Oddzielić trening modelu od runu XAI.
+- [x] Ustalić identyfikator wariantu oraz układ checkpointów/metryk dla wielu runów, wykorzystując istniejący `ExperimentRun`. Oddzielić trening modelu od runu XAI. Wdrożone `ExperimentIdentity`, przestrzenie wyników i checkpointów oraz rejestr planowanych definicji.
 - [x] Sprawdzić rozłączność względem train/val, deterministyczność ID, poprawne liczebności i nienadpisanie historycznych artefaktów. Kontrola dotyczy identycznych wejść; powtórzenia wewnątrz oficjalnego testu są zachowane i raportowane.
 
 **Odbiór:** jawna lista wszystkich zaplanowanych runów i odtwarzalne próbki. Dotychczasowe wyniki nadal odczytywane.
