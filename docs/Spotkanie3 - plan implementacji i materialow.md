@@ -113,7 +113,8 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
 
 **Kontrakt:** metody zwracają `list[Explanation]` z offsetami, segmentami i stałym targetem. Metadane zawierają seed, parametry, skalę wyjścia, baseline, kroki i czas. Parametry target/seed muszą być dostępne także w metodach perturbacyjnych; obecne szkielety nie mają pełnego kontraktu.
 
-- [ ] Najpierw random i occlusion jako punkty odniesienia oraz sprawdzenie perturbacji. LIME wdrożyć na działającym `predict_proba`, perturbując obie części NLI i rozróżniając wystąpienia słów.
+- [x] Wdrożyć random i occlusion jako punkty odniesienia oraz sprawdzić perturbacje, widoczne słowa i stały target. Zweryfikować małe modele obu rodzin i cztery zapisane BiLSTM.
+- [ ] LIME wdrożyć na działającym `predict_proba`, perturbując obie części NLI i rozróżniając wystąpienia słów.
 - [ ] Zaimplementować gradient × input, własne IG i wariant Captum na wspólnej ścieżce tensorowej. Przy porównaniu obu IG wyrównać baseline, target, sposób całkowania i liczbę kroków.
 - [ ] Wykonać test analityczny na modelu liniowym, zupełność względem różnicy wyjścia, zgodność own/Captum i wykres błędu dla rosnącego m. Kontrolę zupełności liczyć na surowych atrybucjach przed mean/max i wizualną normalizacją; dla raportowanego tekstu uwzględnić wykluczenie tokenów specjalnych.
 - [ ] Sprawdzić dokładne współczynnik × cecha dla LR w przestrzeni cech. Nie utożsamiać bez dowodu n-gramów z atrybucjami słów ani aproksymacji LIME/SHAP z dokładnym rozwiązaniem.
@@ -123,7 +124,7 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
 
 **Odbiór:** wszystkie zapowiedziane metody działają tam, gdzie mają zastosowanie; poprawność IG potwierdzają testy i wykres, a nie wygląd heatmapy. Własne IG vs Captum to kontrola implementacji, nie powód podwajania każdej produkcyjnej ewaluacji.
 
-Stan: IG own/Captum działa przez adapter BiLSTM; są testy analityczne, kontrola targetu i zupełności oraz diagnostyczny przebieg czterech checkpointów z wykresem. Nie jest to jeszcze cały P4 ani pełna ewaluacja XAI.
+Stan: IG own/Captum działa przez adaptery BiLSTM/transformerów. Random i occlusion delete/mask są wdrożone ze wspólnymi widocznymi słowami, offsetami i stałym targetem; kontrola obejmuje analityczny model oraz cztery istniejące checkpointy BiLSTM. Są testy IG, kontrola targetu i zupełności oraz diagnostyczne przebiegi. Pozostałe metody, integracja w aplikacji i pełna ewaluacja XAI pozostają otwarte.
 
 ### P5. Wierność i odtwarzalny runner
 
