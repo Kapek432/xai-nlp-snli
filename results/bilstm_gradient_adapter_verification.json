@@ -1,0 +1,107 @@
+{
+  "reference_revision": "e10d6c5",
+  "device": "cpu",
+  "cuda_available": false,
+  "models": {
+    "sst2": {
+      "checkpoint_sha256": "1ee414056b853cda8be433404dbe770417e5050f74969ae513dbd6a825790e7a",
+      "example_count": 3,
+      "max_prediction_delta": 0.0,
+      "max_adapter_delta": 0.0,
+      "finite_gradients": true,
+      "gradient_l1": 63.401092529296875,
+      "coverage": [
+        {
+          "total_tokens": 4,
+          "retained_tokens": 4,
+          "truncated": false
+        },
+        {
+          "total_tokens": 3,
+          "retained_tokens": 3,
+          "truncated": false
+        },
+        {
+          "total_tokens": 0,
+          "retained_tokens": 0,
+          "truncated": false
+        }
+      ]
+    },
+    "snli": {
+      "checkpoint_sha256": "3669d6d079c17753a09348517b2318f5dff4c5acf2d2bb873e4c3f54da38dee9",
+      "example_count": 3,
+      "max_prediction_delta": 0.0,
+      "max_adapter_delta": 0.0,
+      "finite_gradients": true,
+      "gradient_l1": 20.901994705200195,
+      "coverage": [
+        {
+          "total_tokens": 9,
+          "retained_tokens": 9,
+          "truncated": false
+        },
+        {
+          "total_tokens": 7,
+          "retained_tokens": 7,
+          "truncated": false
+        },
+        {
+          "total_tokens": 1,
+          "retained_tokens": 1,
+          "truncated": false
+        }
+      ]
+    },
+    "polemo2": {
+      "checkpoint_sha256": "2899fcd62e74a675d82235a3e1f3da3f210de898536e8674a2b91151d99ba328",
+      "example_count": 3,
+      "max_prediction_delta": 0.0,
+      "max_adapter_delta": 0.0,
+      "finite_gradients": true,
+      "gradient_l1": 56.831581115722656,
+      "coverage": [
+        {
+          "total_tokens": 4,
+          "retained_tokens": 4,
+          "truncated": false
+        },
+        {
+          "total_tokens": 3,
+          "retained_tokens": 3,
+          "truncated": false
+        },
+        {
+          "total_tokens": 0,
+          "retained_tokens": 0,
+          "truncated": false
+        }
+      ]
+    },
+    "cdsc_e": {
+      "checkpoint_sha256": "7d19ea6fbcc59db26afdd3580b6a8b84c0053a9d877018426a1e7f6c6d725cca",
+      "example_count": 3,
+      "max_prediction_delta": 0.0,
+      "max_adapter_delta": 0.0,
+      "finite_gradients": true,
+      "gradient_l1": 40.73091125488281,
+      "coverage": [
+        {
+          "total_tokens": 9,
+          "retained_tokens": 9,
+          "truncated": false
+        },
+        {
+          "total_tokens": 7,
+          "retained_tokens": 7,
+          "truncated": false
+        },
+        {
+          "total_tokens": 1,
+          "retained_tokens": 1,
+          "truncated": false
+        }
+      ]
+    }
+  }
+}

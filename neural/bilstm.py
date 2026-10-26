@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -14,6 +15,7 @@ from torch import Tensor
 
 from common.interface import TextBatch
 from common.tasks import DatasetSpec, get_dataset
+from neural.attribution import AttributionBatch, bilstm_attribution_batch
 from neural.encoding import encode_pair
 from neural.tokenizer import tokenize
 from neural.vocab import Vocab
@@ -111,7 +113,34 @@ class BiLSTMClassifier(nn.Module):
         Returns:
             Logits ``(batch, n_classes)``.
         """
-        embedded = self.embedding(input_ids)
+        return self.forward_from_embeddings(
+            self.embedding(input_ids), lengths, input_ids != self.pad_id
+        )
+
+    def forward_from_embeddings(
+        self, embedded: Tensor, lengths: Tensor, pooling_mask: Tensor
+    ) -> Tensor:
+        """Return logits with the original lengths and pooling mask held fixed.
+
+        Args:
+            embedded: Differentiable embeddings, shape (batch, sequence, embedding).
+            lengths: Original sequence lengths; never recomputed from a PAD baseline.
+            pooling_mask: Original token mask, shape (batch, sequence).
+
+        Returns:
+            Class logits retaining the gradient path to embedded.
+
+        Raises:
+            ValueError: If tensor shapes or sequence lengths are invalid.
+        """
+        if embedded.ndim != 3 or embedded.shape[:2] != pooling_mask.shape:
+            raise ValueError("Embedding and pooling mask shapes must agree")
+        if embedded.shape[2] != self.embedding.embedding_dim:
+            raise ValueError("Unexpected embedding dimension")
+        if lengths.shape != (embedded.shape[0],):
+            raise ValueError("One sequence length is required per input")
+        if bool((lengths < 1).any()) or bool((lengths > embedded.shape[1]).any()):
+            raise ValueError("Sequence lengths must be within the embedding sequence")
         packed = nn.utils.rnn.pack_padded_sequence(
             embedded,
             lengths.cpu(),
@@ -119,8 +148,10 @@ class BiLSTMClassifier(nn.Module):
             enforce_sorted=False,
         )
         packed_out, _ = self.lstm(packed)
-        outputs, _ = nn.utils.rnn.pad_packed_sequence(packed_out, batch_first=True)
-        mask = (input_ids != self.pad_id).unsqueeze(-1).to(outputs.dtype)
+        outputs, _ = nn.utils.rnn.pad_packed_sequence(
+            packed_out, batch_first=True, total_length=embedded.shape[1]
+        )
+        mask = pooling_mask.unsqueeze(-1).to(outputs.dtype)
         summed = (outputs * mask).sum(dim=1)
         denom = mask.sum(dim=1).clamp(min=1.0)
         pooled = summed / denom
@@ -203,6 +234,48 @@ class BiLSTMPredictProba:
         """
         probs = self.predict_proba(texts)
         return probs.argmax(axis=1).astype(np.int_)
+
+    def encode_for_attribution(self, texts: TextBatch) -> AttributionBatch:
+        """Encode texts with fixed original masks and source spans.
+
+        Args:
+            texts: Nonempty batch of strings or NLI pairs matching the model.
+
+        Returns:
+            Token IDs, sequence masks, visible word spans and truncation metadata.
+        """
+        return bilstm_attribution_batch(self, texts)
+
+    def attribution_embeddings(self, batch: AttributionBatch) -> tuple[Tensor, Tensor]:
+        """Build original and PAD-reference embeddings without parameter gradients.
+
+        Args:
+            batch: Encoded input with structural-token flags.
+
+        Returns:
+            Detached input and baseline embeddings. Structural tokens stay unchanged.
+        """
+        with torch.no_grad():
+            actual = self.model.embedding(batch.input_ids)
+            padding = self.model.embedding.weight[self.vocab.pad_id].expand_as(actual)
+            baseline = torch.where(batch.special_mask.unsqueeze(-1), actual, padding)
+        return actual, baseline
+
+    def attribution_logits(self, embedded: Tensor, batch: AttributionBatch) -> Tensor:
+        """Return differentiable logits in eval mode with original masks.
+
+        Args:
+            embedded: Input or interpolated embedding tensor.
+            batch: Original encoding whose lengths and pooling mask are preserved.
+
+        Returns:
+            Logits with gradients enabled. CUDA uses the native LSTM path because
+            cuDNN inference-mode RNNs do not record the state needed by backward.
+        """
+        self.model.eval()
+        context = torch.backends.cudnn.flags(enabled=False) if embedded.is_cuda else nullcontext()
+        with context:
+            return self.model.forward_from_embeddings(embedded, batch.lengths, batch.pooling_mask)
 
     def _encode_batch(self, texts: TextBatch) -> tuple[Tensor, Tensor]:
         sequences: list[list[int]] = []
