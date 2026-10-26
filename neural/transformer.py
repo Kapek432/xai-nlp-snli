@@ -21,7 +21,7 @@ from transformers import (
 from common.interface import TextBatch
 from common.tasks import get_dataset
 from neural.attribution import AttributionBatch
-from neural.transformer_encoding import encode_transformer
+from neural.transformer_encoding import encode_transformer, native_transformer_inputs
 
 
 @dataclass
@@ -138,12 +138,8 @@ class TransformerPredictProba:
         probabilities = []
         with torch.no_grad():
             for start in range(0, len(texts), self.batch_size):
-                batch = self.encode_for_attribution(texts[start : start + self.batch_size])
-                logits = self.model(
-                    input_ids=batch.input_ids,
-                    attention_mask=batch.attention_mask,
-                    **batch.model_inputs,
-                ).logits
+                inputs = native_transformer_inputs(self, texts[start : start + self.batch_size])
+                logits = self.model(**inputs).logits
                 probabilities.append(logits.softmax(-1).cpu().numpy())
         return (
             np.concatenate(probabilities)

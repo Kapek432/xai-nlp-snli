@@ -97,6 +97,31 @@ def _source_span(
     return WordSpan(original[start:end], start, end, segment)
 
 
+def native_transformer_inputs(
+    wrapper: TransformerPredictProba, texts: TextBatch
+) -> dict[str, torch.Tensor]:
+    """Tokenize native inputs without attribution alignment or untruncated second passes.
+
+    Args:
+        wrapper: Model and tokenizer whose native input contract is preserved.
+        texts: Nonempty homogeneous batch matching the dataset.
+
+    Returns:
+        Supported model inputs on the wrapper device, suitable for training or prediction.
+    """
+    left, right = _input_columns(texts, get_dataset(wrapper.dataset_id).task_type == "nli")
+    encoded = wrapper.tokenizer(
+        left,
+        text_pair=right,
+        padding=True,
+        truncation="longest_first",
+        max_length=wrapper.max_len,
+        return_tensors="pt",
+    )
+    accepted = inspect.signature(wrapper.model.forward).parameters
+    return {name: value.to(wrapper.device) for name, value in encoded.items() if name in accepted}
+
+
 def encode_transformer(wrapper: TransformerPredictProba, texts: TextBatch) -> AttributionBatch:
     """Keep native token IDs, masks, pair segments and Unicode offsets together.
 
