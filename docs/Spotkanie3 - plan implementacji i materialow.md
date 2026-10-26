@@ -6,7 +6,7 @@ Spotkanie 2 zakończone; użytkownik potwierdził brak nowych uwag prowadzącego
 
 **Status dokumentu:** plan zaakceptowany do rozpoczęcia implementacji. Bieżące wykonanie i wyniki kontroli opisuje [postęp Etapu 3](Etap3%20-%20postep.md). Nazwy niewdrożonych plików i interfejsy poniżej pozostają propozycjami. Przygotowanie próbek nie jest jeszcze treningiem ani ewaluacją XAI.
 
-## 1. Co rzeczywiście mamy
+## 1. Punkt wyjścia przed implementacją
 
 - Dane SST-2, SNLI, PolEmo2.0-IN i CDSC-E oraz lokalne przygotowane pliki. Kierunek CDSC-E jest ustalony: B = przesłanka, A = hipoteza.
 - Sześć lokalnych checkpointów TF-IDF: cztery modele zbiorów oraz dwa warianty NLI tylko na hipotezie. Cztery checkpointy BiLSTM scratch, dla NLI w wariancie A: jedna sekwencja P + separator + H. Istnieją metryki i manifesty wcześniejszych treningów; obecność plików nie zastępuje nowego testu ich odtwarzania.
@@ -14,7 +14,7 @@ Spotkanie 2 zakończone; użytkownik potwierdził brak nowych uwag prowadzącego
 - Prototyp notebookowy IG/LIME i lokalny gotowy checkpoint SST-2 w `models/hf/distilbert-sst2`. Nie jest to jeszcze wspólny pipeline ani komplet własnych fine-tuningów EN/PL.
 - Materiały spotkania 2 w `report/prezentacje/spotkanie2/`, w tym zapowiedzi zakresu na slajdach 52-54.
 
-## 2. Co trzeba dopiero zbudować
+## 2. Braki rozpoznane przed implementacją
 
 - `explain/ig.py`, `lime_expl.py`, `shap_expl.py`, `attention.py`, `occlusion.py`, `grad_x_input.py` i `random_baseline.py` zawierają szkielety zgłaszające `NotImplementedError`.
 - `eval/faithfulness.py` nie liczy jeszcze comp/suff. Moduł artefaktów NLI również pozostaje szkieletem na późniejszy etap.
@@ -70,12 +70,14 @@ Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzen
 **Kontrakt:** opis zakodowanego wejścia zawiera identyfikatory tokenów, maski, mapę token -> słowo, offsety, segmenty, flagi tokenów specjalnych i truncation. Adapter gradientowy udostępnia tensorowy forward od embeddingów do logitów przy niezmienionych maskach i długościach. Zwykłe `predict_proba` zachowuje dotychczasowy kontrakt.
 
 - [ ] Rozszerzyć mapowanie przez offsety/identyfikatory słów; zachować adapter starych wywołań WordPiece. Testować rzeczywisty tokenizer EN i PL po jego dodaniu w P2.
-- [ ] Zaimplementować perturbacje wystąpień słów w tekście lub parze, z zachowaniem kolejności i granic P/H. Ustalić zaokrąglanie k% (propozycja: ceil i minimum 1 dla niepustego wejścia), remisy oraz ranking signed/absolute przed analizą testu.
+- [x] Zaimplementować perturbacje wystąpień słów w tekście lub parze, z zachowaniem kolejności i granic P/H. Dostępne ceil k%, remisy według kolejności i jawny ranking signed/absolute; wybór rankingu w eksperymentach należy do protokołu P0.
 - [ ] Dla IG interpolować tylko embeddingi treści; tokeny specjalne pozostają stałe. Maska i długości pochodzą z oryginalnego wejścia, aby baseline PAD nie usuwał ścieżki gradientowej ani nie zmieniał poolingu.
 - [ ] Testować polskie znaki, powtarzające się słowa, interpunkcję, pusty tekst/segment, oba segmenty o tym samym słowie, truncation i przejście offsetów Unicode do UTF-16 w UI.
 - [ ] Potwierdzić zgodność predykcji zwykłej i tensorowej oraz niezerowe, skończone gradienty BiLSTM. Sprawdzić dostępność backward na docelowym GPU i CPU bez przełączania modelu w losowy tryb treningowy.
 
 **Odbiór:** te same słowa trafiają do heatmapy, perturbacji i top-k; tensorowy forward odtwarza predykcję. To zależność dla P4-P6.
+
+Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na czterech lokalnych checkpointach. Porównanie z kodem sprzed zmian nie wykazało różnic predykcji na sprawdzonych przykładach. Rzeczywiste tokenizatory transformerów i test CUDA pozostają do wykonania. Szczegóły w dokumencie postępu.
 
 ### P2. DistilBERT EN i HerBERT PL
 
@@ -118,6 +120,8 @@ Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzen
 - [ ] Wykonać integracyjne smoke testy obu języków i zadań we właściwych rodzinach oraz adapterze B. W pilotażu 10 przykładów o różnych długościach zmierzyć czasy i pamięć przed dużymi runami.
 
 **Odbiór:** wszystkie zapowiedziane metody działają tam, gdzie mają zastosowanie; poprawność IG potwierdzają testy i wykres, a nie wygląd heatmapy. Własne IG vs Captum to kontrola implementacji, nie powód podwajania każdej produkcyjnej ewaluacji.
+
+Stan: IG own/Captum działa przez adapter BiLSTM; są testy analityczne, kontrola targetu i zupełności oraz diagnostyczny przebieg czterech checkpointów z wykresem. Nie jest to jeszcze cały P4 ani pełna ewaluacja XAI.
 
 ### P5. Wierność i odtwarzalny runner
 
