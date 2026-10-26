@@ -1,0 +1,30 @@
+{
+  "scope": "Input bundle integrity only; no pretrained GPU training performed",
+  "archive": "results/large/transformer_training_input.zip",
+  "archive_size": 9986138,
+  "archive_sha256": "d811ea6fadf8c1e75a2014db6af1274c4c417a71e2c388f9bacc6f8bedb9665b",
+  "verified_files": 119,
+  "datasets": {
+    "sst2": {
+      "train": 60610,
+      "val": 6739,
+      "test": 872
+    },
+    "snli": {
+      "train": 50000,
+      "val": 9842,
+      "test": 9824
+    },
+    "polemo2": {
+      "train": 5783,
+      "val": 723,
+      "test": 722
+    },
+    "cdsc_e": {
+      "train": 8000,
+      "val": 1000,
+      "test": 1000
+    }
+  },
+  "contains_existing_checkpoints": false
+}

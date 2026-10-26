@@ -81,7 +81,7 @@ Przegląd wykrył przypadek normalizatora łączącego słowa przez usunięcie z
 
 Kontrola istniejącego gotowego DistilBERT SST-2 na CPU: zerowa różnica logitów natywnych i adaptera, skończone gradienty, sześć warstw prawdziwego attention oraz różnica IG own/Captum około 2,98e-8. Raport z hashami kodu i checkpointu: `results/transformer_adapter_verification.json`. Ten model ma rolę `prototype`; nie oznaczamy go jako własnego fine-tuningu. Polski smoke używa prawdziwego tokenizatora i małego, niewytrenowanego BERT-a - nie jest wynikiem jakości HerBERT-a.
 
-Końcowa regresja pakietu: 227 testów przechodzi, 1 test CUDA jest lokalnie pominięty. Kontrola rzeczywistego tokenizatora HerBERT-a przechodzi przy obecnym lokalnym cache; na czystym środowisku jest oznaczona jako opcjonalna. Przegląd P0 i P2 przeprowadzono niezależnie; poprawiono izolację publikacji wyników i normalizację offsetów. Pełny P2 pozostaje otwarty: następne są procedury strojenia/treningu, własne cztery fine-tuningi EN/PL i ich replikacje, a następnie integracja API.
+Końcowa regresja pakietu: 227 testów przechodzi, 1 test CUDA jest lokalnie pominięty. Kontrola rzeczywistego tokenizatora HerBERT-a przechodzi przy obecnym lokalnym cache; na czystym środowisku jest oznaczona jako opcjonalna. Przegląd P0 i P2 przeprowadzono niezależnie; poprawiono izolację publikacji wyników i normalizację offsetów. Pełny P2 pozostaje otwarty. Procedury strojenia/treningu wdrożono w kolejnym odcinku opisanym poniżej; własne cztery pełne fine-tuningi EN/PL, ich replikacje na GPU i integracja API pozostają do wykonania.
 
 ## Następne pakiety
 
@@ -95,8 +95,20 @@ Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pomini
 
 - [ ] Dokończyć P0: rejestr i seedy są wdrożone; pozostaje implementacja brakujących baseline'ów i zamrożenie siatki na walidacji.
 - [x] P1: infrastruktura, adapter BiLSTM i CUDA sprawdzone; tokenizery transformerów EN/PL i offsety zostały zweryfikowane w P2.
-- [ ] P2: adapter DistilBERT/HerBERT wdrożony; pozostają strojenie, własne treningi, replikacje i integracja API.
+- [ ] P2: adapter, procedury strojenia/treningu i paczka Colab wdrożone; pozostają pełne treningi na GPU, analiza replikacji i integracja API.
 - [ ] P3: embeddingi pretrained i bi-encoder B.
 - [ ] P4: IG own/Captum i pierwsze testy RQ2 są wdrożone dla BiLSTM; pozostają pozostałe metody i integracja nowych modeli.
 - [ ] P5: runner, comp/suff i bootstrap.
 - [ ] P6: prawdziwe porównania w aplikacji, potem materiały spotkania 3.
+
+## P2: procedury strojenia i treningu oraz paczka Colab
+
+Wdrożono `data_io/transformer_splits.py`, `neural/transformer_training.py`, `neural/transformer_experiments.py` i `scripts/train_transformers.py`. Strojenie czyta wyłącznie train/val, wybiera najlepszą epokę i kandydata według accuracy EN lub macro-F1 PL. Pełna siatka ma osiem kandydatów na zbiór. Finał inicjalizuje osobno seedy 42/43/44 od przypiętych baz DistilBERT/HerBERT, przywraca najlepszą epokę val i następnie ocenia pełne train/val/test. Raport zawiera wyniki klasowe, macierze pomyłek i pokrycie val/test. Trening jest FP32 z akumulacją, clippingiem i warmup.
+
+Ukończone próby oraz seedy mają osobne definicje, niezmienne historie, checkpointy i hashe. Wznowienie sprawdza kontekst kodu, danych, parametrów, wersji bibliotek i urządzenia. Indeks postępu jest utrwalany po każdej próbie strojenia i po każdym finalnym seedzie. Testy obejmują rzeczywistą optymalizację małych modeli wszystkich czterech zadań, przywracanie wcześniejszej najlepszej epoki i rozstrzyganie remisów, brak dostępu do testu podczas fit, niepełną akumulację, trzy seedy, odrzucanie zmienionych danych i wag oraz przeniesienie ukończonego projektu do nowego katalogu.
+
+Nowy [notebook treningowy i instrukcja Colaba](Etap3%20-%20trening%20transformerow%20Colab.md) obsługują jeden zbiór na przebieg, kontrolę treningu obu architektur na CUDA, pełną siatkę, trzy finały oraz pobranie pełnych lub jawnie częściowych wyników. Eksporter sprawdza dane, kod, historie, indeksy, wagi, kryterium wyboru i testy CUDA. Częściowy eksport może zachować ukończone próby jeszcze przed zakończeniem strojenia. Paczka wejściowa zawiera cztery główne zbiory, bez starych checkpointów.
+
+To zakończenie implementacji procedur i przygotowania wejścia do GPU; pełne modele pretrained nie zostały jeszcze wytrenowane w tym odcinku. Wyniki małych modeli są kontrolą kodu, nie pomiarem jakości projektowych transformerów.
+
+Weryfikacja tego odcinka: pełna regresja `uv run pytest -q` - 259 testów przechodzi, 3 lokalne skipy CUDA (istniejący BiLSTM i dwa nowe treningi transformerów). Lint zmienionych modułów/testów i `git diff --check` bez błędów. Notebook przechodzi walidację schematu oraz parsowanie wszystkich komórek Python; nie ma zapisanych wyników wykonania. Sprawdzono wszystkie 119 plików rzeczywistej paczki wejściowej z lokalnymi bajtami i SHA-256, obecność 12 głównych splitów i czterech metadanych oraz brak starych wag i `.env`. Archiwum ma około 10 MB. Raport: `results/transformer_training_bundle_verification.json`. Przegląd procedur treningowych i paczki wykonano niezależnie; wykryty regres zapisu postępu przy kolejnym przerwaniu wznowienia odtworzono testem i poprawiono.
