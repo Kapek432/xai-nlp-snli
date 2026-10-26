@@ -73,11 +73,11 @@ Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzen
 - [x] Zaimplementować perturbacje wystąpień słów w tekście lub parze, z zachowaniem kolejności i granic P/H. Dostępne ceil k%, remisy według kolejności i jawny ranking signed/absolute; wybór rankingu w eksperymentach należy do protokołu P0.
 - [ ] Dla IG interpolować tylko embeddingi treści; tokeny specjalne pozostają stałe. Maska i długości pochodzą z oryginalnego wejścia, aby baseline PAD nie usuwał ścieżki gradientowej ani nie zmieniał poolingu.
 - [ ] Testować polskie znaki, powtarzające się słowa, interpunkcję, pusty tekst/segment, oba segmenty o tym samym słowie, truncation i przejście offsetów Unicode do UTF-16 w UI.
-- [ ] Potwierdzić zgodność predykcji zwykłej i tensorowej oraz niezerowe, skończone gradienty BiLSTM. Sprawdzić dostępność backward na docelowym GPU i CPU bez przełączania modelu w losowy tryb treningowy.
+- [x] Potwierdzić zgodność predykcji zwykłej i tensorowej oraz niezerowe, skończone gradienty BiLSTM. CPU i backward CUDA sprawdzone; import z Colaba: 77 testów bez błędów i skipów na Tesli T4.
 
 **Odbiór:** te same słowa trafiają do heatmapy, perturbacji i top-k; tensorowy forward odtwarza predykcję. To zależność dla P4-P6.
 
-Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na czterech lokalnych checkpointach. Porównanie z kodem sprzed zmian nie wykazało różnic predykcji na sprawdzonych przykładach. Rzeczywiste tokenizatory transformerów i test CUDA pozostają do wykonania. Szczegóły w dokumencie postępu.
+Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na czterech lokalnych checkpointach. Porównanie z kodem sprzed zmian nie wykazało różnic predykcji na sprawdzonych przykładach. Test CUDA i zgodność IG CPU/GPU zostały potwierdzone zweryfikowanym importem z Tesli T4. Rzeczywiste tokenizatory transformerów pozostają do sprawdzenia w P2. Szczegóły w dokumencie postępu.
 
 ### P2. DistilBERT EN i HerBERT PL
 

@@ -27,6 +27,8 @@ models/**
 results/large/
 results/runs/
 results/figures/
+results/gpu_checks/runs/
+results/gpu_checks/figures/
 *.pt
 *.pth
 *.bin

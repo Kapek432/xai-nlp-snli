@@ -2,6 +2,8 @@
 
 Notebook: [04_colab_stage3_gpu.ipynb](../notebooks/04_colab_stage3_gpu.ipynb). Sprawdza gradienty BiLSTM i Integrated Gradients na czterech istniejących checkpointach SST-2, SNLI, PolEmo i CDSC-E. To kontrola poprawności, bez treningu i bez pełnej ewaluacji wierności.
 
+Stan: użytkownik wykonał notebook na Tesli T4. Archiwum wynikowe przeszło lokalną weryfikację; 77 testów zakończyło się sukcesem, bez błędów i skipów, w tym test backward CUDA. Dowody: [weryfikacja importu](../results/gpu_checks/import_verification.json), [raport IG CUDA](../results/gpu_checks/ig_verification_cuda.json) i [raport testów](../results/gpu_checks/cuda_tests.xml). Poniższa instrukcja służy odtworzeniu przebiegu.
+
 ## Przygotowanie lokalne
 
 ```bash
@@ -36,7 +38,7 @@ Eksport sprawdza przejście testów bez skipów, wszystkie cztery modele, porów
 
 Przekaż pobrany `stage3_gpu_outputs.zip` do lokalnej weryfikacji. Przed oznaczeniem CUDA jako sprawdzonego należy skontrolować jego manifest i raporty oraz zgodność fingerprintów checkpointów z lokalnymi plikami. Wyniki po weryfikacji można zachować pod osobną ścieżką `results/gpu_checks/`; nie zastępują dotychczasowych wyników CPU ani modeli.
 
-Sam kod notebooka, lokalne testy eksportera i wykonanie runnera na CPU nie potwierdzają działania GPU. Stan wykonania kontroli CUDA pozostaje oczekujący do otrzymania rzeczywistego wyniku z Colaba.
+Sam kod notebooka, lokalne testy eksportera i wykonanie runnera na CPU nie potwierdzają działania GPU. Bieżące potwierdzenie pochodzi z wykonanego notebooka i zweryfikowanego importu. Dotyczy wskazanych checkpointów, przykładów i środowiska; nie zastępuje pełnych eksperymentów ani testów przyszłych modeli.
 
 ## Interfejsy do odtworzenia
 

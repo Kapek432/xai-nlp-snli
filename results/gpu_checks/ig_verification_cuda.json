@@ -1,0 +1,5608 @@
+{
+  "run_id": "20261026T191521159622Z-ig_verification_cuda-2a70314d",
+  "scope": "diagnostic_smoke_not_quality_evaluation",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "compare_cpu": true,
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "score": "logit",
+  "baseline": "pad",
+  "integration_method": "riemann_middle",
+  "models": {
+    "polemo2": {
+      "model_id": "bilstm_polemo2",
+      "training_run_id": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+      "example": "Bardzo dobry hotel, czysto i wygodnie. Polecam.",
+      "target_index": 1,
+      "prediction_max_cpu_gpu_difference": 0.0,
+      "records": [
+        {
+          "n_steps": 8,
+          "max_backend_difference": 4.76837158203125e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.7799205780029297,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.288088083267212,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.277238130569458,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24460750818252563,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4611091613769531,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8584610223770142,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.1254647970199585,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13378965854644775,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.448277950286865,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13593816757202148,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.991804122924805,
+              "convergence_delta": 0.13137149810791016,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.09048187000007601
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.7799205780029297,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2880876064300537,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.27723801136016846,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.2446075677871704,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4611092805862427,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8584611415863037,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12546473741531372,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13378971815109253,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.448278427124023,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13593816757202148,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.991804122924805,
+              "convergence_delta": 0.13137149810791016,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.3594799749998856
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.779921054840088,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2880878448486328,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.27723827958106995,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24460770189762115,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4611095190048218,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8584611415863037,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.1254647970199585,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13378936052322388,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.448277950286865,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13593804836273193,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.991804122924805,
+              "convergence_delta": 0.13137149810791016,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.0691787650000606
+            }
+          },
+          "max_cpu_gpu_difference": 4.76837158203125e-07
+        },
+        {
+          "n_steps": 16,
+          "max_backend_difference": 4.76837158203125e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.73704195022583,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2724900245666504,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.26666226983070374,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24763071537017822,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.438035249710083,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.854702889919281,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12248110771179199,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13302022218704224,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.441743850708008,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13434839248657227,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.884198188781738,
+              "convergence_delta": 0.02376556396484375,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.1497148589999142
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.73704195022583,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2724899053573608,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2666626274585724,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.2476305365562439,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4380353689193726,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8547027111053467,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12248140573501587,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13302010297775269,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.44174337387085,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13434839248657227,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.884197235107422,
+              "convergence_delta": 0.023764610290527344,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.13790392099986093
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.737041473388672,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2724891901016235,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2666621208190918,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24763092398643494,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4380356073379517,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8547028303146362,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12248116731643677,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.1330200433731079,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.44174337387085,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.1343480944633484,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.884198188781738,
+              "convergence_delta": 0.02376556396484375,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.09375813700012259
+            }
+          },
+          "max_cpu_gpu_difference": 8.344650268554688e-07
+        },
+        {
+          "n_steps": 32,
+          "max_backend_difference": 4.76837158203125e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.7323455810546875,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2708626985549927,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2657706141471863,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24803286790847778,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4350805282592773,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8533104658126831,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.1216462254524231,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13242590427398682,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.437938690185547,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.134466290473938,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.866881370544434,
+              "convergence_delta": 0.0064487457275390625,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.21814229699998577
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.7323460578918457,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2708628177642822,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2657705247402191,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.2480330467224121,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.435080647468567,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8533102869987488,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12164616584777832,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13242602348327637,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.437938690185547,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13446664810180664,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.86688232421875,
+              "convergence_delta": 0.006449699401855469,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.23049141000001327
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.7323460578918457,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.270862340927124,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.26577064394950867,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24803265929222107,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.435080647468567,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8533105850219727,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12164610624313354,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13242590427398682,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.437939167022705,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13446670770645142,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.86688232421875,
+              "convergence_delta": 0.006449699401855469,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.18845863499996085
+            }
+          },
+          "max_cpu_gpu_difference": 4.76837158203125e-07
+        },
+        {
+          "n_steps": 64,
+          "max_backend_difference": 7.152557373046875e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.731034755706787,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2703921794891357,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2654995918273926,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24815165996551514,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.434222936630249,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.852928876876831,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12141573429107666,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13226580619812012,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.436930179595947,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13449466228485107,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.862043380737305,
+              "convergence_delta": 0.0016107559204101562,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.45418207100010477
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.731034994125366,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2703924179077148,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2654997706413269,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.24815189838409424,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4342222213745117,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8529289960861206,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12141585350036621,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13226568698883057,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.4369306564331055,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13449442386627197,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.862043380737305,
+              "convergence_delta": 0.0016107559204101562,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.44635152099999686
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Bardzo",
+                "importance": 3.731034755706787,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "word": "dobry",
+                "importance": 1.2703921794891357,
+                "segment": "text",
+                "kind": "token",
+                "start": 7,
+                "end": 12
+              },
+              {
+                "word": "hotel",
+                "importance": 0.2654992938041687,
+                "segment": "text",
+                "kind": "token",
+                "start": 13,
+                "end": 18
+              },
+              {
+                "word": ",",
+                "importance": -0.2481517642736435,
+                "segment": "text",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              },
+              {
+                "word": "czysto",
+                "importance": 1.4342231750488281,
+                "segment": "text",
+                "kind": "token",
+                "start": 20,
+                "end": 26
+              },
+              {
+                "word": "i",
+                "importance": 0.8529288172721863,
+                "segment": "text",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "wygodnie",
+                "importance": 0.12141597270965576,
+                "segment": "text",
+                "kind": "token",
+                "start": 29,
+                "end": 37
+              },
+              {
+                "word": ".",
+                "importance": 0.13226592540740967,
+                "segment": "text",
+                "kind": "token",
+                "start": 37,
+                "end": 38
+              },
+              {
+                "word": "Polecam",
+                "importance": 5.436930179595947,
+                "segment": "text",
+                "kind": "token",
+                "start": 39,
+                "end": 46
+              },
+              {
+                "word": ".",
+                "importance": -0.13449478149414062,
+                "segment": "text",
+                "kind": "token",
+                "start": 46,
+                "end": 47
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_polemo2",
+            "task": "polemo2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 12.860432624816895,
+              "attribution_sum": 12.862043380737305,
+              "convergence_delta": 0.0016107559204101562,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.40379593399984515
+            }
+          },
+          "max_cpu_gpu_difference": 2.980232238769531e-07
+        }
+      ]
+    },
+    "cdsc_e": {
+      "model_id": "bilstm_cdsc_e",
+      "training_run_id": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18",
+      "example": [
+        "Chłopiec w żółtej kurtce zeskakuje z dużego głazu.",
+        "Chłopiec zeskakuje."
+      ],
+      "target_index": 0,
+      "prediction_max_cpu_gpu_difference": 1.1920928955078125e-07,
+      "records": [
+        {
+          "n_steps": 8,
+          "max_backend_difference": 5.960464477539063e-08,
+          "own": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05734790861606598,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.014382675290107727,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.26570606231689453,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1704632043838501,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.41002529859542847,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12527135014533997,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.02215622365474701,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08602816611528397,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07191680371761322,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2607116401195526,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08986812084913254,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6353808641433716,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5468109846115112,
+              "convergence_delta": -0.0017851591110229492,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.07340755299992452
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05734787881374359,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.014382705092430115,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2657061219215393,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1704631894826889,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.41002529859542847,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12527135014533997,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.022156212478876114,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08602815121412277,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07191680371761322,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2607116401195526,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08986813575029373,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6353808641433716,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5468108654022217,
+              "convergence_delta": -0.0017852783203125,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.0775465130000157
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05734790861606598,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.014382671564817429,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2657060921192169,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1704632043838501,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.4100252687931061,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12527133524417877,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.02215622551739216,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08602818101644516,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07191678881645203,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.26071155071258545,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.0898682102560997,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6353808641433716,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485963821411133,
+              "attribution_sum": 0.5468107461929321,
+              "convergence_delta": -0.0017856359481811523,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.06483668900000339
+            }
+          },
+          "max_cpu_gpu_difference": 8.940696716308594e-08
+        },
+        {
+          "n_steps": 16,
+          "max_backend_difference": 5.960464477539063e-08,
+          "own": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05744655430316925,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013846077024936676,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2658888101577759,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1700006127357483,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40994924306869507,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12469951063394547,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021884210407733917,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08605464547872543,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.0723075419664383,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2611640393733978,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.0898614451289177,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6344096064567566,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5481485724449158,
+              "convergence_delta": -0.0004475712776184082,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.14889050000010684
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05744653940200806,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013846084475517273,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2658888101577759,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.17000055313110352,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40994924306869507,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12469950318336487,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021884210407733917,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08605465292930603,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07230758666992188,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2611640691757202,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08986145257949829,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6344096660614014,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5481486916542053,
+              "convergence_delta": -0.0004474520683288574,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.15038724800001546
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05744647979736328,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013846077024936676,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2658887803554535,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1700005978345871,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.4099492132663727,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12469953298568726,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.02188417688012123,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08605465292930603,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.0723075419664383,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.261164128780365,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.0898614227771759,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6344096660614014,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485963821411133,
+              "attribution_sum": 0.5481487512588501,
+              "convergence_delta": -0.0004476308822631836,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.11904730099990957
+            }
+          },
+          "max_cpu_gpu_difference": 8.940696716308594e-08
+        },
+        {
+          "n_steps": 32,
+          "max_backend_difference": 5.960464477539063e-08,
+          "own": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05747109651565552,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013713181018829346,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2659340500831604,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1698845475912094,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40993064641952515,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12455733120441437,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021816447377204895,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.0860615074634552,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07240533828735352,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2612774968147278,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08985964208841324,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.634168803691864,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5484843850135803,
+              "convergence_delta": -0.00011175870895385742,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.2887256009998964
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.057471126317977905,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013713181018829346,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2659340500831604,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1698845624923706,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40993064641952515,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12455735355615616,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.02181646227836609,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08606147766113281,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07240529358386993,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2612774968147278,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08985963463783264,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6341688632965088,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5484844446182251,
+              "convergence_delta": -0.00011169910430908203,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.28695133199994416
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.057471081614494324,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013713182881474495,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.265934020280838,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.16988462209701538,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40993064641952515,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12455738335847855,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021816436201334,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08606148511171341,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07240532338619232,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2612774968147278,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08985964208841324,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6341688632965088,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485963821411133,
+              "attribution_sum": 0.5484843850135803,
+              "convergence_delta": -0.00011199712753295898,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.22974950899993019
+            }
+          },
+          "max_cpu_gpu_difference": 7.450580596923828e-08
+        },
+        {
+          "n_steps": 64,
+          "max_backend_difference": 8.940696716308594e-08,
+          "own": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05747722089290619,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013680033385753632,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2659452259540558,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.1698554903268814,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40992599725723267,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12452186644077301,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021799571812152863,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08606322854757309,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07242973148822784,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.2613058388233185,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08985926955938339,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6341087818145752,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5485683679580688,
+              "convergence_delta": -2.777576446533203e-05,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.5690107030000036
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.057477280497550964,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013680025935173035,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.26594528555870056,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.16985547542572021,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40992602705955505,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12452187389135361,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021799534559249878,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.08606322854757309,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07242972403764725,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.26130592823028564,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.0898592546582222,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6341087818145752,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485961437225342,
+              "attribution_sum": 0.5485684871673584,
+              "convergence_delta": -2.765655517578125e-05,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.547428125000124
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "Chłopiec",
+                "importance": -0.05747727304697037,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "w",
+                "importance": -0.013680029660463333,
+                "segment": "premise",
+                "kind": "token",
+                "start": 9,
+                "end": 10
+              },
+              {
+                "word": "żółtej",
+                "importance": -0.2659451961517334,
+                "segment": "premise",
+                "kind": "token",
+                "start": 11,
+                "end": 17
+              },
+              {
+                "word": "kurtce",
+                "importance": -0.16985547542572021,
+                "segment": "premise",
+                "kind": "token",
+                "start": 18,
+                "end": 24
+              },
+              {
+                "word": "zeskakuje",
+                "importance": 0.40992602705955505,
+                "segment": "premise",
+                "kind": "token",
+                "start": 25,
+                "end": 34
+              },
+              {
+                "word": "z",
+                "importance": -0.12452182918787003,
+                "segment": "premise",
+                "kind": "token",
+                "start": 35,
+                "end": 36
+              },
+              {
+                "word": "dużego",
+                "importance": -0.021799597889184952,
+                "segment": "premise",
+                "kind": "token",
+                "start": 37,
+                "end": 43
+              },
+              {
+                "word": "głazu",
+                "importance": -0.0860632061958313,
+                "segment": "premise",
+                "kind": "token",
+                "start": 44,
+                "end": 49
+              },
+              {
+                "word": ".",
+                "importance": 0.07242973893880844,
+                "segment": "premise",
+                "kind": "token",
+                "start": 49,
+                "end": 50
+              },
+              {
+                "word": "Chłopiec",
+                "importance": 0.26130586862564087,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 8
+              },
+              {
+                "word": "zeskakuje",
+                "importance": -0.08985919505357742,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 9,
+                "end": 18
+              },
+              {
+                "word": ".",
+                "importance": 0.6341087818145752,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 18,
+                "end": 19
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_cdsc_e",
+            "task": "cdsc_e",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 0.5485963821411133,
+              "attribution_sum": 0.5485685467720032,
+              "convergence_delta": -2.7835369110107422e-05,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.4757829180000499
+            }
+          },
+          "max_cpu_gpu_difference": 7.450580596923828e-08
+        }
+      ]
+    },
+    "sst2": {
+      "model_id": "bilstm_sst2",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "example": "This movie was absolutely wonderful and full of heart.",
+      "target_index": 1,
+      "prediction_max_cpu_gpu_difference": 0.0,
+      "records": [
+        {
+          "n_steps": 8,
+          "max_backend_difference": 9.5367431640625e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.591365814208984,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.3205904960632324,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7637344598770142,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1468276977539062,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.820868492126465,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 1.1402084827423096,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.2775667905807495,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.9254447221755981,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.3236770629882812,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.1246418952941895,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.942855834960938,
+              "convergence_delta": 0.02996826171875,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.0603827889999593
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.591364860534668,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.3205902576446533,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7637344598770142,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1468273401260376,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.820868492126465,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 1.14020836353302,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.27756667137146,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.9254446029663086,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.3236775398254395,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.1246423721313477,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.942854881286621,
+              "convergence_delta": 0.029967308044433594,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.06226850799998829
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.591366291046143,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.3205912113189697,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7637345790863037,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.146827220916748,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.820868492126465,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 1.14020836353302,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.277565836906433,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.9254446029663086,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.3236773014068604,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.1246417760849,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.942854881286621,
+              "convergence_delta": 0.029967308044433594,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.07220469300000332
+            }
+          },
+          "max_cpu_gpu_difference": 9.5367431640625e-07
+        },
+        {
+          "n_steps": 16,
+          "max_backend_difference": 4.76837158203125e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.53644323348999,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.295957565307617,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7470365762710571,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.134719967842102,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.6138620376586914,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.929007351398468,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.197694182395935,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7392446994781494,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.116915702819824,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.6257063150405884,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.866183280944824,
+              "convergence_delta": -0.04670429229736328,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.12369904100000895
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.536443710327148,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.295957565307617,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7470370531082153,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.134719967842102,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.6138620376586914,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9290072917938232,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.1976940631866455,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7392449378967285,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.1169159412384033,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.6257065534591675,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.866183280944824,
+              "convergence_delta": -0.04670429229736328,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.12816907799992805
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.53644323348999,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.295957565307617,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7470368146896362,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1347200870513916,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.6138620376586914,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9290075898170471,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.197694182395935,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7392449378967285,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.1169161796569824,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.6257061958312988,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.866185188293457,
+              "convergence_delta": -0.04670238494873047,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.13827058999982
+            }
+          },
+          "max_cpu_gpu_difference": 4.76837158203125e-07
+        },
+        {
+          "n_steps": 32,
+          "max_backend_difference": 4.76837158203125e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.532528877258301,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.2925777435302734,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7479314804077148,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1359020471572876,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.6275339126586914,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9545928239822388,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.2037959098815918,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7526578903198242,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.178248643875122,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.6035560369491577,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.938854217529297,
+              "convergence_delta": 0.025966644287109375,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.23925403199996254
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.532528400421143,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.2925782203674316,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.747931718826294,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1359021663665771,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.6275339126586914,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.954592764377594,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.203796148300171,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7526578903198242,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.178248405456543,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.6035561561584473,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.938854217529297,
+              "convergence_delta": 0.025966644287109375,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.25779557900000327
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.532528400421143,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.2925784587860107,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7479316592216492,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1359021663665771,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.627533435821533,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9545925855636597,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.2037959098815918,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7526576519012451,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.1782479286193848,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.6035563945770264,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.938852310180664,
+              "convergence_delta": 0.025964736938476562,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.25166415100011363
+            }
+          },
+          "max_cpu_gpu_difference": 7.152557373046875e-07
+        },
+        {
+          "n_steps": 64,
+          "max_backend_difference": 1.430511474609375e-06,
+          "own": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.531556129455566,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.2917580604553223,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7472860813140869,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1360198259353638,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.6263279914855957,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9541124701499939,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.2020066976547241,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7529656887054443,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.172189950942993,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.589132308959961,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.913907051086426,
+              "convergence_delta": 0.0010194778442382812,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.4524626739998894
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.531554698944092,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.2917585372924805,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7472859621047974,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1360193490982056,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.626328468322754,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9541125297546387,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.202006220817566,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7529655694961548,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.1721901893615723,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.5891319513320923,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.91390609741211,
+              "convergence_delta": 0.001018524169921875,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.5153293640000811
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "This",
+                "importance": 4.531555652618408,
+                "segment": "text",
+                "kind": "token",
+                "start": 0,
+                "end": 4
+              },
+              {
+                "word": "movie",
+                "importance": -3.2917590141296387,
+                "segment": "text",
+                "kind": "token",
+                "start": 5,
+                "end": 10
+              },
+              {
+                "word": "was",
+                "importance": 0.7472859025001526,
+                "segment": "text",
+                "kind": "token",
+                "start": 11,
+                "end": 14
+              },
+              {
+                "word": "absolutely",
+                "importance": 1.1360195875167847,
+                "segment": "text",
+                "kind": "token",
+                "start": 15,
+                "end": 25
+              },
+              {
+                "word": "wonderful",
+                "importance": 2.626328229904175,
+                "segment": "text",
+                "kind": "token",
+                "start": 26,
+                "end": 35
+              },
+              {
+                "word": "and",
+                "importance": 0.9541125297546387,
+                "segment": "text",
+                "kind": "token",
+                "start": 36,
+                "end": 39
+              },
+              {
+                "word": "full",
+                "importance": 1.2020066976547241,
+                "segment": "text",
+                "kind": "token",
+                "start": 40,
+                "end": 44
+              },
+              {
+                "word": "of",
+                "importance": -1.7529659271240234,
+                "segment": "text",
+                "kind": "token",
+                "start": 45,
+                "end": 47
+              },
+              {
+                "word": "heart",
+                "importance": 3.1721901893615723,
+                "segment": "text",
+                "kind": "token",
+                "start": 48,
+                "end": 53
+              },
+              {
+                "word": ".",
+                "importance": 1.589132308959961,
+                "segment": "text",
+                "kind": "token",
+                "start": 53,
+                "end": 54
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_sst2",
+            "task": "sst2",
+            "predicted_label": 1,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 1,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 10.912887573242188,
+              "attribution_sum": 10.913908004760742,
+              "convergence_delta": 0.0010204315185546875,
+              "input_coverage": {
+                "total_tokens": 10,
+                "retained_tokens": 10,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.5304497069998888
+            }
+          },
+          "max_cpu_gpu_difference": 9.5367431640625e-07
+        }
+      ]
+    },
+    "snli": {
+      "model_id": "bilstm_snli",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "example": [
+        "A man plays guitar on stage.",
+        "Someone is performing music."
+      ],
+      "target_index": 0,
+      "prediction_max_cpu_gpu_difference": 1.4901161193847656e-08,
+      "records": [
+        {
+          "n_steps": 8,
+          "max_backend_difference": 1.4901161193847656e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.04615834355354309,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27655696868896484,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.15509378910064697,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.2112899273633957,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20438243448734283,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07634159922599792,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013161435723304749,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9843161702156067,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1847044229507446,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11181958019733429,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8188676834106445,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.05922725796699524,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8338569402694702,
+              "convergence_delta": -0.00872814655303955,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.08120688000008158
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.04615835100412369,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27655696868896484,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.1550937294960022,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.2112898826599121,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20438243448734283,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07634157687425613,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013161446899175644,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9843161702156067,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1847044229507446,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11181972920894623,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8188676238059998,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.05922725796699524,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8338568210601807,
+              "convergence_delta": -0.008728265762329102,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.08637442700000975
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.046158336102962494,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27655690908432007,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.15509380400180817,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21128997206687927,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20438241958618164,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07634156197309494,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013161448761820793,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9843160510063171,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1847045421600342,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11181977391242981,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8188674449920654,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.0592273473739624,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 8,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8338563442230225,
+              "convergence_delta": -0.008728742599487305,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.0957553089999692
+            }
+          },
+          "max_cpu_gpu_difference": 2.384185791015625e-07
+        },
+        {
+          "n_steps": 16,
+          "max_backend_difference": 1.7881393432617188e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.04351755231618881,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.2757026255130768,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.15501859784126282,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.2112303227186203,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20385333895683289,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07601103186607361,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013699971139431,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9800375699996948,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1788134574890137,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11068911850452423,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8157971501350403,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.0441821813583374,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8407433032989502,
+              "convergence_delta": -0.0018417835235595703,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.15043972599983135
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.04351756349205971,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.2757025957107544,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.155018612742424,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.2112303078174591,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.2038533091545105,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07601102441549301,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013699986040592194,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.98003751039505,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1788134574890137,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11068928241729736,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8157973289489746,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04418201744556427,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8407434225082397,
+              "convergence_delta": -0.0018416643142700195,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.15943203300003006
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.0435175746679306,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27570265531539917,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.1550186574459076,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.2112303376197815,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20385333895683289,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.076011061668396,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.01369996927678585,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9800374507904053,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1788134574890137,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11068908870220184,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8157972097396851,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04418208450078964,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 16,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8407434225082397,
+              "convergence_delta": -0.0018416643142700195,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.17387055300014254
+            }
+          },
+          "max_cpu_gpu_difference": 1.1920928955078125e-07
+        },
+        {
+          "n_steps": 32,
+          "max_backend_difference": 1.1920928955078125e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.042834144085645676,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27548959851264954,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.15502092242240906,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21133041381835938,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20379918813705444,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07599303126335144,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013889677822589874,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9794515371322632,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.177701711654663,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11054451763629913,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.815355658531189,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04144883155822754,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8421586751937866,
+              "convergence_delta": -0.00042641162872314453,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.28359866499999953
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.042834118008613586,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27548956871032715,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.15502092242240906,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21133041381835938,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20379915833473206,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07599307596683502,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.01388966292142868,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9794514775276184,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.177701711654663,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11054450273513794,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8153555393218994,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04144887626171112,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.842158555984497,
+              "convergence_delta": -0.0004265308380126953,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.30995921699991413
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.04283413290977478,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.27548959851264954,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.15502098202705383,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21133041381835938,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20379918813705444,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07599305361509323,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013889653608202934,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9794513583183289,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.1777018308639526,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11054472625255585,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.815355658531189,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04144881293177605,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 32,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8421580791473389,
+              "convergence_delta": -0.00042700767517089844,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.3454302830000415
+            }
+          },
+          "max_cpu_gpu_difference": 2.086162567138672e-07
+        },
+        {
+          "n_steps": 64,
+          "max_backend_difference": 2.384185791015625e-07,
+          "own": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.04265987128019333,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.2754361927509308,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.1550239622592926,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21135854721069336,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20378759503364563,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07599084079265594,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013936828821897507,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9793009757995605,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.177419662475586,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11051440238952637,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8152380585670471,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04077079892158508,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.842479944229126,
+              "convergence_delta": -0.00010514259338378906,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.5929457560000628
+            }
+          },
+          "captum": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.042659856379032135,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.275436133146286,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.155023992061615,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21135851740837097,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20378755033016205,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07599079608917236,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.01393679529428482,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9793012142181396,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.177419662475586,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.1105145812034607,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8152380585670471,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.040770649909973145,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "captum",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.842479944229126,
+              "convergence_delta": -0.00010514259338378906,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.5522012449998783
+            }
+          },
+          "cpu_reference": {
+            "attributions": [
+              {
+                "word": "A",
+                "importance": -0.042659856379032135,
+                "segment": "premise",
+                "kind": "token",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "word": "man",
+                "importance": -0.2754362225532532,
+                "segment": "premise",
+                "kind": "token",
+                "start": 2,
+                "end": 5
+              },
+              {
+                "word": "plays",
+                "importance": -0.1550239771604538,
+                "segment": "premise",
+                "kind": "token",
+                "start": 6,
+                "end": 11
+              },
+              {
+                "word": "guitar",
+                "importance": -0.21135850250720978,
+                "segment": "premise",
+                "kind": "token",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "word": "on",
+                "importance": -0.20378756523132324,
+                "segment": "premise",
+                "kind": "token",
+                "start": 19,
+                "end": 21
+              },
+              {
+                "word": "stage",
+                "importance": -0.07599085569381714,
+                "segment": "premise",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.013936808332800865,
+                "segment": "premise",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              },
+              {
+                "word": "Someone",
+                "importance": 0.9793010950088501,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 0,
+                "end": 7
+              },
+              {
+                "word": "is",
+                "importance": 1.177419662475586,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 8,
+                "end": 10
+              },
+              {
+                "word": "performing",
+                "importance": -0.11051446199417114,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 11,
+                "end": 21
+              },
+              {
+                "word": "music",
+                "importance": 0.8152380585670471,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 22,
+                "end": 27
+              },
+              {
+                "word": ".",
+                "importance": -0.04077073559165001,
+                "segment": "hypothesis",
+                "kind": "token",
+                "start": 27,
+                "end": 28
+              }
+            ],
+            "method": "ig",
+            "model_name": "bilstm_snli",
+            "task": "snli",
+            "predicted_label": 0,
+            "metadata": {
+              "backend": "own",
+              "n_steps": 64,
+              "baseline": "pad",
+              "integration_method": "riemann_middle",
+              "target_index": 0,
+              "score": "logit",
+              "aggregation": "sum",
+              "output_delta": 1.8425850868225098,
+              "attribution_sum": 1.8424798250198364,
+              "convergence_delta": -0.00010526180267333984,
+              "input_coverage": {
+                "total_tokens": 13,
+                "retained_tokens": 13,
+                "truncated": false
+              },
+              "elapsed_seconds": 0.6663741299998946
+            }
+          },
+          "max_cpu_gpu_difference": 1.1920928955078125e-07
+        }
+      ]
+    }
+  }
+}
