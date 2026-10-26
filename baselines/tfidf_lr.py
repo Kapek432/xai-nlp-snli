@@ -38,12 +38,21 @@ def _hypothesis_docs(batch: list[str]) -> list[str]:
 
 @dataclass
 class Metrics:
+    """Store classification scores for one evaluated split.
+
+    Attributes:
+        accuracy: Fraction of correctly classified examples.
+        f1_macro: Unweighted mean of per-class F1 scores.
+        f1_weighted: Mean of per-class F1 scores weighted by class support.
+        n: Number of evaluated examples.
+    """
     accuracy: float
     f1_macro: float
     f1_weighted: float
     n: int
 
     def as_dict(self) -> dict[str, float | int]:
+        """Return metric values keyed by their report column names."""
         return {
             "accuracy": self.accuracy,
             "f1_macro": self.f1_macro,
@@ -66,6 +75,20 @@ class TfidfLogRegBaseline:
         C: float = 1.0,
         seed: int = 42,
     ) -> None:
+        """Configure a TF-IDF and logistic regression model without fitting it.
+
+        Args:
+            mode: Text, pair or hypothesis input mode, including legacy EN aliases.
+            dataset_id: Dataset identifier; required for generic input modes.
+            max_features: Maximum vocabulary size per vectorizer.
+            ngram_range: Inclusive minimum and maximum n-gram lengths.
+            min_df: Minimum document frequency of a retained feature.
+            C: Inverse regularization strength of logistic regression.
+            seed: Random seed passed to the classifier.
+
+        Raises:
+            ValueError: If the input mode or dataset/task combination is unsupported.
+        """
         self.mode = mode
         if mode not in {"text", "pair", "hypothesis", *LEGACY_MODES}:
             raise ValueError(f"Unknown input mode: {mode}")
@@ -88,10 +111,22 @@ class TfidfLogRegBaseline:
 
     @property
     def input_mode(self) -> str:
+        """Return the canonical text, pair or hypothesis input mode."""
         return LEGACY_MODES.get(self.mode, self.mode)
 
     def fit(self, frame: pd.DataFrame, *, label_names: dict[int, str]) -> TfidfLogRegBaseline:
-        """Fit on a dataframe with task-specific text columns and ``label``."""
+        """Fit the text representation and classifier on labeled training data.
+
+        Args:
+            frame: Training dataframe with text or premise/hypothesis columns and label.
+            label_names: Mapping from numeric labels to dataset class names.
+
+        Returns:
+            This fitted model.
+
+        Raises:
+            ValueError: If generic-mode labels do not match the complete dataset schema.
+        """
         if self.mode not in LEGACY_MODES:
             if label_names != get_dataset(self.dataset_id).label_names:
                 raise ValueError("label names must match the dataset schema")
@@ -106,16 +141,46 @@ class TfidfLogRegBaseline:
         return self
 
     def predict_proba(self, texts: TextBatch) -> NDArray[np.floating]:
+        """Predict class probabilities for text inputs.
+
+        Args:
+            texts: Sentences or premise/hypothesis pairs matching the model input mode.
+
+        Returns:
+            Class probability array with one row per input.
+
+        Raises:
+            RuntimeError: If the model has not been fitted.
+        """
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
         return self.pipeline.predict_proba(self._normalize_batch(texts))
 
     def predict(self, texts: TextBatch) -> NDArray[np.int_]:
+        """Predict class labels for text inputs.
+
+        Args:
+            texts: Sentences or premise/hypothesis pairs matching the model input mode.
+
+        Returns:
+            Predicted numeric class indices in input order.
+
+        Raises:
+            RuntimeError: If the model has not been fitted.
+        """
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
         return self.pipeline.predict(self._normalize_batch(texts))  # type: ignore
 
     def evaluate(self, frame: pd.DataFrame) -> Metrics:
+        """Compute classification metrics on a labeled dataframe.
+
+        Args:
+            frame: Evaluation data matching the model input mode.
+
+        Returns:
+            Accuracy, macro-F1, weighted-F1 and example count.
+        """
         texts = self._inputs_from_frame(frame)
         y_true = frame["label"].to_numpy()
         y_pred = self.pipeline.predict(texts)  # type: ignore[union-attr]
@@ -133,10 +198,21 @@ class TfidfLogRegBaseline:
         target: int | None = None,
         top_k: int | None = None,
     ) -> Explanation:
-        """Exact linear attributions: coefficient × TF-IDF feature value.
+        """Compute exact coefficient-times-TF-IDF contributions for one input.
 
-        For n-grams that are multi-word, the attribution is attached to the full
-        n-gram string (useful as ground truth for RQ2).
+        Contributions apply to class logits. Multiword n-grams remain whole features,
+        not separate attributions for each word occurrence.
+
+        Args:
+            text: Sentence or premise/hypothesis pair to explain.
+            target: Class index to explain; defaults to the predicted class.
+            top_k: Maximum number of nonzero feature contributions, or all if None.
+
+        Returns:
+            Feature-level explanation sorted by absolute contribution.
+
+        Raises:
+            RuntimeError: If the model has not been fitted.
         """
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
@@ -203,7 +279,17 @@ class TfidfLogRegBaseline:
         )
 
     def class_weights(self, *, class_index: int) -> list[tuple[str, float]]:
-        """Return all (feature, weight) pairs for one class logit."""
+        """Return every feature coefficient for one class logit.
+
+        Args:
+            class_index: Numeric class whose coefficients are requested.
+
+        Returns:
+            Feature-name and signed-coefficient pairs.
+
+        Raises:
+            RuntimeError: If the model has not been fitted.
+        """
         if self.pipeline is None:
             raise RuntimeError("Model is not fitted")
         classifier: LogisticRegression = self.pipeline.named_steps["clf"]
@@ -216,7 +302,15 @@ class TfidfLogRegBaseline:
         return [(name, float(score)) for name, score in zip(names, weights.tolist(), strict=True)]
 
     def top_coefficients(self, *, class_index: int, top_k: int = 20) -> list[tuple[str, float]]:
-        """Top-|weight| features for a class (mixed signs)."""
+        """Select class coefficients with the greatest absolute magnitude.
+
+        Args:
+            class_index: Numeric class whose coefficients are requested.
+            top_k: Maximum number of features to return.
+
+        Returns:
+            Feature-name and signed-coefficient pairs ranked by absolute weight.
+        """
         pairs = self.class_weights(class_index=class_index)
         pairs.sort(key=lambda item: abs(item[1]), reverse=True)
         return pairs[:top_k]
@@ -227,11 +321,14 @@ class TfidfLogRegBaseline:
         class_index: int,
         top_k: int = 15,
     ) -> dict[str, list[tuple[str, float]]]:
-        """Top features that push toward / against a class.
+        """Select features supporting and opposing a class.
+
+        Args:
+            class_index: Numeric class whose coefficients are requested.
+            top_k: Maximum number of features returned for each sign.
 
         Returns:
-            Mapping with ``positive`` (largest weights) and ``negative``
-            (most negative weights) lists of ``(feature, weight)``.
+            Positive and negative lists of feature-name and coefficient pairs.
         """
         pairs = self.class_weights(class_index=class_index)
         positive = sorted(
@@ -246,6 +343,11 @@ class TfidfLogRegBaseline:
         return {"positive": positive, "negative": negative}
 
     def save(self, path: Path | str) -> None:
+        """Serialize the fitted model and its metadata.
+
+        Args:
+            path: Destination joblib file; parent directories are created as needed.
+        """
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
@@ -265,6 +367,14 @@ class TfidfLogRegBaseline:
 
     @classmethod
     def load(cls, path: Path | str) -> TfidfLogRegBaseline:
+        """Restore a saved model and its metadata.
+
+        Args:
+            path: Source joblib checkpoint.
+
+        Returns:
+            Restored TF-IDF and logistic regression wrapper.
+        """
         payload = joblib.load(path)
         model = cls(
             mode=payload["mode"],
@@ -384,6 +494,16 @@ def train_sst2(
     seed: int = 42,
     params: dict[str, Any] | None = None,
 ) -> tuple[TfidfLogRegBaseline, dict[str, Metrics]]:
+    """Fit an SST-2 sentiment baseline.
+
+    Args:
+        splits: Prepared SST-2 dataframes.
+        seed: Classifier random seed.
+        params: Optional TF-IDF and logistic regression settings.
+
+    Returns:
+        Fitted baseline and classification metrics for each prepared split.
+    """
     from data_io.sst2 import LABEL_NAMES
 
     model = TfidfLogRegBaseline(mode="sst2", seed=seed, **_params_from_mapping(params))
@@ -399,6 +519,16 @@ def train_snli(
     seed: int = 42,
     params: dict[str, Any] | None = None,
 ) -> tuple[TfidfLogRegBaseline, dict[str, Metrics]]:
+    """Fit an SNLI baseline using both premise and hypothesis.
+
+    Args:
+        splits: Prepared SNLI dataframes.
+        seed: Classifier random seed.
+        params: Optional TF-IDF and logistic regression settings.
+
+    Returns:
+        Fitted baseline and classification metrics for each prepared split.
+    """
     from data_io.snli import LABEL_NAMES
 
     defaults = {"max_features": 30_000}
@@ -419,6 +549,16 @@ def train_hypothesis_only(
     seed: int = 42,
     params: dict[str, Any] | None = None,
 ) -> tuple[TfidfLogRegBaseline, dict[str, Metrics]]:
+    """Fit an SNLI baseline using only the hypothesis.
+
+    Args:
+        splits: Prepared SNLI dataframes.
+        seed: Classifier random seed.
+        params: Optional TF-IDF and logistic regression settings.
+
+    Returns:
+        Fitted baseline and classification metrics for each prepared split.
+    """
     from data_io.snli import LABEL_NAMES
 
     defaults = {"max_features": 30_000}
@@ -434,6 +574,12 @@ def train_hypothesis_only(
 
 
 def write_metrics_csv(path: Path | str, rows: list[dict[str, Any]]) -> None:
+    """Write metric rows to a CSV file.
+
+    Args:
+        path: Destination CSV file.
+        rows: Metric records used as dataframe rows.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(path, index=False)
@@ -441,6 +587,12 @@ def write_metrics_csv(path: Path | str, rows: list[dict[str, Any]]) -> None:
 
 
 def write_json(path: Path | str, payload: dict[str, Any]) -> None:
+    """Write a report as formatted JSON.
+
+    Args:
+        path: Destination JSON file.
+        payload: JSON-serializable report data.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")

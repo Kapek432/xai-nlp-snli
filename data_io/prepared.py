@@ -13,6 +13,18 @@ from data_io.validation import validate_split_separation
 def load_prepared_splits(
     directory: Path, dataset_id: str
 ) -> tuple[dict[str, pd.DataFrame], list[Path]]:
+    """Load Polish splits after checking file hashes, schema and separation.
+
+    Args:
+        directory: Directory containing summary.json and prepared Parquet files.
+        dataset_id: Expected dataset identifier.
+
+    Returns:
+        Loaded split dataframes and the list of files used as experiment inputs.
+
+    Raises:
+        ValueError: If hashes, metadata, labels, required splits or separation are invalid.
+    """
     summary_path = directory / "summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     inputs = [summary_path]

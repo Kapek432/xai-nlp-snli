@@ -10,6 +10,7 @@ from common.tasks import Language, TaskType
 
 
 class DatasetOut(BaseModel):
+    """Expose dataset identity, source and ordered class labels."""
     id: str
     title: str
     task_type: TaskType
@@ -20,12 +21,14 @@ class DatasetOut(BaseModel):
 
 
 class DatasetMetadata(BaseModel):
+    """Identify the dataset, language and task associated with a result."""
     dataset_id: str
     task_type: TaskType
     language: Language
 
 
 class FeatureOut(BaseModel):
+    """Expose the availability and project stage of a feature."""
     id: str
     stage: int
     status: str
@@ -34,11 +37,13 @@ class FeatureOut(BaseModel):
 
 
 class CapabilitiesOut(BaseModel):
+    """List project stages and their feature flags."""
     stages: list[dict[str, Any]]
     features: list[FeatureOut]
 
 
 class ModelOut(DatasetMetadata):
+    """Expose a model specification and checkpoint availability."""
     id: str
     task: str
     family: str
@@ -52,6 +57,7 @@ class ModelOut(DatasetMetadata):
 
 
 class MethodOut(BaseModel):
+    """Expose an explanation method and its supported model families."""
     id: str
     title: str
     description: str
@@ -62,6 +68,7 @@ class MethodOut(BaseModel):
 
 
 class PredictIn(BaseModel):
+    """Specify a model and a sentence or premise/hypothesis pair."""
     model_id: str
     text: str | None = None
     premise: str | None = None
@@ -69,17 +76,20 @@ class PredictIn(BaseModel):
 
 
 class ExplainIn(PredictIn):
+    """Request an explanation method and a bounded number of contributions."""
     method: str
     top_k: int = Field(default=12, ge=1, le=100)
 
 
 class InputCoverageOut(BaseModel):
+    """Report how many input tokens survive model truncation."""
     total_tokens: int
     retained_tokens: int
     truncated: bool
 
 
 class PredictOut(DatasetMetadata):
+    """Return class probabilities, the predicted label and input coverage."""
     model_id: str
     task: str
     labels: list[str]
@@ -90,6 +100,7 @@ class PredictOut(DatasetMetadata):
 
 
 class AttributionOut(BaseModel):
+    """Represent a signed token or feature contribution in the HTTP API."""
     word: str
     importance: float
     segment: str | None
@@ -99,6 +110,7 @@ class AttributionOut(BaseModel):
 
 
 class ExplainOut(BaseModel):
+    """Return the predicted label and its local attribution records."""
     model_id: str
     method: str
     predicted_label: str
@@ -106,6 +118,7 @@ class ExplainOut(BaseModel):
 
 
 class MetricRow(DatasetMetadata):
+    """Represent one model/split result with optional run provenance."""
     run_id: str | None = None
     seed: int | None = None
     model: str
@@ -120,6 +133,7 @@ class MetricRow(DatasetMetadata):
 
 
 class FigureOut(BaseModel):
+    """Describe a published figure and its dataset/language scope."""
     name: str
     title: str
     url: str

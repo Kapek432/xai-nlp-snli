@@ -63,5 +63,12 @@ class PredictProbaModel(Protocol):
     """
 
     def predict_proba(self, texts: TextBatch) -> NDArray[np.floating]:
-        """Return class probabilities with shape ``(batch, n_classes)``."""
+        """Return class probabilities for a batch of model inputs.
+
+        Args:
+            texts: Sentences or premise/hypothesis pairs.
+
+        Returns:
+            Probability array with shape (batch size, number of classes).
+        """
         ...

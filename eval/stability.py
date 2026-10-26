@@ -12,10 +12,16 @@ logger = logging.getLogger(__name__)
 def rank_stability(
     explanations: list[Explanation],
 ) -> float:
-    """Average pairwise rank correlation across repeated explanations.
+    """Compute average pairwise rank correlation across explanation repeats.
+
+    Args:
+        explanations: Aligned explanations from repeated runs or perturbations.
+
+    Returns:
+        Mean pairwise correlation of explanation ranks.
 
     Raises:
-        NotImplementedError: Optional add-on; implemented in Sprint 5 if chosen.
+        NotImplementedError: This function is a placeholder for a later project stage.
     """
     del explanations
     logger.debug("rank_stability skeleton called")

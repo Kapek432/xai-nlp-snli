@@ -16,6 +16,11 @@ from common.config import load_config
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Parse CLI options and train the selected Polish baselines.
+
+    Args:
+        argv: Optional CLI argument list; defaults to process arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", choices=("polemo2", "cdsc_e"), required=True)
     parser.add_argument("--config", type=Path, help="Optional project config file")

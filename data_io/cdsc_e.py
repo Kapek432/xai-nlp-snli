@@ -22,6 +22,23 @@ def load_cdsc_e_splits(
     slow_subset_size: int = 50,
     processed_dir: Path | str | None = None,
 ) -> dict[str, pd.DataFrame]:
+    """Load CDSC-E with an explicitly selected premise/hypothesis direction.
+
+    Args:
+        revision: Full 40-character commit SHA of the source dataset.
+        premise_column: Source column to use as the premise: sentence_A or sentence_B.
+        seed: Seed for reproducible explanation subsets.
+        explain_subset_size: Maximum number of test examples in the explanation subset.
+        slow_subset_size: Maximum size of the nested subset for slower explanation methods.
+        processed_dir: Optional base directory in which to publish prepared data.
+
+    Returns:
+        Training, validation, test and nested explanation dataframes.
+
+    Raises:
+        ValueError: If options, source texts, labels or split separation are invalid.
+        FileExistsError: If the output dataset directory already exists.
+    """
     if premise_column not in {"sentence_A", "sentence_B"}:
         raise ValueError(
             "premise_column must explicitly select sentence_A or sentence_B after audit"

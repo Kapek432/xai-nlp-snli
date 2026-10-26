@@ -25,7 +25,18 @@ def _key(path: Path, root: Path) -> str:
 
 
 def fingerprint_files(paths: list[Path], root: Path) -> dict[str, dict[str, Any]]:
-    """Hash exact input bytes (missing inputs raise instead of silently disappearing)."""
+    """Compute SHA-256 fingerprints of the exact input files.
+
+    Args:
+        paths: Files to hash; repeated paths are processed once.
+        root: Base directory for project-relative fingerprint keys.
+
+    Returns:
+        File keys mapped to SHA-256 digests and sizes in bytes.
+
+    Raises:
+        FileNotFoundError: If an input file does not exist.
+    """
     fingerprints = {}
     for path in sorted(set(paths)):
         digest = hashlib.sha256()
@@ -37,7 +48,16 @@ def fingerprint_files(paths: list[Path], root: Path) -> dict[str, dict[str, Any]
 
 
 def tuning_matches_data(payload: dict[str, Any], paths: list[Path], root: Path) -> bool:
-    """Only tuning tied to these exact train/validation files may be reused."""
+    """Check whether tuning results refer to the current training data.
+
+    Args:
+        payload: Tuning report containing recorded data fingerprints.
+        paths: Current training and validation files.
+        root: Base directory used to construct fingerprint keys.
+
+    Returns:
+        True when nonempty recorded fingerprints match every current input.
+    """
     recorded = payload.get("data_fingerprints")
     current = fingerprint_files(paths, root)
     return (
@@ -48,6 +68,15 @@ def tuning_matches_data(payload: dict[str, Any], paths: list[Path], root: Path) 
 
 
 def training_data_paths(processed: Path, tasks: tuple[str, ...] = ("sst2", "snli")) -> list[Path]:
+    """List training and validation paths for the requested datasets.
+
+    Args:
+        processed: Directory containing prepared dataset subdirectories.
+        tasks: Dataset identifiers to include.
+
+    Returns:
+        Paths to train.parquet and val.parquet for each dataset.
+    """
     return [processed / task / f"{split}.parquet" for task in tasks for split in ("train", "val")]
 
 
@@ -61,7 +90,15 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 def config_for_manifest(config: dict[str, Any], root: Path) -> dict[str, Any]:
-    """Deep-copy config and store ``paths`` relative to the project root (no machine paths)."""
+    """Copy configuration with project-relative paths for the run manifest.
+
+    Args:
+        config: Loaded configuration; the original mapping is not modified.
+        root: Project directory used to relativize paths.
+
+    Returns:
+        Deep copy with paths inside the project stored relative to root.
+    """
     payload = copy.deepcopy(config)
     paths = payload.get("paths")
     if not isinstance(paths, dict):
@@ -100,6 +137,15 @@ class ExperimentRun:
         config: dict[str, Any],
         inputs: list[Path],
     ) -> None:
+        """Create a run directory and record its inputs, configuration and sources.
+
+        Args:
+            project_root: Repository root used to locate source files.
+            results_dir: Directory under which the run history is created.
+            kind: Run category included in its identifier.
+            config: Configuration containing the experiment seed and settings.
+            inputs: Files whose fingerprints define the run inputs.
+        """
         self.root = project_root.resolve()
         self.results_dir = results_dir
         self.kind = kind
@@ -164,7 +210,15 @@ class ExperimentRun:
             raise ValueError("Experiment inputs changed during the run; output was not published")
 
     def publish(self, artifacts: dict[Path, Path]) -> None:
-        """Queue immutable run outputs for canonical publication after a successful exit."""
+        """Queue run artifacts for publication after a successful context exit.
+
+        Args:
+            artifacts: Mapping from files inside this run to canonical destination paths.
+
+        Raises:
+            ValueError: If inputs changed or an artifact is outside the run directory.
+            FileNotFoundError: If a queued artifact does not exist.
+        """
         self._check_inputs()
         for source in artifacts:
             if not source.resolve().is_relative_to(self.directory.resolve()):

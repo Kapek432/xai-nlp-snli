@@ -25,16 +25,19 @@ class Vocab:
 
     @property
     def pad_id(self) -> int:
+        """Return the padding ID from the vocabulary."""
         assert self.stoi is not None
         return self.stoi[self.PAD]
 
     @property
     def unk_id(self) -> int:
+        """Return the unknown-token ID from the vocabulary."""
         assert self.stoi is not None
         return self.stoi[self.UNK]
 
     @property
     def sep_id(self) -> int:
+        """Return the separator ID from the vocabulary."""
         assert self.stoi is not None
         return self.stoi[self.SEP]
 
@@ -89,7 +92,14 @@ class Vocab:
 
     @classmethod
     def from_state_dict(cls, state: dict[str, object]) -> Vocab:
-        """Restore vocabulary from checkpoint payload."""
+        """Restore a vocabulary from checkpoint metadata.
+
+        Args:
+            state: Serialized vocabulary containing the ordered itos token list.
+
+        Returns:
+            Vocabulary with reconstructed token-to-ID lookup.
+        """
         itos = list(state["itos"])  # type: ignore[arg-type]
         stoi = {token: index for index, token in enumerate(itos)}
         return cls(stoi=stoi, itos=itos)

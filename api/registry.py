@@ -41,6 +41,12 @@ class ModelRegistry:
     def __init__(
         self, specs: dict[str, ModelSpec], loaders: dict[str, Loader] | None = None
     ) -> None:
+        """Create a model registry with lazy checkpoint loading.
+
+        Args:
+            specs: Model specifications keyed by model ID.
+            loaders: Optional family-to-loader mapping; defaults to project loaders.
+        """
         self._specs = specs
         self._loaders = loaders if loaders is not None else DEFAULT_LOADERS
         self._cache: dict[str, PredictProbaModel] = {}
@@ -48,15 +54,29 @@ class ModelRegistry:
         self._lock = Lock()
 
     def is_available(self, model_id: str) -> bool:
+        """Check whether a model has a loader and an existing checkpoint.
+
+        Args:
+            model_id: Configured model identifier.
+
+        Returns:
+            True when the family is supported and its checkpoint path exists.
+        """
         spec = self._specs[model_id]
         return spec.family in self._loaders and spec.path is not None and spec.path.exists()
 
     def get(self, model_id: str) -> PredictProbaModel:
-        """Return a loaded model.
+        """Load or retrieve a model, refreshing a replaced checkpoint.
+
+        Args:
+            model_id: Configured model identifier.
+
+        Returns:
+            Model wrapper exposing predict_proba.
 
         Raises:
-            KeyError: If ``model_id`` is not configured.
-            ModelUnavailableError: If the checkpoint is missing or cannot be loaded.
+            KeyError: If the model is not configured.
+            ModelUnavailableError: If no checkpoint or loader is available.
         """
         with self._lock:
             return self._get_current(model_id)

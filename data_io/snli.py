@@ -167,7 +167,14 @@ def load_snli_splits(
 
 
 def write_esnli_highlight_report(path: Path | str) -> dict[str, Any]:
-    """Run highlight inspection and write a JSON report."""
+    """Inspect e-SNLI highlight availability and save the report as JSON.
+
+    Args:
+        path: Destination JSON file; parent directories are created as needed.
+
+    Returns:
+        The same highlight-availability report written to disk.
+    """
     report = inspect_esnli_highlights()
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -19,6 +19,16 @@ from neural.training import train_bilstm
 
 
 def input_length_report(frame: pd.DataFrame, *, task_type: str, max_len: int) -> dict[str, Any]:
+    """Summarize token lengths and truncation for one dataset split.
+
+    Args:
+        frame: Texts or premise/hypothesis pairs to measure.
+        task_type: sentiment for single texts, otherwise NLI pairs.
+        max_len: Model input limit, including SEP for NLI.
+
+    Returns:
+        Example count, truncation counts/fraction and length quantiles.
+    """
     if task_type == "sentiment":
         lengths = frame.text.map(lambda text: len(tokenize(text))) # type: ignore
     else:
@@ -43,6 +53,19 @@ def train_polish_bilstm(
     *,
     device: torch.device | None = None,
 ) -> str:
+    """Train and publish a Polish BiLSTM with coverage and class-level reports.
+
+    Args:
+        config: Project settings and artifact paths.
+        dataset_id: Polish dataset identifier.
+        device: Optional explicit device for training and reporting.
+
+    Returns:
+        Identifier of the completed experiment run.
+
+    Raises:
+        ValueError: If the dataset is not Polish or its data/settings fail validation.
+    """
     spec = get_dataset(dataset_id)
     if spec.language != "pl":
         raise ValueError("This entrypoint only trains Polish datasets")

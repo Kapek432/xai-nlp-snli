@@ -17,6 +17,11 @@ from data_io.polemo2 import load_polemo2_splits
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Parse CLI options and prepare the selected pinned Polish dataset.
+
+    Args:
+        argv: Optional CLI argument list; defaults to process arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", choices=("polemo2", "cdsc_e"), default="polemo2")
     parser.add_argument("--revision", help="Full 40-character Hub dataset commit SHA")

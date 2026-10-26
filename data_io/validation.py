@@ -6,7 +6,15 @@ import pandas as pd
 
 
 def validate_split_separation(splits: dict[str, pd.DataFrame], *, columns: list[str]) -> None:
-    """Reject identical inputs across train/val/test, ignoring derived subsets."""
+    """Reject identical inputs shared by primary evaluation splits.
+
+    Args:
+        splits: Dataframes keyed by split name; derived subsets are ignored.
+        columns: Input columns defining one text or premise/hypothesis pair.
+
+    Raises:
+        ValueError: If train, val or test share identical input rows.
+    """
     keys = {
         name: set(map(tuple, frame[columns].astype(str).to_numpy()))
         for name, frame in splits.items()

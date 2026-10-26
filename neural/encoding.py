@@ -12,9 +12,23 @@ def encode_pair(
     max_len: int,
     version: str = "balanced_v2",
 ) -> list[int]:
-    """Join segments with SEP, returning unused space to the longer segment.
+    """Join premise and hypothesis with SEP under a shared token budget.
 
-    ``legacy_v1`` reproduces the truncation of checkpoints trained before v2.
+    The balanced encoding gives unused space to the longer segment. Legacy
+    encoding reproduces truncation used by older checkpoints.
+
+    Args:
+        premise: Premise text.
+        hypothesis: Hypothesis text.
+        vocab: Training vocabulary used to encode both segments.
+        max_len: Maximum sequence length, including SEP.
+        version: balanced_v2 or legacy_v1 for older checkpoint compatibility.
+
+    Returns:
+        Token IDs for the retained premise, SEP and retained hypothesis.
+
+    Raises:
+        ValueError: If the length cannot reserve SEP or the encoding version is unknown.
     """
     if max_len < 1:
         raise ValueError("max_len must reserve at least one token for SEP")

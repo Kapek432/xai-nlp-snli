@@ -13,10 +13,17 @@ def rank_correlation(
     explanation_a: Explanation,
     explanation_b: Explanation,
 ) -> float:
-    """Spearman rank correlation between two aligned explanations.
+    """Compute Spearman correlation between aligned explanation ranks.
+
+    Args:
+        explanation_a: First explanation in the shared word order.
+        explanation_b: Second explanation aligned to the same words.
+
+    Returns:
+        Spearman rank correlation between the explanations.
 
     Raises:
-        NotImplementedError: Full logic lands in later sprints.
+        NotImplementedError: This function is a placeholder for a later project stage.
     """
     del explanation_a, explanation_b
     logger.debug("rank_correlation skeleton called")
@@ -29,10 +36,18 @@ def top_k_overlap(
     *,
     k: int,
 ) -> float:
-    """Jaccard overlap of the top-k absolute-importance words.
+    """Compute Jaccard overlap of the top-k absolute-importance words.
+
+    Args:
+        explanation_a: First word-level explanation.
+        explanation_b: Aligned word-level explanation to compare.
+        k: Number of highest-importance words to include.
+
+    Returns:
+        Jaccard overlap of the selected word sets.
 
     Raises:
-        NotImplementedError: Full logic lands in later sprints.
+        NotImplementedError: This function is a placeholder for a later project stage.
     """
     del explanation_a, explanation_b, k
     logger.debug("top_k_overlap skeleton called")

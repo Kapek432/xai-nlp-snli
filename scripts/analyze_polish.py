@@ -45,12 +45,25 @@ MODEL_LABELS = {
 
 
 def save(fig, path):
+    """Save a tightly laid-out figure and close it.
+
+    Args:
+        fig: Matplotlib figure to publish.
+        path: Destination image file.
+    """
     fig.tight_layout()
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
 
 def metric_chart(rows, path, title):
+    """Plot test accuracy and macro-F1 for a list of model results.
+
+    Args:
+        rows: Metric records containing model, accuracy and f1_macro.
+        path: Destination image file.
+        title: Dataset or comparison title.
+    """
     fig, ax = plt.subplots(figsize=(8.8, 4.5))
     x = np.arange(len(rows))
     for j, (key, label) in enumerate((("accuracy", "Accuracy"), ("f1_macro", "Macro-F1"))):
@@ -67,6 +80,13 @@ def metric_chart(rows, path, title):
 
 
 def feature_grid(report, path, title):
+    """Plot supporting and opposing LR coefficients for each class.
+
+    Args:
+        report: Class-level analysis produced by _analyze_model.
+        path: Destination image file.
+        title: Figure title.
+    """
     labels = list(report["classes"])
     cols = 2 if len(labels) == 4 else min(3, len(labels))
     fig, axes = plt.subplots(
@@ -88,6 +108,7 @@ def feature_grid(report, path, title):
 
 
 def main():
+    """Publish Polish model and dataset figures from prepared data and reports."""
     config = load_config()
     results = Path(config["paths"]["results"])
     models = Path(config["paths"]["models"]) / "baselines"

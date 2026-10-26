@@ -16,7 +16,16 @@ def sample_sst2_texts(
     n: int,
     seed: int,
 ) -> list[dict[str, Any]]:
-    """Sample SST-2 rows for explanations."""
+    """Sample SST-2 examples for baseline explanations.
+
+    Args:
+        frame: Labeled dataframe to sample.
+        n: Maximum example count; nonpositive values return an empty list.
+        seed: Seed used for dataframe sampling.
+
+    Returns:
+        Example records with source information, model inputs and gold labels.
+    """
     if n <= 0 or frame.empty:
         return []
     take = min(n, len(frame))
@@ -37,7 +46,16 @@ def sample_snli_pairs(
     n: int,
     seed: int,
 ) -> list[dict[str, Any]]:
-    """Sample SNLI rows for explanations."""
+    """Sample SNLI examples for baseline explanations.
+
+    Args:
+        frame: Labeled dataframe to sample.
+        n: Maximum example count; nonpositive values return an empty list.
+        seed: Seed used for dataframe sampling.
+
+    Returns:
+        Example records with source information, model inputs and gold labels.
+    """
     if n <= 0 or frame.empty:
         return []
     take = min(n, len(frame))
@@ -57,7 +75,15 @@ def resolve_sst2_examples(
     config: dict[str, Any],
     splits: dict[str, pd.DataFrame],
 ) -> list[dict[str, Any]]:
-    """Merge curated SST-2 texts with optional test samples."""
+    """Combine curated SST-2 texts with configured evaluation samples.
+
+    Args:
+        config: Project configuration containing baseline example settings.
+        splits: Prepared dataframes keyed by split name.
+
+    Returns:
+        Curated examples followed by reproducibly sampled examples.
+    """
     examples_cfg = config.get("baselines", {}).get("examples", {}).get("sst2", {})
     curated = [
         {"source": "curated", "text": text, "gold_label": None}
@@ -79,7 +105,15 @@ def resolve_snli_examples(
     config: dict[str, Any],
     splits: dict[str, pd.DataFrame],
 ) -> list[dict[str, Any]]:
-    """Merge curated SNLI pairs with optional test samples."""
+    """Combine curated SNLI pairs with configured evaluation samples.
+
+    Args:
+        config: Project configuration containing baseline example settings.
+        splits: Prepared dataframes keyed by split name.
+
+    Returns:
+        Curated examples followed by reproducibly sampled examples.
+    """
     examples_cfg = config.get("baselines", {}).get("examples", {}).get("snli", {})
     curated_raw = examples_cfg.get("curated", [])
     curated: list[dict[str, Any]] = []

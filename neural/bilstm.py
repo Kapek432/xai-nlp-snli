@@ -22,12 +22,35 @@ TaskMode = Literal["sst2", "snli", "text", "pair"]
 
 
 def input_mode_for(mode: TaskMode) -> str:
+    """Resolve a BiLSTM task mode to text or pair input.
+
+    Args:
+        mode: Generic input mode or legacy dataset-specific mode.
+
+    Returns:
+        Canonical text or pair mode.
+
+    Raises:
+        ValueError: If the mode is unsupported.
+    """
     if mode not in {"sst2", "snli", "text", "pair"}:
         raise ValueError(f"Unknown BiLSTM mode: {mode}")
     return {"sst2": "text", "snli": "pair"}.get(mode, mode)
 
 
 def dataset_for_mode(mode: TaskMode, dataset_id: str | None) -> DatasetSpec:
+    """Resolve the dataset schema and verify its input mode.
+
+    Args:
+        mode: Generic input mode or legacy EN dataset-specific mode.
+        dataset_id: Explicit dataset identifier for generic modes.
+
+    Returns:
+        Dataset specification matching the input mode.
+
+    Raises:
+        ValueError: If the dataset is unknown, required but missing, or incompatible.
+    """
     if dataset_id is None:
         if mode not in {"sst2", "snli"}:
             raise ValueError("Generic BiLSTM modes require dataset_id")
@@ -52,6 +75,17 @@ class BiLSTMClassifier(nn.Module):
         n_classes: int,
         pad_id: int,
     ) -> None:
+        """Create a bidirectional LSTM text classifier with scratch embeddings.
+
+        Args:
+            vocab_size: Number of token IDs in the vocabulary.
+            embed_dim: Number of embedding dimensions.
+            hidden_size: LSTM hidden units per direction.
+            num_layers: Number of stacked recurrent layers.
+            dropout: Dropout probability between layers and before classification.
+            n_classes: Number of output classes.
+            pad_id: Token ID excluded from pooling.
+        """
         super().__init__()
         self.pad_id = pad_id
         self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=pad_id)
@@ -118,6 +152,14 @@ class BiLSTMPredictProba:
             raise ValueError("label_names must match the dataset schema")
 
     def input_coverage(self, texts: TextBatch) -> list[dict[str, int | bool]]:
+        """Report token counts retained under the model input limit.
+
+        Args:
+            texts: Sentences or premise/hypothesis pairs to tokenize.
+
+        Returns:
+            Per-input total and retained token counts plus a truncation flag.
+        """
         totals = []
         if input_mode_for(self.mode) == "text":
             totals = [len(tokenize(str(text))) for text in texts]
@@ -133,7 +175,14 @@ class BiLSTMPredictProba:
         ]
 
     def predict_proba(self, texts: TextBatch) -> NDArray[np.floating]:
-        """Return class probabilities with shape ``(batch, n_classes)``."""
+        """Predict class probabilities without recording gradients.
+
+        Args:
+            texts: Sentences or premise/hypothesis pairs matching the model mode.
+
+        Returns:
+            Probability array with shape (batch size, number of classes).
+        """
         self.model.eval()
         input_ids, lengths = self._encode_batch(texts)
         input_ids = input_ids.to(self.device)
@@ -144,7 +193,14 @@ class BiLSTMPredictProba:
         return probs.cpu().numpy()
 
     def predict(self, texts: TextBatch) -> NDArray[np.int_]:
-        """Return predicted class indices."""
+        """Predict numeric class labels for a batch.
+
+        Args:
+            texts: Sentences or premise/hypothesis pairs matching the model mode.
+
+        Returns:
+            Most probable class index for each input.
+        """
         probs = self.predict_proba(texts)
         return probs.argmax(axis=1).astype(np.int_)
 
@@ -179,7 +235,11 @@ class BiLSTMPredictProba:
         return batch, lengths
 
     def save(self, path: Path | str) -> None:
-        """Save model weights, vocab, and metadata to ``path``."""
+        """Save model weights, vocabulary and checkpoint metadata.
+
+        Args:
+            path: Destination checkpoint; parent directories are created as needed.
+        """
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         payload: dict[str, Any] = {
@@ -207,7 +267,15 @@ class BiLSTMPredictProba:
 
     @classmethod
     def load(cls, path: Path | str, *, device: torch.device | None = None) -> BiLSTMPredictProba:
-        """Load a saved wrapper from disk."""
+        """Restore a BiLSTM wrapper from a checkpoint.
+
+        Args:
+            path: Saved checkpoint to load.
+            device: Target device, defaulting to CPU.
+
+        Returns:
+            Restored wrapper with the checkpoint encoding version and label schema.
+        """
         device = device or torch.device("cpu")
         payload = torch.load(Path(path), map_location=device, weights_only=False)
         vocab = Vocab.from_state_dict(payload["vocab"])

@@ -16,6 +16,18 @@ from data_io.prepared import load_prepared_splits
 
 
 def train_polish_baselines(config: dict[str, Any], dataset_id: str) -> str:
+    """Train and publish dataset-scoped Polish baselines and evaluation reports.
+
+    Args:
+        config: Loaded project configuration with data, model and result paths.
+        dataset_id: Polish sentiment or NLI dataset identifier.
+
+    Returns:
+        Identifier of the completed experiment run.
+
+    Raises:
+        ValueError: If the dataset is not Polish or prepared data fails validation.
+    """
     spec = get_dataset(dataset_id)
     if spec.language != "pl":
         raise ValueError("This entrypoint only trains Polish datasets")

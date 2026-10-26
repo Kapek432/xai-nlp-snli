@@ -31,12 +31,21 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class Metrics:
+    """Store classification scores for one evaluated split.
+
+    Attributes:
+        accuracy: Fraction of correctly classified examples.
+        f1_macro: Unweighted mean of per-class F1 scores.
+        f1_weighted: Mean of per-class F1 scores weighted by class support.
+        n: Number of evaluated examples.
+    """
     accuracy: float
     f1_macro: float
     f1_weighted: float
     n: int
 
     def as_dict(self) -> dict[str, float | int]:
+        """Return metric values keyed by their report column names."""
         return {
             "accuracy": self.accuracy,
             "f1_macro": self.f1_macro,
@@ -46,7 +55,7 @@ class Metrics:
 
 
 class TextClassDataset(Dataset[dict[str, Any]]):
-    """Token-id dataset for SST-2 or SNLI (SEP join)."""
+    """Store encoded sentiment texts or NLI pairs with numeric labels."""
 
     def __init__(
         self,
@@ -56,6 +65,14 @@ class TextClassDataset(Dataset[dict[str, Any]]):
         mode: TaskMode,
         max_len: int,
     ) -> None:
+        """Encode labeled texts using the training vocabulary.
+
+        Args:
+            frame: Dataframe with label and text or premise/hypothesis columns.
+            vocab: Vocabulary built from the training split.
+            mode: Input mode or legacy dataset-specific mode.
+            max_len: Maximum encoded length, including SEP for NLI.
+        """
         self.vocab = vocab
         self.mode = mode
         self.max_len = max_len
@@ -88,7 +105,15 @@ def collate_batch(
     *,
     pad_id: int,
 ) -> tuple[Tensor, Tensor, Tensor]:
-    """Pad variable-length id lists into a batch tensor."""
+    """Pad variable-length sequences and collect their labels.
+
+    Args:
+        batch: Dataset records containing ids and label.
+        pad_id: Token ID used to pad sequences to the batch maximum.
+
+    Returns:
+        Input ID tensor, true sequence lengths and numeric label tensor.
+    """
     lengths = torch.tensor([len(item["ids"]) for item in batch], dtype=torch.long)
     max_len = int(lengths.max().item())
     input_ids = torch.full((len(batch), max_len), pad_id, dtype=torch.long)
@@ -100,7 +125,16 @@ def collate_batch(
 
 
 def build_vocab_from_frame(frame: pd.DataFrame, *, mode: TaskMode, min_freq: int) -> Vocab:
-    """Build vocab from train frame text columns."""
+    """Build a vocabulary from the training dataframe only.
+
+    Args:
+        frame: Training dataframe containing text or premise/hypothesis columns.
+        mode: Input mode or legacy dataset-specific mode.
+        min_freq: Minimum training-token frequency to retain.
+
+    Returns:
+        Vocabulary with PAD, UNK and SEP special tokens.
+    """
     token_seqs: list[list[str]] = []
     if input_mode_for(mode) == "text":
         for text in frame["text"].astype(str):
@@ -117,7 +151,16 @@ def evaluate_loader(
     loader: DataLoader[dict[str, Any]],
     device: torch.device,
 ) -> Metrics:
-    """Compute accuracy / F1 on a dataloader."""
+    """Compute classification metrics over a data loader.
+
+    Args:
+        model: BiLSTM classifier to evaluate.
+        loader: Batches of input IDs, lengths and gold labels.
+        device: Device used for model inference.
+
+    Returns:
+        Accuracy, macro-F1, weighted-F1 and example count.
+    """
     model.eval()
     y_true: list[int] = []
     y_pred: list[int] = []
@@ -166,20 +209,23 @@ def train_bilstm(
     device: torch.device | None = None,
     eval_splits: list[str] | None = None,
 ) -> tuple[BiLSTMPredictProba, dict[str, Metrics]]:
-    """Train BiLSTM on the given splits and return wrapper + metrics.
+    """Train a BiLSTM and evaluate the best validation checkpoint.
 
     Args:
-        splits: Mapping with at least ``train`` and ``val`` (``test`` optional).
-        mode: ``sst2`` or ``snli``.
-        label_names: Class index -> name.
-        hparams: Model/optim hyperparameters from config.
-        seed: RNG seed.
-        device: Torch device; auto-detected when omitted.
-        eval_splits: Which splits to score after training. Defaults to all keys
-            present in ``splits``. Use ``["val"]`` during grid search.
+        splits: Prepared dataframes containing at least train and val.
+        mode: Generic text/pair mode or legacy sst2/snli mode.
+        label_names: Mapping from class indices to names.
+        dataset_id: Dataset identifier; required for generic text/pair modes.
+        hparams: Embedding, model, optimizer and early-stopping settings.
+        seed: Seed for PyTorch and NumPy initialization.
+        device: Training device; automatically selected when omitted.
+        eval_splits: Splits to score after training; defaults to all available splits.
 
     Returns:
-        Fitted ``BiLSTMPredictProba`` and per-split metrics.
+        Fitted prediction wrapper and per-split classification metrics.
+
+    Raises:
+        ValueError: If the selection metric, labels or positive hyperparameters are invalid.
     """
     spec = dataset_for_mode(mode, dataset_id)
     selection_metric = hparams.get("selection_metric", "accuracy")

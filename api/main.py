@@ -127,7 +127,14 @@ def _parse_metric_row(row: dict[str, str]) -> MetricRow:
 
 
 def read_metrics(results_dir: Path) -> list[MetricRow]:
-    """Read model metrics written by the training scripts (missing files are skipped)."""
+    """Read available training and analysis metric files.
+
+    Args:
+        results_dir: Directory containing configured CSV metric reports.
+
+    Returns:
+        Validated metric rows; missing report files are skipped.
+    """
     rows: list[MetricRow] = []
     for filename in METRIC_FILES:
         path = results_dir / filename
@@ -139,11 +146,14 @@ def read_metrics(results_dir: Path) -> list[MetricRow]:
 
 
 def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
-    """Build the FastAPI application.
+    """Build the HTTP application with injected settings and model registry.
 
     Args:
-        settings: Feature flags and content from the ``app`` config section.
-        registry: Model loader; injected so tests can use tiny in-memory models.
+        settings: Feature flags, model catalog and static application content.
+        registry: Model registry used by prediction and explanation endpoints.
+
+    Returns:
+        Configured FastAPI application.
     """
     app = FastAPI(title="XAI NLP API")
     app.add_middleware(

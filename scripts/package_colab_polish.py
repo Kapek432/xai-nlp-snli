@@ -10,6 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def build_bundle(root: Path, output: Path) -> None:
+    """Package project sources and prepared Polish datasets for Colab.
+
+    Args:
+        root: Project directory containing sources and prepared data.
+        output: Destination ZIP archive.
+
+    Raises:
+        FileNotFoundError: If either Polish dataset lacks required preparation files.
+    """
     sources = []
     for folder in (
         "common",
@@ -43,6 +52,7 @@ def build_bundle(root: Path, output: Path) -> None:
 
 
 def main() -> None:
+    """Parse the output path and export a Polish Colab input bundle."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output", type=Path, default=ROOT / "results/large/polish_colab_input.zip"

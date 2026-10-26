@@ -49,8 +49,13 @@ target-version = "py311"
 extend-exclude = ["sandbox", "notebooks", "web", "results/runs"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP"]
+select = ["E", "F", "I", "UP", "D101", "D102", "D103", "D2", "D3", "D4"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 # Scripts prepend the project root to sys.path before local imports.
 "scripts/*.py" = ["E402"]
+# Test names describe their assertions; docstrings remain optional.
+"tests/*.py" = ["D101", "D102", "D103"]

@@ -10,10 +10,16 @@ logger = logging.getLogger(__name__)
 
 
 def hypothesis_mass(explanation: Explanation) -> float:
-    """Fraction of absolute importance assigned to hypothesis tokens (M_H).
+    """Compute the fraction of absolute importance assigned to hypothesis tokens.
+
+    Args:
+        explanation: Segment-labeled NLI explanation.
+
+    Returns:
+        Hypothesis importance mass divided by total importance mass.
 
     Raises:
-        NotImplementedError: Full logic lands in Sprint 4.
+        NotImplementedError: This function is a placeholder for a later project stage.
     """
     del explanation
     logger.debug("hypothesis_mass skeleton called")
@@ -27,10 +33,19 @@ def premise_sensitivity(
     *,
     n_random_premises: int = 5,
 ) -> list[float]:
-    """Average drop in predicted-class probability after random premise swaps.
+    """Measure predicted-class probability changes after premise swaps.
+
+    Args:
+        model: NLI model exposing class probabilities.
+        premises: Original premises aligned with hypotheses.
+        hypotheses: Hypotheses retained during premise swaps.
+        n_random_premises: Number of replacement premises sampled per example.
+
+    Returns:
+        Average predicted-class probability drop for each original pair.
 
     Raises:
-        NotImplementedError: Full logic lands in Sprint 4.
+        NotImplementedError: This function is a placeholder for a later project stage.
     """
     del model, premises, hypotheses, n_random_premises
     logger.debug("premise_sensitivity skeleton called")

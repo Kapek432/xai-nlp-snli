@@ -253,6 +253,7 @@ def _run(config: dict[str, Any], run: ExperimentRun) -> None:
 
 
 def main() -> None:
+    """Train and publish English TF-IDF baselines and their reports."""
     config = load_config()
     processed = Path(config["paths"]["data_processed"])
     results = Path(config["paths"]["results"])

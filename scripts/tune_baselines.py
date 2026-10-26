@@ -167,6 +167,7 @@ def _run(config: dict[str, Any], run: ExperimentRun) -> None:
 
 
 def main() -> None:
+    """Tune English TF-IDF baselines on validation data."""
     config = load_config()
     if not config.get("baselines", {}).get("tuning", {}).get("enabled", True):
         logger.info("Tuning disabled in config; nothing to do")

@@ -10,10 +10,10 @@ logger = logging.getLogger(__name__)
 
 
 def set_seed(seed: int) -> None:
-    """Seed Python, NumPy, and PyTorch RNGs when available.
+    """Seed Python, NumPy and PyTorch random number generators when available.
 
     Args:
-        seed: Integer seed applied to all available backends.
+        seed: Seed shared by supported random number generators.
     """
     random.seed(seed)
     os.environ["PYTHONHASHSEED"] = str(seed)

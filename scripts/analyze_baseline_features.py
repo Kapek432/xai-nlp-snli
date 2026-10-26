@@ -41,7 +41,15 @@ def _segment_share(
     *,
     top_n: int | None = 50,
 ) -> dict[str, float]:
-    """Share of |weight| from premise vs hypothesis (all features or top-|w|)."""
+    """Compute each segment share of absolute LR coefficient mass.
+
+    Args:
+        pairs: Feature-name and coefficient pairs with segment prefixes.
+        top_n: Maximum number of strongest coefficients, or all if None.
+
+    Returns:
+        Premise, hypothesis and other shares of total absolute weight.
+    """
     ranked = pairs
     if top_n is not None:
         ranked = sorted(pairs, key=lambda item: abs(item[1]), reverse=True)[:top_n]
@@ -133,7 +141,13 @@ def _plot_segment_share(
     *,
     dataset_title: str = "SNLI",
 ) -> None:
-    """Two panels: top-50 strongest weights vs full vocabulary mass."""
+    """Plot segment shares for the strongest and all class coefficients.
+
+    Args:
+        report: Class-level coefficient analysis.
+        out_path: Destination image file.
+        dataset_title: Dataset name used in the figure title.
+    """
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, key, title in (
         (axes[0], "segment_abs_share_top50", "Top-50 |w|"),
@@ -166,7 +180,14 @@ def _plot_segment_share(
 
 
 def _write_notes(report: dict[str, Any]) -> dict[str, list[str]]:
-    """Short bullet notes for slides (derived from top features)."""
+    """Derive short presentation notes from class-level coefficient analysis.
+
+    Args:
+        report: Model analyses keyed by their identifiers.
+
+    Returns:
+        Lists of notes grouped by model.
+    """
     notes: dict[str, list[str]] = {}
     sst2 = report["sst2_tfidf_lr"]["classes"]
     pos = [item["feature"] for item in sst2["positive"]["supports_class"][:5]]
@@ -204,6 +225,7 @@ def _write_notes(report: dict[str, Any]) -> dict[str, list[str]]:
 
 
 def main() -> None:
+    """Analyze signed LR coefficients and publish feature plots and notes."""
     config = load_config()
     models_dir = Path(config["paths"]["models"]) / "baselines"
     results_dir = Path(config["paths"]["results"])

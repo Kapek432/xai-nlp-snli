@@ -65,7 +65,15 @@ def _task_base_hparams(config: dict[str, Any], task: str) -> dict[str, Any]:
 
 
 def _grid(tuning: dict[str, Any], base: dict[str, Any]) -> list[dict[str, Any]]:
-    """Build cartesian product over tunable keys; other keys stay from ``base``."""
+    """Build the Cartesian product of searchable BiLSTM settings.
+
+    Args:
+        tuning: Configuration of search values and search training budget.
+        base: Default model settings retained outside the search dimensions.
+
+    Returns:
+        One hyperparameter dictionary per grid configuration.
+    """
     axes: dict[str, list[Any]] = {}
     for key in TUNABLE_KEYS:
         if key in tuning and isinstance(tuning[key], list) and tuning[key]:
@@ -231,6 +239,7 @@ def _run(config: dict[str, Any], run: ExperimentRun, wanted: set[str]) -> None:
 
 
 def main() -> None:
+    """Tune requested English BiLSTM models on validation data."""
     parser = argparse.ArgumentParser(description="Light BiLSTM hyperparameter grid search")
     parser.add_argument(
         "--tasks",

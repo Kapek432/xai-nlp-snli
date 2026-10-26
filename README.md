@@ -92,3 +92,14 @@ Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne 
 Analizy EN odtwarza `uv run python scripts/analyze_english.py`: sprawdza metryki istniejących checkpointów, tworzy macierze pomyłek, metryki większościowe i wykresy analogiczne do PL. Galeria EN/PL pokazuje wspólny zestaw analiz bez krzywych kolejnych epok; porównania train/val/test pozostają dostępne. Manifest: `results/english_analysis_run.json`.
 
 Analizy PL odtwarza `uv run python scripts/analyze_polish.py`: rozkłady klas, metryki, cechy LR, para vs hipoteza, macierze pomyłek i historia BiLSTM. Skrypt korzysta z zapisanych danych/modeli i nie uruchamia treningu. Wykresy pojawiają się w Wynikach po wyborze języka i datasetu. [Opis analiz PL](docs/PL%20-%20analizy.md) obejmuje odtworzenie i interpretację wykresów.
+
+## Styl docstringów
+
+Docstringi Pythona zapisujemy w stylu Google: krótki opis zakończony kropką, a w razie potrzeby sekcje `Args:`, `Returns:`, `Raises:` i `Attributes:`. Opisujemy znaczenie argumentów i wyników; typy pozostają w adnotacjach funkcji. Zachowujemy język istniejącego opisu. Proste właściwości mogą mieć docstring jednowierszowy; funkcje z argumentami powinny opisywać je w `Args:`. Dla szkieletów jawnie dokumentujemy `NotImplementedError`.
+
+Ruff sprawdza styl Google oraz obecność docstringów publicznych klas, metod i funkcji. Testy nie wymagają docstringów, ponieważ ich nazwy opisują sprawdzany warunek. Notebooki pozostają poza domyślnym lintowaniem całego kodu; ich docstringi sprawdzamy osobnym poleceniem. TypeScript korzysta z JSDoc.
+
+```bash
+uv run ruff check .
+uv run ruff check notebooks/*.ipynb --select D101,D102,D103,D2,D3,D4
+```

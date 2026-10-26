@@ -9,6 +9,17 @@ Language = Literal["en", "pl"]
 
 @dataclass(frozen=True)
 class DatasetSpec:
+    """Describe a dataset independently of its model and input encoding.
+
+    Attributes:
+        id: Stable dataset identifier.
+        title: Human-readable dataset name.
+        task_type: Sentiment classification or natural language inference.
+        language: Language code of the dataset.
+        labels: Class names in numeric-label order.
+        source: Dataset identifier on the source Hub.
+        has_rationales: Whether a corresponding resource provides human rationales.
+    """
     id: str
     title: str
     task_type: TaskType
@@ -19,6 +30,7 @@ class DatasetSpec:
 
     @property
     def label_names(self) -> dict[int, str]:
+        """Return the mapping from numeric labels to class names."""
         return dict(enumerate(self.labels))
 
 
@@ -50,6 +62,17 @@ DATASETS = {
 
 
 def get_dataset(dataset_id: str) -> DatasetSpec:
+    """Look up the schema of a supported dataset.
+
+    Args:
+        dataset_id: Identifier from the dataset catalog.
+
+    Returns:
+        Dataset metadata and ordered class labels.
+
+    Raises:
+        ValueError: If the dataset identifier is unknown.
+    """
     try:
         return DATASETS[dataset_id]
     except KeyError as error:

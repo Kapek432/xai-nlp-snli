@@ -84,7 +84,15 @@ def _load_tuned_params(results_dir: Path, processed: Path) -> dict[str, dict[str
 
 
 def _merge_hparams(base: dict[str, Any], tuned: dict[str, Any] | None) -> dict[str, Any]:
-    """Apply tuned searchable keys; keep full-train epochs/patience from config base."""
+    """Apply tuned search parameters while retaining the full-training budget.
+
+    Args:
+        base: Full-training settings including epochs and patience.
+        tuned: Optional best grid-search parameters.
+
+    Returns:
+        Merged hyperparameters without replacing full-training epochs or patience.
+    """
     merged = dict(base)
     if not tuned:
         return merged
@@ -173,6 +181,7 @@ def _run(config: dict[str, Any], run: ExperimentRun) -> None:
 
 
 def main() -> None:
+    """Train and publish the requested English BiLSTM checkpoints."""
     config = load_config()
     processed = Path(config["paths"]["data_processed"])
     results = Path(config["paths"]["results"])

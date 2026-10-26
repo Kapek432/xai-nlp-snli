@@ -14,6 +14,7 @@ FeatureStatus = Literal["live", "locked"]
 
 @dataclass(frozen=True)
 class Feature:
+    """Describe a feature flag and its project stage."""
     id: str
     stage: int
     status: FeatureStatus
@@ -23,6 +24,7 @@ class Feature:
 
 @dataclass(frozen=True)
 class ModelSpec:
+    """Describe a configured model, its dataset and checkpoint location."""
     id: str
     task: str
     family: str
@@ -35,11 +37,13 @@ class ModelSpec:
     @property
     def dataset(self) -> DatasetSpec:
         # `task` remains the dataset ID for compatibility with existing config/checkpoints.
+        """Return the dataset schema associated with this model."""
         return get_dataset(self.task)
 
 
 @dataclass(frozen=True)
 class MethodSpec:
+    """Describe an explanation method and its supported model families."""
     id: str
     feature: str
     families: tuple[str, ...]
@@ -58,18 +62,29 @@ class AppSettings:
     results_dir: Path
 
     def is_live(self, feature_id: str) -> bool:
+        """Check whether a known feature is enabled.
+
+        Args:
+            feature_id: Feature identifier to inspect.
+
+        Returns:
+            True for live features; False for locked or unknown features.
+        """
         feature = self.features.get(feature_id)
         return feature is not None and feature.status == "live"
 
     @classmethod
     def from_config(cls, config: dict[str, Any]) -> AppSettings:
-        """Build settings from a loaded project config.
+        """Build validated web application settings from project configuration.
 
         Args:
-            config: Output of ``common.config.load_config``.
+            config: Loaded project configuration.
+
+        Returns:
+            Application settings with resolved model specifications and feature flags.
 
         Raises:
-            ValueError: If a model or method references an unknown feature.
+            ValueError: If dataset settings are invalid or a feature reference is unknown.
         """
         app = config["app"]
         features = {
@@ -129,4 +144,9 @@ def _model_spec(item: dict[str, Any]) -> ModelSpec:
 
 
 def load_settings() -> AppSettings:
+    """Load project configuration and construct application settings.
+
+    Returns:
+        Validated settings for the default application.
+    """
     return AppSettings.from_config(load_config())

@@ -31,6 +31,7 @@ from scripts.analyze_polish import COLORS, feature_grid, metric_chart, save
 
 
 def main():
+    """Reproduce English test metrics and publish model-comparison figures."""
     torch.set_num_threads(2)
     config = load_config()
     results = Path(config["paths"]["results"])

@@ -20,6 +20,7 @@ logger = logging.getLogger("prepare_data")
 
 
 def main() -> None:
+    """Prepare SST-2/SNLI splits and write an e-SNLI highlight report."""
     config = load_config()
     seed = int(config["seed"])
     set_seed(seed)
