@@ -89,6 +89,8 @@ def _explain_one(
         segments=[word.segment if word is not None else None for word in token_words],
         special_mask=batch.special_mask[0].tolist(),
         aggregation=aggregation,
+        projection=batch.word_projection,
+        complete_words=batch.complete_words[0] if batch.complete_words is not None else None,
     )
     return Explanation(
         attributions,
@@ -104,6 +106,7 @@ def _explain_one(
             "target_index": target_index,
             "score": score,
             "aggregation": aggregation,
+            "word_projection": batch.word_projection,
             "output_delta": output_delta,
             "attribution_sum": attribution_sum,
             # Completeness uses raw attribution before word aggregation or normalization.

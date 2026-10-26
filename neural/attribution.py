@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Literal, Protocol, runtime_checkable
 
 import torch
 from torch import Tensor
@@ -33,6 +33,9 @@ class AttributionBatch:
     special_mask: Tensor
     token_words: list[list[WordSpan | None]]
     coverage: list[dict[str, int | bool]]
+    model_inputs: dict[str, Tensor] = field(default_factory=dict)
+    word_projection: Literal["strict", "overlap"] = "strict"
+    complete_words: list[list[WordSpan]] | None = None
 
 
 @runtime_checkable

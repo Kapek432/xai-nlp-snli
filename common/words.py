@@ -46,6 +46,8 @@ def aggregate_token_scores(
     segments: list[Segment | None],
     special_mask: list[bool],
     aggregation: Aggregation = "sum",
+    projection: Literal["strict", "overlap"] = "strict",
+    complete_words: list[WordSpan] | None = None,
 ) -> list[TokenAttribution]:
     """Aggregate by original spans, independently of WordPiece or BPE token spelling.
 
@@ -56,6 +58,10 @@ def aggregate_token_scores(
         segments: Segment for each token; special tokens may have None.
         special_mask: Explicit structural-token flags; content UNK is not special.
         aggregation: Sum, mean, or signed score with largest absolute magnitude.
+        projection: Strict one-word mapping or proportional character-overlap projection
+            when normalization causes one model token to span several source words.
+        complete_words: Words whose full native tokenization survived truncation; retain
+            their original spans even if normalization dropped combining marks.
 
     Returns:
         Seen words only, clipped to retained token spans if truncation cuts a word.
@@ -65,6 +71,8 @@ def aggregate_token_scores(
     """
     if aggregation not in {"sum", "mean", "max"}:
         raise ValueError(f"Unknown aggregation: {aggregation}")
+    if projection not in {"strict", "overlap"}:
+        raise ValueError("Unknown word projection")
     if not len(scores) == len(offsets) == len(segments) == len(special_mask):
         raise ValueError("Token arrays must have equal lengths")
     grouped: dict[int, list[tuple[float, int, int]]] = {}
@@ -82,12 +90,20 @@ def aggregate_token_scores(
             for i, word in enumerate(words)
             if word.segment == segment and start < word.end and end > word.start
         ]
-        if len(matches) != 1:
+        if not matches or (len(matches) != 1 and projection == "strict"):
             raise ValueError("Content token must map to exactly one word in its segment")
-        index = matches[0]
-        word = words[index]
-        grouped.setdefault(index, []).append((score, max(start, word.start), min(end, word.end)))
+        overlap = {
+            index: min(end, words[index].end) - max(start, words[index].start) for index in matches
+        }
+        denominator = sum(overlap.values())
+        for index in matches:
+            word = words[index]
+            portion = score * overlap[index] / denominator
+            grouped.setdefault(index, []).append(
+                (portion, max(start, word.start), min(end, word.end))
+            )
     result = []
+    complete = {(w.segment, w.start, w.end) for w in (complete_words or [])}
     for index, word in enumerate(words):
         if index not in grouped:
             continue
@@ -100,6 +116,8 @@ def aggregate_token_scores(
             importance = max(scores_for_word, key=abs)
         start = min(item[1] for item in values)
         end = max(item[2] for item in values)
+        if (word.segment, word.start, word.end) in complete:
+            start, end = word.start, word.end
         result.append(
             TokenAttribution(
                 word=word.text[start - word.start : end - word.start],

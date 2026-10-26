@@ -1,0 +1,100 @@
+{
+  "scope": "adapter_correctness_smoke_not_quality_evaluation",
+  "device": "cpu",
+  "models": {
+    "distilbert_sst2": {
+      "role": "prototype",
+      "examples": 3,
+      "checkpoint_sha256": "7c3919835e442510166d267fe7cbe847e0c51cd26d9ba07b89a57b952b49b8aa",
+      "max_native_adapter_logit_difference": 0.0,
+      "gradient_finite": true,
+      "gradient_l1": 580.3612060546875,
+      "max_ig_backend_difference": 2.9802322387695312e-08,
+      "attention_layers": 6,
+      "attention_shape": [
+        1,
+        12,
+        12,
+        12
+      ],
+      "ig_steps": 8
+    },
+    "herbert_tokenizer": {
+      "role": "real_tokenizer_with_tiny_untrained_bert",
+      "source_model_type": "bert",
+      "source_revision": "50e33e0567be0c0b313832314c586e3df0dc2297",
+      "source_config_sha256": "1abd7cdd30ff02d068e0193f10ce9705a6de61748754f1dd0e225f90c05522b5",
+      "tokenizer_files": {
+        "models/hf/herbert-tokenizer/tokenizer.json": {
+          "sha256": "2e045c82c9ea8b5bc54162d92d5c72141492df88eff098f3e5436e499d1e29fb",
+          "size": 3688783
+        },
+        "models/hf/herbert-tokenizer/tokenizer_config.json": {
+          "sha256": "843ae59f62286fc0f41efd2c9301052c233cbad6a56550ec18ae9e0520d632d1",
+          "size": 362
+        }
+      },
+      "text": "Żółć, Żółć! 😀 İ",
+      "word_spans": [
+        {
+          "word": "Żółć",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "word": ",",
+          "start": 4,
+          "end": 5
+        },
+        {
+          "word": "Żółć",
+          "start": 6,
+          "end": 10
+        },
+        {
+          "word": "!",
+          "start": 10,
+          "end": 11
+        },
+        {
+          "word": "😀",
+          "start": 12,
+          "end": 13
+        },
+        {
+          "word": "İ",
+          "start": 14,
+          "end": 15
+        }
+      ]
+    }
+  },
+  "normalization_policy": "Word scores project by overlapping source characters; complete words keep original combining marks, truncated words remain clipped.",
+  "adapter_source_fingerprints": {
+    "common/words.py": {
+      "sha256": "7b56619cc398e06e0554a44d6c6c143ff3f5e983c9a10c8e60e04c2fd39f75e9",
+      "size": 9629
+    },
+    "explain/ig.py": {
+      "sha256": "c0cb001cffb576fb62b1825cef374087bbcaf8b79930c09fb4deb870d5238b03",
+      "size": 6349
+    },
+    "neural/attribution.py": {
+      "sha256": "2b8ce5f6af49889addb19928e701454ecb7ebea6e2239441599130126c25feaa",
+      "size": 4654
+    },
+    "neural/transformer.py": {
+      "sha256": "bcf424a70744612a8fb4225a7ef5f6658917177fe127965ee640e697e63ecc16",
+      "size": 12103
+    },
+    "neural/transformer_encoding.py": {
+      "sha256": "083e3415bf8fdb5e6b13b17ca3a44af54892999bb4383a88b3f3c60109c2e3d0",
+      "size": 6653
+    }
+  },
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "5.19.0",
+    "tokenizers": "0.23.3"
+  }
+}
