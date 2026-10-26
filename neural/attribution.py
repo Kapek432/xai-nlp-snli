@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Literal, Protocol, runtime_checkable
 import torch
 from torch import Tensor
 
-from common.interface import PredictProbaModel, TextBatch, TextInput
+from common.interface import PredictProbaModel, Segment, TextBatch, TextInput
 from common.words import WordSpan, word_spans
 from neural.encoding import pair_token_limits
 
@@ -36,6 +36,8 @@ class AttributionBatch:
     model_inputs: dict[str, Tensor] = field(default_factory=dict)
     word_projection: Literal["strict", "overlap"] = "strict"
     complete_words: list[list[WordSpan]] | None = None
+    # Retained literal structural tokens can extend beyond the last content word.
+    source_prefix_ends: list[dict[Segment, int]] | None = None
 
 
 @runtime_checkable

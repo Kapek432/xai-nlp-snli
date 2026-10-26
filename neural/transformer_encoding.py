@@ -161,9 +161,17 @@ def encode_transformer(wrapper: TransformerPredictProba, texts: TextBatch) -> At
     ids = encoded["input_ids"].to(wrapper.device)
     attention = encoded["attention_mask"].to(wrapper.device)
     special = encoded["special_tokens_mask"].bool().to(wrapper.device) | ~attention.bool()
-    all_words, coverage, complete_words = [], [], []
+    all_words, coverage, complete_words, source_prefix_ends = [], [], [], []
     for row, item in enumerate(texts):
         sequence_ids = encoded.sequence_ids(row)
+        ends = {"text": 0} if isinstance(item, str) else {"premise": 0, "hypothesis": 0}
+        for sequence, (start, end) in zip(
+            sequence_ids, encoded["offset_mapping"][row].tolist(), strict=True
+        ):
+            if sequence is not None and end > start:
+                segment = "text" if isinstance(item, str) else ("premise", "hypothesis")[sequence]
+                ends[segment] = max(ends[segment], end)
+        source_prefix_ends.append(ends)
         canonical = input_words(item)
         complete_words.append(
             _complete_words(canonical, _token_counter(complete, row), _token_counter(encoded, row))
@@ -209,4 +217,5 @@ def encode_transformer(wrapper: TransformerPredictProba, texts: TextBatch) -> At
         extras,
         word_projection="overlap",
         complete_words=complete_words,
+        source_prefix_ends=source_prefix_ends,
     )

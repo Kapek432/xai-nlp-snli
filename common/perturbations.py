@@ -65,6 +65,7 @@ def perturb_input(
     mask_token: str | None = None,
     keep_only: bool = False,
     words: list[WordSpan] | None = None,
+    visible_ends: dict[Segment, int] | None = None,
 ) -> TextInput:
     """Replace selected occurrences or their complement in the visible source text.
 
@@ -77,6 +78,8 @@ def perturb_input(
         words: Optional model-visible occurrences, including clipped partial words.
             When supplied, each segment ends at its last visible occurrence so deleting
             words cannot expose an originally truncated suffix.
+        visible_ends: Optional source cutoffs including retained literal structural tokens.
+            Requires words; each endpoint must contain every visible word in its segment.
 
     Returns:
         Perturbed input of the same shape, preserving whitespace within the visible prefix.
@@ -97,6 +100,15 @@ def perturb_input(
     texts: dict[Segment, str] = (
         {"text": item} if isinstance(item, str) else {"premise": item[0], "hypothesis": item[1]}
     )
+    if visible_ends is not None and (
+        words is None
+        or set(visible_ends) != set(texts)
+        or any(
+            type(end) is not int or not 0 <= end <= len(texts[segment])
+            for segment, end in visible_ends.items()
+        )
+    ):
+        raise ValueError("Visible endpoints must match the source segments and require words")
     last_end: dict[Segment, int] = {}
     for word in occurrences:
         text = texts.get(word.segment)
@@ -105,9 +117,19 @@ def perturb_input(
         if word.start < last_end.get(word.segment, 0) or text[word.start : word.end] != word.text:
             raise ValueError("Word spans must be ordered, nonoverlapping and match source text")
         last_end[word.segment] = word.end
+    if visible_ends is not None and any(
+        visible_ends[segment] < end for segment, end in last_end.items()
+    ):
+        raise ValueError("Visible endpoints must include every visible word")
     selected_set = set(selected)
     for segment, text in texts.items():
-        end = last_end.get(segment, 0) if visible_only else len(text)
+        end = (
+            visible_ends[segment]
+            if visible_ends is not None
+            else last_end.get(segment, 0)
+            if visible_only
+            else len(text)
+        )
         pieces = []
         cursor = 0
         for index, word in enumerate(occurrences):
