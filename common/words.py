@@ -2,11 +2,115 @@
 
 from __future__ import annotations
 
+import math
+import re
+from dataclasses import dataclass
 from typing import Literal
 
 from common.interface import Segment, TokenAttribution
 
 Aggregation = Literal["sum", "mean", "max"]
+
+# Match the existing BiLSTM punctuation boundaries without losing original case or offsets.
+_WORD_PATTERN = re.compile(r'[.!?,;:"()\[\]{}]|[^\s.!?,;:"()\[\]{}]+')
+
+
+@dataclass(frozen=True)
+class WordSpan:
+    """One occurrence in an original segment, using half-open Unicode offsets."""
+
+    text: str
+    start: int
+    end: int
+    segment: Segment = "text"
+
+
+def word_spans(text: str, *, segment: Segment = "text") -> list[WordSpan]:
+    """Split original text using the shared word and punctuation boundaries.
+
+    Args:
+        text: Original, unnormalized input text.
+        segment: Text or NLI segment owning these offsets.
+
+    Returns:
+        Occurrences in source order; isolated punctuation also counts as an occurrence.
+    """
+    return [WordSpan(m.group(), m.start(), m.end(), segment) for m in _WORD_PATTERN.finditer(text)]
+
+
+def aggregate_token_scores(
+    words: list[WordSpan],
+    scores: list[float],
+    *,
+    offsets: list[tuple[int, int]],
+    segments: list[Segment | None],
+    special_mask: list[bool],
+    aggregation: Aggregation = "sum",
+) -> list[TokenAttribution]:
+    """Aggregate by original spans, independently of WordPiece or BPE token spelling.
+
+    Args:
+        words: Original word occurrences in source order.
+        scores: Scalar token attributions before display normalization.
+        offsets: Token spans relative to their own original segment.
+        segments: Segment for each token; special tokens may have None.
+        special_mask: Explicit structural-token flags; content UNK is not special.
+        aggregation: Sum, mean, or signed score with largest absolute magnitude.
+
+    Returns:
+        Seen words only, clipped to retained token spans if truncation cuts a word.
+
+    Raises:
+        ValueError: If arrays disagree, scores are nonfinite or a token has ambiguous mapping.
+    """
+    if aggregation not in {"sum", "mean", "max"}:
+        raise ValueError(f"Unknown aggregation: {aggregation}")
+    if not len(scores) == len(offsets) == len(segments) == len(special_mask):
+        raise ValueError("Token arrays must have equal lengths")
+    grouped: dict[int, list[tuple[float, int, int]]] = {}
+    for score, (start, end), segment, special in zip(
+        scores, offsets, segments, special_mask, strict=True
+    ):
+        if not math.isfinite(score):
+            raise ValueError("Token importance must be finite")
+        if special:
+            continue
+        if start < 0 or end <= start:
+            raise ValueError("Invalid content token offset")
+        matches = [
+            i
+            for i, word in enumerate(words)
+            if word.segment == segment and start < word.end and end > word.start
+        ]
+        if len(matches) != 1:
+            raise ValueError("Content token must map to exactly one word in its segment")
+        index = matches[0]
+        word = words[index]
+        grouped.setdefault(index, []).append((score, max(start, word.start), min(end, word.end)))
+    result = []
+    for index, word in enumerate(words):
+        if index not in grouped:
+            continue
+        values = grouped[index]
+        scores_for_word = [item[0] for item in values]
+        importance = sum(scores_for_word)
+        if aggregation == "mean":
+            importance /= len(values)
+        elif aggregation == "max":
+            importance = max(scores_for_word, key=abs)
+        start = min(item[1] for item in values)
+        end = max(item[2] for item in values)
+        result.append(
+            TokenAttribution(
+                word=word.text[start - word.start : end - word.start],
+                importance=float(importance),
+                segment=word.segment,
+                start=start,
+                end=end,
+            )
+        )
+    return result
+
 
 SPECIAL_TOKENS: frozenset[str] = frozenset(
     {
