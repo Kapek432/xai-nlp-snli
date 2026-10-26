@@ -69,7 +69,7 @@ Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzen
 
 **Kontrakt:** opis zakodowanego wejścia zawiera identyfikatory tokenów, maski, mapę token -> słowo, offsety, segmenty, flagi tokenów specjalnych i truncation. Adapter gradientowy udostępnia tensorowy forward od embeddingów do logitów przy niezmienionych maskach i długościach. Zwykłe `predict_proba` zachowuje dotychczasowy kontrakt.
 
-- [ ] Rozszerzyć mapowanie przez offsety/identyfikatory słów; zachować adapter starych wywołań WordPiece. Testować rzeczywisty tokenizer EN i PL po jego dodaniu w P2.
+- [x] Rozszerzyć mapowanie przez offsety/identyfikatory słów; zachować adapter starych wywołań WordPiece. Rzeczywiste tokenizery EN i PL oraz przypadki normalizacji sprawdzone w P2.
 - [x] Zaimplementować perturbacje wystąpień słów w tekście lub parze, z zachowaniem kolejności i granic P/H. Dostępne ceil k%, remisy według kolejności i jawny ranking signed/absolute; wybór rankingu w eksperymentach należy do protokołu P0.
 - [ ] Dla IG interpolować tylko embeddingi treści; tokeny specjalne pozostają stałe. Maska i długości pochodzą z oryginalnego wejścia, aby baseline PAD nie usuwał ścieżki gradientowej ani nie zmieniał poolingu.
 - [ ] Testować polskie znaki, powtarzające się słowa, interpunkcję, pusty tekst/segment, oba segmenty o tym samym słowie, truncation i przejście offsetów Unicode do UTF-16 w UI.
@@ -77,7 +77,7 @@ Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzen
 
 **Odbiór:** te same słowa trafiają do heatmapy, perturbacji i top-k; tensorowy forward odtwarza predykcję. To zależność dla P4-P6.
 
-Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na czterech lokalnych checkpointach. Porównanie z kodem sprzed zmian nie wykazało różnic predykcji na sprawdzonych przykładach. Test CUDA i zgodność IG CPU/GPU zostały potwierdzone zweryfikowanym importem z Tesli T4. Rzeczywiste tokenizatory transformerów pozostają do sprawdzenia w P2. Szczegóły w dokumencie postępu.
+Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na czterech lokalnych checkpointach. Porównanie z kodem sprzed zmian nie wykazało różnic predykcji na sprawdzonych przykładach. Test CUDA i zgodność IG CPU/GPU zostały potwierdzone zweryfikowanym importem z Tesli T4. Rzeczywiste tokenizery transformerów EN/PL oraz offsety sprawdzone w P2. Szczegóły w dokumencie postępu.
 
 ### P2. DistilBERT EN i HerBERT PL
 
@@ -92,6 +92,8 @@ Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na
 - [ ] Uruchomić pierwsze treningi i porównania, a następnie replikacje 42/43/44 zgodnie z rejestrem. Metryki liczyć na pełnym teście bez używania go do dalszego doboru.
 
 **Odbiór:** cztery zadania mają rzeczywiste checkpointy, metryki, manifesty, predykcje w aplikacji i zgodne mapowanie słów. P2 nie czeka na ukończenie wszystkich metod XAI.
+
+Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są wdrożone. Zweryfikowano istniejący prototyp DistilBERT SST-2 i rzeczywisty tokenizer HerBERT-a. Własne fine-tuningi, strojenie, replikacje i integracja w aplikacji pozostają do wykonania; nie oznaczamy P2 jako ukończonego.
 
 ### P3. Embeddingi pretrained i bi-encoder B
 

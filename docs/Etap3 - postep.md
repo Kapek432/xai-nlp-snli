@@ -63,11 +63,25 @@ Decyzja wykonawcza: wykonujemy pionowy test P1 -> IG na istniejącym BiLSTM prze
 
 ## Zweryfikowany import wyników GPU
 
-Zaimportowano wyniki użytkownika z `stage3_gpu_outputs.zip` do `results/gpu_checks/`. Urządzenie: Tesla T4, PyTorch 2.11.0+cu130, CUDA 13.0. Przeszło 77 testów bez błędów i skipów, w tym rzeczywisty backward CUDA. Wszystkie 92 pliki paczki wejściowej pasują do lokalnego projektu i rewizji `e3ec9ac`; zweryfikowano także 65 kopii źródeł, cztery checkpointy, hashe artefaktów oraz zgodność raportu z historią runu. Kod z archiwum nie był wykonywany podczas importu.
+Zaimportowano wyniki użytkownika z `stage3_gpu_outputs.zip` do `results/gpu_checks/`. Urządzenie: Tesla T4, PyTorch 2.11.0+cu130, CUDA 13.0. Przeszło 77 testów bez błędów i skipów, w tym rzeczywisty backward CUDA. W chwili importu wszystkie 92 pliki paczki wejściowej odpowiadały lokalnej rewizji `e3ec9ac`; zweryfikowano także 65 kopii źródeł, cztery checkpointy, hashe artefaktów oraz zgodność raportu z historią runu. Kod z archiwum nie był wykonywany podczas importu.
 
 Dla czterech modeli wykonano IG przy 8/16/32/64 krokach. Największa różnica atrybucji own/Captum wyniosła 1,43e-6, CPU/GPU 9,54e-7, a różnica prawdopodobieństw CPU/GPU 1,19e-7. Dodatkowo odtworzono lokalnie własne IG przy 8 krokach dla każdego modelu i porównano ze zwróconym odniesieniem CPU; największa różnica około 1,31e-6 mieści się w przyjętej tolerancji. Kontrola zupełności pozostała zgodna z raportowanymi surowymi atrybucjami.
 
 Dowody: `results/gpu_checks/import_verification.json`, `ig_verification_cuda.json`, `ig_verification_cuda_run.json`, `cuda_tests.xml` i `cuda_tests.log`. Manifesty paczki wejściowej i eksportu są zachowane w `results/gpu_checks/provenance/`. Pełna historia runu i figura pozostają lokalnie poza gitem; raporty i hashe są wersjonowane. To potwierdzenie działania adaptera oraz IG w tym środowisku i na tych przykładach, nie pełna ewaluacja jakości XAI ani potwierdzenie przyszłych transformerów.
+
+## P2: wspólny adapter transformerów
+
+Wdrożono `neural/transformer.py` i `neural/transformer_encoding.py`: wspólną predykcję, batchowanie, mapowanie podsłów, gradienty, PAD baseline i pobieranie rzeczywistych macierzy attention. Adapter korzysta z natywnych identyfikatorów i masek tokenizatora, segmentów `sequence_ids`, token-type IDs tam, gdzie model je obsługuje, oraz stałych pozycji. Odmawia przypisania niezgodnego porządku etykiet do datasetu. Checkpoint zapisuje model, tokenizer, limit wejścia i metadane wrappera w nowym katalogu; istniejących checkpointów nie nadpisuje.
+
+Minimalną wersję Transformers w `pyproject.toml` ustawiono na 5.19, zgodnie z przetestowanym interfejsem tokenizerów. Lockfile został zaktualizowany offline bez zmiany wersji zainstalowanych pakietów.
+
+Zweryfikowano konfigurację rzeczywistego HerBERT-a: architektura `bert`, tokenizer BPE. Nie zastępujemy jej założeniem o RoBERTa. Test z prawdziwym tokenizerem zachowuje polskie znaki, powtórzenia i OOV emoji w oryginalnych offsetach Unicode. Testy WordPiece i BPE obejmują oba typy wejścia, obcięcie, puste segmenty, uwagę, gradienty oraz zapis/odczyt.
+
+Przegląd wykrył przypadek normalizatora łączącego słowa przez usunięcie znaku sterującego. Dla transformerów wprowadzono jawną projekcję `word_projection=overlap`: jeżeli jeden token obejmuje kilka wspólnych słów źródłowych, jego ważność dzielimy proporcjonalnie do liczby pokrytych znaków tych słów. Jest to konwencja projekcji, nie unikalna atrybucja wewnątrz embeddingu. Suma ważności pozostaje zachowana; ścisłe dotychczasowe mapowanie BiLSTM pozostaje domyślne. Porównanie pełnej i przyciętej tokenizacji rozróżnia usunięcie akcentu przez normalizator od faktycznego obcięcia podsłowa: w pierwszym przypadku pokazujemy pełne źródłowe słowo, w drugim wyłącznie widziany fragment. Przypadki odtworzono testami przed poprawką.
+
+Kontrola istniejącego gotowego DistilBERT SST-2 na CPU: zerowa różnica logitów natywnych i adaptera, skończone gradienty, sześć warstw prawdziwego attention oraz różnica IG own/Captum około 2,98e-8. Raport z hashami kodu i checkpointu: `results/transformer_adapter_verification.json`. Ten model ma rolę `prototype`; nie oznaczamy go jako własnego fine-tuningu. Polski smoke używa prawdziwego tokenizatora i małego, niewytrenowanego BERT-a - nie jest wynikiem jakości HerBERT-a.
+
+Końcowa regresja pakietu: 227 testów przechodzi, 1 test CUDA jest lokalnie pominięty. Kontrola rzeczywistego tokenizatora HerBERT-a przechodzi przy obecnym lokalnym cache; na czystym środowisku jest oznaczona jako opcjonalna. Przegląd P0 i P2 przeprowadzono niezależnie; poprawiono izolację publikacji wyników i normalizację offsetów. Pełny P2 pozostaje otwarty: następne są procedury strojenia/treningu, własne cztery fine-tuningi EN/PL i ich replikacje, a następnie integracja API.
 
 ## Następne pakiety
 
@@ -77,11 +91,11 @@ Siatka kandydacka IG ma 72 kombinacje: sum/mean/max, pad/zero/mean_training_embe
 
 Przygotowano [notebook i paczkę Colab Etapu 3](Etap3%20-%20Colab%20GPU.md). Runner obsługuje jawne CUDA i porównanie z CPU, a wynik trafia do osobnego `results/gpu_checks/`. Eksporter wymaga wykonanego testu CUDA bez skipa i zgodnych manifestów/hashy pełnego przebiegu. Lokalnie sprawdzono kod i ścieżkę CPU; wykonanie GPU w Colabie i weryfikacja pobranego archiwum zostały zakończone.
 
-Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pominięty; lint i `git diff --check` bez błędów. Notebook ma poprawny schemat i kompilujące się komórki Python. Runner CPU przeszedł kontrolę czterech checkpointów z krokiem diagnostycznym 2 w osobnym katalogu tymczasowym. Walidator eksportu sprawdził również 113 plików historii tego rzeczywistego przebiegu CPU. Przegląd wskazał konflikt z obcym pakietem `tests` i brak kontroli kopii źródeł w eksporcie; oba przypadki odtworzono testami, a następnie poprawiono. Rzeczywiste uruchomienie na GPU zostało następnie potwierdzone importem opisanym poniżej.
+Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pominięty; lint i `git diff --check` bez błędów. Notebook ma poprawny schemat i kompilujące się komórki Python. Runner CPU przeszedł kontrolę czterech checkpointów z krokiem diagnostycznym 2 w osobnym katalogu tymczasowym. Walidator eksportu sprawdził również 113 plików historii tego rzeczywistego przebiegu CPU. Przegląd wskazał konflikt z obcym pakietem `tests` i brak kontroli kopii źródeł w eksporcie; oba przypadki odtworzono testami, a następnie poprawiono. Rzeczywiste uruchomienie na GPU zostało następnie potwierdzone importem opisanym w tym dokumencie.
 
-- [ ] Dokończyć P0: macierz modeli/wariantów i rejestr runów, konfiguracja seedów oraz siatka ablacji zamrażana na walidacji.
-- [ ] P1: infrastruktura i adapter BiLSTM są wdrożone; CUDA sprawdzone na Tesli T4; pozostają kontrole rzeczywistych tokenizerów transformerów w P2.
-- [ ] P2: wrapper i treningi DistilBERT/HerBERT.
+- [ ] Dokończyć P0: rejestr i seedy są wdrożone; pozostaje implementacja brakujących baseline'ów i zamrożenie siatki na walidacji.
+- [x] P1: infrastruktura, adapter BiLSTM i CUDA sprawdzone; tokenizery transformerów EN/PL i offsety zostały zweryfikowane w P2.
+- [ ] P2: adapter DistilBERT/HerBERT wdrożony; pozostają strojenie, własne treningi, replikacje i integracja API.
 - [ ] P3: embeddingi pretrained i bi-encoder B.
 - [ ] P4: IG own/Captum i pierwsze testy RQ2 są wdrożone dla BiLSTM; pozostają pozostałe metody i integracja nowych modeli.
 - [ ] P5: runner, comp/suff i bootstrap.
