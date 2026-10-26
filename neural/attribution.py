@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 import torch
 from torch import Tensor
 
-from common.interface import TextBatch, TextInput
+from common.interface import PredictProbaModel, TextBatch, TextInput
 from common.words import WordSpan, word_spans
 from neural.encoding import pair_token_limits
 
@@ -33,6 +33,23 @@ class AttributionBatch:
     special_mask: Tensor
     token_words: list[list[WordSpan | None]]
     coverage: list[dict[str, int | bool]]
+
+
+@runtime_checkable
+class GradientModel(PredictProbaModel, Protocol):
+    """Neural model adapter for differentiable, fixed-mask embedding explanations."""
+
+    def encode_for_attribution(self, texts: TextBatch) -> AttributionBatch:
+        """Encode original inputs and retain their structural metadata."""
+        ...
+
+    def attribution_embeddings(self, batch: AttributionBatch) -> tuple[Tensor, Tensor]:
+        """Return original and reference embeddings with structural tokens fixed."""
+        ...
+
+    def attribution_logits(self, embedded: Tensor, batch: AttributionBatch) -> Tensor:
+        """Return differentiable logits under the original masks and lengths."""
+        ...
 
 
 def _bilstm_words(

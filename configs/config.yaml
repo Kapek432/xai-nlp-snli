@@ -129,6 +129,8 @@ explain:
     backend: captum  # own | captum
     n_steps: 50
     baseline: pad
+    # Diagnostic convergence sweep; not a test-set hyperparameter search.
+    verification_steps: [8, 16, 32, 64]
   lime:
     num_samples: 500
   shap:
