@@ -1,8 +1,8 @@
 {
   "scope": "Input bundle integrity only; no pretrained GPU training performed",
   "archive": "results/large/transformer_training_input.zip",
-  "archive_size": 9986138,
-  "archive_sha256": "d811ea6fadf8c1e75a2014db6af1274c4c417a71e2c388f9bacc6f8bedb9665b",
+  "archive_size": 9986150,
+  "archive_sha256": "4b1a9b9ece394cbf5a2979ab07797fd62b8bf656009b012805457a97f7eee4c0",
   "verified_files": 119,
   "datasets": {
     "sst2": {

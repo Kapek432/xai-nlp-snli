@@ -290,4 +290,4 @@ def test_training_notebook_is_valid_python_and_preserves_resume_and_seed_protoco
     joined = "\n".join(cells)
     assert "torch.cuda.is_available()" in joined and "--allow-partial" in joined
     assert "--mode" in joined and "tune" in joined and "train" in joined
-    assert "transformer_training_outputs.zip" in joined
+    assert 'Path(f"/content/{DATASET}_training_outputs.zip")' in joined

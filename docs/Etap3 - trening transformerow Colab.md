@@ -30,8 +30,8 @@ Nie zmniejszamy zbiorów ani siatki w notebooku. Długi przebieg SNLI można roz
 3. Przy pierwszym uruchomieniu pozostawić `RESTORE_PROGRESS = False`. Przy wznowieniu ustawić `True` i wgrać wcześniejszy `transformer_training_progress.zip` lub pełny eksport z identycznego wejścia.
 4. Wykonać instalację zależności i testy. Dwa testy małych modeli muszą faktycznie trenować na CUDA; test prawdziwego tokenizatora HerBERT-a ma wcześniej przygotowany cache. Eksport odrzuca błędy i skipy.
 5. Wybrać `DATASET = "sst2"`, zachować seedy 42/43/44 i wykonać strojenie. W przypadku długiego treningu można przerwać komórkę i uruchomić eksport częściowy po przynajmniej jednej ukończonej próbie.
-6. Pobrać paczkę postępu, uruchomić finał i pobrać `transformer_training_outputs.zip`. Po ukończeniu dowolnego seeda można ponownie wykonać eksport częściowy.
-7. Przekazać ZIP do weryfikacji i analizy. Następnie powtórzyć notebook dla pozostałych zbiorów.
+6. Pobrać paczkę postępu, uruchomić finał i pobrać `<DATASET>_training_outputs.zip`, np. `sst2_training_outputs.zip`. Po ukończeniu dowolnego seeda można ponownie wykonać eksport częściowy.
+7. Przekazać ZIP do weryfikacji i analizy. W tej samej sesji wrócić do punktu 5 notebooka, zmienić `DATASET` i powtórzyć punkty 5–9 dla pozostałych zbiorów.
 
 Po przywróceniu wyników kod nadal pochodzi z oryginalnej paczki wejściowej. Wznawianie sprawdza kontekst danych, kodu, parametrów, wersji bibliotek i urządzenia, a następnie integralność checkpointów. Zmiana kontekstu wymaga nowego protokołu przez `--no-resume`; najczytelniej zacząć w świeżym środowisku. Wyników z różnych wersji środowiska nie łączymy jako tej samej definicji eksperymentu.
 
@@ -54,7 +54,7 @@ W katalogu projektu rozpakowanym z wejścia w Colabie:
 
 ```bash
 python scripts/package_colab_transformers.py --export --dataset sst2 --allow-partial --output /content/transformer_training_progress.zip
-python scripts/package_colab_transformers.py --export --dataset sst2 --output /content/transformer_training_outputs.zip
+python scripts/package_colab_transformers.py --export --dataset sst2 --output /content/sst2_training_outputs.zip
 ```
 
 Eksport pełny wymaga wszystkich trzech seedów, pełnej siatki, testów CUDA oraz zgodnych hashy źródeł, danych, historii i wag. Eksport częściowy jawnie zapisuje liczbę ukończonych prób i seedów; przed zakończeniem strojenia nie deklaruje wyboru parametrów. Archiwum zawiera także indeksy eksperymentów potrzebne do ponownego użycia ukończonych runów. Same dane, checkpointy, duże ZIP-y i pełne historie pozostają poza gitem.
