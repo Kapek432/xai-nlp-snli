@@ -1,0 +1,198 @@
+{
+  "cohort_version": "full_v1",
+  "sampling_seed": 42,
+  "datasets": {
+    "sst2": {
+      "full_count": 872,
+      "slow_count": 250,
+      "class_counts": {
+        "0": 428,
+        "1": 444
+      },
+      "slow_class_counts": {
+        "0": 123,
+        "1": 127
+      },
+      "full_sha256": "acb09d96d59fce5aee6f52b56dc5d17196b508237f34f8e6ffc5bd9e56382fd6",
+      "slow_sha256": "a24a034ff77201bff4752ffdc8e745b4b41ad5aeb80a6835ef0356c67a436ac3",
+      "manifest_sha256": "c28be681dd6aafa9fc9c105e7388a34cfa74ac1e314e4d00ee9c45d9791a07ff",
+      "selection": "stratified",
+      "id_strategy": "row_and_content_hash",
+      "duplicate_test_inputs": 0,
+      "primary_input_overlap": {
+        "train_test": 0,
+        "val_test": 0,
+        "train_val": 0
+      },
+      "source_files": {
+        "summary.json": {
+          "sha256": "29716a26be90b96cbb0291bd4fa4925fff331d739fbd13725c83759f149302bb",
+          "size_bytes": 813
+        },
+        "train.parquet": {
+          "sha256": "65d89a2366b0f9d4fb4132c20f48762ffcd3c241e2569e81d601b3b27d70f6d4",
+          "size_bytes": 2312764
+        },
+        "val.parquet": {
+          "sha256": "f07f76fba6219f45742b4683654fc35f0ad76e82972a9707030ac483cf3316a1",
+          "size_bytes": 266514
+        },
+        "test.parquet": {
+          "sha256": "8eeec29798f44a1e7f176cefc958a83268ca92778759d9ea7f00611db23191dd",
+          "size_bytes": 67040
+        }
+      }
+    },
+    "snli": {
+      "full_count": 1000,
+      "slow_count": 250,
+      "class_counts": {
+        "0": 343,
+        "1": 328,
+        "2": 329
+      },
+      "slow_class_counts": {
+        "0": 86,
+        "1": 82,
+        "2": 82
+      },
+      "full_sha256": "653eb7da7bb04a6aeb73a578745028e62b00fa15e6fababa3d3c72a30714851c",
+      "slow_sha256": "3557aae938c2089e4c0bd41fca32f21fb6637f2bf9191ae0b31e74841c3cb4dc",
+      "manifest_sha256": "cd2bbda9a63d709be4f291d07cbd182239137c13ba5f93c3dc81b1ccd5db8f2c",
+      "selection": "preserved_test_explain",
+      "id_strategy": "row_and_content_hash",
+      "duplicate_test_inputs": 0,
+      "primary_input_overlap": {
+        "train_test": 0,
+        "val_test": 0,
+        "train_val": 0
+      },
+      "source_files": {
+        "summary.json": {
+          "sha256": "9c424eacc61fc36287d23957f4cb7a92fbc861f24f25e92da594af473bee17dd",
+          "size_bytes": 1138
+        },
+        "train.parquet": {
+          "sha256": "1a4a62f49f22436d90584f0e1fe2bf82565fa1126b7fbd4553cd2582c8ea4a10",
+          "size_bytes": 3126699
+        },
+        "val.parquet": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size_bytes": 386507
+        },
+        "test.parquet": {
+          "sha256": "d718c6e0950318c557e0abb06c8d868f1c38a6d61b37be8c1d85a749f86d3fb3",
+          "size_bytes": 383970
+        },
+        "test_explain.parquet": {
+          "sha256": "7c49502e44753db4d8ff89197c02fc30ba553507866f4aeab974bd92f5e5db9f",
+          "size_bytes": 66125
+        }
+      }
+    },
+    "polemo2": {
+      "full_count": 722,
+      "slow_count": 250,
+      "class_counts": {
+        "0": 300,
+        "1": 197,
+        "2": 117,
+        "3": 108
+      },
+      "slow_class_counts": {
+        "0": 104,
+        "1": 68,
+        "2": 41,
+        "3": 37
+      },
+      "full_sha256": "47a1d04b4ae341b81294b9e9fc4332c80f7f357c7ab82312436a5f273e340949",
+      "slow_sha256": "a854dd70a08435cfc0822201f1c7beeb23d8e21785d32f75a14a1d54742efcb7",
+      "manifest_sha256": "909865a95bc98f84b71582cdb941145741f6c39b0977a7c013de1e01241e021a",
+      "selection": "stratified",
+      "id_strategy": "source",
+      "duplicate_test_inputs": 0,
+      "primary_input_overlap": {
+        "train_test": 0,
+        "val_test": 0,
+        "train_val": 0
+      },
+      "source_files": {
+        "summary.json": {
+          "sha256": "0cda3b8c307cf6a85d0d44dcd29451c3f8e73648b50b4a8b467ce5e6a5d36d84",
+          "size_bytes": 1884
+        },
+        "test.parquet": {
+          "sha256": "47a1d04b4ae341b81294b9e9fc4332c80f7f357c7ab82312436a5f273e340949",
+          "size_bytes": 387944
+        },
+        "test_explain.parquet": {
+          "sha256": "515c0bf6cfe9046a82c7fb50fa6e5941dbbadb56a645d4608d6356c620f002a9",
+          "size_bytes": 118368
+        },
+        "test_explain_slow.parquet": {
+          "sha256": "e0d762a410a909dd70aced2353c7238eb7d070b398a5a351fec1fed75870cd93",
+          "size_bytes": 34952
+        },
+        "train.parquet": {
+          "sha256": "4d6372f11f27732501f61b1fecf290a85842cce1f245236341d3b1beb31b17ab",
+          "size_bytes": 3160923
+        },
+        "val.parquet": {
+          "sha256": "4a09271cd58994e32d07f3adb116be05eb600a6de9c6f5b8369898b1a92b498d",
+          "size_bytes": 393834
+        }
+      }
+    },
+    "cdsc_e": {
+      "full_count": 1000,
+      "slow_count": 250,
+      "class_counts": {
+        "0": 190,
+        "1": 744,
+        "2": 66
+      },
+      "slow_class_counts": {
+        "0": 48,
+        "1": 186,
+        "2": 16
+      },
+      "full_sha256": "533ccd443d200be5ede881c7127061d45fd20e0a71f1ed07df4a6eb6fbd82b75",
+      "slow_sha256": "1c92701a84abf8239bb3a0e97da6d8426fd343bc7775beb7535e93333a3eb43a",
+      "manifest_sha256": "6a8b53e1d5ebf71c850091469f9720497137aff697400122c59029c5e9d017a2",
+      "selection": "stratified",
+      "id_strategy": "source",
+      "duplicate_test_inputs": 2,
+      "primary_input_overlap": {
+        "train_test": 0,
+        "val_test": 0,
+        "train_val": 0
+      },
+      "source_files": {
+        "summary.json": {
+          "sha256": "7f0a54c5685e6ab055614e9f482a35bdb2050135387ad2a3a8331b78fa6dc517",
+          "size_bytes": 1779
+        },
+        "test.parquet": {
+          "sha256": "533ccd443d200be5ede881c7127061d45fd20e0a71f1ed07df4a6eb6fbd82b75",
+          "size_bytes": 53970
+        },
+        "test_explain.parquet": {
+          "sha256": "4cb3ecae2baa56440cff1b0f82c2d75926e18db7049d6273e256e9cd70869f06",
+          "size_bytes": 20827
+        },
+        "test_explain_slow.parquet": {
+          "sha256": "db6b4263a49712c3b5440d1ff58734a21f5a81058bca389a40fb3717ecbe36ef",
+          "size_bytes": 9649
+        },
+        "train.parquet": {
+          "sha256": "5f2882855c475a70591fda4f1560a77f73f748d62601d52b98730dc0fc86136e",
+          "size_bytes": 415754
+        },
+        "val.parquet": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size_bytes": 55507
+        }
+      }
+    }
+  }
+}

@@ -119,6 +119,12 @@ bilstm:
     dropout: [0.2, 0.5]
 
 explain:
+  subsets:
+    full_size: 1000
+    slow_size: 250
+    seed: 42
+    # Preserve the established SNLI-1000 cohort; legacy PL 200/50 remains untouched.
+    preserve_existing: [snli]
   ig:
     backend: captum  # own | captum
     n_steps: 50
@@ -345,5 +351,6 @@ app:
 paths:
   data_raw: data/raw
   data_processed: data/processed
+  explain_subsets: data/processed/xai/full_v1
   models: models
   results: results
