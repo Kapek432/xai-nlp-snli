@@ -1,0 +1,197 @@
+# Spotkanie 3 - plan implementacji i materiałów
+
+Spotkanie 2 zakończone; użytkownik potwierdził brak nowych uwag prowadzącego i zmian zakresu. Prace wykonujemy w kolejności zależności, bez dat i sztywnych okien czasowych.
+
+**Cel:** na spotkaniu 3 pokazać przejście od klasyfikacji i wag TF-IDF do działających, porównywalnych wyjaśnień modeli neuronowych EN/PL, z dowodami poprawności implementacji i pierwszymi pomiarami wierności.
+
+**Status dokumentu:** plan zaakceptowany do rozpoczęcia implementacji. Bieżące wykonanie i wyniki kontroli opisuje [postęp Etapu 3](Etap3%20-%20postep.md). Nazwy niewdrożonych plików i interfejsy poniżej pozostają propozycjami. Przygotowanie próbek nie jest jeszcze treningiem ani ewaluacją XAI.
+
+## 1. Co rzeczywiście mamy
+
+- Dane SST-2, SNLI, PolEmo2.0-IN i CDSC-E oraz lokalne przygotowane pliki. Kierunek CDSC-E jest ustalony: B = przesłanka, A = hipoteza.
+- Sześć lokalnych checkpointów TF-IDF: cztery modele zbiorów oraz dwa warianty NLI tylko na hipotezie. Cztery checkpointy BiLSTM scratch, dla NLI w wariancie A: jedna sekwencja P + separator + H. Istnieją metryki i manifesty wcześniejszych treningów; obecność plików nie zastępuje nowego testu ich odtwarzania.
+- Działającą strukturę API i UI, wspólny `PredictProbaModel`, `Explanation`, offsety i segmenty atrybucji, mechanizm wersjonowanych runów w `common/runs.py` oraz przygotowanie paczki Colab.
+- Prototyp notebookowy IG/LIME i lokalny gotowy checkpoint SST-2 w `models/hf/distilbert-sst2`. Nie jest to jeszcze wspólny pipeline ani komplet własnych fine-tuningów EN/PL.
+- Materiały spotkania 2 w `report/prezentacje/spotkanie2/`, w tym zapowiedzi zakresu na slajdach 52-54.
+
+## 2. Co trzeba dopiero zbudować
+
+- `explain/ig.py`, `lime_expl.py`, `shap_expl.py`, `attention.py`, `occlusion.py`, `grad_x_input.py` i `random_baseline.py` zawierają szkielety zgłaszające `NotImplementedError`.
+- `eval/faithfulness.py` nie liczy jeszcze comp/suff. Moduł artefaktów NLI również pozostaje szkieletem na późniejszy etap.
+- `api/registry.py` ma loadery wyłącznie TF-IDF i BiLSTM; cztery transformery w configu mają `path: null`. `api/main.py` rejestruje tylko wyjaśnienia liniowe.
+- `common/words.py` scala tokeny według prefiksu `##`. To nie wystarcza jako wspólny adapter WordPiece/BPE i oryginalnych słów EN/PL.
+- `BiLSTMPredictProba.predict_proba()` wyłącza gradienty i zwraca NumPy. IG potrzebuje osobnej ścieżki tensorowej do embeddingów i logitów; samo `predict_proba` wystarczy do LIME/SHAP, ale nie do metod gradientowych.
+- Nie ma jeszcze obsługi embeddingów pretrained ani bi-encodera B. Warianty muszą zachować możliwość odczytu obecnych checkpointów.
+- `MethodComparisonPage.tsx` i `FaithfulnessPage.tsx` czytają dane demonstracyjne z `web/src/mocks/`. Samo ustawienie `live` w configu nie wdroży porównań.
+- Starszy `docs/Plan realizacji.md` zawiera historyczny plan EN. Obowiązujący pełny zakres wyznaczają `docs/Plan rozszerzenia PL.md`, `docs/decisions.md`, `docs/Harmonogram.tex` i końcowe materiały spotkania 2.
+
+## 3. Zakres i proponowana kolejność
+
+Rekomendacja: budować wspólną pionową ścieżkę od wejścia przez model i wyjaśnienie do metryki i UI, a następnie rozszerzać ją na wszystkie cztery zbiory oraz właściwe warianty. Równolegle czasowo mogą trwać treningi GPU, gdy lokalnie implementujemy i weryfikujemy metody. Organizacyjnie zachowujemy wspólną kolejkę zadań bez stałych przypisań do osób.
+
+Alternatywa polegająca na wykonaniu wszystkich treningów przed XAI opóźnia wykrycie problemów z gradientami, tokenizacją i kosztem metod. Rozpoczęcie od samego UI nie daje wyników badawczych. Dlatego najpierw kontrakt i mały przebieg end-to-end, następnie rozszerzenie i eksperymenty.
+
+**Zakres na spotkanie 3:** wszystkie rodziny modeli EN/PL, wdrożone warianty embeddingów i B z pierwszymi porównaniami, wszystkie zadeklarowane metody we właściwych rodzinach, testy RQ2, pierwsze comp/suff dla EN/PL, działające porównanie metod w aplikacji. Wyniki wstępne mają jawne liczebności i seedy.
+
+**Pełny zakres do oddania pozostaje bez zmian:** cała macierz, trzy seedy treningów 42/43/44, powtórzenia metod losowych 101/102/103, pełne próbki 872/1000/722/1000 oraz wspólna próba 250 dla wolnych metod, cztery osie ablacji, artefakty SNLI/CDSC-E i e-SNLI EN. Kolejność prac nie oznacza redukcji tego zakresu.
+
+## 4. Zasady wspólne i kryteria jakości
+
+- Trening na train; tuning, limity wejścia, wybór checkpointu i protokołu na val. Test nie służy do dobierania konfiguracji ani wybierania korzystnych metod.
+- Jakość klasyfikacji: pełny test, accuracy, macro-F1 i wyniki klasowe. Dla CDSC-E obowiązkowo kontekst baseline'u większościowego. Wyższy wynik transformera jest hipotezą, a nie warunkiem uznania implementacji za poprawną.
+- Wersjonowane `test_explain`: SST-2 872, SNLI 1000, PolEmo 722, CDSC-E 1000; `test_explain_slow`: 250 na zbiór, zawarte w większej próbie. Wszystkie metody porównujemy także na wspólnych 250 ID. Pilotażowe PL 200/50 i dotychczasowe manifesty pozostają nienadpisane.
+- Seedy treningów 42/43/44 i metod losowych 101/102/103. Powtórzenia na tym samym przykładzie nie stają się niezależnymi przykładami w bootstrapie.
+- Wyjaśniamy klasę wybraną na oryginalnym wejściu. Klasa pozostaje stała podczas perturbacji. Metadane rozróżniają logit/probability i wersję modelu.
+- Jedna definicja słowa, offsety Unicode i segmenty P/H. Obcięte fragmenty nie trafiają do rankingu, mianownika k% ani pozornego wyjaśnienia. Zachowujemy informację o pokryciu wejścia.
+- Comp/suff dla k = 1, 5, 10, 20, 50%, obie strategie delete/mask. Znaczenie maski dla każdej rodziny modelu opisujemy jawnie; OOV w TF-IDF nie jest natywną maską transformera.
+- Bootstrap 1000 resampli, CI 95%, sparowane porównania metod na tych samych ID. Oddzielamy niepewność po przykładach od zmienności treningów i metod.
+- Każdy wynik ma dataset, run/checkpoint, seed, ID przykładu, metodę, parametry, target, truncation, czas i sprzęt. Cache uwzględnia te elementy. Małe podsumowania i figury przechowujemy oddzielnie od dużych wyników per przykład.
+- Nie wymuszamy pełnej macierzy niepasujących metod: rollout tylko transformery; IG i gradient × input tylko modele różniczkowalne. Atrybucje n-gramów TF-IDF wymagają jawnego przejścia do wystąpień słów przed oceną top-k.
+
+## 5. Kolejka implementacji
+
+Przy wdrażaniu każdego pakietu: najpierw test niebanalnej logiki i potwierdzenie jego niepowodzenia, potem implementacja i test przechodzący, następnie test regresji obszaru oraz osobny spójny commit. Poniższe pliki testowe są planowane, o ile nie istnieją. Dokładne wywołania zewnętrznych bibliotek należy sprawdzić w aktualnej dokumentacji przez Context7 przed implementacją; ten dokument nie ustala niezweryfikowanej składni ich API.
+
+### P0. Zamrożenie protokołu i rejestr eksperymentów
+
+**Pliki:** `configs/config.yaml`, `common/runs.py`, `data_io/prepared.py`, nowy `scripts/prepare_explain_subsets.py`, nowe `tests/test_explain_subsets.py`, dokument decyzji dla Etapu 3.
+
+- [ ] Zapisać dokładną macierz modeli, embeddingów, A/B, seedów i metod oraz siatkę czterech ablacji. Brakujące wartości ustalać na walidacji; nie dziedziczyć przypadkowych ustawień prototypu jako decyzji badawczej.
+- [x] Przygotować wersjonowane próbki pełne i slow bez modyfikacji danych dawnych runów. Zapisać ID, hashe, liczebności klas i relację zagnieżdżenia. Wersja lokalna: `data/processed/xai/full_v1/`; podsumowanie: `results/explain_subsets_summary.json`.
+- [ ] Ustalić identyfikator wariantu oraz układ checkpointów/metryk dla wielu runów, wykorzystując istniejący `ExperimentRun`. Oddzielić trening modelu od runu XAI.
+- [x] Sprawdzić rozłączność względem train/val, deterministyczność ID, poprawne liczebności i nienadpisanie historycznych artefaktów. Kontrola dotyczy identycznych wejść; powtórzenia wewnątrz oficjalnego testu są zachowane i raportowane.
+
+**Odbiór:** jawna lista wszystkich zaplanowanych runów i odtwarzalne próbki. Dotychczasowe wyniki nadal odczytywane.
+
+### P1. Wspólne słowa, perturbacje i ścieżka gradientowa
+
+**Pliki:** `common/interface.py`, `common/words.py`, nowy `common/perturbations.py`, `neural/bilstm.py`, `neural/encoding.py`; `tests/test_words.py`, nowe `tests/test_perturbations.py` i `tests/test_gradient_adapter.py`.
+
+**Kontrakt:** opis zakodowanego wejścia zawiera identyfikatory tokenów, maski, mapę token -> słowo, offsety, segmenty, flagi tokenów specjalnych i truncation. Adapter gradientowy udostępnia tensorowy forward od embeddingów do logitów przy niezmienionych maskach i długościach. Zwykłe `predict_proba` zachowuje dotychczasowy kontrakt.
+
+- [ ] Rozszerzyć mapowanie przez offsety/identyfikatory słów; zachować adapter starych wywołań WordPiece. Testować rzeczywisty tokenizer EN i PL po jego dodaniu w P2.
+- [ ] Zaimplementować perturbacje wystąpień słów w tekście lub parze, z zachowaniem kolejności i granic P/H. Ustalić zaokrąglanie k% (propozycja: ceil i minimum 1 dla niepustego wejścia), remisy oraz ranking signed/absolute przed analizą testu.
+- [ ] Dla IG interpolować tylko embeddingi treści; tokeny specjalne pozostają stałe. Maska i długości pochodzą z oryginalnego wejścia, aby baseline PAD nie usuwał ścieżki gradientowej ani nie zmieniał poolingu.
+- [ ] Testować polskie znaki, powtarzające się słowa, interpunkcję, pusty tekst/segment, oba segmenty o tym samym słowie, truncation i przejście offsetów Unicode do UTF-16 w UI.
+- [ ] Potwierdzić zgodność predykcji zwykłej i tensorowej oraz niezerowe, skończone gradienty BiLSTM. Sprawdzić dostępność backward na docelowym GPU i CPU bez przełączania modelu w losowy tryb treningowy.
+
+**Odbiór:** te same słowa trafiają do heatmapy, perturbacji i top-k; tensorowy forward odtwarza predykcję. To zależność dla P4-P6.
+
+### P2. DistilBERT EN i HerBERT PL
+
+**Pliki:** nowe `neural/transformer.py`, `neural/transformer_training.py`, `scripts/train_transformers.py`, notebook Colab; istniejące `common/runs.py`, `api/registry.py`, `configs/config.yaml`; nowe `tests/test_transformer.py` i `tests/test_transformer_training.py`.
+
+**Kontrakt:** wrapper z `predict_proba(TextBatch)`, uporządkowanymi etykietami, pokryciem wejścia i adapterem gradientowym z P1; zapis/odczyt checkpointu wraz z tokenizerem, konfiguracją i manifestem. Loader rodziny w rejestrze zwraca ten wrapper.
+
+- [ ] Wykonać mały smoke test treningu, zapisu/odczytu, batchowania, mapowania klas i obu typów wejścia. Testy jednostkowe używają małego lokalnego modelu; pobranie/trening właściwych checkpointów to osobny test integracyjny.
+- [ ] Dodać konfiguracje i osobny fine-tuning DistilBERT dla SST-2 i SNLI oraz HerBERT dla PolEmo i CDSC-E. Rewizje źródeł i etykiety zapisać jawnie. Gotowy checkpoint SST-2 oznaczać jako prototyp/referencję, dopóki nie odpowiada protokołowi własnego treningu.
+- [ ] Zachować tuning na val i pełny budżet EN/PL. Dla PL kontynuować selekcję przez macro-F1; nie wymagać zwycięstwa nad baseline'em. Dla limitów HerBERT-a zmierzyć pokrycie i pamięć na train/val.
+- [ ] Sprawdzić prawdopodobieństwa, sumę do 1, round-trip checkpointu i zgodność klas w API. Sprawdzić dostępność macierzy attention dla konkretnego backendu przed wdrożeniem rollout.
+- [ ] Uruchomić pierwsze treningi i porównania, a następnie replikacje 42/43/44 zgodnie z rejestrem. Metryki liczyć na pełnym teście bez używania go do dalszego doboru.
+
+**Odbiór:** cztery zadania mają rzeczywiste checkpointy, metryki, manifesty, predykcje w aplikacji i zgodne mapowanie słów. P2 nie czeka na ukończenie wszystkich metod XAI.
+
+### P3. Embeddingi pretrained i bi-encoder B
+
+**Pliki:** nowy `neural/embeddings.py`, nowy `neural/biencoder.py`, istniejące moduły treningu, skrypty train/tune i paczki Colab; `tests/test_bilstm.py`, nowe `tests/test_embeddings.py` i `tests/test_biencoder.py`.
+
+- [ ] Dodać inicjalizację GloVe EN i fastText EN/PL. Raportować źródło/wersję, wymiar, pokrycie/OOV, obsługę PAD/UNK i aktualizowanie wag. Zweryfikować, czy używamy wektorów słownikowych czy także mechanizmu subword fastText.
+- [ ] Porównać scratch/GloVe/fastText dla EN oraz scratch/fastText dla PL przy ustalonej architekturze. Zachować budżet tuningu; jawnie raportować różnice wymiarów i liczby parametrów.
+- [ ] Dodać B: osobne kodowanie P i H oraz jawnie zapisaną konstrukcję reprezentacji pary. Propozycja: współdzielony encoder i konkatenacja u, v, |u-v|, u*v; to decyzja projektowa do zamrożenia na walidacji, nie już istniejąca implementacja.
+- [ ] Porównać A/B na SNLI i CDSC-E przy tym samym embeddingu i protokole zgodnie z macierzą P0. Zapewnić gradienty i mapę P/H również dla B.
+- [ ] Testować inicjalizację wag, pokrycie, rozdzielenie segmentów, zapis/odczyt wariantów, zgodność starych checkpointów oraz własne model ID w API.
+
+**Odbiór na #3:** warianty wdrożone, pierwsze uczciwe porównania z liczebnością przebiegów. Pełne porównania wszystkich zadeklarowanych wariantów i seedów pozostają obowiązkowe w kolejnej fazie.
+
+### P4. Metody XAI i dowody poprawności RQ2
+
+**Pliki:** istniejące `explain/*.py`, `common/interface.py`; nowe `tests/test_ig.py`, `tests/test_explainers.py`, `tests/test_attention.py` oraz notebook kontroli poprawności.
+
+**Kontrakt:** metody zwracają `list[Explanation]` z offsetami, segmentami i stałym targetem. Metadane zawierają seed, parametry, skalę wyjścia, baseline, kroki i czas. Parametry target/seed muszą być dostępne także w metodach perturbacyjnych; obecne szkielety nie mają pełnego kontraktu.
+
+- [ ] Najpierw random i occlusion jako punkty odniesienia oraz sprawdzenie perturbacji. LIME wdrożyć na działającym `predict_proba`, perturbując obie części NLI i rozróżniając wystąpienia słów.
+- [ ] Zaimplementować gradient × input, własne IG i wariant Captum na wspólnej ścieżce tensorowej. Przy porównaniu obu IG wyrównać baseline, target, sposób całkowania i liczbę kroków.
+- [ ] Wykonać test analityczny na modelu liniowym, zupełność względem różnicy wyjścia, zgodność own/Captum i wykres błędu dla rosnącego m. Kontrolę zupełności liczyć na surowych atrybucjach przed mean/max i wizualną normalizacją; dla raportowanego tekstu uwzględnić wykluczenie tokenów specjalnych.
+- [ ] Sprawdzić dokładne współczynnik × cecha dla LR w przestrzeni cech. Nie utożsamiać bez dowodu n-gramów z atrybucjami słów ani aproksymacji LIME/SHAP z dokładnym rozwiązaniem.
+- [ ] Dodać SHAP z zapisanym wariantem algorytmu/maskera i budżetem; kontrolować minimalny dopuszczalny budżet dla długości wejścia. Nie zakładać, że `max_evals: 200` z obecnego configu wystarczy dla wszystkich opinii.
+- [ ] Dodać rollout: jawne łączenie głów, residual, normalizacja i wybór źródłowego tokenu klasyfikacji. Oznaczyć, że jest to metoda bez bezpośredniej zależności od klasy, jeśli taki wariant implementujemy.
+- [ ] Wykonać integracyjne smoke testy obu języków i zadań we właściwych rodzinach oraz adapterze B. W pilotażu 10 przykładów o różnych długościach zmierzyć czasy i pamięć przed dużymi runami.
+
+**Odbiór:** wszystkie zapowiedziane metody działają tam, gdzie mają zastosowanie; poprawność IG potwierdzają testy i wykres, a nie wygląd heatmapy. Własne IG vs Captum to kontrola implementacji, nie powód podwajania każdej produkcyjnej ewaluacji.
+
+### P5. Wierność i odtwarzalny runner
+
+**Pliki:** `eval/faithfulness.py`, nowy `eval/bootstrap.py`, nowy `scripts/evaluate_explanations.py`, moduł zapisu wyników; nowe `tests/test_faithfulness.py`, `tests/test_bootstrap.py`, `tests/test_explanation_runs.py`.
+
+**Kontrakt:** zapis per przykład: identyfikatory datasetu/runu/próby, target, metoda/seed, k, strategia, bazowe i perturbowane prawdopodobieństwa, comp/suff, czas, parametry. Podsumowania powstają z tych rekordów, bez ponownego generowania atrybucji.
+
+- [ ] Zaimplementować comp i suff z niezmienną klasą, delete/mask i ustaloną zasadą top-k. Nie obcinać ujemnych wyników do zera. Wyjaśnić kierunek interpretacji obu metryk i ograniczenia perturbacji OOD.
+- [ ] Testować ręcznie policzony model, przypadek zmiany klasy po perturbacji, puste/zbyt krótkie wejścia, remisy, zerowe ważności i spójność maskowania P/H.
+- [ ] Dodać batchowanie, zapis postępu i wznowienie bez duplikatów. Cache nie może łączyć checkpointów, seedów, baseline'ów ani strategii usuwania.
+- [ ] Dodać CI i sparowane różnice na wspólnych ID. Nie mieszać wariancji między seedami z bootstrapem po przykładach.
+- [ ] Pierwszy przebieg: transformer SST-2, następnie PolEmo oraz oba NLI, z minimum jedną gradientową i jedną perturbacyjną metodą oraz random/occlusion. To pierwsze wyniki, nie zamiennik docelowej macierzy wszystkich metod.
+- [ ] W kolejnych runach rozszerzyć wyniki na całą macierz; pełne próbki szybkich metod i wspólne 250 dla porównań obejmujących wolne metody. Zapisać rzeczywistą kompletność zamiast przedstawiać wyniki pilota jako pełną ewaluację.
+
+**Odbiór na #3:** pierwsze krzywe comp/suff EN/PL z delete/mask, CI i czasami, podpisane n, model/run i seedami. W pełnym etapie kontynuujemy wszystkie wymagane replikacje.
+
+### P6. Prawdziwe porównanie w aplikacji
+
+**Pliki:** `api/main.py`, `api/registry.py`, `api/schemas.py`, `api/settings.py`, `configs/config.yaml`, `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `ResultsPage.tsx`, `ProgressPage.tsx`; `tests/test_api.py` i odpowiednie testy w `web/tests/`.
+
+- [ ] Podłączyć loadery i dispatch metod do wyników P2-P5. Rozszerzyć odpowiedź wyjaśnienia o target, run, parametry i pokrycie; obecne API zwraca jedynie podstawowe atrybucje.
+- [ ] Dostępność sprawdzać dla konkretnego modelu i metody, nie tylko globalnej flagi rodziny. Dodać wybór wariantu embeddingu/A/B i runu, gdy istnieje.
+- [ ] Podmienić mocki porównania na prawdziwe heatmapy tego samego modelu/wejścia/targetu oraz comp/suff. Kosztowne pełne runy wykonywać offline, a UI zasilać ich wynikami; dla interaktywnych metod jawny budżet i stan oczekiwania/błędu.
+- [ ] Testować zmianę języka/datasetu/modelu, usuwanie starego wyniku i spóźnione odpowiedzi. Fragment obcięty nie może wyglądać jak fragment o zerowej ważności.
+- [ ] Po odbiorze aktualizować flagi `live` i etap 2 -> done, etap 3 -> current. Pełny dashboard wierności oraz artefakty odblokować dopiero po wdrożeniu ich rzeczywistych danych.
+
+**Odbiór:** demonstracja EN/PL na sentymencie i NLI, bez prezentowania danych przykładowych jako pomiarów.
+
+## 6. Kolejność i punkty kontroli
+
+1. **Fundament:** P0 i P1, mały test transformera P2, sprawdzenie gradientów BiLSTM i tokenizacji HerBERT-a. Odbiór: jedno wyjaśnienie end-to-end i rejestr runów.
+2. **Modele i metody:** treningi P2, wdrożenie i pierwsze runy P3; P4 od random/occlusion i IG do LIME/SHAP/rollout. Odbiór: checkpointy wszystkich czterech transformerów, wdrożone warianty i kontrola RQ2.
+3. **Pierwsze eksperymenty:** P4/P5, pilotaż czasu, porównywalne comp/suff EN/PL i kontynuacja replikacji. Odbiór: eksporty do raportu i lista oczekujących runów.
+4. **Aplikacja i materiały:** P6, przykłady ilustracyjne, wykresy i prezentacja. Odbiór: macierz wykonanych runów i prawdziwe wyniki w UI.
+5. **Zamrożenie prezentacji:** snapshot modeli, wyników, figur, źródeł i PDF; dalsze eksperymenty zapisujemy jako nowe runy.
+6. **Próba i spotkanie:** test demo, kontrola PDF, demonstracja offline i próba mówienia. Następnie kontynuujemy pełne eksperymenty do oddania.
+
+Tempo wynika z postępu i dostępności GPU. Pomiar kosztu na 10 zróżnicowanych przykładach poprzedza dużą serię. Wszystkie próbki, seedy, warianty i ablacje pozostają w zakresie; szybsza realizacja pozwala wcześniej przejść do następnego pakietu.
+
+## 7. Materiały na spotkanie 3
+
+Katalog docelowy: `report/prezentacje/spotkanie3/`. Materiały tworzymy po pojawieniu się rzeczywistych wyników. Proponowana liczba slajdów: 20-25, do dostosowania do czasu wystąpienia; nie ustalono długości prezentacji.
+
+- **Krótki powrót do punktu wyjścia:** 1-2 slajdy z rodzinami modeli i pytaniami RQ1-RQ4. Literatura ze spotkania 2 stanowi odniesienie, bez ponownego rozbudowanego przeglądu.
+- **Modele i warianty:** DistilBERT/HerBERT, embeddingi i A/B; accuracy, macro-F1, wyniki klasowe, truncation oraz jawna liczba wykonanych seedów. Pierwsze porównania mają wspólne warunki i zaznaczone ograniczenia.
+- **Jak powstaje wyjaśnienie:** jeden tekst EN i jeden PL, ten sam target, kilka metod; dla NLI osobno zaznaczone P/H. Przykłady z błędną predykcją również mogą być wartościowe, bo wyjaśniamy zachowanie modelu.
+- **RQ2:** test liniowy, wykres błędu zupełności IG względem liczby kroków i own vs Captum. To główny dowód poprawności kodu.
+- **RQ1/RQ4 - pierwsze wyniki:** krzywe comp/suff, delete vs mask, random i occlusion, CI i koszt. Bez gotowej tezy, że jeden język lub metoda jest ogólnie lepsza.
+- **Ograniczenia i dalszy etap:** perturbacje OOD, różne modele/domeny/liczby klas EN/PL, koszt SHAP, pozostałe runy. M_H, podmiana przesłanki i e-SNLI jako następne analizy; wysoki M_H sam nie dowodzi ignorowania P.
+- **Demo:** wybór EN/PL -> zadanie -> model/wariant -> metoda -> heatmapy i pierwsze comp/suff. Zapisany przebieg lub zrzuty tych samych wyników na wypadek problemów podczas pokazu.
+
+Produkty: `spotkanie3.tex` i PDF, `Spotkanie3 - outline.md`, `Spotkanie3 - plan mówienia.md`, mapa kodu, `figures/` i manifest źródeł wyników. Nie tworzymy pięciu częściowo rozbieżnych wersji narracji; outline i notatki odpowiadają finalnej kolejności slajdów. Dokumentacja Markdown bez fizycznego zawijania akapitów.
+
+Równolegle aktualizujemy `report/sections/metodologia.tex` i `wyniki.tex`, a po analizie `dyskusja.tex`. Liczby i figury pochodzą z eksportów runów, nie z ręcznej transkrypcji. Slajdy nie muszą zawierać dat organizacyjnych.
+
+## 8. Ryzyka wymagające kontroli
+
+- **Koszt pełnej macierzy:** wiele wariantów × seedy × metody × długości tekstów. Pomiar na 10 zróżnicowanych przykładach i rejestr runów przed dużym uruchomieniem; bez wymyślania liczby godzin.
+- **Niespójna jednostka słowa:** mapowanie HerBERT/WordPiece, wystąpienia i n-gramy TF-IDF. Kontrole P1 są warunkiem interpretowania rankingów metod.
+- **IG na BiLSTM:** brak gradientów przez wrapper predykcyjny, maski zależne od ID i zachowanie backendu LSTM. Osobny forward od embeddingów i test targetu na docelowym urządzeniu.
+- **Maska i obcięcie:** różne semantyki maskowania i długości mogą zmienić ocenę. Raportować strategię, pokrycie i analizować tylko widziany tekst.
+- **Pozorna replikacja:** trzy seedy wyjaśnienia nie zastępują trzech treningów. Metadane i podsumowania rozróżniają oba źródła zmienności.
+- **Demo bez wyników:** usunięcie nakładki nie wystarczy. Odbiór sprawdza prawdziwe źródło heatmap i metryk dla każdego odblokowanego wariantu.
+
+## 9. Odbiór przed prezentacją
+
+- [ ] Testy właściwe dla każdego pakietu przechodzą; końcowo `uv run pytest` i konfiguracja lint projektu, bez deklarowania sukcesu na podstawie starych wyników.
+- [ ] Frontend: `npm --prefix web test`, `npm --prefix web run lint`, `npm --prefix web run build` oraz sprawdzenie aplikacji na rzeczywistych przykładach.
+- [ ] Model, metoda, target, run i próba są zgodne pomiędzy figurą, tabelą, API i slajdem.
+- [ ] Jest wykres poprawności IG i pierwsze wyniki wierności EN/PL z random, dwiema strategiami i jawnym n.
+- [ ] Są pierwsze porównania embeddingów/A-B; pełna macierz i status replikacji widoczne bez przemilczania braków.
+- [ ] PDF kompiluje się i przeszedł kontrolę wizualną. Cytowania, podpisy i notatki odpowiadają faktycznie pokazanym wynikom.
+- [ ] Snapshot i demo offline pozwalają odtworzyć prezentację bez ponownego treningu.
+
+## 10. Pierwszy konkretny krok
+
+Zacząć od P0 + P1 oraz małego P2: wersjonowane próbki, kontrakt słów i tensorowy forward BiLSTM/transformera. Odbiór pierwszego odcinka: po jednym tekście EN i PL przechodzi predykcję, IG, mapowanie na oryginalne słowa i prostą perturbację, z zapisanym targetem i metadanymi. Dopiero wtedy uruchamiać kosztowną serię eksperymentów. Pozwoli to sprawdzić wspólną infrastrukturę przed mnożeniem runów.
