@@ -24,7 +24,9 @@ from common.tasks import get_dataset
 from data_io.explain_subsets import load_explain_subsets
 from eval.explanation_store import digest, job_lock, load_examples, save_example
 from eval.faithfulness import evaluate_faithfulness
+from explain.grad_x_input import explain_grad_x_input
 from explain.ig import explain_ig
+from explain.lime_expl import explain_lime
 from explain.occlusion import explain_occlusion
 from explain.random_baseline import explain_random
 from neural.bilstm import BiLSTMPredictProba
@@ -60,6 +62,11 @@ class EvaluationRequest:
     ig_score: str = "logit"
     aggregation: str = "sum"
     occlusion_mode: str = "delete"
+    grad_score: str = "logit"
+    lime_samples: int = 500
+    lime_kernel_width: float = 25.0
+    lime_ridge_alpha: float = 1.0
+    lime_mode: str = "delete"
 
 
 def _validate(request, config, device):
@@ -74,14 +81,16 @@ def _validate(request, config, device):
         "ig",
         "random",
         "occlusion",
+        "grad_x_input",
+        "lime",
     }:
         raise ValueError("Unsupported model family or explanation method")
-    if request.method == "random":
+    if request.method in {"random", "lime"}:
         if (
             type(request.method_seed) is not int
             or request.method_seed not in config["experiment_protocol"]["method_seeds"]
         ):
-            raise ValueError("Random requires an explicit protocol method seed")
+            raise ValueError("Random/LIME require an explicit protocol method seed")
     elif request.method_seed is not None:
         raise ValueError("Deterministic methods do not accept a method seed")
     if request.cohort_split not in {"full", "slow"} or type(request.diagnostic) is not bool:
@@ -125,6 +134,30 @@ def _validate(request, config, device):
         raise ValueError("Invalid IG settings")
     if request.occlusion_mode not in {"delete", "mask"}:
         raise ValueError("Invalid occlusion mode")
+    if request.method == "grad_x_input" and (
+        request.grad_score not in {"logit", "probability"}
+        or request.aggregation not in {"sum", "mean", "max"}
+    ):
+        raise ValueError("Invalid gradient times input settings")
+    if request.method == "lime":
+        if (
+            type(request.lime_samples) is not int
+            or request.lime_samples < 2
+            or request.lime_mode not in {"delete", "mask"}
+        ):
+            raise ValueError("Invalid LIME neighborhood settings")
+        for name, value in (
+            ("kernel width", request.lime_kernel_width),
+            ("ridge alpha", request.lime_ridge_alpha),
+        ):
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, Real)
+                or not math.isfinite(value)
+                or value < 0
+                or (name == "kernel width" and value == 0)
+            ):
+                raise ValueError(f"Invalid LIME {name}")
     if device.type not in {"cpu", "cuda"} or (
         device.type == "cuda" and not torch.cuda.is_available()
     ):
@@ -194,8 +227,10 @@ def _checkpoint(request):
 
 
 def _marker(request):
-    needed = "mask" in request.removals or (
-        request.method == "occlusion" and request.occlusion_mode == "mask"
+    needed = (
+        "mask" in request.removals
+        or (request.method == "occlusion" and request.occlusion_mode == "mask")
+        or (request.method == "lime" and request.lime_mode == "mask")
     )
     if not needed:
         return None
@@ -233,6 +268,23 @@ def _explain(model, item, *, request, marker):
             model,
             [item],
             mode=request.occlusion_mode,
+            mask_token=marker,
+            batch_size=request.batch_size,
+            **options,
+        )[0]
+    if request.method == "grad_x_input":
+        return explain_grad_x_input(
+            model, [item], score=request.grad_score, aggregation=request.aggregation, **options
+        )[0]
+    if request.method == "lime":
+        return explain_lime(
+            model,
+            [item],
+            seed=request.method_seed,
+            num_samples=request.lime_samples,
+            kernel_width=request.lime_kernel_width,
+            ridge_alpha=request.lime_ridge_alpha,
+            mode=request.lime_mode,
             mask_token=marker,
             batch_size=request.batch_size,
             **options,
@@ -275,6 +327,25 @@ def _parameters(
             mask_token=marker if request.occlusion_mode == "mask" else None,
             batch_size=request.batch_size,
         )
+    elif request.method == "grad_x_input":
+        method.update(
+            score=request.grad_score,
+            aggregation=request.aggregation,
+            formula="input_times_gradient",
+        )
+    elif request.method == "lime":
+        method.update(
+            num_samples=request.lime_samples,
+            kernel_width=request.lime_kernel_width,
+            ridge_alpha=request.lime_ridge_alpha,
+            mode=request.lime_mode,
+            mask_token=marker if request.lime_mode == "mask" else None,
+            batch_size=request.batch_size,
+            feature_selection="none",
+            distance="cosine_binary_presence_times_100",
+            sampling="uniform_removed_count_without_replacement",
+            regressor="Ridge/cholesky/intercept",
+        )
     return {
         "schema_version": 1,
         "checkpoint_files": checkpoint_files,
@@ -289,7 +360,7 @@ def _parameters(
             "k_percents": list(request.k_percents),
             "removals": list(request.removals),
             "ranking": request.ranking,
-            "mask_token": marker,
+            "mask_token": marker if "mask" in request.removals else None,
             "batch_size": request.batch_size,
         },
         "implementation": _implementation(root),
@@ -304,7 +375,17 @@ def _parameters(
             "tf32_matmul": bool(torch.backends.cuda.matmul.allow_tf32),
             "versions": {
                 name: importlib.metadata.version(name)
-                for name in ("torch", "numpy", "pandas", "transformers", "captum", "tokenizers")
+                for name in (
+                    "torch",
+                    "numpy",
+                    "pandas",
+                    "transformers",
+                    "captum",
+                    "tokenizers",
+                    "lime",
+                    "scikit-learn",
+                    "scipy",
+                )
             },
         },
     }

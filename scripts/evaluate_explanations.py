@@ -38,8 +38,10 @@ def main(argv: list[str] | None = None) -> dict:
         "--cohort", type=Path, help="Defaults to configured explain_subsets/dataset"
     )
     parser.add_argument("--split", choices=["full", "slow"], default="full")
-    parser.add_argument("--method", required=True, choices=["random", "occlusion", "ig"])
-    parser.add_argument("--method-seed", type=int, help="Required only for random: 101/102/103")
+    parser.add_argument(
+        "--method", required=True, choices=["random", "occlusion", "ig", "grad_x_input", "lime"]
+    )
+    parser.add_argument("--method-seed", type=int, help="Required for random/LIME: 101/102/103")
     parser.add_argument("--target", type=int, help="Default: original prediction per example")
     parser.add_argument(
         "--k", nargs="+", type=float, default=config["eval"]["faithfulness"]["k_percents"]
@@ -59,6 +61,13 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--ig-score", choices=["logit", "probability"], default="logit")
     parser.add_argument("--aggregation", choices=["sum", "mean", "max"], default="sum")
     parser.add_argument("--occlusion-mode", choices=["delete", "mask"], default="delete")
+    parser.add_argument("--grad-score", choices=["logit", "probability"], default="logit")
+    parser.add_argument(
+        "--lime-samples", type=int, default=config["explain"]["lime"]["num_samples"]
+    )
+    parser.add_argument("--lime-kernel-width", type=float, default=25.0)
+    parser.add_argument("--lime-alpha", type=float, default=1.0)
+    parser.add_argument("--lime-mode", choices=["delete", "mask"], default="delete")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--diagnostic", action="store_true")
     parser.add_argument("--limit", type=int, help="Only allowed together with --diagnostic")
@@ -89,6 +98,11 @@ def main(argv: list[str] | None = None) -> dict:
         ig_score=args.ig_score,
         aggregation=args.aggregation,
         occlusion_mode=args.occlusion_mode,
+        grad_score=args.grad_score,
+        lime_samples=args.lime_samples,
+        lime_kernel_width=args.lime_kernel_width,
+        lime_ridge_alpha=args.lime_alpha,
+        lime_mode=args.lime_mode,
     )
     summary = run_explanations(
         ROOT,

@@ -196,15 +196,16 @@ def test_no_resume_refuses_existing_progress(tmp_path):
         run(root, config, request, resume=False)
 
 
-@pytest.mark.parametrize("method", ["random", "occlusion", "ig"])
+@pytest.mark.parametrize("method", ["random", "occlusion", "ig", "grad_x_input", "lime"])
 def test_native_transformer_checkpoint_can_be_evaluated(tmp_path, method):
     root, config, request = project(tmp_path, transformer=True)
     request = replace(
         request,
         method=method,
-        method_seed=101 if method == "random" else None,
+        method_seed=101 if method in {"random", "lime"} else None,
         ig_steps=2,
         ig_backend="own",
+        lime_samples=16,
         diagnostic=True,
         limit=1,
     )
@@ -316,7 +317,8 @@ def test_ig_parameters_are_bound_to_the_experiment(tmp_path):
     assert len({r["experiment_id"] for r in [first, second, third]}) == 3
 
 
-def test_cli_runs_explicit_diagnostic_scope(tmp_path, monkeypatch):
+@pytest.mark.parametrize("method", ["random", "grad_x_input", "lime"])
+def test_cli_runs_explicit_diagnostic_scope(tmp_path, monkeypatch, method):
     import scripts.evaluate_explanations as cli
 
     root, config, request = project(tmp_path)
@@ -334,9 +336,10 @@ def test_cli_runs_explicit_diagnostic_scope(tmp_path, monkeypatch):
             "--cohort",
             str(request.cohort_directory),
             "--method",
-            "random",
-            "--method-seed",
-            "101",
+            method,
+            *(["--method-seed", "101"] if method != "grad_x_input" else []),
+            "--lime-samples",
+            "16",
             "--diagnostic",
             "--limit",
             "1",
@@ -487,3 +490,84 @@ def test_new_native_checkpoint_file_cannot_bypass_bound_inventory(tmp_path, monk
         monkeypatch.setattr(module, "save_example", changed_save)
     with pytest.raises(ValueError, match="[Cc]heckpoint|input|inventory"):
         run(root, config, request)
+
+
+@pytest.mark.parametrize("method", ["grad_x_input", "lime"])
+def test_new_explainers_run_resume_and_bind_their_options(tmp_path, method):
+    root, config, request = project(tmp_path)
+    request = replace(
+        request,
+        method=method,
+        method_seed=101 if method == "lime" else None,
+        diagnostic=True,
+        limit=1,
+        lime_samples=16,
+    )
+    first = run(root, config, request)
+    cached = run(root, config, request)
+    assert cached["run_id"] == first["run_id"]
+    changed = (
+        replace(request, lime_ridge_alpha=2)
+        if method == "lime"
+        else replace(request, grad_score="probability")
+    )
+    second = run(root, config, changed)
+    assert first["experiment_id"] != second["experiment_id"]
+    namespace = root / "results/experiments" / first["experiment_id"]
+    row = json.loads((namespace / "examples.jsonl").read_text())
+    assert row["explanation"]["method"] == method
+
+
+def test_lime_requires_a_protocol_seed_and_binds_perturbation_and_budget(tmp_path):
+    root, config, request = project(tmp_path)
+    request = replace(request, method="lime", method_seed=None, diagnostic=True, limit=1)
+    with pytest.raises(ValueError, match="seed"):
+        run(root, config, request)
+    request = replace(request, method_seed=101, lime_samples=16)
+    first = run(root, config, request)
+    changed = run(root, config, replace(request, lime_samples=32, lime_mode="mask"))
+    assert first["experiment_id"] != changed["experiment_id"]
+
+
+def test_lime_library_version_is_part_of_cache_identity(tmp_path, monkeypatch):
+    import eval.explanation_runs as module
+
+    root, config, request = project(tmp_path)
+    request = replace(request, method="lime", lime_samples=16, diagnostic=True, limit=1)
+    first = run(root, config, request)
+    original_version = module.importlib.metadata.version
+    monkeypatch.setattr(
+        module.importlib.metadata,
+        "version",
+        lambda name: original_version(name) + ".test" if name == "lime" else original_version(name),
+    )
+    second = run(root, config, request)
+    assert first["experiment_id"] != second["experiment_id"]
+
+
+@pytest.mark.parametrize("method", ["lime", "occlusion"])
+def test_method_specific_mask_does_not_leak_into_delete_only_metric_protocol(tmp_path, method):
+    from eval.explanation_statistics import compare_jobs
+    from eval.published_jobs import load_published_job
+
+    root, config, request = project(tmp_path)
+    request = replace(
+        request,
+        method=method,
+        method_seed=101 if method == "lime" else None,
+        diagnostic=True,
+        limit=2,
+        removals=("delete",),
+        lime_mode="mask",
+        occlusion_mode="mask",
+        lime_samples=16,
+    )
+    first = run(root, config, request)
+    second = run(root, config, replace(request, method="grad_x_input", method_seed=None))
+    base = root / "results/experiments"
+    left = load_published_job(base / first["experiment_id"])
+    right = load_published_job(base / second["experiment_id"])
+    assert left.definition["parameters"]["method_options"]["mask_token"] == "<unk>"
+    assert left.definition["parameters"]["metrics"] == right.definition["parameters"]["metrics"]
+    compared = compare_jobs(left, right, allow_diagnostic=True, n_resamples=128)
+    assert all(row["paired_n"] == 2 for row in compared["results"])
