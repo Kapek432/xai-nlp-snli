@@ -97,7 +97,7 @@ Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pomini
 - [x] P1: infrastruktura, adapter BiLSTM i CUDA sprawdzone; tokenizery transformerów EN/PL i offsety zostały zweryfikowane w P2.
 - [ ] P2: adapter, procedury strojenia/treningu i paczka Colab wdrożone; pozostają pełne treningi na GPU, analiza replikacji i integracja API.
 - [ ] P3: embeddingi pretrained i bi-encoder B.
-- [ ] P4: IG own/Captum, random i occlusion delete/mask są wdrożone; pozostają gradient × input, LIME, SHAP, rollout i integracja w aplikacji.
+- [ ] P4: IG own/Captum, random, occlusion, gradient × input i LIME są wdrożone; pozostają SHAP, rollout, pełne pilotaże i integracja w aplikacji.
 - [ ] P5: comp/suff, runner, wznowienie i warunkowe CI/porównania wdrożone; pozostają pełne eksperymenty i analiza replikacji.
 - [ ] P6: prawdziwe porównania w aplikacji, potem materiały spotkania 3.
 
@@ -164,3 +164,15 @@ Analiza korzysta wyłącznie z ukończonych, zweryfikowanych JSONL i historii, b
 Rzeczywista kontrola odczytała wcześniejsze cztery joby BiLSTM z 8 przykładami EN/PL: 48 CI i 48 testów A−A, wszystkie własne różnice i granice równe zero. Analiza nie otwierała checkpointów/danych źródłowych i nie generowała wyjaśnień. `results/bootstrap_verification.json` zawiera ID, liczebności, seed/bootstrap settings, hash raportu i wynik weryfikacji historii. Pełny raport jest lokalny i ignorowany w `results/statistics/`. To diagnostyka pipeline’u, nie badawcze porównanie jakości na pełnej próbie.
 
 Końcowa regresja tego pakietu: 418 testów przechodzi, 3 lokalne skipy CUDA; lint, CLI --help i git diff --check bez błędów. Niezależny przegląd potwierdził matematykę i poprawki publikacji. Paczka bieżącego treningu Colaba pozostaje niezmieniona. Infrastrukturę P5 uznajemy za wdrożoną; duże runy i analiza rzeczywistych replikacji nadal wymagają wykonania zgodnie z pełnym zakresem.
+
+## P4: gradient × input i LIME
+
+Zastąpiono szkielety `explain/grad_x_input.py` i `explain/lime_expl.py`. Gradient × input różniczkuje wyjście oryginalnego embeddingu, mnoży po współrzędnych, wyklucza strukturę i korzysta z tej samej projekcji słów co IG; obsługuje logit/probability, target i sum/mean/max, bez akumulacji gradientów parametrów. Nie raportuje zupełności IG. LIME używa LimeBase i ważonej Ridge na binarnych cechach pojedynczych wystąpień, z oddzielnymi P/H, powtórzeniami i oryginalnymi offsetami. Sąsiedztwo i regresja mają jawne ustawienia i lokalny RNG; metadane obejmują R², intercept, lokalną predykcję, hash sąsiedztwa i liczbę rzeczywistych zapytań.
+
+Obie metody działają z comp/suff i runnerem. Gradient × input jest deterministyczny, LIME wymaga seedu 101/102/103. Score/agregacja lub parametry próbkowania/kernela/Ridge/maski i wersje bibliotek są związane z tożsamością cache. Przegląd wykrył marker metody niepotrzebnie przenoszony do protokołu delete-only; rozdzielenie poprawiono i zweryfikowano e2e dla LIME i occlusion. Metody i integracja przeszły niezależny przegląd.
+
+44 testy metod przechodzą, w tym analityczna pochodna i niezależny wzorzec Ridge, ujemne współczynniki, target, struktura/obcięcie, powtórzenia i NLI, seed/RNG oraz rzeczywiste małe adaptery wszystkich czterech zadań. Runner ma 55 przechodzących testów z nowymi metodami, parametrami, wersjami i wznowieniem. [Opis i użycie](Etap3%20-%20gradient%20i%20LIME.md).
+
+Rzeczywiste kontrole BiLSTM full_v1: po dwa przykłady dla czterech zbiorów, gradient × input oraz LIME seed 101 z 32 próbkami, width 25 i alpha 1. Osiem jobów dało 16 wyjaśnień i 96 rekordów comp/suff, wznowienie z cache i 4 sparowane analizy diagnostyczne. Raport: `results/gradient_lime_verification.json`; duże artefakty pozostają lokalnie. To kontrola implementacji na 8 unikalnych przykładach, nie pełna próba ani ranking jakości. Paczka bieżących treningów Colaba nie zmieniła się.
+
+Końcowa regresja pakietu: 472 testy przechodzą, 3 lokalne skipy CUDA. Lint, CLI --help i git diff --check bez błędów. Metody oraz integrację sprawdzono niezależnie; nie zmieniano zależności ani lockfile. Pozostają SHAP i attention rollout, pomiar kosztu na zróżnicowanych przykładach, embeddingi/A-B oraz pełne runy i integracja API/UI zgodnie z planem.

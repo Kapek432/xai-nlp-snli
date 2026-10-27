@@ -1,6 +1,6 @@
 # Etap 3 - runner eksperymentów XAI
 
-`eval/explanation_runs.py` i CLI `scripts/evaluate_explanations.py` wykonują jeden jawnie określony job: dataset, checkpoint, seed treningu potwierdzony manifestem, metoda/seed wyjaśnienia, wersja próby oraz parametry XAI i comp/suff. Obecnie obsługiwane są istniejące scratch BiLSTM A/text oraz własne fine-tuningi DistilBERT/HerBERT, a metody to IG, occlusion i random. TF-IDF, nowe embeddingi, wariant B i kolejne metody będą dodawane wraz z ich adapterami i kontraktami.
+`eval/explanation_runs.py` i CLI `scripts/evaluate_explanations.py` wykonują jeden jawnie określony job: dataset, checkpoint, seed treningu potwierdzony manifestem, metoda/seed wyjaśnienia, wersja próby oraz parametry XAI i comp/suff. Obecnie obsługiwane są istniejące scratch BiLSTM A/text oraz własne fine-tuningi DistilBERT/HerBERT, a metody to IG, gradient × input, occlusion, LIME i random. TF-IDF, nowe embeddingi, wariant B i kolejne metody będą dodawane wraz z ich adapterami i kontraktami.
 
 ## Przebieg i wznowienie
 
@@ -28,7 +28,7 @@ To samo polecenie wznawia ten sam job. Domyślna próba to `paths.explain_subset
 
 Limit wymaga `--diagnostic`. Zmiana limitu lub przejście z diagnostic na pełną próbę tworzy odrębną definicję; nie promujemy zapisów pilota do kompletnego eksperymentu. Po usunięciu `--diagnostic --limit 10` runner wykona cały wybrany zbiór. Przed dużymi runami należy najpierw zmierzyć koszt na małej, zróżnicowanej próbie zgodnie z planem P4/P5.
 
-Dla IG używamy `--method ig`, bez `--method-seed`. Opcje: `--steps`, `--ig-backend own|captum`, `--ig-score logit|probability`, `--aggregation sum|mean|max`; obecny baseline to pad. Occlusion: `--method occlusion` oraz opcjonalne `--occlusion-mode delete|mask`. Random wymaga jednego seedu 101/102/103; każda wartość ma osobny job. Trzy seedy random nie zastępują trzech treningów modelu.
+Dla IG używamy `--method ig`, bez `--method-seed`. Opcje: `--steps`, `--ig-backend own|captum`, `--ig-score logit|probability`, `--aggregation sum|mean|max`; obecny baseline to pad. Gradient × input: `--method grad_x_input --grad-score logit|probability` i wspólne `--aggregation`; bez seedu metody. Occlusion: `--method occlusion` oraz opcjonalne `--occlusion-mode delete|mask`. LIME: `--method lime --lime-samples 500 --lime-kernel-width 25 --lime-alpha 1 --lime-mode delete|mask`. Random i LIME wymagają jednego seedu 101/102/103; każda wartość ma osobny job. Trzy seedy random nie zastępują trzech treningów modelu.
 
 Domyślne metryki obejmują delete i mask oraz k z konfiguracji. Można podać `--removals delete mask --k 1 5 10 20 50 --ranking signed`. Domyślna maska to rzeczywisty znacznik UNK słownika BiLSTM albo natywny mask_token transformera; `--mask-token` pozwala zadeklarować inny wariant i zmienia tożsamość joba. Semantyka pozostaje tekstową podmianą, nie stałą strukturalną maską PAD.
 
@@ -62,3 +62,5 @@ uv run pytest -q tests/test_explanation_runs.py
 Rzeczywista kontrola użyła czterech zapisanych BiLSTM, random seed 101, k=0/50/100 i delete/mask, po dwa przykłady z każdej pełnej wersjonowanej próby. SST-2 przerwano po pierwszym kompletnym przykładzie, a wznowienie policzyło tylko drugi. Następnie wszystkie cztery joby użyły gotowego cache bez ładowania modelu. Sprawdzono historie, fingerprinty wejść, unikalne ID i końcowe publikacje. Raport: `results/explanation_runner_verification.json`. To 8 przykładów i 48 rekordów metryk w trybie diagnostic, bez porównania jakości metod.
 
 Pełna regresja: 376 testów przechodzi, 3 lokalne skipy CUDA; lint i git diff --check bez błędów. Runner oraz poprawki pochodzenia wyników przeszły niezależny przegląd. [Bootstrap, przedziały ufności i sparowane różnice](Etap3%20-%20bootstrap%20i%20porownania.md) są wdrożone jako analiza zatwierdzonych wyników. Duże runy pozostają następnymi zadaniami P5.
+
+Rozszerzenie metod: [gradient × input i LIME](Etap3%20-%20gradient%20i%20LIME.md) są podłączone do request/CLI, zapisu i wznowienia. Wersje lime/scikit-learn/scipy są częścią tożsamości. Maska sąsiedztwa metody jest oddzielona metadanymi od maski ewaluacji; przy delete-only protokół metryk zapisuje mask_token=None. Runner ma obecnie 55 przechodzących testów. Paczki trwającego treningu Colaba nie przebudowano.
