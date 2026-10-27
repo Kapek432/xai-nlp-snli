@@ -28,7 +28,7 @@ results/large/
 results/runs/
 results/experiments/
 results/statistics/
-results/transformer_training/**/runs/
+results/transformer_training/
 results/figures/
 results/gpu_checks/runs/
 results/gpu_checks/figures/

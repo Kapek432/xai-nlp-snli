@@ -86,14 +86,15 @@ Stan: adapter BiLSTM, stałe maski, baseline i gradienty na CPU zweryfikowane na
 **Kontrakt:** wrapper z `predict_proba(TextBatch)`, uporządkowanymi etykietami, pokryciem wejścia i adapterem gradientowym z P1; zapis/odczyt checkpointu wraz z tokenizerem, konfiguracją i manifestem. Loader rodziny w rejestrze zwraca ten wrapper.
 
 - [x] Wykonać mały smoke test treningu, zapisu/odczytu, batchowania, mapowania klas i obu typów wejścia. Testy jednostkowe używają małego lokalnego modelu; pobranie/trening właściwych checkpointów to osobny test integracyjny.
-- [ ] Dodać konfiguracje i osobny fine-tuning DistilBERT dla SST-2 i SNLI oraz HerBERT dla PolEmo i CDSC-E. Rewizje źródeł i etykiety zapisać jawnie. Gotowy checkpoint SST-2 oznaczać jako prototyp/referencję, dopóki nie odpowiada protokołowi własnego treningu.
+- [x] Dodać konfiguracje i osobny fine-tuning DistilBERT dla SST-2 i SNLI oraz HerBERT dla PolEmo i CDSC-E. Rewizje źródeł i etykiety zapisać jawnie. Gotowy checkpoint SST-2 oznaczać jako prototyp/referencję, dopóki nie odpowiada protokołowi własnego treningu.
 - [ ] Zachować tuning na val i pełny budżet EN/PL. Dla PL kontynuować selekcję przez macro-F1; nie wymagać zwycięstwa nad baseline'em. Dla limitów HerBERT-a zmierzyć pokrycie i pamięć na train/val.
 - [ ] Sprawdzić prawdopodobieństwa, sumę do 1, round-trip checkpointu i zgodność klas w API. Sprawdzić dostępność macierzy attention dla konkretnego backendu przed wdrożeniem rollout.
-- [ ] Uruchomić pierwsze treningi i porównania, a następnie replikacje 42/43/44 zgodnie z rejestrem. Metryki liczyć na pełnym teście bez używania go do dalszego doboru.
+- [x] Uruchomić treningi i replikacje 42/43/44 zgodnie z rejestrem; metryki policzyć na pełnym przygotowanym teście bez używania go do dalszego doboru. Zweryfikowano wszystkie 12 wyników w odebranych archiwach.
+- [ ] Zestawić wyniki fine-tuningów z porównywalnymi baseline'ami i ich protokołami; dokończyć kontrolę w aplikacji; wszystkie seedy są już dostępne lokalnie.
 
 **Odbiór:** cztery zadania mają rzeczywiste checkpointy, metryki, manifesty, predykcje w aplikacji i zgodne mapowanie słów. P2 nie czeka na ukończenie wszystkich metod XAI.
 
-Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są wdrożone. Zweryfikowano istniejący prototyp DistilBERT SST-2 i rzeczywisty tokenizer HerBERT-a. Procedury strojenia i treningu oraz paczka Colab dla wszystkich czterech zbiorów są gotowe: [instrukcja treningu](Etap3%20-%20trening%20transformerow%20Colab.md). Własne pełne fine-tuningi, wyniki strojenia, replikacje na GPU i integracja w aplikacji pozostają do wykonania; nie oznaczamy P2 jako ukończonego.
+Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są wdrożone. Zweryfikowano istniejący prototyp DistilBERT SST-2 i rzeczywisty tokenizer HerBERT-a. Procedury strojenia i treningu oraz paczka Colab dla wszystkich czterech zbiorów są gotowe: [instrukcja treningu](Etap3%20-%20trening%20transformerow%20Colab.md). Odebrano i zweryfikowano wszystkie cztery archiwa: 32 próby strojenia i 12 własnych fine-tuningów GPU dla seedów 42/43/44, zgodnych z zamrożoną paczką 61c4eb3. Metryki obejmują pełne przygotowane splity. Po zwolnieniu miejsca zaimportowano wszystkie checkpointy 42/43/44 wraz z pełnymi historiami strojenia, selekcji i końcowych treningów; oryginalne ZIP-y zachowano. Kontrola predykcji i integracja w aplikacji są osobnymi warunkami odbioru; P2 nie jest jeszcze zamknięty. Dowody i liczebności: results/transformer_training_archives_verification.json oraz results/transformer_training_local_import.json.
 
 ### P3. Embeddingi pretrained i bi-encoder B
 

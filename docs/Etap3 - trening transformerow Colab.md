@@ -64,3 +64,22 @@ Eksport pełny wymaga wszystkich trzech seedów, pełnej siatki, testów CUDA or
 Po zwrocie wyników: kontrola manifestów i checkpointów, odtworzenie predykcji, podsumowanie jakości i zmienności między seedami, analiza truncation i przygotowanie pierwszych rzeczywistych wyjaśnień transformerów. P2 pozostaje otwarty do uzyskania czterech zadań z własnymi treningami i integracji w API. Embeddingi GloVe/fastText, wariant B, pozostałe metody XAI oraz comp/suff pozostają w zaakceptowanym planie.
 
 Kontrola lokalna pakietu: 259 testów przechodzi, 3 testy CUDA są pominięte na CPU. Notebook ma poprawny schemat i parsujące się komórki. 119 plików paczki wejściowej zweryfikowano bajtowo z repozytorium i manifestem SHA-256. Te kontrole nie oznaczają wykonania pełnego treningu pretrained na GPU.
+
+## Odebrane kompletne archiwa
+
+Cztery pliki w /Users/klipiec/Desktop/transformers-results odpowiadają SST-2, SNLI, PolEmo2 i CDSC-E. Sprawdzono strumieniowo SHA-256 wszystkich 955 plików każdego manifestu, zgodność oryginalnej paczki wejściowej, pełne historie i indeksy, testy CUDA bez skipów/błędów, siatkę 8 prób na zbiór i zwycięzcę wybranego na val, trzy końcowe seedy, rewizje źródeł, etykiety i wagi. Wyniki dotyczą pełnych przygotowanych splitów; train SNLI to zadeklarowane 50 000 przykładów, a test 9824. Źródła historyczne porównano z paczką 61c4eb3, uwzględniając późniejszy rozwój P4 w repozytorium.
+
+Średnia i odchylenie standardowe próby między trzema seedami treningu, po przeliczeniu metryk do procentów; nie są to przedziały ufności ani odchylenia bootstrap po przykładach:
+
+- SST-2: test accuracy 90,14% ± 0,41 punktu procentowego; n=872, długość wybrana na val 64.
+- SNLI: test accuracy 83,70% ± 0,31 punktu procentowego; n=9824, długość 128.
+- PolEmo2: test macro-F1 88,74% ± 0,60 punktu procentowego; n=722, długość 512.
+- CDSC-E: test macro-F1 90,68% ± 1,47 punktu procentowego; n=1000, długość 128.
+
+To opis jakości odebranych modeli przy ustalonej selekcji parametrów, bez rankingu metod XAI, testu istotności lub dalszego strojenia na test. Accuracy, macro-F1, weighted-F1, macierze pomyłek, raporty klas, coverage i osobne wyniki wszystkich seedów są zapisane w results/transformer_training_archives_verification.json. Accuracy i macro-F1 sprawdzono także przez ponowne wyliczenie z macierzy pomyłek.
+
+Archiwa po rozpakowaniu zajmują łącznie około 4,36 GiB. Po zwolnieniu miejsca zaimportowano wszystkie 12 checkpointów wraz z modelami/tokenizerami, manifestami i indeksami oraz pełnymi historiami strojenia i selekcji. Lokalne session.json wskazują kompletne seedy 42/43/44. Dokładne ścieżki zapisuje results/transformer_training_local_import.json. Wspólne nazwy dowodów CUDA i manifestów wejściowych z różnych sesji są rozdzielone w results/transformer_training/imported_archives/<dataset>, a mapa oryginalnych i lokalnych ścieżek jest w raporcie importu. Duże historie i modele pozostają ignorowane przez git; oryginalne archiwa i paczka wejściowa nie są modyfikowane.
+
+Pierwsza lokalna kontrola czterech własnych checkpointów seedu 42 na CPU przeszła: po dwa przykłady na model, poprawne etykiety i skończone znormalizowane prawdopodobieństwa, zgodność native/embedding forward (maksymalna różnica 0), batch/single (maksymalna różnica około 1,2e-7). Dla każdego modelu wykonano dodatkowo jeden diagnostyczny job attention rollout na wersjonowanej próbie XAI, comp/suff przy k=0/50/100 i delete/mask, razem 4 wyjaśnienia i 24 rekordy. Zweryfikowano pełne historie jobów i wznowienie z cache. To kontrola implementacji na wytrenowanych modelach, bez pełnej ewaluacji jakości XAI lub ponownej oceny testu dla 12 modeli. Dowód: results/transformer_training_local_verification.json. Kod produkcyjny nie zmienił się podczas odbioru; kontrola obejmowała rzeczywiste archiwa i modele, a git diff --check przeszedł.
+
+Po pełnym imporcie sprawdzono lokalnie wszystkie 12 checkpointów na CPU, po dwa wejścia każdego modelu (24 oceny model-wejście, 8 unikalnych tekstów/par). Wszystkie prawdopodobieństwa i etykiety są poprawne; maksymalna różnica batch/single wyniosła 1.19e-07, a native/embedding forward 0. Pełne historie wszystkich końcowych treningów przeszły kontrolę SHA-256. Rollout pozostaje diagnostycznie sprawdzony na seedzie 42 każdego zadania; pozostałe seedy nie są przedstawiane jako ukończona ewaluacja XAI. Zaktualizowany dowód lokalny: results/transformer_training_local_verification.json.
