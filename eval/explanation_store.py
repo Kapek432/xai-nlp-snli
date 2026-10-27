@@ -111,6 +111,12 @@ def validate_payload(payload: dict, expected: dict, definition: dict) -> None:
             or not timing["measurement_run_id"]
         ):
             raise ValueError("Invalid cached cost measurement/timing")
+        if parameters["runtime"]["device"].startswith("cuda"):
+            keys = ("cuda_peak_allocated_bytes", "cuda_peak_reserved_bytes")
+            if any(type(timing.get(k)) is not int or timing[k] <= 0 for k in keys):
+                raise ValueError("Invalid CUDA peak measurement")
+            if timing[keys[1]] < timing[keys[0]]:
+                raise ValueError("Invalid CUDA reserved/allocated peak measurement")
     records = payload.get("records", [])
     if (
         len(records) != len(expected_keys)

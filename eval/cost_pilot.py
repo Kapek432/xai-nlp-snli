@@ -6,6 +6,7 @@ import platform
 import resource
 
 import pandas as pd
+import torch
 
 from common.perturbations import input_words
 from common.tasks import get_dataset
@@ -69,6 +70,11 @@ def summarize_cost(rows: list[dict]) -> dict:
     for value in times:
         key = value["measurement_run_id"]
         invocations.setdefault(key, []).append(value)
+    for values in invocations.values():
+        for value in values:
+            if "cuda_peak_allocated_bytes" in value:
+                if value["cuda_peak_reserved_bytes"] < value["cuda_peak_allocated_bytes"]:
+                    raise ValueError("CUDA reserved peak is below allocated peak")
     return {
         "example_n": len(rows),
         "explanation_seconds_total": sum(t["explanation_seconds"] for t in times),
@@ -81,10 +87,40 @@ def summarize_cost(rows: list[dict]) -> dict:
                 "process_lifetime_peak_rss_bytes": max(t["process_peak_rss_bytes"] for t in values),
                 "model_load_seconds": values[0]["model_load_seconds"],
                 "prediction_warmup_seconds": values[0]["prediction_warmup_seconds"],
+                **(
+                    {
+                        key: max(v[key] for v in values)
+                        for key in ("cuda_peak_allocated_bytes", "cuda_peak_reserved_bytes")
+                    }
+                    if "cuda_peak_allocated_bytes" in values[0]
+                    else {}
+                ),
             }
             for key, values in sorted(invocations.items())
         ],
         "memory_scope": "process_lifetime_high_water_includes_interpreter_model_and_prior_rows",
         "timing_scope": "prediction_warmup_only_first_method_call_overhead_included",
         "sampling_scope": "purposive_validation_length_ranks_not_population_mean",
+    }
+
+
+def synchronize_device(device: torch.device) -> None:
+    """Wait for outstanding CUDA work; CPU calls are already synchronous."""
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+
+def reset_device_peak(device: torch.device) -> None:
+    """Reset CUDA allocator peaks to current model/pool allocation before one example."""
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+
+
+def device_peak_memory(device: torch.device) -> dict[str, int]:
+    """Read CUDA peak bytes, including model allocation and the retained allocator pool."""
+    if device.type != "cuda":
+        return {}
+    return {
+        "cuda_peak_allocated_bytes": torch.cuda.max_memory_allocated(device),
+        "cuda_peak_reserved_bytes": torch.cuda.max_memory_reserved(device),
     }

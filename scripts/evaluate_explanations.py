@@ -84,18 +84,18 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument(
         "--cost-pilot",
         action="store_true",
-        help="Measure validation length ranks on CPU; requires --diagnostic --limit",
+        help="Measure validation length ranks; requires --diagnostic --limit",
     )
     parser.add_argument(
-        "--torch-threads", type=int, help="CPU intra-op threads for cost pilot only (default 4)"
+        "--torch-threads", type=int, help="CPU intra-op threads (cost pilot default 4)"
     )
     parser.add_argument("--limit", type=int, help="Only allowed together with --diagnostic")
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--results-dir", type=Path, default=Path(config["paths"]["results"]))
     args = parser.parse_args(argv)
-    if args.torch_threads is not None and (not args.cost_pilot or args.torch_threads < 1):
-        parser.error("--torch-threads requires cost pilot and a positive value")
-    if args.cost_pilot:
+    if args.torch_threads is not None and args.torch_threads < 1:
+        parser.error("--torch-threads requires a positive value")
+    if args.cost_pilot or args.torch_threads is not None:
         torch.set_num_threads(args.torch_threads or 4)
     request = EvaluationRequest(
         dataset_id=args.dataset,

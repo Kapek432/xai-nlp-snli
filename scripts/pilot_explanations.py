@@ -32,6 +32,7 @@ def run_pilot_suite(
     count: int = 10,
     threads: int = 4,
     data_root: Path | None = None,
+    device: str = "cpu",
 ) -> dict:
     """Run one fresh child per dataset/method and collect verified completed jobs.
 
@@ -44,6 +45,7 @@ def run_pilot_suite(
         count: Number of validation length ranks per model/method.
         threads: Positive CPU intra-op thread count recorded in job identity.
         data_root: Optional prepared dataset parent, default data/processed.
+        device: Explicit CPU or CUDA worker device; CUDA availability is checked by the runner.
 
     Returns:
         Explicit suite completeness plus verified per-job profiles; failures retain progress.
@@ -52,7 +54,8 @@ def run_pilot_suite(
         ValueError: If options or source bindings change during dispatch.
     """
     if (
-        type(count) is not int
+        device not in {"cpu", "cuda"}
+        or type(count) is not int
         or count < 1
         or type(threads) is not int
         or threads < 1
@@ -79,6 +82,7 @@ def run_pilot_suite(
         "training_seed": 42,
         "stochastic_method_seed": 101,
         "cpu_threads": threads,
+        "device": device,
         "input_inventory": bound_imports,
         "implementation_sha256": digest(source),
         "method_budgets": {"ig_steps": 50, "lime_samples": 500, "shap_max_evals": 2049},
@@ -123,7 +127,7 @@ def run_pilot_suite(
                 "--torch-threads",
                 str(threads),
                 "--device",
-                "cpu",
+                device,
                 "--batch-size",
                 "8",
                 "--steps",
@@ -195,6 +199,7 @@ def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", nargs="+", default=["sst2", "snli", "polemo2", "cdsc_e"])
     parser.add_argument("--method", nargs="+", choices=METHODS, default=METHODS)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--count", type=int, default=10)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument(
@@ -210,6 +215,7 @@ def main(argv: list[str] | None = None) -> dict:
         methods=args.method,
         count=args.count,
         threads=args.threads,
+        device=args.device,
     )
 
 

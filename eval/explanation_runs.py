@@ -24,7 +24,14 @@ from common.seed import set_seed
 from common.tasks import get_dataset
 from data_io.explain_subsets import load_explain_subsets
 from data_io.transformer_splits import load_transformer_splits
-from eval.cost_pilot import process_peak_rss_bytes, select_length_pilot, summarize_cost
+from eval.cost_pilot import (
+    device_peak_memory,
+    process_peak_rss_bytes,
+    reset_device_peak,
+    select_length_pilot,
+    summarize_cost,
+    synchronize_device,
+)
 from eval.explanation_store import digest, job_lock, load_examples, save_example
 from eval.faithfulness import evaluate_faithfulness
 from explain.attention import explain_attention_rollout
@@ -118,14 +125,9 @@ def _validate(request, config, device):
         raise ValueError("Invalid cohort split or scope")
     if type(request.cost_pilot) is not bool or (
         request.cost_pilot
-        and (
-            not request.diagnostic
-            or request.limit is None
-            or request.cohort_split != "full"
-            or device.type != "cpu"
-        )
+        and (not request.diagnostic or request.limit is None or request.cohort_split != "full")
     ):
-        raise ValueError("Cost pilot requires CPU, diagnostic scope, a limit and full selection")
+        raise ValueError("Cost pilot requires diagnostic scope, a limit and full selection")
     if request.limit is not None and (
         not request.diagnostic or type(request.limit) is not int or request.limit < 1
     ):
@@ -356,9 +358,7 @@ def _implementation(root):
     return fingerprint_files(sources, root)
 
 
-def _parameters(
-    root, request, checkpoint_files, training, proof_info, cohort_files, examples, marker, device
-):
+def _method_options(request, marker):
     method = {"target": request.target}
     if request.method == "ig":
         method.update(
@@ -415,6 +415,41 @@ def _parameters(
             aggregation=request.aggregation,
             content_renormalized=False,
         )
+    return method
+
+
+def _runtime_context(device):
+    return {
+        "device": str(device),
+        "device_name": torch.cuda.get_device_name(device)
+        if device.type == "cuda"
+        else platform.machine(),
+        "python": platform.python_version(),
+        "cuda_version": torch.version.cuda,
+        "float32_matmul_precision": torch.get_float32_matmul_precision(),
+        "tf32_matmul": bool(torch.backends.cuda.matmul.allow_tf32),
+        "versions": {
+            name: importlib.metadata.version(name)
+            for name in (
+                "torch",
+                "numpy",
+                "pandas",
+                "transformers",
+                "captum",
+                "tokenizers",
+                "lime",
+                "scikit-learn",
+                "scipy",
+                "shap",
+            )
+        },
+    }
+
+
+def _parameters(
+    root, request, checkpoint_files, training, proof_info, cohort_files, examples, marker, device
+):
+    method = _method_options(request, marker)
     return {
         "schema_version": 1,
         "cost_pilot": (
@@ -423,8 +458,13 @@ def _parameters(
                 "selection": "equally_spaced_raw_word_length_ranks",
                 "count": request.limit,
                 "warmup": "one_prediction",
-                "timing": "perf_counter_cpu",
+                "timing": "perf_counter_cuda_synchronized"
+                if device.type == "cuda"
+                else "perf_counter_cpu",
                 "memory": "process_lifetime_high_water",
+                "cuda_memory": "per_example_peak_including_model_and_reserved_pool"
+                if device.type == "cuda"
+                else None,
                 "torch_threads": torch.get_num_threads(),
                 "torch_interop_threads": torch.get_num_interop_threads(),
             }
@@ -447,31 +487,7 @@ def _parameters(
             "batch_size": request.batch_size,
         },
         "implementation": _implementation(root),
-        "runtime": {
-            "device": str(device),
-            "device_name": torch.cuda.get_device_name(device)
-            if device.type == "cuda"
-            else platform.machine(),
-            "python": platform.python_version(),
-            "cuda_version": torch.version.cuda,
-            "float32_matmul_precision": torch.get_float32_matmul_precision(),
-            "tf32_matmul": bool(torch.backends.cuda.matmul.allow_tf32),
-            "versions": {
-                name: importlib.metadata.version(name)
-                for name in (
-                    "torch",
-                    "numpy",
-                    "pandas",
-                    "transformers",
-                    "captum",
-                    "tokenizers",
-                    "lime",
-                    "scikit-learn",
-                    "scipy",
-                    "shap",
-                )
-            },
-        },
+        "runtime": _runtime_context(device),
     }
 
 
@@ -689,8 +705,12 @@ def run_explanations(
             load_seconds = warmup_seconds = 0.0
             if len(completed) != len(expected):
                 _check_bound_inputs()
+                if request.cost_pilot:
+                    synchronize_device(device)
                 load_started = perf_counter()
                 model = _load_model(request, device)
+                if request.cost_pilot:
+                    synchronize_device(device)
                 load_seconds = perf_counter() - load_started
                 if model.dataset_id != request.dataset_id or model.run_id != training["run_id"]:
                     raise ValueError("Loaded model dataset/run differs from training proof")
@@ -699,14 +719,21 @@ def run_explanations(
                 _check_bound_inputs()
                 set_seed(training["seed"])
                 if request.cost_pilot:
+                    synchronize_device(device)
                     warmup_started = perf_counter()
                     model.predict_proba([items[0]])
+                    synchronize_device(device)
                     warmup_seconds = perf_counter() - warmup_started
             for i, (item, example) in enumerate(zip(items, expected, strict=True)):
                 if i in completed:
                     continue
+                if request.cost_pilot:
+                    synchronize_device(device)
+                    reset_device_peak(device)
                 measured_started = perf_counter()
                 explanation = _explain(model, item, request=request, marker=marker)
+                if request.cost_pilot:
+                    synchronize_device(device)
                 explanation_seconds = perf_counter() - measured_started
                 metrics_started = perf_counter()
                 records = []
@@ -733,6 +760,8 @@ def run_explanations(
                             training_run_id=training["run_id"],
                         )
                     records.extend(values)
+                if request.cost_pilot:
+                    synchronize_device(device)
                 payload = {
                     "schema_version": 1,
                     **example,
@@ -752,6 +781,7 @@ def run_explanations(
                         "process_peak_rss_bytes": process_peak_rss_bytes(),
                         "model_load_seconds": load_seconds,
                         "prediction_warmup_seconds": warmup_seconds,
+                        **device_peak_memory(device),
                     }
                 save_example(progress, payload, example, definition)
                 completed[i] = payload
