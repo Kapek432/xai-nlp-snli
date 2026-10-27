@@ -1,0 +1,51 @@
+{
+  "scope": "diagnostic_bootstrap_and_self_pair_checks_not_method_quality_evaluation",
+  "analysis_id": "bootstrap--22b56d69e0214395ebdc23f4e82af0b74eea71413285045e2ca7a286f8f6710e",
+  "run_id": "20261027T080814903746Z-explanation_statistics-a3e44164",
+  "report_path": "results/statistics/bootstrap--22b56d69e0214395ebdc23f4e82af0b74eea71413285045e2ca7a286f8f6710e/statistics.json",
+  "report_sha256": "f05df7174dcd848c5a6d8d6ec0bae7de1a451497200300e2eee84d5d900d0fd7",
+  "source_jobs": [
+    {
+      "experiment_id": "stage3_v1--xai--4a5c213942721318f4b7fda4adaeea94a3b866c4f129b1788148b124cf70f662",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method_seed": 101,
+      "evaluated_n": 2,
+      "scope": "diagnostic"
+    },
+    {
+      "experiment_id": "stage3_v1--xai--7e876a48b40f1d62b741e904f14ac5b0616259c72e8bc6d974c6997f9a6f6f5b",
+      "dataset_id": "snli",
+      "training_seed": 42,
+      "method_seed": 101,
+      "evaluated_n": 2,
+      "scope": "diagnostic"
+    },
+    {
+      "experiment_id": "stage3_v1--xai--aaa60196f972d69fd07601c00f7f3cca0944176677691b4fd2527d0e9e8ac872",
+      "dataset_id": "polemo2",
+      "training_seed": 42,
+      "method_seed": 101,
+      "evaluated_n": 2,
+      "scope": "diagnostic"
+    },
+    {
+      "experiment_id": "stage3_v1--xai--791f90cc67e8e6bcd4c0477ce7f1d5f432899e8ccac2a1a513abbdcd695934c1",
+      "dataset_id": "cdsc_e",
+      "training_seed": 42,
+      "method_seed": 101,
+      "evaluated_n": 2,
+      "scope": "diagnostic"
+    }
+  ],
+  "observed_example_n": 8,
+  "conditional_interval_n": 48,
+  "self_contrast_interval_n": 48,
+  "self_contrasts_exact_zero": true,
+  "original_models_and_cohorts_not_opened": true,
+  "bootstrap_seed": 42,
+  "confidence": 0.95,
+  "n_resamples": 1000,
+  "history_verified": true,
+  "multiplicity": "pointwise_unadjusted"
+}

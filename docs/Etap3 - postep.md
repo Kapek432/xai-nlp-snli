@@ -98,7 +98,7 @@ Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pomini
 - [ ] P2: adapter, procedury strojenia/treningu i paczka Colab wdrożone; pozostają pełne treningi na GPU, analiza replikacji i integracja API.
 - [ ] P3: embeddingi pretrained i bi-encoder B.
 - [ ] P4: IG own/Captum, random i occlusion delete/mask są wdrożone; pozostają gradient × input, LIME, SHAP, rollout i integracja w aplikacji.
-- [ ] P5: comp/suff, runner i trwałe wznowienie wdrożone; pozostają bootstrap i pełne eksperymenty.
+- [ ] P5: comp/suff, runner, wznowienie i warunkowe CI/porównania wdrożone; pozostają pełne eksperymenty i analiza replikacji.
 - [ ] P6: prawdziwe porównania w aplikacji, potem materiały spotkania 3.
 
 ## P2: procedury strojenia i treningu oraz paczka Colab
@@ -151,4 +151,16 @@ Przegląd wykrył możliwość podmiany wejść między ustaleniem identity a za
 
 Kontrola rzeczywistych BiLSTM: random 101, po dwa przykłady z każdej próby full_v1, k=0/50/100 i delete/mask. W SST-2 przerwano przebieg po pierwszym zapisie, a resume policzyło tylko drugie ID. Kompletne wyniki czterech jobów odczytano potem bez ładowania modelu; sprawdzono historie, hashe, ID i brak duplikatów. Raport: `results/explanation_runner_verification.json`. To 8 przykładów i 48 diagnostycznych rekordów, nie pełna ewaluacja ani wynik porównania metod. Duże katalogi eksperymentów pozostają poza gitem. [Instrukcja i format artefaktów](Etap3%20-%20runner%20eksperymentow.md).
 
-Paczka używana w trwających treningach Colaba pozostaje niezmieniona. Następny pakiet P5 to bootstrap i sparowane różnice z zapisanych rekordów, z rozdzieleniem zmienności między przykładami od zmienności między seedami treningu i wyjaśnienia.
+Paczka używana w trwających treningach Colaba pozostaje niezmieniona. Bootstrap i sparowane różnice z zapisanych rekordów wdrożono w kolejnym odcinku, z rozdzieleniem zmienności między przykładami od zmienności między seedami treningu i wyjaśnienia.
+
+## P5: warunkowy bootstrap i sparowane różnice
+
+Wdrożono `eval/bootstrap.py`, `eval/published_jobs.py`, `eval/explanation_statistics.py` i CLI `scripts/analyze_explanations.py`. Numeryczny rdzeń tworzy percentylowe przedziały średnich i A−B z lokalnym PCG64 oraz ograniczonym batchem resampli. CI pozostają punktowe i warunkowe na ustalony checkpoint/seed wyjaśnienia. Seedy treningu i metody są osobnymi jobami, nie dodatkowymi niezależnymi przykładami. Nie estymujemy w ten sposób wariancji między seedami ani klastrów źródłowych; założenie iid przykładów jest zapisane w raporcie.
+
+Porównania metod wymagają zgodnego modelu/proof, źródłowej próby, targetu, metryk i środowiska. Różnice są parowane po wspólnych ID z kontrolą treści, etykiety i targetu. Domyślnie zestawy ID muszą być identyczne; jawne intersection pokazuje n obu stron, n wspólne i pominięte ID. Nie ma p-value ani automatycznego zwycięzcy; przedziały nie są skorygowane względem wielu porównań. Wyniki diagnostic wymagają opt-in i zachowują diagnostyczny zakres całej analizy.
+
+Analiza korzysta wyłącznie z ukończonych, zweryfikowanych JSONL i historii, bez modelu i ponownego liczenia XAI. Rekonstruuje tożsamość, kontroluje checksumy i spójność próby/metryk. Implementacja jest hashowana przed resamplingiem, a publikacja ma blokadę procesu. Obie poprawki po przeglądzie odtworzono testami RED→GREEN. 42 testy numeryczne/integracyjne przechodzą; obejmują również stałą sparowaną deltę, ręczne losowanie, znaki CI, kolejność ID, RNG, intersection i brak poolingu seedów. [Użycie i metodologia](Etap3%20-%20bootstrap%20i%20porownania.md).
+
+Rzeczywista kontrola odczytała wcześniejsze cztery joby BiLSTM z 8 przykładami EN/PL: 48 CI i 48 testów A−A, wszystkie własne różnice i granice równe zero. Analiza nie otwierała checkpointów/danych źródłowych i nie generowała wyjaśnień. `results/bootstrap_verification.json` zawiera ID, liczebności, seed/bootstrap settings, hash raportu i wynik weryfikacji historii. Pełny raport jest lokalny i ignorowany w `results/statistics/`. To diagnostyka pipeline’u, nie badawcze porównanie jakości na pełnej próbie.
+
+Końcowa regresja tego pakietu: 418 testów przechodzi, 3 lokalne skipy CUDA; lint, CLI --help i git diff --check bez błędów. Niezależny przegląd potwierdził matematykę i poprawki publikacji. Paczka bieżącego treningu Colaba pozostaje niezmieniona. Infrastrukturę P5 uznajemy za wdrożoną; duże runy i analiza rzeczywistych replikacji nadal wymagają wykonania zgodnie z pełnym zakresem.
