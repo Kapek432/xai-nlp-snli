@@ -121,7 +121,8 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
 - [ ] Sprawdzić dokładne współczynnik × cecha dla LR w przestrzeni cech. Nie utożsamiać bez dowodu n-gramów z atrybucjami słów ani aproksymacji LIME/SHAP z dokładnym rozwiązaniem.
 - [x] Dodać SHAP z zapisanym wariantem algorytmu/maskera i budżetem; kontrolować minimalny dopuszczalny budżet dla długości wejścia. Nie zakładać, że `max_evals: 200` z obecnego configu wystarczy dla wszystkich opinii.
 - [x] Dodać rollout: jawne łączenie głów, residual, normalizacja i wybór źródłowego tokenu klasyfikacji. Oznaczyć, że jest to metoda bez bezpośredniej zależności od klasy, jeśli taki wariant implementujemy.
-- [ ] Wykonać integracyjne smoke testy obu języków i zadań we właściwych rodzinach oraz adapterze B. W pilotażu 10 przykładów o różnych długościach zmierzyć czasy i pamięć przed dużymi runami.
+- [x] Wykonać pilotaż kosztu na 10 walidacyjnych wejściach różnych długości każdego zbioru: cztery własne transformery seedu 42, siedem metod, czasy wyjaśnień i comp/suff oraz RSS izolowanych procesów CPU. [Raport pilota](Etap3%20-%20pilot%20kosztu%20XAI.md) obejmuje 280 wyjaśnień i 2800 rekordów.
+- [ ] Dokończyć integracyjne smoke testy docelowych wariantów, w tym adaptera B. Przed dużymi przebiegami GPU powtórzyć pomiar kosztu we właściwym środowisku; lokalny pilot nie wyznacza czasów ani VRAM Colaba.
 
 **Odbiór:** wszystkie zapowiedziane metody działają tam, gdzie mają zastosowanie; poprawność IG potwierdzają testy i wykres, a nie wygląd heatmapy. Własne IG vs Captum to kontrola implementacji, nie powód podwajania każdej produkcyjnej ewaluacji.
 
