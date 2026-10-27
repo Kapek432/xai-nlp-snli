@@ -98,7 +98,7 @@ Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pomini
 - [ ] P2: adapter, procedury strojenia/treningu i paczka Colab wdrożone; pozostają pełne treningi na GPU, analiza replikacji i integracja API.
 - [ ] P3: embeddingi pretrained i bi-encoder B.
 - [ ] P4: IG own/Captum, random i occlusion delete/mask są wdrożone; pozostają gradient × input, LIME, SHAP, rollout i integracja w aplikacji.
-- [ ] P5: runner, comp/suff i bootstrap.
+- [ ] P5: comp/suff wdrożone i sprawdzone; pozostają runner, trwałe wznowienie, bootstrap i pełne eksperymenty.
 - [ ] P6: prawdziwe porównania w aplikacji, potem materiały spotkania 3.
 
 ## P2: procedury strojenia i treningu oraz paczka Colab
@@ -125,4 +125,16 @@ Kontrola na czterech rzeczywistych checkpointach BiLSTM: jeden przykład konfigu
 
 Końcowa regresja: 293 testy przechodzą, 3 lokalne skipy CUDA. Nowe testy obejmują analityczne wyniki, zmianę zwycięskiej klasy, jawny target, ujemne spadki, powtórzenia, NLI, offsety, pusty tekst, walidację prawdopodobieństw, seedy, batchowanie i niezmienność globalnego RNG. Testy adapterów obejmują wszystkie cztery zadania na BiLSTM i małych transformerach, zgodność widocznych słów z IG oraz brak ujawnienia ukrytego sufiksu. Lint i git diff --check bez błędów. Niezależny przegląd poprawki markerów nie wykazał kolejnych istotnych problemów.
 
-Paczka treningowa użytkownika i `results/transformer_training_bundle_verification.json` pozostają w wersji źródeł odpowiadającej commitowi `61c4eb3`; nie przebudowano ich podczas bieżących treningów Colaba. Przy późniejszym imporcie wyników źródła należy porównywać z tą paczką i jej manifestem, uwzględniając późniejsze zmiany P4 w repozytorium. Następny pakiet niezależny od wyników GPU to comp/suff na wspólnych perturbacjach i test ręcznie policzonego modelu.
+Paczka treningowa użytkownika i `results/transformer_training_bundle_verification.json` pozostają w wersji źródeł odpowiadającej commitowi `61c4eb3`; nie przebudowano ich podczas bieżących treningów Colaba. Przy późniejszym imporcie wyników źródła należy porównywać z tą paczką i jej manifestem, uwzględniając późniejsze zmiany P4 w repozytorium. Comp/suff na wspólnych perturbacjach wdrożono w kolejnym odcinku opisanym poniżej.
+
+## P5: rdzeń comp/suff
+
+`eval/faithfulness.py` zastępuje szkielet działającym ewaluatorem obu metryk i zachowuje osobne funkcje comprehensiveness/sufficiency. Target jest stały, ranking signed/absolute jawny, top-k korzysta z ceil i stabilnych remisów na widocznych słowach. Wyniki są signed, bez obcinania ujemnych wartości. Comp=0 przy k=0 i suff=0 przy k=100 korzystają z oryginalnego wejścia także po obcięciu. Marker strukturalny, offsety, P/H i granice źródłowe są wspólne z P4. Evaluator wymaga pełnej zgodności widocznych wystąpień; nie traktuje n-gramów jako słów.
+
+Rekordy zawierają metodę/seed, model/run/task, target, k i rzeczywistą liczebność wyboru, ranking, strategię/maskę, bazowe i perturbowane prawdopodobieństwa, comp/suff i wspólny czas przykładu. Powtarzające się tekstowe perturbacje w obrębie przykładu współdzielą predykcję, a rozmiar batcha jest ograniczony. Kontrole dostępnego run_id, datasetu i predykcji odrzucają jawnie niezgodne wyjaśnienia; pełne tożsamości checkpointów i próbek należą do przyszłego runnera.
+
+Testy nowego rdzenia: 38 przechodzących, w tym model analityczny z ręcznymi wynikami, zmiana klasy po perturbacji, jawny target, ujemne wartości, remisy/zera, NLI, puste wejście, walidacja spanów i parametrów, deduplikacja i no-op endpoints. Testy małych adapterów obejmują cztery zadania na BiLSTM/transformerach. Pełna regresja: 331 przechodzących testów, 3 lokalne skipy CUDA; lint i git diff --check bez błędów. Niezależny przegląd rdzenia bez ustaleń wymagających poprawki.
+
+Powtarzalny skrypt `scripts/verify_faithfulness.py` zweryfikował cztery rzeczywiste BiLSTM na pojedynczych przykładach: IG own, occlusion i random, delete/mask oraz k=0/50/100. Wszystkie 72 rekordy porównano z osobnymi predykcjami; największa różnica około 2,98e-7. Raport: `results/faithfulness_verification.json`, manifest: `results/faithfulness_verification_run.json`. To kontrola implementacji, nie próba badawcza ani ranking jakości metod. [Opis użycia i interpretacji](Etap3%20-%20metryki%20wiernosci.md).
+
+P5 pozostaje otwarty: następne są runner ze wznowieniem i tożsamościami checkpointów/prób, bootstrap i sparowane porównania oraz pełne runy EN/PL. Wyniki oczekujących treningów GPU zostaną wykorzystane po weryfikacji ich paczek; istniejącej paczki wejściowej Colaba nie przebudowano.
