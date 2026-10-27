@@ -159,3 +159,32 @@ def test_numpy_rng_restored_on_model_error():
         explain_shap(Broken(), ["good"])
     np.testing.assert_array_equal(before[1], np.random.get_state()[1])
     assert before[2:] == np.random.get_state()[2:]
+
+
+class ThreeWayInteraction:
+    def predict_proba(self, texts):
+        p = np.array(
+            [0.2 + 0.6 * all(w in t.split() for w in ["good", "film", "bad"]) for t in texts]
+        )
+        return np.column_stack([1 - p, p])
+
+
+def test_three_way_interaction_samples_permutations_with_input_local_seed():
+    model = ThreeWayInteraction()
+    texts = ["good film bad", "bad film good"]
+    forward = explain_shap(model, texts, target=1, max_evals=7, seed=101, batch_size=2)
+    backward = explain_shap(model, texts[::-1], target=1, max_evals=7, seed=101, batch_size=5)
+    for a, b in zip(forward, backward[::-1], strict=True):
+        np.testing.assert_array_equal(a.importances(), b.importances())
+        # One antithetic cycle attributes the three-way interaction to the
+        # first and last permuted feature, unlike exact Shapley thirds.
+        np.testing.assert_allclose(sorted(a.importances()), [0.0, 0.3, 0.3], atol=1e-12)
+        assert abs(a.metadata["additivity_residual"]) < 1e-12
+    variants = [
+        explain_shap(model, texts[:1], target=1, max_evals=7, seed=seed)[0]
+        for seed in [101, 102, 103]
+    ]
+    assert len({tuple(v.importances()) for v in variants}) > 1
+    baseline = variants[0]
+    again = explain_shap(model, texts[:1], target=1, max_evals=7, seed=101)[0]
+    np.testing.assert_array_equal(baseline.importances(), again.importances())

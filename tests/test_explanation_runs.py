@@ -571,3 +571,119 @@ def test_method_specific_mask_does_not_leak_into_delete_only_metric_protocol(tmp
     assert left.definition["parameters"]["metrics"] == right.definition["parameters"]["metrics"]
     compared = compare_jobs(left, right, allow_diagnostic=True, n_resamples=128)
     assert all(row["paired_n"] == 2 for row in compared["results"])
+
+
+@pytest.mark.parametrize("method", ["shap", "attention_rollout"])
+def test_shap_rollout_runner_resume_and_method_parameter_identity(tmp_path, method):
+    root, config, request = project(tmp_path, transformer=method == "attention_rollout")
+    request = replace(
+        request,
+        method=method,
+        method_seed=101 if method == "shap" else None,
+        diagnostic=True,
+        limit=2,
+    )
+    first = run(root, config, request)
+    cached = run(root, config, request)
+    assert cached["run_id"] == first["run_id"]
+    changed = (
+        replace(request, shap_max_evals=400)
+        if method == "shap"
+        else replace(request, aggregation="mean")
+    )
+    second = run(root, config, changed)
+    assert first["experiment_id"] != second["experiment_id"]
+    namespace = root / "results/experiments" / first["experiment_id"]
+    rows = [json.loads(line) for line in (namespace / "examples.jsonl").read_text().splitlines()]
+    assert all(r["explanation"]["method"] == method for r in rows)
+
+
+def test_shap_protocol_seed_budget_and_mask_identity(tmp_path):
+    root, config, request = project(tmp_path)
+    request = replace(request, method="shap", diagnostic=True, limit=1)
+    first = run(root, config, request)
+    for options in ({"method_seed": None}, {"shap_max_evals": 0}, {"shap_mode": "pad"}):
+        with pytest.raises(ValueError):
+            run(root, config, replace(request, **options))
+    with pytest.raises(ValueError, match="minimum"):
+        run(root, config, replace(request, shap_max_evals=1))
+    second = run(root, config, replace(request, shap_mode="mask"))
+    assert first["experiment_id"] != second["experiment_id"]
+
+
+def test_rollout_rejects_bilstm_and_method_seed_before_loading(tmp_path, monkeypatch):
+    import eval.explanation_runs as module
+
+    root, config, request = project(tmp_path)
+    monkeypatch.setattr(module, "_load_model", lambda *a: pytest.fail("Must reject before loading"))
+    with pytest.raises(ValueError, match="transformer|Rollout"):
+        run(root, config, replace(request, method="attention_rollout", method_seed=None))
+    with pytest.raises(ValueError, match="seed"):
+        run(root, config, replace(request, method="attention_rollout", family="distilbert"))
+
+
+def test_shap_version_is_bound_to_cache_identity(tmp_path, monkeypatch):
+    import eval.explanation_runs as module
+
+    root, config, request = project(tmp_path)
+    request = replace(request, method="shap", diagnostic=True, limit=1)
+    first = run(root, config, request)
+    version = module.importlib.metadata.version
+    monkeypatch.setattr(
+        module.importlib.metadata,
+        "version",
+        lambda name: version(name) + ".test" if name == "shap" else version(name),
+    )
+    second = run(root, config, request)
+    assert first["experiment_id"] != second["experiment_id"]
+
+
+@pytest.mark.parametrize("method", ["shap", "attention_rollout"])
+def test_cli_shap_rollout_executes_actual_job(tmp_path, monkeypatch, method):
+    import scripts.evaluate_explanations as cli
+
+    root, config, request = project(tmp_path, transformer=method == "attention_rollout")
+    monkeypatch.setattr(cli, "ROOT", root)
+    monkeypatch.setattr(cli, "load_config", lambda: config)
+    options = [
+        "--dataset",
+        "sst2",
+        "--family",
+        request.family,
+        "--checkpoint",
+        str(request.checkpoint),
+        "--training-manifest",
+        str(request.training_manifest),
+        "--cohort",
+        str(request.cohort_directory),
+        "--method",
+        method,
+        "--diagnostic",
+        "--limit",
+        "1",
+        "--results-dir",
+        str(root / "results"),
+    ]
+    if method == "shap":
+        options += ["--method-seed", "101", "--shap-max-evals", "32", "--shap-mode", "mask"]
+    summary = cli.main(options)
+    assert summary["evaluated_n"] == 1 and summary["complete"]
+
+
+def test_shap_mask_marker_does_not_leak_into_delete_only_metrics(tmp_path):
+    from eval.explanation_statistics import compare_jobs
+    from eval.published_jobs import load_published_job
+
+    root, config, request = project(tmp_path)
+    request = replace(
+        request, method="shap", diagnostic=True, limit=2, shap_mode="mask", removals=("delete",)
+    )
+    first = run(root, config, request)
+    second = run(root, config, replace(request, method="grad_x_input", method_seed=None))
+    base = root / "results/experiments"
+    left = load_published_job(base / first["experiment_id"])
+    right = load_published_job(base / second["experiment_id"])
+    assert left.definition["parameters"]["method_options"]["mask_token"] == "<unk>"
+    assert left.definition["parameters"]["metrics"] == right.definition["parameters"]["metrics"]
+    compared = compare_jobs(left, right, allow_diagnostic=True, n_resamples=128)
+    assert all(row["paired_n"] == 2 for row in compared["results"])

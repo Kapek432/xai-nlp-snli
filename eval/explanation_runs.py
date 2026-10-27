@@ -24,11 +24,13 @@ from common.tasks import get_dataset
 from data_io.explain_subsets import load_explain_subsets
 from eval.explanation_store import digest, job_lock, load_examples, save_example
 from eval.faithfulness import evaluate_faithfulness
+from explain.attention import explain_attention_rollout
 from explain.grad_x_input import explain_grad_x_input
 from explain.ig import explain_ig
 from explain.lime_expl import explain_lime
 from explain.occlusion import explain_occlusion
 from explain.random_baseline import explain_random
+from explain.shap_expl import explain_shap
 from neural.bilstm import BiLSTMPredictProba
 from neural.transformer import TransformerPredictProba
 from neural.vocab import Vocab
@@ -67,6 +69,8 @@ class EvaluationRequest:
     lime_kernel_width: float = 25.0
     lime_ridge_alpha: float = 1.0
     lime_mode: str = "delete"
+    shap_max_evals: int = 200
+    shap_mode: str = "delete"
 
 
 def _validate(request, config, device):
@@ -83,16 +87,29 @@ def _validate(request, config, device):
         "occlusion",
         "grad_x_input",
         "lime",
+        "shap",
+        "attention_rollout",
     }:
         raise ValueError("Unsupported model family or explanation method")
-    if request.method in {"random", "lime"}:
+    if request.method in {"random", "lime", "shap"}:
         if (
             type(request.method_seed) is not int
             or request.method_seed not in config["experiment_protocol"]["method_seeds"]
         ):
-            raise ValueError("Random/LIME require an explicit protocol method seed")
+            raise ValueError("Random/LIME/SHAP require an explicit protocol method seed")
     elif request.method_seed is not None:
         raise ValueError("Deterministic methods do not accept a method seed")
+    if request.method == "attention_rollout":
+        if request.family == "bilstm":
+            raise ValueError("Rollout requires a transformer family")
+        if request.aggregation not in {"sum", "mean", "max"}:
+            raise ValueError("Invalid rollout aggregation")
+    if request.method == "shap" and (
+        type(request.shap_max_evals) is not int
+        or request.shap_max_evals < 1
+        or request.shap_mode not in {"delete", "mask"}
+    ):
+        raise ValueError("Invalid SHAP budget or masking settings")
     if request.cohort_split not in {"full", "slow"} or type(request.diagnostic) is not bool:
         raise ValueError("Invalid cohort split or scope")
     if request.limit is not None and (
@@ -231,6 +248,7 @@ def _marker(request):
         "mask" in request.removals
         or (request.method == "occlusion" and request.occlusion_mode == "mask")
         or (request.method == "lime" and request.lime_mode == "mask")
+        or (request.method == "shap" and request.shap_mode == "mask")
     )
     if not needed:
         return None
@@ -289,6 +307,21 @@ def _explain(model, item, *, request, marker):
             batch_size=request.batch_size,
             **options,
         )[0]
+    if request.method == "shap":
+        return explain_shap(
+            model,
+            [item],
+            seed=request.method_seed,
+            max_evals=request.shap_max_evals,
+            mode=request.shap_mode,
+            mask_token=marker,
+            batch_size=request.batch_size,
+            **options,
+        )[0]
+    if request.method == "attention_rollout":
+        return explain_attention_rollout(model, [item], aggregation=request.aggregation, **options)[
+            0
+        ]
     return explain_ig(
         model,
         [item],
@@ -346,6 +379,28 @@ def _parameters(
             sampling="uniform_removed_count_without_replacement",
             regressor="Ridge/cholesky/intercept",
         )
+    elif request.method == "shap":
+        method.update(
+            algorithm="PermutationExplainer",
+            masker="Independent/single_zero_background/word_occurrences",
+            link="identity",
+            score="probability",
+            max_evals=request.shap_max_evals,
+            mode=request.shap_mode,
+            mask_token=marker if request.shap_mode == "mask" else None,
+            batch_size=request.batch_size,
+        )
+    elif request.method == "attention_rollout":
+        method.update(
+            class_dependent=False,
+            head_fusion="mean",
+            residual="add_identity_then_row_normalize",
+            layer_order="bottom_to_top_left_multiply",
+            source_token="CLS",
+            source_index=0,
+            aggregation=request.aggregation,
+            content_renormalized=False,
+        )
     return {
         "schema_version": 1,
         "checkpoint_files": checkpoint_files,
@@ -385,6 +440,7 @@ def _parameters(
                     "lime",
                     "scikit-learn",
                     "scipy",
+                    "shap",
                 )
             },
         },

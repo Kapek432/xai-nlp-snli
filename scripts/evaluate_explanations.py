@@ -39,9 +39,13 @@ def main(argv: list[str] | None = None) -> dict:
     )
     parser.add_argument("--split", choices=["full", "slow"], default="full")
     parser.add_argument(
-        "--method", required=True, choices=["random", "occlusion", "ig", "grad_x_input", "lime"]
+        "--method",
+        required=True,
+        choices=["random", "occlusion", "ig", "grad_x_input", "lime", "shap", "attention_rollout"],
     )
-    parser.add_argument("--method-seed", type=int, help="Required for random/LIME: 101/102/103")
+    parser.add_argument(
+        "--method-seed", type=int, help="Required for random/LIME/SHAP: 101/102/103"
+    )
     parser.add_argument("--target", type=int, help="Default: original prediction per example")
     parser.add_argument(
         "--k", nargs="+", type=float, default=config["eval"]["faithfulness"]["k_percents"]
@@ -68,6 +72,13 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--lime-kernel-width", type=float, default=25.0)
     parser.add_argument("--lime-alpha", type=float, default=1.0)
     parser.add_argument("--lime-mode", choices=["delete", "mask"], default="delete")
+    parser.add_argument(
+        "--shap-max-evals",
+        type=int,
+        default=config["explain"]["shap"]["max_evals"],
+        help="Coalition budget per example; requires at least 2*visible_words+1",
+    )
+    parser.add_argument("--shap-mode", choices=["delete", "mask"], default="delete")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--diagnostic", action="store_true")
     parser.add_argument("--limit", type=int, help="Only allowed together with --diagnostic")
@@ -103,6 +114,8 @@ def main(argv: list[str] | None = None) -> dict:
         lime_kernel_width=args.lime_kernel_width,
         lime_ridge_alpha=args.lime_alpha,
         lime_mode=args.lime_mode,
+        shap_max_evals=args.shap_max_evals,
+        shap_mode=args.shap_mode,
     )
     summary = run_explanations(
         ROOT,
