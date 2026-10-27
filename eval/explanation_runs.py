@@ -12,6 +12,7 @@ import platform
 from dataclasses import asdict, dataclass
 from numbers import Real
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 import numpy as np
@@ -22,6 +23,8 @@ from common.runs import ExperimentRun, _key, _write_json, fingerprint_files
 from common.seed import set_seed
 from common.tasks import get_dataset
 from data_io.explain_subsets import load_explain_subsets
+from data_io.transformer_splits import load_transformer_splits
+from eval.cost_pilot import process_peak_rss_bytes, select_length_pilot, summarize_cost
 from eval.explanation_store import digest, job_lock, load_examples, save_example
 from eval.faithfulness import evaluate_faithfulness
 from explain.attention import explain_attention_rollout
@@ -71,6 +74,7 @@ class EvaluationRequest:
     lime_mode: str = "delete"
     shap_max_evals: int = 200
     shap_mode: str = "delete"
+    cost_pilot: bool = False
 
 
 def _validate(request, config, device):
@@ -112,6 +116,16 @@ def _validate(request, config, device):
         raise ValueError("Invalid SHAP budget or masking settings")
     if request.cohort_split not in {"full", "slow"} or type(request.diagnostic) is not bool:
         raise ValueError("Invalid cohort split or scope")
+    if type(request.cost_pilot) is not bool or (
+        request.cost_pilot
+        and (
+            not request.diagnostic
+            or request.limit is None
+            or request.cohort_split != "full"
+            or device.type != "cpu"
+        )
+    ):
+        raise ValueError("Cost pilot requires CPU, diagnostic scope, a limit and full selection")
     if request.limit is not None and (
         not request.diagnostic or type(request.limit) is not int or request.limit < 1
     ):
@@ -403,6 +417,20 @@ def _parameters(
         )
     return {
         "schema_version": 1,
+        "cost_pilot": (
+            {
+                "source_split": "val",
+                "selection": "equally_spaced_raw_word_length_ranks",
+                "count": request.limit,
+                "warmup": "one_prediction",
+                "timing": "perf_counter_cpu",
+                "memory": "process_lifetime_high_water",
+                "torch_threads": torch.get_num_threads(),
+                "torch_interop_threads": torch.get_num_interop_threads(),
+            }
+            if request.cost_pilot
+            else None
+        ),
         "checkpoint_files": checkpoint_files,
         "training_manifest_sha256": proof_info["sha256"],
         "training_run_id": training["run_id"],
@@ -510,17 +538,24 @@ def run_explanations(
     )
     if training["seed"] not in config["experiment_protocol"]["training_seeds"]:
         raise ValueError("Training seed is outside the protocol")
-    cohort_files = [
-        request.cohort_directory / name
-        for name in ("manifest.json", "test_explain.parquet", "test_explain_slow.parquet")
-    ]
-    cohort_before = fingerprint_files(cohort_files, request.cohort_directory)
-    full, slow, cohort_manifest = load_explain_subsets(request.cohort_directory)
-    if cohort_manifest["dataset_id"] != request.dataset_id:
-        raise ValueError("Cohort dataset mismatch")
-    frame = full if request.cohort_split == "full" else slow
-    cohort_n = len(frame)
-    frame = frame.iloc[: request.limit] if request.limit is not None else frame
+    if request.cost_pilot:
+        cohort_files = [request.cohort_directory / name for name in ("summary.json", "val.parquet")]
+        cohort_before = fingerprint_files(cohort_files, request.cohort_directory)
+        splits, _ = load_transformer_splits(request.cohort_directory, request.dataset_id, ("val",))
+        cohort_n = len(splits["val"])
+        frame = select_length_pilot(splits["val"], request.dataset_id, count=request.limit)
+    else:
+        cohort_files = [
+            request.cohort_directory / name
+            for name in ("manifest.json", "test_explain.parquet", "test_explain_slow.parquet")
+        ]
+        cohort_before = fingerprint_files(cohort_files, request.cohort_directory)
+        full, slow, cohort_manifest = load_explain_subsets(request.cohort_directory)
+        if cohort_manifest["dataset_id"] != request.dataset_id:
+            raise ValueError("Cohort dataset mismatch")
+        frame = full if request.cohort_split == "full" else slow
+        cohort_n = len(frame)
+        frame = frame.iloc[: request.limit] if request.limit is not None else frame
     spec = get_dataset(request.dataset_id)
     items = (
         frame.text.tolist()
@@ -550,8 +585,16 @@ def run_explanations(
     )
     if parameters["cohort_files"] != cohort_before:
         raise ValueError("Cohort inputs changed while building experiment identity")
-    cohort_hash = parameters["cohort_files"]["manifest.json"]["sha256"]
-    cohort_id = f"{request.dataset_id}/{request.cohort_split}/{cohort_hash}"
+    cohort_hash = (
+        digest(parameters["cohort_files"])
+        if request.cost_pilot
+        else parameters["cohort_files"]["manifest.json"]["sha256"]
+    )
+    cohort_id = (
+        f"{request.dataset_id}/val-cost-pilot/{cohort_hash}"
+        if request.cost_pilot
+        else f"{request.dataset_id}/{request.cohort_split}/{cohort_hash}"
+    )
     identity = ExperimentIdentity(
         config["experiment_protocol"]["id"],
         variant,
@@ -643,19 +686,29 @@ def run_explanations(
             ):
                 raise ValueError("Run inputs or implementation differ from experiment identity")
             model = None
+            load_seconds = warmup_seconds = 0.0
             if len(completed) != len(expected):
                 _check_bound_inputs()
+                load_started = perf_counter()
                 model = _load_model(request, device)
+                load_seconds = perf_counter() - load_started
                 if model.dataset_id != request.dataset_id or model.run_id != training["run_id"]:
                     raise ValueError("Loaded model dataset/run differs from training proof")
                 if request.family != "bilstm" and model.checkpoint_role != "fine_tuned":
                     raise ValueError("Prototype checkpoints cannot become own training results")
                 _check_bound_inputs()
                 set_seed(training["seed"])
+                if request.cost_pilot:
+                    warmup_started = perf_counter()
+                    model.predict_proba([items[0]])
+                    warmup_seconds = perf_counter() - warmup_started
             for i, (item, example) in enumerate(zip(items, expected, strict=True)):
                 if i in completed:
                     continue
+                measured_started = perf_counter()
                 explanation = _explain(model, item, request=request, marker=marker)
+                explanation_seconds = perf_counter() - measured_started
+                metrics_started = perf_counter()
                 records = []
                 for strategy in request.removals:
                     values = evaluate_faithfulness(
@@ -689,6 +742,17 @@ def run_explanations(
                     "explanation": asdict(explanation),
                     "records": records,
                 }
+                if request.cost_pilot:
+                    payload["pilot_source_index"] = int(frame.iloc[i].pilot_source_index)
+                    payload["pilot_word_count"] = int(frame.iloc[i].pilot_word_count)
+                    payload["cost_measurement"] = {
+                        "measurement_run_id": run.run_id,
+                        "explanation_seconds": explanation_seconds,
+                        "metrics_seconds": perf_counter() - metrics_started,
+                        "process_peak_rss_bytes": process_peak_rss_bytes(),
+                        "model_load_seconds": load_seconds,
+                        "prediction_warmup_seconds": warmup_seconds,
+                    }
                 save_example(progress, payload, example, definition)
                 completed[i] = payload
                 if (
@@ -760,6 +824,11 @@ def run_explanations(
                             "sufficiency_mean": float(np.mean([r["sufficiency"] for r in rows])),
                         }
                     )
+            if request.cost_pilot:
+                summary["purpose"] = "cost_pilot"
+                summary["cost_profile"] = summarize_cost(
+                    [completed[i] for i in range(len(expected))]
+                )
             summary_path = run.directory / "summary.json"
             _write_json(summary_path, summary)
             _check_bound_inputs()

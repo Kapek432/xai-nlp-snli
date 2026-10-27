@@ -90,6 +90,27 @@ def validate_payload(payload: dict, expected: dict, definition: dict) -> None:
     expected_keys = {
         (strategy, float(k)) for strategy in options["removals"] for k in options["k_percents"]
     }
+    if parameters.get("cost_pilot"):
+        timing = payload.get("cost_measurement", {})
+        required = (
+            "explanation_seconds",
+            "metrics_seconds",
+            "model_load_seconds",
+            "prediction_warmup_seconds",
+        )
+        if (
+            any(
+                type(timing.get(k)) not in {int, float}
+                or not math.isfinite(timing[k])
+                or timing[k] < 0
+                for k in required
+            )
+            or type(timing.get("process_peak_rss_bytes")) is not int
+            or timing["process_peak_rss_bytes"] <= 0
+            or not isinstance(timing.get("measurement_run_id"), str)
+            or not timing["measurement_run_id"]
+        ):
+            raise ValueError("Invalid cached cost measurement/timing")
     records = payload.get("records", [])
     if (
         len(records) != len(expected_keys)

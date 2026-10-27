@@ -81,22 +81,40 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--shap-mode", choices=["delete", "mask"], default="delete")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--diagnostic", action="store_true")
+    parser.add_argument(
+        "--cost-pilot",
+        action="store_true",
+        help="Measure validation length ranks on CPU; requires --diagnostic --limit",
+    )
+    parser.add_argument(
+        "--torch-threads", type=int, help="CPU intra-op threads for cost pilot only (default 4)"
+    )
     parser.add_argument("--limit", type=int, help="Only allowed together with --diagnostic")
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--results-dir", type=Path, default=Path(config["paths"]["results"]))
     args = parser.parse_args(argv)
+    if args.torch_threads is not None and (not args.cost_pilot or args.torch_threads < 1):
+        parser.error("--torch-threads requires cost pilot and a positive value")
+    if args.cost_pilot:
+        torch.set_num_threads(args.torch_threads or 4)
     request = EvaluationRequest(
         dataset_id=args.dataset,
         family=args.family,
         checkpoint=args.checkpoint.resolve(),
         training_manifest=args.training_manifest.resolve(),
         cohort_directory=(
-            args.cohort or Path(config["paths"]["explain_subsets"]) / args.dataset
+            args.cohort
+            or (
+                ROOT / "data/processed" / args.dataset
+                if args.cost_pilot
+                else Path(config["paths"]["explain_subsets"]) / args.dataset
+            )
         ).resolve(),
         method=args.method,
         method_seed=args.method_seed,
         cohort_split=args.split,
         diagnostic=args.diagnostic,
+        cost_pilot=args.cost_pilot,
         limit=args.limit,
         target=args.target,
         k_percents=tuple(args.k),
