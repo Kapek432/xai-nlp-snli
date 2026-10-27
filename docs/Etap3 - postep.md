@@ -98,7 +98,7 @@ Kontrola pakietu Colab: 188 testów przechodzi, 1 test CUDA jest lokalnie pomini
 - [ ] P2: adapter, procedury strojenia/treningu i paczka Colab wdrożone; pozostają pełne treningi na GPU, analiza replikacji i integracja API.
 - [ ] P3: embeddingi pretrained i bi-encoder B.
 - [ ] P4: IG own/Captum, random i occlusion delete/mask są wdrożone; pozostają gradient × input, LIME, SHAP, rollout i integracja w aplikacji.
-- [ ] P5: comp/suff wdrożone i sprawdzone; pozostają runner, trwałe wznowienie, bootstrap i pełne eksperymenty.
+- [ ] P5: comp/suff, runner i trwałe wznowienie wdrożone; pozostają bootstrap i pełne eksperymenty.
 - [ ] P6: prawdziwe porównania w aplikacji, potem materiały spotkania 3.
 
 ## P2: procedury strojenia i treningu oraz paczka Colab
@@ -137,4 +137,18 @@ Testy nowego rdzenia: 38 przechodzących, w tym model analityczny z ręcznymi wy
 
 Powtarzalny skrypt `scripts/verify_faithfulness.py` zweryfikował cztery rzeczywiste BiLSTM na pojedynczych przykładach: IG own, occlusion i random, delete/mask oraz k=0/50/100. Wszystkie 72 rekordy porównano z osobnymi predykcjami; największa różnica około 2,98e-7. Raport: `results/faithfulness_verification.json`, manifest: `results/faithfulness_verification_run.json`. To kontrola implementacji, nie próba badawcza ani ranking jakości metod. [Opis użycia i interpretacji](Etap3%20-%20metryki%20wiernosci.md).
 
-P5 pozostaje otwarty: następne są runner ze wznowieniem i tożsamościami checkpointów/prób, bootstrap i sparowane porównania oraz pełne runy EN/PL. Wyniki oczekujących treningów GPU zostaną wykorzystane po weryfikacji ich paczek; istniejącej paczki wejściowej Colaba nie przebudowano.
+P5 pozostaje otwarty. Runner ze wznowieniem i tożsamościami checkpointów/prób wdrożono w kolejnym odcinku; bootstrap, sparowane porównania oraz pełne runy EN/PL pozostają do wykonania. Wyniki oczekujących treningów GPU zostaną wykorzystane po weryfikacji ich paczek; istniejącej paczki wejściowej Colaba nie przebudowano.
+
+## P5: runner z trwałym postępem i wznowieniem
+
+Wdrożono `eval/explanation_runs.py`, `eval/explanation_store.py` i CLI `scripts/evaluate_explanations.py`. Runner obsługuje istniejące scratch BiLSTM A/text oraz własne DistilBERT/HerBERT, metody IG/random/occlusion i oba warianty perturbacji. Seed treningu i hashe checkpointu pochodzą z zakończonego manifestu treningu, run_id/dataset/rola są kontrolowane przy ładowaniu. Tożsamość wiąże cały checkpoint, proof, wersję próby i wybrane ID/treści, target, parametry, seedy, kod i środowisko. Warianty i próby full/slow są rozdzielone. Limit wymaga jawnego diagnostic; n i zakres są zapisane w podsumowaniu.
+
+Każdy przykład otrzymuje atomowo zapisany JSON z SHA-256 treści. Wznowienie najpierw waliduje wszystkie pliki, a potem liczy tylko brakujące ID. Status odbudowuje się z rzeczywistych ukończeń. flock chroni jednego pisarza, a każda próba wykonania ma osobną historię ExperimentRun. Kompletna publikacja zawiera uporządkowane JSONL, średnie per k/strategia i hashe przykładów. Gotowy cache nie wymaga załadowania modelu. Brak końcowego markera publikacji pozwala odtworzyć wynik z ledgeru, a uszkodzenie już zatwierdzonego artefaktu jest odrzucane.
+
+Przegląd wykrył możliwość podmiany wejść między ustaleniem identity a załadowaniem modelu oraz dopisania alternatywnych wag do katalogu checkpointu. Poprawki wiążą fingerprinty odczytanego proof/cohort/checkpointu z manifestem wykonania i ponownie kontrolują pełną mapę plików, także dodane pliki/symlinki, na granicach cache, ładowania i publikacji. Regresje odtworzono przed poprawką. Ścieżka natywnego checkpointu musi odpowiadać jednemu spójnemu katalogowi wyjściowemu treningu.
+
+45 testów runnera przechodzi, w tym przerwanie i wznowienie bez ponownego wyjaśniania ID, cache bez ładowania modelu, izolacja osi, uszkodzenia, równoległy pisarz, przeniesienie katalogu projektu, publikacja i kontrole zmian wejść. Pełna regresja: 376 przechodzących testów, 3 lokalne skipy CUDA. Lint i git diff --check bez błędów; niezależny przegląd poprawek bez dalszych uwag w sprawdzonym zakresie.
+
+Kontrola rzeczywistych BiLSTM: random 101, po dwa przykłady z każdej próby full_v1, k=0/50/100 i delete/mask. W SST-2 przerwano przebieg po pierwszym zapisie, a resume policzyło tylko drugie ID. Kompletne wyniki czterech jobów odczytano potem bez ładowania modelu; sprawdzono historie, hashe, ID i brak duplikatów. Raport: `results/explanation_runner_verification.json`. To 8 przykładów i 48 diagnostycznych rekordów, nie pełna ewaluacja ani wynik porównania metod. Duże katalogi eksperymentów pozostają poza gitem. [Instrukcja i format artefaktów](Etap3%20-%20runner%20eksperymentow.md).
+
+Paczka używana w trwających treningach Colaba pozostaje niezmieniona. Następny pakiet P5 to bootstrap i sparowane różnice z zapisanych rekordów, z rozdzieleniem zmienności między przykładami od zmienności między seedami treningu i wyjaśnienia.

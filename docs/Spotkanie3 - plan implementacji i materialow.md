@@ -134,12 +134,12 @@ Stan: IG own/Captum działa przez adaptery BiLSTM/transformerów. Random i occlu
 
 - [x] Zaimplementować comp i suff z niezmienną klasą, delete/mask i ustaloną zasadą top-k. Nie obcinać ujemnych wyników do zera. Wyjaśnić kierunek interpretacji obu metryk i ograniczenia perturbacji OOD.
 - [x] Testować ręcznie policzony model, przypadek zmiany klasy po perturbacji, puste/zbyt krótkie wejścia, remisy, zerowe ważności i spójność maskowania P/H.
-- [ ] Dodać batchowanie, zapis postępu i wznowienie bez duplikatów. Cache nie może łączyć checkpointów, seedów, baseline'ów ani strategii usuwania.
+- [x] Dodać batchowanie, zapis postępu i wznowienie bez duplikatów. Cache nie może łączyć checkpointów, seedów, baseline'ów ani strategii usuwania.
 - [ ] Dodać CI i sparowane różnice na wspólnych ID. Nie mieszać wariancji między seedami z bootstrapem po przykładach.
 - [ ] Pierwszy przebieg: transformer SST-2, następnie PolEmo oraz oba NLI, z minimum jedną gradientową i jedną perturbacyjną metodą oraz random/occlusion. To pierwsze wyniki, nie zamiennik docelowej macierzy wszystkich metod.
 - [ ] W kolejnych runach rozszerzyć wyniki na całą macierz; pełne próbki szybkich metod i wspólne 250 dla porównań obejmujących wolne metody. Zapisać rzeczywistą kompletność zamiast przedstawiać wyniki pilota jako pełną ewaluację.
 
-Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, małych adapterach i czterech istniejących BiLSTM. Wspólny evaluator zapisuje bazowe i perturbowane prawdopodobieństwa, współdzieli identyczne perturbacje i ogranicza batch. Runner, trwałe wznowienie, bootstrap oraz pełna ewaluacja pozostają otwarte. Szczegóły: [metryki wierności](Etap3%20-%20metryki%20wiernosci.md).
+Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, małych adapterach i czterech istniejących BiLSTM. Wspólny evaluator zapisuje bazowe i perturbowane prawdopodobieństwa, współdzieli identyczne perturbacje i ogranicza batch. Runner IG/random/occlusion z atomowym postępem, kontrolą pochodzenia i wznowieniem jest wdrożony: [instrukcja runnera](Etap3%20-%20runner%20eksperymentow.md). Bootstrap oraz pełna ewaluacja pozostają otwarte. Szczegóły: [metryki wierności](Etap3%20-%20metryki%20wiernosci.md).
 
 **Odbiór na #3:** pierwsze krzywe comp/suff EN/PL z delete/mask, CI i czasami, podpisane n, model/run i seedami. W pełnym etapie kontynuujemy wszystkie wymagane replikacje.
 
