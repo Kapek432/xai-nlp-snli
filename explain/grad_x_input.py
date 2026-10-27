@@ -70,7 +70,7 @@ def explain_grad_x_input(
             raise FloatingPointError("Nonfinite content attribution")
         token_words = batch.token_words[0]
         attributions = aggregate_token_scores(
-            input_words(item),
+            batch.source_words[0] if batch.source_words is not None else input_words(item),
             raw.sum(-1)[0].tolist(),
             offsets=[(w.start, w.end) if w is not None else (0, 0) for w in token_words],
             segments=[w.segment if w is not None else None for w in token_words],

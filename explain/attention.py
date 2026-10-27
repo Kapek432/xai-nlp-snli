@@ -116,7 +116,7 @@ def explain_attention_rollout(
         raw = joint[0, 0]
         token_words = batch.token_words[0]
         attributions = aggregate_token_scores(
-            input_words(item),
+            batch.source_words[0] if batch.source_words is not None else input_words(item),
             raw.tolist(),
             offsets=[(w.start, w.end) if w is not None else (0, 0) for w in token_words],
             segments=[w.segment if w is not None else None for w in token_words],

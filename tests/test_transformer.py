@@ -245,3 +245,45 @@ def test_actual_subword_truncation_does_not_expand_to_unseen_suffix():
     assert result.words() == ["good"]
     assert result.attributions[0].end == 4
     assert result.metadata["input_coverage"]["truncated"] is True
+
+
+@pytest.mark.parametrize("dataset", ["sst2", "polemo2"])
+@pytest.mark.parametrize("method", ["ig", "grad_x_input", "lime", "shap", "occlusion", "rollout"])
+def test_adjacent_native_special_tokens_split_occurrences_and_survive_perturbations(
+    dataset, method
+):
+    from eval.faithfulness import evaluate_faithfulness
+    from explain.attention import explain_attention_rollout
+    from explain.grad_x_input import explain_grad_x_input
+    from explain.lime_expl import explain_lime
+    from explain.occlusion import explain_occlusion
+    from explain.shap_expl import explain_shap
+
+    model = tiny_wrapper(dataset, max_len=24)
+    if dataset == "sst2":
+        model.tokenizer.add_special_tokens({"mask_token": "<mask>"})
+        model.model.resize_token_embeddings(len(model.tokenizer))
+    original_predict, calls = model.predict_proba, []
+
+    def recorded(texts):
+        calls.extend(texts)
+        return original_predict(texts)
+
+    model.predict_proba = recorded
+    item = "good<mask>film"
+    if method == "ig":
+        result = explain_ig(model, [item], task=dataset, n_steps=4, backend="own")[0]
+    elif method == "grad_x_input":
+        result = explain_grad_x_input(model, [item], task=dataset)[0]
+    elif method == "lime":
+        result = explain_lime(model, [item], task=dataset, num_samples=16)[0]
+    elif method == "shap":
+        result = explain_shap(model, [item], task=dataset, max_evals=10)[0]
+    elif method == "occlusion":
+        result = explain_occlusion(model, [item], task=dataset)[0]
+    else:
+        result = explain_attention_rollout(model, [item], task=dataset)[0]
+    assert result.words() == ["good", "film"]
+    assert [(a.start, a.end) for a in result.attributions] == [(0, 4), (10, 14)]
+    evaluate_faithfulness(model, [item], [result], k_percents=[0, 50, 100])
+    assert calls and all("<mask>" in text for text in calls)

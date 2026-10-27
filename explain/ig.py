@@ -83,7 +83,7 @@ def _explain_one(
     token_scores = raw.sum(dim=-1)[0].tolist()
     token_words = batch.token_words[0]
     attributions = aggregate_token_scores(
-        input_words(item),
+        batch.source_words[0] if batch.source_words is not None else input_words(item),
         token_scores,
         offsets=[(word.start, word.end) if word is not None else (0, 0) for word in token_words],
         segments=[word.segment if word is not None else None for word in token_words],

@@ -38,6 +38,9 @@ class AttributionBatch:
     complete_words: list[list[WordSpan]] | None = None
     # Retained literal structural tokens can extend beyond the last content word.
     source_prefix_ends: list[dict[Segment, int]] | None = None
+    # Canonical source occurrences split around literal native structural spans.
+    # None keeps the legacy BiLSTM word boundaries.
+    source_words: list[list[WordSpan]] | None = None
 
 
 @runtime_checkable

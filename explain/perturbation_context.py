@@ -107,7 +107,7 @@ def prepare_context(
         batch = encode([item])
         token_words = batch.token_words[0]
         projected = aggregate_token_scores(
-            words,
+            batch.source_words[0] if batch.source_words is not None else words,
             [0.0] * len(token_words),
             offsets=[(w.start, w.end) if w is not None else (0, 0) for w in token_words],
             segments=[w.segment if w is not None else None for w in token_words],

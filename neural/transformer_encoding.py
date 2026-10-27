@@ -54,6 +54,42 @@ def _complete_words(
     return result
 
 
+def _content_words(item, encoding, row, special_tokens):
+    # Use actual full native offsets, not a regex guessing at angle-bracket syntax.
+    # OOV content mapped to UNK is retained unless the source is a literal marker.
+    holes = []
+    for sequence, (start, end) in zip(
+        encoding.sequence_ids(row), encoding["offset_mapping"][row], strict=True
+    ):
+        if sequence is None or end <= start:
+            continue
+        original = item if isinstance(item, str) else item[sequence]
+        if original[start:end] in special_tokens:
+            segment = "text" if isinstance(item, str) else ("premise", "hypothesis")[sequence]
+            holes.append((segment, start, end))
+    result = []
+    for word in input_words(item):
+        cursor = word.start
+        for segment, start, end in holes:
+            if segment != word.segment or start >= word.end or end <= cursor:
+                continue
+            if start > cursor:
+                result.append(
+                    WordSpan(
+                        word.text[cursor - word.start : start - word.start],
+                        cursor,
+                        start,
+                        word.segment,
+                    )
+                )
+            cursor = max(cursor, end)
+        if cursor < word.end:
+            result.append(
+                WordSpan(word.text[cursor - word.start :], cursor, word.end, word.segment)
+            )
+    return result
+
+
 def _input_columns(texts: TextBatch, pair: bool) -> tuple[list[str], list[str] | None]:
     if not texts:
         raise ValueError("Attribution batch cannot be empty")
@@ -162,6 +198,7 @@ def encode_transformer(wrapper: TransformerPredictProba, texts: TextBatch) -> At
     attention = encoded["attention_mask"].to(wrapper.device)
     special = encoded["special_tokens_mask"].bool().to(wrapper.device) | ~attention.bool()
     all_words, coverage, complete_words, source_prefix_ends = [], [], [], []
+    source_words = []
     for row, item in enumerate(texts):
         sequence_ids = encoded.sequence_ids(row)
         ends = {"text": 0} if isinstance(item, str) else {"premise": 0, "hypothesis": 0}
@@ -172,7 +209,8 @@ def encode_transformer(wrapper: TransformerPredictProba, texts: TextBatch) -> At
                 segment = "text" if isinstance(item, str) else ("premise", "hypothesis")[sequence]
                 ends[segment] = max(ends[segment], end)
         source_prefix_ends.append(ends)
-        canonical = input_words(item)
+        canonical = _content_words(item, complete, row, wrapper.tokenizer.all_special_tokens)
+        source_words.append(canonical)
         complete_words.append(
             _complete_words(canonical, _token_counter(complete, row), _token_counter(encoded, row))
         )
@@ -218,4 +256,5 @@ def encode_transformer(wrapper: TransformerPredictProba, texts: TextBatch) -> At
         word_projection="overlap",
         complete_words=complete_words,
         source_prefix_ends=source_prefix_ends,
+        source_words=source_words,
     )
