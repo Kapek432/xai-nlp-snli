@@ -42,3 +42,17 @@ Dowód budowy i ponownego odczytu czterech rzeczywistych archiwów: `results/xai
 Pełna regresja: 568 testów przechodzi, 8 testów wymagających CUDA jest pominiętych. Ruff zmienionych modułów i testów oraz `git diff --check` przechodzą. Przegląd wykrył brak powiązania listy oczekiwanych przykładów nieukończonego joba z hashem w definicji; poprawkę odtworzono testami RED→GREEN dla eksportu i odtworzenia przed zapisem.
 
 Lokalny komputer nie ma CUDA. Testy wymagające rzeczywistego GPU pozostają lokalnie pominięte; przygotowanie paczek i testy CPU nie potwierdzają wykonania nowej ewaluacji CUDA. Ten dowód powstanie dopiero w punkcie 5 notebooka i zostanie związany z konkretną paczką, kodem, checkpointem i środowiskiem.
+
+## Brak katalogu checks przy zapisie dowodu CUDA
+
+Pierwotny notebook nie przygotowywał podkatalogu `checks`, wymaganego przez atomowy zapis wersjonowanego dowodu. Jeżeli po siedmiu przechodzących testach i kontroli własnego modelu pojawia się `FileNotFoundError` z końcówką `checks/.<hash>.json.<id>.tmp`, przyczyną jest katalog wyjściowy. Aktualny punkt 5 notebooka tworzy go przed wywołaniem runnera, także w nowym projekcie i przy ponowieniu. Ta poprawka nie zmienia zamrożonych paczek wejściowych ani ich hashy.
+
+W już otwartej sesji starego notebooka wykonaj poniższą komórkę i ponów punkt 5; restart oraz ponowne wgranie danych nie są potrzebne. Nie edytuj źródeł runnera ani manifestów w rozpakowanej paczce.
+
+```python
+for directory in (PROJECT / "results/xai_colab").glob("*/*"):
+    if directory.is_dir():
+        (directory / "checks").mkdir(exist_ok=True)
+```
+
+Test regresyjny odtwarza rzeczywisty atomowy zapis dowodu, przygotowanie nowego katalogu i powtórzenie przy istniejącym katalogu. Początkowo wystąpił ten sam `FileNotFoundError`; po poprawce oba przypadki przechodzą. Nie jest to lokalne wykonanie CUDA.
