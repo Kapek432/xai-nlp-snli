@@ -79,3 +79,33 @@ def test_cuda_check_cell_prepares_proof_directory_on_first_run_and_retry(tmp_pat
             "INPUT_MANIFEST": manifest, "hashlib": hashlib, "json": json,
         })
         assert json.loads((control / "checks/proof.json").read_text()) == {"fixture": True}
+
+
+def test_notebook_runs_whole_fast_and_slow_phases_by_default(tmp_path):
+    notebook = json.loads(
+        (PROJECT_ROOT / "notebooks/06_colab_evaluate_xai.ipynb").read_text()
+    )
+    source = next(
+        "".join(cell["source"])
+        for cell in notebook["cells"]
+        if cell["cell_type"] == "code" and "def run_phase(" in "".join(cell["source"])
+    )
+    commands = []
+
+    def popen(command, start_new_session):
+        assert start_new_session
+        commands.append(command)
+        return SimpleNamespace(wait=lambda: 0)
+
+    scope = {
+        "sys": sys,
+        "PROJECT": tmp_path,
+        "subprocess": SimpleNamespace(Popen=popen),
+    }
+    exec(source, scope)
+    scope["run_phase"]("fast", capped=True)
+    scope["run_phase"]("slow", capped=True)
+    assert [command[command.index("--phase") + 1] for command in commands] == [
+        "plan", "fast", "slow"
+    ]
+    assert all("--max-new-jobs" not in command for command in commands)

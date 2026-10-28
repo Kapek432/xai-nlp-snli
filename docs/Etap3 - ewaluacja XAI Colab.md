@@ -9,15 +9,15 @@ W Colabie wybierz środowisko GPU i wgraj notebook. Zacznij od SST-2; dla każde
 1. Punkt 1: wgraj jeden `<dataset>_xai_input.zip`. Notebook sprawdza ścieżki i hashe przed rozpakowaniem do nowego katalogu.
 2. Punkt 2: zainstaluj zależności. Zachowany zostaje Torch z CUDA dostarczony przez Colab; kod projektu działa w świeżych procesach.
 3. Punkt 3: przy nowym przebiegu pozostaw `RESTORE_PROGRESS = False`. Wznowienie opisano poniżej.
-4. Punkt 4: pozostaw domyślne `MAX_NEW_JOBS = 3` albo ustaw `None`, aby wykonać całą fazę. Limit obejmuje fazy 8 i 9, a nie siedmiometodowy pilot.
+4. Punkt 4: pozostaw domyślne `MAX_NEW_JOBS = None`, aby wykonać całą fazę jednym uruchomieniem. Opcjonalny limit liczbowy obejmuje fazy 8 i 9, a nie siedmiometodowy pilot.
 5. Punkt 5: wykonaj rzeczywiste testy CUDA i kontrolę własnego checkpointu. Wymagane są brak błędów i skipów, zgodność predykcji CPU/CUDA i native/embedding forward, skończone gradienty, zgodność IG own/Captum i CPU/CUDA oraz poprawny rollout.
 6. Punkt 6: wykonaj pilot siedmiu metod na dziesięciu wejściach walidacyjnych o różnych długościach, dla seedu modelu 42 i seedu losowych metod 101. Jest wymagany przed dalszymi fazami.
 7. Punkt 7: pobierz `<dataset>_xai_progress.zip`. Wracaj tutaj po kolejnych fragmentach faz 8 i 9, aby zachować postęp na komputerze.
-8. Punkt 8: uruchamiaj szybką fazę, pobierając postęp po każdym fragmencie, aż raport pokaże `phase_complete: true` i `completed_phase_jobs: 18`.
-9. Punkt 9: tak samo wykonaj wolną fazę do `phase_complete: true` i `completed_phase_jobs: 21`.
+8. Punkt 8: uruchom szybką fazę jeden raz. Po ukończeniu raport pokaże `phase_complete: true` i `completed_phase_jobs: 18`.
+9. Punkt 9: uruchom wolną fazę jeden raz. Po ukończeniu raport pokaże `phase_complete: true` i `completed_phase_jobs: 21`.
 10. Punkt 10: pobierz `<dataset>_xai_outputs.zip`. Pełny eksport wymaga poprawnej kontroli CUDA, pilota i wszystkich 39 jobów badawczych w zgodnym środowisku.
 
-Pole `complete` opisuje cały plan, a `phase_complete` tylko wybraną fazę. Przy domyślnym limicie trzech jobów komórki 8 i 9 celowo kończą się wcześniej i wymagają powtórzenia. Ukończone joby są pomijane; przerwany job wznawia się od zapisanych przykładów. Można zatrzymać komórkę obliczeniową i po zakończeniu jej procesów wrócić do punktu 7. Nie eksportuj podczas pracy workera.
+Pole `complete` opisuje cały plan, a `phase_complete` tylko wybraną fazę. Domyślnie komórki 8 i 9 wykonują całe fazy bez ręcznego powtarzania. Ponowienie po przerwaniu lub błędzie kontynuuje pozostałe zadania. Ukończone joby są pomijane; przerwany job wznawia się od zapisanych przykładów. Można zatrzymać komórkę obliczeniową i po zakończeniu jej procesów wrócić do punktu 7. Nie eksportuj podczas pracy workera.
 
 ## Zakres pierwszej ewaluacji
 
