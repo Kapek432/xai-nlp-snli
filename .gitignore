@@ -27,6 +27,7 @@ models/**
 results/large/
 results/runs/
 results/experiments/
+results/xai_colab/
 results/statistics/
 results/transformer_training/
 results/figures/
