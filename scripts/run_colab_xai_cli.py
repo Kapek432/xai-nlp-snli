@@ -22,6 +22,18 @@ from scripts.colab_xai_backups import BackupStore, input_digest
 from scripts.colab_xai_remote import MARKER, fingerprint, join_parts, split_parts
 
 
+def redact_credentials(text):
+    """Remove CLI proxy credentials from errors before saving project diagnostics."""
+    text = re.sub(
+        r"(?i)([?&](?:colab-runtime-proxy-token|access_token|refresh_token|id_token|client_secret|token|code)=)[^&'\"<>)]*",
+        r"\1[REDACTED]",
+        text,
+    )
+    return re.sub(
+        r"(?i)(authorization\s*[:=]\s*(?:bearer\s+)?)[A-Za-z0-9._~+/-]+", r"\1[REDACTED]", text
+    )
+
+
 def parse_receipt(text, nonce):
     """Require exactly one fresh machine-readable receipt, not just CLI exit status."""
     found = []
@@ -47,7 +59,7 @@ class ColabClient:
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
 
-    def call(self, arguments, *, timeout=3600):
+    def call(self, arguments, *, timeout=300):
         """Execute one bounded CLI call and retain its local diagnostic log."""
         result = subprocess.run(
             ["colab", *arguments],
@@ -56,13 +68,12 @@ class ColabClient:
             text=True,
             timeout=timeout,
         )
+        stdout, stderr = redact_credentials(result.stdout), redact_credentials(result.stderr)
         path = self.directory / f"{uuid4().hex}.log"
-        path.write_text(result.stdout + result.stderr)
+        path.write_text(stdout + stderr)
         if result.returncode:
-            raise RuntimeError(
-                f"Colab CLI failed; log: {path}\n{(result.stderr + result.stdout)[-3000:]}"
-            )
-        return result.stdout
+            raise RuntimeError(f"Colab CLI failed; log: {path}\n{(stderr + stdout)[-3000:]}")
+        return stdout
 
     def execute(self, operation, payload, *, timeout=3600):
         """Execute our external controller in a fresh remote interpreter."""
@@ -80,7 +91,7 @@ class ColabClient:
             + "], capture_output=True, text=True)\n"
             + 'print(child.stdout, end="", flush=True)\n'
             + 'print(child.stderr, end="", file=sys.stderr, flush=True)\n'
-            + 'if child.returncode:\n'
+            + "if child.returncode:\n"
             + '    raise RuntimeError(f"Remote controller failed: {child.returncode}")\n'
         )
         script = self.directory / f"{nonce}.py"

@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -366,3 +367,18 @@ def test_cli_wrapper_forwards_child_output_into_notebook_stream(tmp_path, monkey
     monkeypatch.setattr(client, "call", local_kernel)
     value = client.execute("probe", {"project": str(tmp_path / "remote"), "input_id": "test"})
     assert value["ready"] is False and value["input_id"] == "test"
+
+
+def test_cli_errors_never_copy_proxy_credentials_into_project_logs(tmp_path, monkeypatch):
+    from scripts.run_colab_xai_cli import ColabClient
+
+    secret = "private-proxy-credential"
+    message = f"failed https://runtime.example/api?colab-runtime-proxy-token={secret}&content=1"
+    monkeypatch.setattr(
+        subprocess, "run", lambda *a, **kw: SimpleNamespace(returncode=1, stdout="", stderr=message)
+    )
+    client = ColabClient("fixture", tmp_path / "logs")
+    with pytest.raises(RuntimeError) as error:
+        client.call(["usage"])
+    assert secret not in str(error.value)
+    assert all(secret not in p.read_text() for p in (tmp_path / "logs").glob("*.log"))
