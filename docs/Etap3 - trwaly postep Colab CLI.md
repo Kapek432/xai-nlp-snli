@@ -1,0 +1,64 @@
+# Etap 3 - trwały postęp przez Colab CLI
+
+`scripts/run_colab_xai_cli.py` wykonuje kontrolę CUDA, walidacyjny pilot i pełne 39 zadań dla wybranego zbioru przez zainstalowany Google Colab CLI. Jeden lokalny proces prowadzi obliczenia aż do ukończenia. Nie trzeba powtarzać komórek notebooka. Zakres prób, metod, budżetów i seedów pozostaje taki jak w zamrożonych paczkach wejściowych.
+
+Kopie są przechowywane na komputerze, bez wymagania Google Drive: `results/large/xai_cli/<dataset>/<input_id>/`. Domyślnie po maksymalnie 20 minutach obliczeń kontroler zatrzymuje własną grupę procesów, czeka na zakończenie writerów, eksportuje aktualny postęp i pobiera zweryfikowaną kopię. Następny fragment uruchamia automatycznie. Eksport, zatrzymanie procesów i transfer zajmują dodatkowy czas, więc 20 minut nie jest gwarantowanym odstępem zegarowym między ukończonymi kopiami.
+
+## Uruchomienie
+
+Google Colab CLI jest zainstalowany osobno od zależności projektu. W terminalu w katalogu repozytorium można najpierw sprawdzić wejście i docelową ścieżkę zapisu, bez kontaktowania się z Colabem:
+
+```bash
+uv run --no-sync python scripts/run_colab_xai_cli.py --dataset polemo2 --plan
+```
+
+Następnie utwórz nazwaną sesję z GPU dostępnym na swoim koncie i uruchom kontroler:
+
+```bash
+colab new -s xai-polemo2 --gpu T4
+uv run --no-sync python scripts/run_colab_xai_cli.py --dataset polemo2 --session xai-polemo2
+```
+
+Pierwsze polecenie przydziela zasób Colaba. Kontroler korzysta wyłącznie z jawnie wskazanej istniejącej sesji: sam nie przydziela kolejnych GPU ani nie kupuje jednostek. Jeśli konto nie ma dostępnego GPU, obliczenia nie ruszą; CLI nie omija przydziałów ani limitów. Dla kolejnych zbiorów zmień dataset i nazwę sesji na `snli`/`xai-snli` albo `cdsc_e`/`xai-cdsc-e`. SST-2 jest już odebrane i zaimportowane.
+
+Po zakończeniu albo świadomym zakończeniu korzystania z danej sesji zwolnij jej zasoby:
+
+```bash
+colab stop -s xai-polemo2
+```
+
+Kontroler nie zatrzymuje całej VM automatycznie, ponieważ korzysta z istniejącej sesji, która może służyć także do inspekcji wyników. Nie uruchamiaj dwóch kontrolerów tego samego inputu na różnych komputerach przeciw tej samej VM.
+
+## Kopie i wznowienie
+
+W terminalu po każdym udanym zapisie pojawia się ścieżka ZIP-a, kompletność oraz liczba ukończonych zadań pilota i badań. `latest.json` wskazuje dwie ostatnie zweryfikowane kopie w `snapshots/`. Nazwy ZIP-ów są ich SHA-256. Nowa kopia jest promowana dopiero po sprawdzeniu manifestu, sum wszystkich plików i zgodności inputu; uszkodzony lub niekompletny transfer nie zastępuje dobrej kopii. Rotacja nie usuwa kopii z większym postępem: sprawdzane są także zachowane przykłady nieukończonych jobów, a nie tylko liczba ukończonych zadań.
+
+Po utracie VM i ponownym udostępnieniu GPU utwórz nową nazwaną sesję i wykonaj ponownie to samo polecenie kontrolera. Z tego samego domyślnego katalogu odczyta najnowszy ZIP, prześle wejście i postęp, zainstaluje zależności oraz zweryfikuje odtworzenie przed kontynuacją. Jeśli projekt w tej samej VM jest nadal gotowy, zachowa jego nowszy stan i nie odtworzy na nim starszej kopii. Jeżeli VM ma mniej zapisanych przykładów niż ostatnia lokalna kopia, kontroler odmówi zastąpienia tej kopii; wznowienie w świeżej VM pozwala odtworzyć pełny lokalny postęp.
+
+Jeżeli masz ZIP pobrany wcześniej z notebooka, zaimportuj go przy pierwszym uruchomieniu do pustego magazynu:
+
+```bash
+uv run --no-sync python scripts/run_colab_xai_cli.py --dataset polemo2 --session xai-polemo2 --restore /sciezka/polemo2_xai_progress.zip
+```
+
+Oryginalny plik pozostaje zachowany. Przy kolejnych uruchomieniach pomiń `--restore`; kontroler wybierze własną najnowszą kopię. Pełny ZIP wyników również można zaimportować; kompletne wyniki są rozpoznawane lokalnie bez wykonywania kolejnych obliczeń. Dla alternatywnego miejsca zapisu użyj `--backup-dir`; ten sam katalog trzeba wskazywać przy wznowieniach.
+
+Krótszy odstęp roboczy można ustawić przez `--minutes 10`. Opcja `--max-slices 1` kończy lokalny kontroler po jednej zapisanej kopii i służy do krótkiej kontroli działania, a nie wymuszonego ręcznego dzielenia całych badań.
+
+## Zgodność i ograniczenia
+
+Wrapper jest przesyłany poza rozpakowanym projektem. Nie zmienia kodu wewnątrz wejściowego ZIP-a, jego manifestu ani definicji eksperymentów. W nowym środowisku przy wznowieniu przypina wersje bibliotek z kopii; wymaga również zgodnego Pythona i dostarczonego Torcha CUDA, którego nie podmienia automatycznie. Kontynuacja wymaga tego samego typu GPU i pozostałego kontekstu numerycznego. Niezgodność zatrzymuje obliczenia, zamiast mieszać konteksty lub cicho przeliczać od początku.
+
+Transfer odbywa się w częściach po 32 MiB, ponieważ klient Contents API w Colab CLI buforuje pojedynczy plik w pamięci. Każda część oraz cały ZIP mają własne sumy kontrolne. Logi transportu i kontrolera są lokalnie w `logs/`; logi faz XAI znajdują się również wewnątrz odebranych ZIP-ów. Aktualna autoryzacja CLI pozostaje w jego własnej konfiguracji; skrypty projektu nie odczytują plików poświadczeń, a komunikaty CLI są oczyszczane z parametrów uwierzytelniających przed zapisaniem diagnostyki. Pojedynczy transfer części ma lokalny limit pięciu minut; długie wykonanie kodu ma osobny limit.
+
+Komputer z lokalnym kontrolerem musi działać i mieć połączenie z siecią. Zamknięcie terminala, uśpienie laptopa lub zerwanie połączenia może zatrzymać pobieranie. Po skasowaniu VM można odzyskać pracę tylko do ostatniej ukończonej kopii na komputerze; bieżący fragment, eksport lub transfer mogą przepaść. `Ctrl+C` w lokalnym kliencie nie stanowi potwierdzenia zatrzymania zdalnej pracy; zdalny wrapper ma własny limit fragmentu, a stan sesji można sprawdzić przez CLI.
+
+Błąd fazy zapisuje możliwy częściowy postęp, po czym zatrzymuje kontroler. Nie ponawia automatycznie błędu parametrów, OOM ani wyczerpanego przydziału. Gdy zdalne wykonanie nie zwróci świeżego potwierdzenia odbioru, starszy ZIP nie zostanie uznany za nowy wynik tylko dlatego, że CLI zakończył się kodem zero.
+
+## Weryfikacja
+
+Testy obejmują prawdziwe procesy CPU z przerywaniem grupy, wyjście lidera przy pozostającym workerze, zgodność istniejącego eksportera/odtworzenia, fragmentację plików, uszkodzone części, obcy input, nieaktualne potwierdzenie, rotację kopii, regresję postępu wewnątrz joba i zachowanie ostatniej kopii przy utracie transportu. Fixture CUDA jest syntetyczną kontrolą formatu, nie dowodem wykonania GPU. Kontrole wejść przez `--plan` nie uruchamiają VM. Rzeczywisty test na sesji CPU Colaba przeszedł dla pliku 2 MiB: cztery wysłane części, złożenie po stronie VM, świeże potwierdzenie i identyczny hash pobranego pliku. Sesję zakończono. Większa próba wysłała dwa fragmenty po 32 MiB i zweryfikowała złożenie 64 MiB na VM, ale pobieranie zablokował błąd DNS adresu runtime; nie uznajemy tej próby za zakończony transfer dużego pliku. Nie wykonano pełnej instalacji zamrożonego projektu i przebiegu nowego kontrolera na GPU. Dowód i ograniczenia: `results/xai_cli_transport_verification.json`.
+
+Pełna regresja końcowa: 586 testów przechodzi, 8 testów CUDA lokalnie pominiętych. Nowy workflow ma 15 przechodzących testów; Ruff zmienionych modułów/testów i git diff --check bez błędów. Raport: `results/xai_cli_workflow_verification.json`.
+
+Dokumentacja CLI: [oficjalne repozytorium](https://github.com/googlecolab/google-colab-cli), [wykonywanie kodu i timeout](https://github.com/googlecolab/google-colab-cli/blob/main/docs/02_execution_and_interactive.md), [transfer plików](https://github.com/googlecolab/google-colab-cli/blob/main/docs/03_file_management.md).

@@ -137,6 +137,7 @@ Stan: IG own/Captum działa przez adaptery BiLSTM/transformerów. Random, occlus
 
 - [x] Zaimplementować comp i suff z niezmienną klasą, delete/mask i ustaloną zasadą top-k. Nie obcinać ujemnych wyników do zera. Wyjaśnić kierunek interpretacji obu metryk i ograniczenia perturbacji OOD.
 - [x] Testować ręcznie policzony model, przypadek zmiany klasy po perturbacji, puste/zbyt krótkie wejścia, remisy, zerowe ważności i spójność maskowania P/H.
+- [x] Dodać kontroler CLI z automatycznymi trwałymi kopiami poza VM i wznowieniem; [instrukcja](Etap3%20-%20trwaly%20postep%20Colab%20CLI.md). Nie zmniejsza zakresu badań ani nie zwiększa przydziału GPU.
 - [x] Dodać batchowanie, zapis postępu i wznowienie bez duplikatów. Cache nie może łączyć checkpointów, seedów, baseline'ów ani strategii usuwania.
 - [x] Dodać CI i sparowane różnice na wspólnych ID. Nie mieszać wariancji między seedami z bootstrapem po przykładach.
 - [x] Odebrać kompletny pierwszy przebieg transformer SST-2: 39 jobów badawczych, 7 jobów pilota GPU oraz warunkowy bootstrap i sparowane kontrasty z randomem. [Wyniki i zakres](Etap3%20-%20wyniki%20XAI%20SST2.md).

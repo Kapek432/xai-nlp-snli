@@ -30,4 +30,4 @@ Indeks i hash pełnego raportu: `results/sst2_xai_statistics_verification.json`.
 
 ## Dalszy zakres
 
-SST-2 ma pierwszą kompletną konfigurację ewaluacji transformerów. Pozostałe trzy zbiory, ablacje, embeddingi pretrained, wariant B oraz integracja aplikacji nadal pozostają w zaakceptowanym planie. Przed dalszymi długimi przebiegami potrzebny jest automatyczny trwały zapis i wznowienie; same pliki na dysku Colaba nie zabezpieczają przed zakończeniem sesji ani wyczerpaniem przydziału GPU.
+SST-2 ma pierwszą kompletną konfigurację ewaluacji transformerów. Pozostałe trzy zbiory, ablacje, embeddingi pretrained, wariant B oraz integracja aplikacji nadal pozostają w zaakceptowanym planie. Dla dalszych długich przebiegów wdrożono [automatyczny trwały zapis i wznowienie przez CLI](Etap3%20-%20trwaly%20postep%20Colab%20CLI.md); same pliki na dysku Colaba nie zabezpieczają przed zakończeniem sesji ani wyczerpaniem przydziału GPU.

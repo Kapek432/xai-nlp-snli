@@ -2,6 +2,8 @@
 
 Notebook: `notebooks/06_colab_evaluate_xai.ipynb`. Przygotowano osobne wejścia `results/large/sst2_xai_input.zip`, `snli_xai_input.zip`, `polemo2_xai_input.zip` i `cdsc_e_xai_input.zip`. Każde zawiera trzy własne checkpointy 42/43/44 wraz z historiami i dowodami pochodzenia, wymagane dane, wersjonowane próby XAI oraz źródła runnera. Nie wymaga ponownego treningu. Oryginalne archiwa treningowe pozostają zachowane.
 
+Dla długich przebiegów dostępny jest [kontroler CLI z automatycznymi kopiami na komputerze](Etap3%20-%20trwaly%20postep%20Colab%20CLI.md). Prowadzi fazy bez ręcznego powtarzania komórek i zabezpiecza postęp poza dyskiem VM. Poniższa instrukcja notebooka pozostaje alternatywnym sposobem wykonania.
+
 ## Uruchomienie
 
 W Colabie wybierz środowisko GPU i wgraj notebook. Zacznij od SST-2; dla każdego kolejnego zbioru użyj jego paczki i świeżego projektu. Dataset jest odczytywany z manifestu, więc nie trzeba ręcznie zmieniać zmiennej DATASET.
