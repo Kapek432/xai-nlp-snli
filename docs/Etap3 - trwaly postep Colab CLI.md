@@ -45,6 +45,27 @@ Oryginalny plik pozostaje zachowany. Przy kolejnych uruchomieniach pomiń `--res
 
 Krótszy odstęp roboczy można ustawić przez `--minutes 10`. Opcja `--max-slices 1` kończy lokalny kontroler po jednej zapisanej kopii i służy do krótkiej kontroli działania, a nie wymuszonego ręcznego dzielenia całych badań.
 
+## Ręczna zmiana zalogowanego konta
+
+Ta procedura służy zmianie prawidłowo używanego konta, np. z osobistego na uczelniane. Colab wprost zabrania używania wielu kont do obchodzenia ograniczeń dostępu lub zużycia zasobów: [oficjalne zasady](https://research.google.com/colaboratory/faq.html). Nie traktujemy zmiany konta jako sposobu odnawiania przydziału GPU. Po wyczerpaniu przydziału należy poczekać na dostępność zasobów albo skorzystać z uprawnionego dodatkowego przydziału.
+
+1. Poczekaj na komunikat zapisanej kopii w lokalnym kontrolerze. Zatrzymaj kontroler przez `Ctrl+C`; nie jest to potwierdzenie zatrzymania VM.
+2. Sprawdź aktywne sesje przez `colab sessions`. Zakończ sesje eksperymentu obsługiwane na dotychczasowym koncie, np. `colab stop -s xai-polemo2`. Zmiana logowania sama nie zatrzymuje maszyn. Jeżeli obsługujesz także inne sesje, uwzględnij je przed przeniesieniem konfiguracji; kopia zachowuje ich metadane, ale nowa konfiguracja ich nie zawiera.
+3. Zachowaj całą dotychczasową konfigurację CLI w nowym prywatnym katalogu i uruchom ponowne logowanie:
+
+```bash
+colab_login_backup="$(mktemp -d "$HOME/.config/colab-cli-login.XXXXXX")"
+mv "$HOME/.config/colab-cli" "$colab_login_backup/config"
+colab --auth oauth2 usage
+```
+
+Kopia obejmuje zapis logowania i metadane sesji, więc nowe konto nie korzysta ze starych zapisów sesji. Polecenia nie usuwają wcześniejszej konfiguracji. Nie publikuj ani nie przesyłaj katalogu kopii konfiguracji, ponieważ zawiera poświadczenia. Wykonuj je dopiero po zakończeniu procesów CLI korzystających ze starej konfiguracji.
+
+4. Otwórz wyświetlony link i wybierz właściwe konto Google. Jeżeli przeglądarka wybiera inne konto, otwórz link w oknie prywatnym. Kod autoryzacji wklej wyłącznie do terminala.
+5. `colab usage` odczyta stan nowo zalogowanego konta. Lokalne ZIP-y postępu w repozytorium pozostają na komputerze; ta procedura ich nie przenosi ani nie usuwa. Ewentualne wznowienie nadal wymaga zgodnego inputu, typu GPU i wersji środowiska, zgodnie z poprzednią sekcją.
+
+Instrukcja dotyczy domyślnej autoryzacji OAuth2 w zainstalowanym Colab CLI 0.7.5. Autoryzacja `--auth adc` korzysta z osobnych poświadczeń Google Cloud i nie jest przełączana tą procedurą.
+
 ## Zgodność i ograniczenia
 
 Wrapper jest przesyłany poza rozpakowanym projektem. Nie zmienia kodu wewnątrz wejściowego ZIP-a, jego manifestu ani definicji eksperymentów. W nowym środowisku przy wznowieniu przypina wersje bibliotek z kopii; wymaga również zgodnego Pythona i dostarczonego Torcha CUDA, którego nie podmienia automatycznie. Kontynuacja wymaga tego samego typu GPU i pozostałego kontekstu numerycznego. Niezgodność zatrzymuje obliczenia, zamiast mieszać konteksty lub cicho przeliczać od początku.
