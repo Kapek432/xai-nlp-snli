@@ -382,3 +382,78 @@ def test_cli_errors_never_copy_proxy_credentials_into_project_logs(tmp_path, mon
         client.call(["usage"])
     assert secret not in str(error.value)
     assert all(secret not in p.read_text() for p in (tmp_path / "logs").glob("*.log"))
+
+
+def test_upload_resumes_verified_parts_after_disconnect(tmp_path, monkeypatch):
+    from scripts import colab_xai_remote as remote
+    from scripts import run_colab_xai_cli as cli
+
+    source = tmp_path / "input.zip"
+    source.write_bytes(b"abcdefghijkl")
+    original_split = cli.split_parts
+    monkeypatch.setattr(
+        cli, "split_parts", lambda path, directory: original_split(path, directory, chunk_size=4)
+    )
+    uploaded = []
+    files = {}
+
+    class Client:
+        fail = True
+
+        def upload(self, local, destination):
+            uploaded.append(destination)
+            if self.fail and len(uploaded) == 2:
+                raise RuntimeError("Broken pipe")
+            files["/" + destination] = Path(local).read_bytes()
+
+        def execute(self, operation, payload):
+            if operation == "inspect_transfer":
+                valid = [
+                    p["path"]
+                    for p in payload["parts"]
+                    if p["path"] in files
+                    and fingerprint_bytes(files[p["path"]]) == {k: p[k] for k in ("size", "sha256")}
+                ]
+                destination = payload.get("destination")
+                return {
+                    "complete": destination in files
+                    and fingerprint_bytes(files[destination]) == payload["expected"],
+                    "valid_parts": valid,
+                }
+            assert operation == "assemble"
+            data = b"".join(files[p["path"]] for p in payload["parts"])
+            assert fingerprint_bytes(data) == payload["expected"]
+            files[payload["destination"]] = data
+            return {"path": payload["destination"], **payload["expected"]}
+
+    def fingerprint_bytes(data):
+        import hashlib
+
+        return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    client = Client()
+    with pytest.raises(RuntimeError, match="Broken pipe"):
+        cli.upload_archive(client, source, "fixture", "input", tmp_path)
+    first = uploaded[0]
+    client.fail = False
+    destination = cli.upload_archive(client, source, "fixture", "input", tmp_path)
+    assert uploaded.count(first) == 1
+    assert files[destination] == source.read_bytes()
+    count = len(uploaded)
+    cli.upload_archive(client, source, "fixture", "input", tmp_path)
+    assert len(uploaded) == count
+    assert hasattr(remote, "inspect_transfer")
+
+
+def test_transfer_inspection_rejects_partial_and_corrupt_parts(tmp_path):
+    from scripts import colab_xai_remote as remote
+
+    source = tmp_path / "source"
+    source.write_bytes(b"abcdefghijkl")
+    parts = split_parts(source, tmp_path / "parts", chunk_size=4)
+    Path(parts[1]["path"]).write_bytes(b"xxxx")
+    Path(parts[2]["path"]).unlink()
+    inspect = getattr(remote, "inspect_transfer", None)
+    assert inspect is not None, "Remote transfer validation is missing"
+    result = inspect(parts, str(tmp_path / "absent.zip"), fingerprint(source))
+    assert result == {"complete": False, "valid_parts": [parts[0]["path"]]}

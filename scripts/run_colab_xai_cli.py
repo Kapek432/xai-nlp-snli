@@ -113,18 +113,36 @@ class ColabClient:
 
 def upload_archive(client, path, input_id, role, work):
     """Use small Contents API requests; remote assembly checks parts and complete SHA."""
-    nonce = uuid4().hex
+    expected = fingerprint(path)
+    destination = f"/content/xai-{input_id}-{role}.zip"
     with tempfile.TemporaryDirectory(prefix="upload-", dir=work) as temporary:
         parts = split_parts(path, temporary)
-        remote = []
+        remote = [
+            {
+                **part,
+                "path": f"/content/xai-{input_id}-{role}-{expected['sha256']}-{i:06d}.part",
+            }
+            for i, part in enumerate(parts)
+        ]
+        state = client.execute(
+            "inspect_transfer", {"parts": remote, "destination": destination, "expected": expected}
+        )
+        if state["complete"]:
+            print(f"Reuse verified {role} archive", flush=True)
+            return destination
+        valid = set(state["valid_parts"])
         for i, part in enumerate(parts):
-            name = f"xai-{input_id}-{role}-{nonce}-{i:06d}.part"
+            target = remote[i]
+            if target["path"] in valid:
+                print(f"Reuse verified {role}: {i + 1}/{len(parts)}", flush=True)
+                continue
             print(f"Upload {role}: {i + 1}/{len(parts)}", flush=True)
-            client.upload(part["path"], "content/" + name)
-            remote.append({**part, "path": "/content/" + name})
-        destination = f"/content/xai-{input_id}-{role}.zip"
+            client.upload(part["path"], target["path"].lstrip("/"))
+            checked = client.execute("inspect_transfer", {"parts": [target]})
+            if checked["valid_parts"] != [target["path"]]:
+                raise ValueError("Uploaded transfer part checksum mismatch")
         client.execute(
-            "assemble", {"parts": remote, "destination": destination, "expected": fingerprint(path)}
+            "assemble", {"parts": remote, "destination": destination, "expected": expected}
         )
     return destination
 

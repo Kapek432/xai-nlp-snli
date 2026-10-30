@@ -241,6 +241,20 @@ def probe(project, input_id):
     return {"ready": ready, "project": str(project), "input_id": input_id}
 
 
+def inspect_transfer(parts, destination=None, expected=None):
+    """Hash existing transfer bytes so retries reuse only verified remote files."""
+    complete = bool(
+        destination and Path(destination).is_file() and fingerprint(destination) == expected
+    )
+    valid = [
+        part["path"]
+        for part in parts
+        if Path(part["path"]).is_file()
+        and fingerprint(part["path"]) == {k: part[k] for k in ("size", "sha256")}
+    ]
+    return {"complete": complete, "valid_parts": valid}
+
+
 def assemble(parts, destination, expected):
     """Reassemble uploaded parts before setup, then release just those transfer files."""
     join_parts(parts, destination, expected)
