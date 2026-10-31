@@ -125,4 +125,9 @@ def bilstm_attribution_batch(wrapper: BiLSTMPredictProba, texts: TextBatch) -> A
         special,
         token_words,
         coverage,
+        model_inputs=(
+            {"segment_ids": wrapper.model.segment_ids(input_ids, lengths)}
+            if wrapper.model.architecture == "b"
+            else {}
+        ),
     )

@@ -90,12 +90,28 @@ def test_equal_grid_and_no_implicit_training():
     assert config == original
 
 
-@pytest.mark.parametrize("dataset", ["sst2", "snli", "polemo2", "cdsc_e"])
-def test_resume_selection_then_replicas(setup_run, dataset):
+@pytest.mark.parametrize(
+    "dataset,architecture",
+    [
+        ("sst2", None),
+        ("snli", "a"),
+        ("polemo2", None),
+        ("cdsc_e", "a"),
+        ("snli", "b"),
+        ("cdsc_e", "b"),
+    ],
+)
+def test_resume_selection_then_replicas(setup_run, dataset, architecture):
     config, root = setup_run
     prepare(config, dataset)
     source = source_for(root, get_dataset(dataset).language)
-    args = dict(config=config, dataset_id=dataset, embedding="fasttext", source=source)
+    args = dict(
+        config=config,
+        dataset_id=dataset,
+        embedding="fasttext",
+        source=source,
+        architecture=architecture,
+    )
     first = experiments.run_variants(**args, phase="tune", max_new_trials=1)
     assert not first["complete"]
     completed = experiments.run_variants(**args, phase="tune", max_new_trials=1)

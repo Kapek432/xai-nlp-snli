@@ -45,15 +45,25 @@ def _digest(value: Any) -> str:
 
 
 def variant_grid(
-    config: dict, dataset_id: str, embedding: str, source: dict | None = None
+    config: dict,
+    dataset_id: str,
+    embedding: str,
+    source: dict | None = None,
+    architecture: str | None = None,
 ) -> list[dict]:
     """Build equal-size explicit search grids without importing scratch tuning results."""
     spec = get_dataset(dataset_id)
-    ModelVariant(dataset_id, "bilstm", "text" if spec.task_type == "sentiment" else "a", embedding)
+    ModelVariant(
+        dataset_id,
+        "bilstm",
+        architecture or ("text" if spec.task_type == "sentiment" else "a"),
+        embedding,
+    )
     settings = config["bilstm_variants"]
     base = {**settings["defaults"], **settings["datasets"][dataset_id]}
     if "pretrained_embedding" in base:
         raise ValueError("Pass pretrained metadata as the explicit source argument")
+    base["architecture"] = "b" if architecture == "b" else "a"
     base["selection_metric"] = "f1_macro" if spec.language == "pl" else "accuracy"
     if embedding == "scratch":
         if source is not None:
@@ -122,6 +132,7 @@ def run_variants(
     seed: int | None = None,
     resume: bool = True,
     max_new_trials: int | None = None,
+    architecture: str | None = None,
 ) -> dict:
     """Plan, tune on train/val, or evaluate final replicas after verified selection.
 
@@ -138,10 +149,13 @@ def run_variants(
         raise ValueError("Requested CPU/CUDA device is unavailable")
     if max_new_trials is not None and (phase != "tune" or max_new_trials < 1):
         raise ValueError("max_new_trials is positive and only applies to tuning")
-    grid = variant_grid(config, dataset_id, embedding, source)
+    grid = variant_grid(config, dataset_id, embedding, source, architecture)
     spec = get_dataset(dataset_id)
     variant = ModelVariant(
-        dataset_id, "bilstm", "text" if spec.task_type == "sentiment" else "a", embedding
+        dataset_id,
+        "bilstm",
+        architecture or ("text" if spec.task_type == "sentiment" else "a"),
+        embedding,
     )
     settings = config["bilstm_variants"]
     seeds = config["experiment_protocol"]["training_seeds"]
@@ -162,7 +176,7 @@ def run_variants(
             "grid": grid,
             "selection_seed": settings["selection_seed"],
             "final_seeds": seeds,
-            "architecture_b": "pending",
+            "architecture_b": "implemented",
             "status": "planned_not_executed",
         }
     data_dir = Path(config["paths"]["data_processed"]) / dataset_id

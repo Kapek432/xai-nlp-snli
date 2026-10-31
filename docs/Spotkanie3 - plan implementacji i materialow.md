@@ -104,7 +104,7 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
   - [x] Loader lokalnych GloVe/fastText `.vec`, integracja treningowa, metadane pokrycia, freeze i zgodność checkpointów. [Zakres i ograniczenia](Etap3%20-%20embeddingi%20pretrained.md). Katalog źródeł i runner wariantów są przygotowane; rzeczywiste pliki i pomiar pokrycia pozostają otwarte.
 - [ ] Porównać scratch/GloVe/fastText dla EN oraz scratch/fastText dla PL przy ustalonej architekturze. Zachować budżet tuningu; jawnie raportować różnice wymiarów i liczby parametrów.
   - [x] Osobny [runner wariantów](Etap3%20-%20runner%20wariantow%20BiLSTM.md): wspólne 300d i 16 prób/warunek, selekcja train/val, trzy końcowe seedy, weryfikowane wznowienie ukończonych prób i checkpointy poza legacy. Duże treningi nie zostały wykonane.
-- [ ] Dodać B: osobne kodowanie P i H oraz jawnie zapisaną konstrukcję reprezentacji pary. Propozycja: współdzielony encoder i konkatenacja u, v, |u-v|, u*v; to decyzja projektowa do zamrożenia na walidacji, nie już istniejąca implementacja.
+- [x] Dodać B: osobne kodowanie P i H przez współdzielony encoder, konkatenacja u, v, |u-v|, u*v i jawny zapis architektury w checkpoincie. [Implementacja i weryfikacja CPU](Etap3%20-%20bi-encoder%20B.md). Jakość względem A i właściwe przebiegi CUDA pozostają do zbadania.
 - [ ] Porównać A/B na SNLI i CDSC-E przy tym samym embeddingu i protokole zgodnie z macierzą P0. Zapewnić gradienty i mapę P/H również dla B.
 - [ ] Testować inicjalizację wag, pokrycie, rozdzielenie segmentów, zapis/odczyt wariantów, zgodność starych checkpointów oraz własne model ID w API.
 

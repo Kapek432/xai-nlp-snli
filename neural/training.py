@@ -229,6 +229,8 @@ def train_bilstm(
         ValueError: If the selection metric, labels or positive hyperparameters are invalid.
     """
     spec = dataset_for_mode(mode, dataset_id)
+    if hparams.get("architecture", "a") == "b" and input_mode_for(mode) != "pair":
+        raise ValueError("Bi-encoder is only valid for pair inputs")
     selection_metric = hparams.get("selection_metric", "accuracy")
     if selection_metric not in {"accuracy", "f1_macro"}:
         raise ValueError("selection_metric must be accuracy or f1_macro")
@@ -276,6 +278,8 @@ def train_bilstm(
         dropout=dropout,
         n_classes=n_classes,
         pad_id=vocab.pad_id,
+        architecture=hparams.get("architecture", "a"),
+        sep_id=vocab.sep_id,
     ).to(device)
 
     embedding_metadata: dict[str, Any] = {"kind": "scratch", "trainable": True}

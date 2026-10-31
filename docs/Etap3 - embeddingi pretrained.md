@@ -4,7 +4,7 @@
 
 Wdrożono `neural/embeddings.py` oraz integrację przez `hparams.pretrained_embedding` w `neural.training.train_bilstm`. Loader czyta lokalny plik strumieniowo, sprawdza cały plik i zachowuje w pamięci wyłącznie wektory pasujące do słownika zbudowanego na train. Obsługuje GloVe EN bez nagłówka oraz fastText EN/PL w formacie `.vec` z nagłówkiem liczba-wektorów/wymiar. Nie obsługuje binarnego `.bin`, archiwów ani generowania wektorów fastText z subwordów. Nie dodano zależności.
 
-Wyniki testów dotyczą małych syntetycznych plików wektorów i treningu kontrolnego CPU. Nie pobrano jeszcze właściwych wydań GloVe/fastText, nie zmierzono ich rzeczywistego pokrycia i nie wykonano porównania jakości scratch/pretrained. Wariant B i pełne treningi pozostają otwarte.
+Wyniki testów dotyczą małych syntetycznych plików wektorów i treningu kontrolnego CPU. Nie pobrano jeszcze właściwych wydań GloVe/fastText, nie zmierzono ich rzeczywistego pokrycia i nie wykonano porównania jakości scratch/pretrained. Wariant B został później [wdrożony i sprawdzony na CPU](Etap3%20-%20bi-encoder%20B.md); pełne treningi pozostają otwarte.
 
 ## Kontrakt konfiguracji
 
@@ -43,4 +43,4 @@ Kontrola końcowa: `uv run --no-sync pytest -q` - 655 passed, 8 skipped (testy C
 
 ## Kolejny krok
 
-Runner wariantów i katalog źródeł są przygotowane. Należy pobrać i zarejestrować właściwe pliki, zmierzyć pokrycie oraz wdrożyć bi-encoder B z osobnym kodowaniem P/H. Pierwsze porównania wykonać z jawnym budżetem tuningu, wymiarem i liczbą parametrów. Oczekiwanie na komplet wyników XAI PolEmo2, SNLI i CDSC-E pozostaje osobnym zadaniem.
+Runner wariantów i katalog źródeł są przygotowane. Bi-encoder B jest również wdrożony. Należy pobrać i zarejestrować właściwe pliki, zmierzyć pokrycie oraz wykonać porównywalne treningi wariantów. Pierwsze porównania wykonać z jawnym budżetem tuningu, wymiarem i liczbą parametrów. Oczekiwanie na komplet wyników XAI PolEmo2, SNLI i CDSC-E pozostaje osobnym zadaniem.

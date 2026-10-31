@@ -260,3 +260,7 @@ Dodano loader lokalnych GloVe EN i fastText EN/PL `.vec` oraz integrację z `tra
 ## Runner wariantów BiLSTM
 
 Dodano osobne fazy plan/tune/train, jednakową siatkę 16 prób i wymiar 300, selekcję na val oraz końcowe seedy 42/43/44. Manifesty obejmują rzeczywiste pliki wektorów, a ukończone próby są wznawiane po kontroli hashy. Katalog wskazuje planowane GloVe 6B EN i fastText Common Crawl/Wikipedia EN/PL; rejestrator tworzy manifest po kontroli lokalnego pliku. Małe przebiegi CPU przeszły dla czterech zbiorów. Właściwe wektory, pokrycie, duże treningi i B nadal wymagają wykonania. [Instrukcja i ograniczenia](Etap3%20-%20runner%20wariantow%20BiLSTM.md). Nadal czekamy na komplet wyników XAI PolEmo2, SNLI i CDSC-E.
+
+## Bi-encoder B
+
+Wdrożono B dla SNLI i CDSC-E: osobne ścieżki P/H przez wspólny BiLSTM, reprezentację u, v, |u-v|, u*v, zapis architektury i zgodność starszych checkpointów A. Adapter gradientowy zachowuje oryginalną strukturę segmentów, a runner rozdziela tuning i checkpointy A/B. Małe treningi CPU, wznowienie i own/Captum IG sprawdzono na obu zadaniach. [Opis i ograniczenia](Etap3%20-%20bi-encoder%20B.md). Duże treningi, CUDA B i pomiar jakości pozostają otwarte; nadal czekamy na wyniki XAI PolEmo2, SNLI i CDSC-E.

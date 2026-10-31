@@ -1,4 +1,4 @@
-# Separate from legacy scratch publication and tuning; architecture B is pending.
+# Separate from legacy scratch publication and tuning; select NLI A/B via --architecture.
 seed: 42
 experiment_protocol:
   id: stage3_v1

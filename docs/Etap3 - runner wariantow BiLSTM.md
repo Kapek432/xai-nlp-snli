@@ -2,7 +2,7 @@
 
 ## Co działa
 
-`neural/bilstm_experiments.py` i `scripts/run_bilstm_variants.py` realizują planowanie, tuning na train/val i końcowe replikacje osobno dla każdego zbioru oraz embeddingu. Domyślną fazą CLI jest `plan`, która nie odczytuje danych ani wektorów i nie uruchamia treningu. Fazy wykonawcze obsługują CPU i CUDA; domyślnie używają CPU. Architektura tekstowa oraz wariant A dla par są wdrożone. Wariant B pozostaje osobnym krokiem.
+`neural/bilstm_experiments.py` i `scripts/run_bilstm_variants.py` realizują planowanie, tuning na train/val i końcowe replikacje osobno dla każdego zbioru oraz embeddingu. Domyślną fazą CLI jest `plan`, która nie odczytuje danych ani wektorów i nie uruchamia treningu. Fazy wykonawcze obsługują CPU i CUDA; domyślnie używają CPU. Architektura tekstowa oraz warianty A/B dla par są wdrożone; B wybiera opcja `--architecture b`. [Opis i kontrole B](Etap3%20-%20bi-encoder%20B.md).
 
 Konfiguracja `configs/bilstm_variants.yaml` określa wspólny wymiar 300 dla scratch, GloVe i fastText, aby wymiar sam nie rozróżniał tych porównań. Pozostaje wpływ różnych korpusów i procedur uczenia wektorów, liczby słów pokrytych przez źródło oraz zamrażania wag. Nie należy interpretować porównania jako izolacji samego algorytmu embeddingów. Historyczne scratch 100/200d i ich tuning nie są automatycznie używane jako wyniki tego eksperymentu.
 
@@ -71,4 +71,4 @@ Wznowienie dotyczy ukończonych prób i replikacji. Przerwana epoka jest restart
 
 Kontrola końcowa: `uv run --no-sync pytest -q` - 663 passed, 8 skipped (CUDA); Ruff dla nowych plików Python i `git diff --check` bez błędów.
 
-Pełne treningi pretrained, rzeczywiste pokrycie, wariant B i jego integracja XAI pozostają do wykonania. Oczekujące wyniki XAI PolEmo2, SNLI i CDSC-E są niezależne od tego pakietu i nadal wymagają odbioru, walidacji i importu.
+Pełne treningi pretrained, rzeczywiste pokrycie oraz docelowe porównanie jakości A/B pozostają do wykonania. Adapter XAI B jest wdrożony i sprawdzony na małych modelach CPU. Oczekujące wyniki XAI PolEmo2, SNLI i CDSC-E są niezależne od tego pakietu i nadal wymagają odbioru, walidacji i importu.

@@ -29,6 +29,7 @@ def main() -> None:
     )
     parser.add_argument("--phase", choices=["plan", "tune", "train"], default="plan")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--architecture", choices=["text", "a", "b"])
     parser.add_argument("--seed", type=int, help="Train one declared final replica")
     parser.add_argument("--max-new-trials", type=int, help="Optional tuning batch boundary")
     parser.add_argument("--no-resume", action="store_true")
@@ -45,6 +46,7 @@ def main() -> None:
         source=source,
         device=torch.device(args.device),
         seed=args.seed,
+        architecture=args.architecture,
         resume=not args.no_resume,
         max_new_trials=args.max_new_trials,
     )

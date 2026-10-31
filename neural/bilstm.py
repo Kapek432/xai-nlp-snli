@@ -64,7 +64,7 @@ def dataset_for_mode(mode: TaskMode, dataset_id: str | None) -> DatasetSpec:
 
 
 class BiLSTMClassifier(nn.Module):
-    """Embedding -> BiLSTM -> masked mean pool -> linear classifier."""
+    """Shared BiLSTM encoder with joined-input A or separately encoded NLI B."""
 
     def __init__(
         self,
@@ -77,8 +77,10 @@ class BiLSTMClassifier(nn.Module):
         n_classes: int,
         pad_id: int,
         embedding_trainable: bool = True,
+        architecture: str = "a",
+        sep_id: int | None = None,
     ) -> None:
-        """Create a bidirectional LSTM text classifier with scratch embeddings.
+        """Create a bidirectional LSTM classifier with selectable pair encoding.
 
         Args:
             vocab_size: Number of token IDs in the vocabulary.
@@ -89,8 +91,18 @@ class BiLSTMClassifier(nn.Module):
             n_classes: Number of output classes.
             pad_id: Token ID excluded from pooling.
             embedding_trainable: Whether training updates the embedding weights.
+            architecture: a joins the input; b encodes each NLI segment separately.
+            sep_id: Structural separator required for architecture b.
         """
         super().__init__()
+        if architecture not in {"a", "b"}:
+            raise ValueError("Unknown BiLSTM architecture")
+        if architecture == "b" and (
+            type(sep_id) is not int or not 0 <= sep_id < vocab_size or sep_id == pad_id
+        ):
+            raise ValueError("Bi-encoder requires a distinct SEP ID")
+        self.architecture = architecture
+        self.sep_id = sep_id
         self.pad_id = pad_id
         self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=pad_id)
         self.embedding.weight.requires_grad_(embedding_trainable)
@@ -104,7 +116,7 @@ class BiLSTMClassifier(nn.Module):
             dropout=lstm_dropout,
         )
         self.dropout = nn.Dropout(dropout)
-        self.classifier = nn.Linear(hidden_size * 2, n_classes)
+        self.classifier = nn.Linear(hidden_size * (8 if architecture == "b" else 2), n_classes)
 
     def forward(self, input_ids: Tensor, lengths: Tensor) -> Tensor:
         """Return class logits for a padded batch.
@@ -117,11 +129,31 @@ class BiLSTMClassifier(nn.Module):
             Logits ``(batch, n_classes)``.
         """
         return self.forward_from_embeddings(
-            self.embedding(input_ids), lengths, input_ids != self.pad_id
+            self.embedding(input_ids),
+            lengths,
+            input_ids != self.pad_id,
+            self.segment_ids(input_ids, lengths) if self.architecture == "b" else None,
         )
 
+    def segment_ids(self, input_ids: Tensor, lengths: Tensor) -> Tensor:
+        """Return fixed P/H membership, excluding SEP and padding, from original IDs."""
+        separators = input_ids == self.sep_id
+        if not bool((separators.sum(dim=1) == 1).all()):
+            raise ValueError("Bi-encoder requires exactly one SEP per input")
+        positions = torch.arange(input_ids.shape[1], device=input_ids.device)[None, :]
+        boundary = separators.long().argmax(dim=1)[:, None]
+        if bool((boundary[:, 0] >= lengths).any()):
+            raise ValueError("SEP must be inside the original sequence length")
+        segments = (positions > boundary).long().expand_as(input_ids).clone()
+        segments[separators | (positions >= lengths[:, None])] = -1
+        return segments
+
     def forward_from_embeddings(
-        self, embedded: Tensor, lengths: Tensor, pooling_mask: Tensor
+        self,
+        embedded: Tensor,
+        lengths: Tensor,
+        pooling_mask: Tensor,
+        segment_ids: Tensor | None = None,
     ) -> Tensor:
         """Return logits with the original lengths and pooling mask held fixed.
 
@@ -129,6 +161,7 @@ class BiLSTMClassifier(nn.Module):
             embedded: Differentiable embeddings, shape (batch, sequence, embedding).
             lengths: Original sequence lengths; never recomputed from a PAD baseline.
             pooling_mask: Original token mask, shape (batch, sequence).
+            segment_ids: Fixed original P/H membership for architecture b.
 
         Returns:
             Class logits retaining the gradient path to embedded.
@@ -144,6 +177,33 @@ class BiLSTMClassifier(nn.Module):
             raise ValueError("One sequence length is required per input")
         if bool((lengths < 1).any()) or bool((lengths > embedded.shape[1]).any()):
             raise ValueError("Sequence lengths must be within the embedding sequence")
+        if self.architecture == "b":
+            if segment_ids is None or segment_ids.shape != pooling_mask.shape:
+                raise ValueError("Bi-encoder requires original segment membership")
+            vectors = []
+            for segment in (0, 1):
+                sequences = [
+                    embedded[row][(segment_ids[row] == segment) & pooling_mask[row]]
+                    for row in range(embedded.shape[0])
+                ]
+                counts = torch.tensor([len(seq) for seq in sequences], device=embedded.device)
+                # Empty segments use a dummy zero slot, then an exactly zero representation.
+                sequences = [
+                    seq if len(seq) else embedded[row, :1] * 0 for row, seq in enumerate(sequences)
+                ]
+                padded = nn.utils.rnn.pad_sequence(sequences, batch_first=True)
+                mask = (
+                    torch.arange(padded.shape[1], device=embedded.device)[None, :] < counts[:, None]
+                )
+                vectors.append(self._pool_embeddings(padded, counts.clamp(min=1), mask))
+            u, v = vectors
+            pooled = torch.cat((u, v, (u - v).abs(), u * v), dim=1)
+        else:
+            pooled = self._pool_embeddings(embedded, lengths, pooling_mask)
+        return self.classifier(self.dropout(pooled))
+
+    def _pool_embeddings(self, embedded: Tensor, lengths: Tensor, pooling_mask: Tensor) -> Tensor:
+        """Apply the shared recurrent encoder and masked mean pooling."""
         packed = nn.utils.rnn.pack_padded_sequence(
             embedded,
             lengths.cpu(),
@@ -158,7 +218,7 @@ class BiLSTMClassifier(nn.Module):
         summed = (outputs * mask).sum(dim=1)
         denom = mask.sum(dim=1).clamp(min=1.0)
         pooled = summed / denom
-        return self.classifier(self.dropout(pooled))
+        return pooled
 
 
 @dataclass
@@ -181,6 +241,8 @@ class BiLSTMPredictProba:
     def __post_init__(self) -> None:
         spec = dataset_for_mode(self.mode, self.dataset_id)
         self.dataset_id = spec.id
+        if self.model.architecture == "b" and input_mode_for(self.mode) != "pair":
+            raise ValueError("Bi-encoder is only valid for pair inputs")
         if self.max_len < 1:
             raise ValueError("max_len must be positive")
         if self.mode in {"text", "pair"} and self.label_names != spec.label_names:
@@ -279,7 +341,9 @@ class BiLSTMPredictProba:
         self.model.eval()
         context = torch.backends.cudnn.flags(enabled=False) if embedded.is_cuda else nullcontext()
         with context:
-            return self.model.forward_from_embeddings(embedded, batch.lengths, batch.pooling_mask)
+            return self.model.forward_from_embeddings(
+                embedded, batch.lengths, batch.pooling_mask, batch.model_inputs.get("segment_ids")
+            )
 
     def _encode_batch(self, texts: TextBatch) -> tuple[Tensor, Tensor]:
         sequences: list[list[int]] = []
@@ -340,6 +404,8 @@ class BiLSTMPredictProba:
                 "n_classes": self.model.classifier.out_features,
                 "pad_id": self.model.pad_id,
                 "embedding_trainable": self.model.embedding.weight.requires_grad,
+                "architecture": self.model.architecture,
+                "sep_id": self.model.sep_id,
             },
         }
         torch.save(payload, path)
