@@ -101,6 +101,7 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
 **Pliki:** nowy `neural/embeddings.py`, nowy `neural/biencoder.py`, istniejące moduły treningu, skrypty train/tune i paczki Colab; `tests/test_bilstm.py`, nowe `tests/test_embeddings.py` i `tests/test_biencoder.py`.
 
 - [ ] Dodać inicjalizację GloVe EN i fastText EN/PL. Raportować źródło/wersję, wymiar, pokrycie/OOV, obsługę PAD/UNK i aktualizowanie wag. Zweryfikować, czy używamy wektorów słownikowych czy także mechanizmu subword fastText.
+  - [x] Loader lokalnych GloVe/fastText `.vec`, integracja treningowa, metadane pokrycia, freeze i zgodność checkpointów. [Zakres i ograniczenia](Etap3%20-%20embeddingi%20pretrained.md). Właściwe źródła wektorów, pomiar pokrycia i runner wariantów pozostają otwarte.
 - [ ] Porównać scratch/GloVe/fastText dla EN oraz scratch/fastText dla PL przy ustalonej architekturze. Zachować budżet tuningu; jawnie raportować różnice wymiarów i liczby parametrów.
 - [ ] Dodać B: osobne kodowanie P i H oraz jawnie zapisaną konstrukcję reprezentacji pary. Propozycja: współdzielony encoder i konkatenacja u, v, |u-v|, u*v; to decyzja projektowa do zamrożenia na walidacji, nie już istniejąca implementacja.
 - [ ] Porównać A/B na SNLI i CDSC-E przy tym samym embeddingu i protokole zgodnie z macierzą P0. Zapewnić gradienty i mapę P/H również dla B.
@@ -148,7 +149,7 @@ Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, mały
 
 **Odbiór na #3:** pierwsze krzywe comp/suff EN/PL z delete/mask, CI i czasami, podpisane n, model/run i seedami. W pełnym etapie kontynuujemy wszystkie wymagane replikacje.
 
-- [x] Przygotować pierwsze figury badawcze SST-2 na wspólnych 250 ID, z osobnymi seedami, warunkowymi CI i ograniczeniami interpretacji czasu. [Figury i wnioski](Etap3%20-%20wykresy%20i%20wnioski%20SST2.md). Pozostałe zbiory i wykres poprawności IG nadal pozostają otwarte.
+- [x] Przygotować pierwsze figury badawcze SST-2 na wspólnych 250 ID, z osobnymi seedami, warunkowymi CI i ograniczeniami interpretacji czasu. [Figury i wnioski](Etap3%20-%20wykresy%20i%20wnioski%20SST2.md). Pozostałe zbiory nadal pozostają otwarte; wykres poprawności IG wykonano w P4.
 
 ### P6. Prawdziwe porównanie w aplikacji
 

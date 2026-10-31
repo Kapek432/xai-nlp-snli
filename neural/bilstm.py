@@ -76,6 +76,7 @@ class BiLSTMClassifier(nn.Module):
         dropout: float,
         n_classes: int,
         pad_id: int,
+        embedding_trainable: bool = True,
     ) -> None:
         """Create a bidirectional LSTM text classifier with scratch embeddings.
 
@@ -87,10 +88,12 @@ class BiLSTMClassifier(nn.Module):
             dropout: Dropout probability between layers and before classification.
             n_classes: Number of output classes.
             pad_id: Token ID excluded from pooling.
+            embedding_trainable: Whether training updates the embedding weights.
         """
         super().__init__()
         self.pad_id = pad_id
         self.embedding = nn.Embedding(vocab_size, embed_dim, padding_idx=pad_id)
+        self.embedding.weight.requires_grad_(embedding_trainable)
         lstm_dropout = dropout if num_layers > 1 else 0.0
         self.lstm = nn.LSTM(
             input_size=embed_dim,
@@ -173,6 +176,7 @@ class BiLSTMPredictProba:
     dataset_id: str | None = None
     training_history: list[dict[str, float | int]] = field(default_factory=list)
     selection_metric: str = "accuracy"
+    embedding_metadata: dict[str, Any] = field(default_factory=lambda: {"kind": "scratch"})
 
     def __post_init__(self) -> None:
         spec = dataset_for_mode(self.mode, self.dataset_id)
@@ -321,6 +325,7 @@ class BiLSTMPredictProba:
             "dataset_id": self.dataset_id,
             "training_history": self.training_history,
             "selection_metric": self.selection_metric,
+            "embedding_metadata": self.embedding_metadata,
             "max_len": self.max_len,
             "encoding_version": self.encoding_version,
             "label_names": self.label_names,
@@ -334,6 +339,7 @@ class BiLSTMPredictProba:
                 "dropout": self.model.dropout.p,
                 "n_classes": self.model.classifier.out_features,
                 "pad_id": self.model.pad_id,
+                "embedding_trainable": self.model.embedding.weight.requires_grad,
             },
         }
         torch.save(payload, path)
@@ -369,4 +375,5 @@ class BiLSTMPredictProba:
             dataset_id=payload.get("dataset_id"),
             training_history=payload.get("training_history", []),
             selection_metric=payload.get("selection_metric", "accuracy"),
+            embedding_metadata=payload.get("embedding_metadata", {"kind": "scratch"}),
         )

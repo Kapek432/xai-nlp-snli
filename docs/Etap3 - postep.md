@@ -252,3 +252,7 @@ Przygotowano dziewięć figur PNG/PDF: comp/suff dla delete/mask z oddzielnymi s
 ## P4/RQ2: kontrola numeryczna IG own/Captum EN/PL
 
 Wykonano kontrolę dokładnego modelu liniowego i funkcji czwartego stopnia oraz ośmiu lokalnych modeli: czterech BiLSTM i czterech własnych Transformerów (seed 42). Dla jednego przykładu na model porównano 8/16/32/64/128 kroków przy stałym target/PAD/logit/sum/midpoint. Maksymalna różnica słownych IG own/Captum nie przekracza 9,54e-7. Zupełność liczona jest z surowych IG. Dla HerBERT PolEmo2 błąd silnie oscyluje i pozostaje około 0,166 logitu przy 128 krokach - zgodność backendów nie oznacza dostatecznej dokładności całki. [Figury, dane i ograniczenia](Etap3%20-%20kontrola%20poprawnosci%20IG.md). Regresja: 644 przechodzi, 8 CUDA pominiętych. Pełne wyniki GPU PolEmo2/SNLI/CDSC-E nadal oczekują na import; nie zmieniano ich budżetów ani paczek.
+
+## Fundament embeddingów pretrained
+
+Dodano loader lokalnych GloVe EN i fastText EN/PL `.vec` oraz integrację z `train_bilstm`, zapis źródła/hashu i pokrycia typów słownika train, zamrażanie wag, round-trip i zgodność starszych checkpointów. Testy używają syntetycznych wektorów; właściwe wydania, runner wariantów, duże treningi i bi-encoder B pozostają do wykonania. [Szczegóły](Etap3%20-%20embeddingi%20pretrained.md). Nadal oczekujemy pełnych wyników XAI PolEmo2, SNLI i CDSC-E.
