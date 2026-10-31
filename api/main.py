@@ -10,12 +10,15 @@ from __future__ import annotations
 import csv
 import logging
 from collections.abc import Callable
+from functools import partial
+from numbers import Integral
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
+from api.explainers import explain_interactive
 from api.registry import ModelRegistry, ModelUnavailableError
 from api.schemas import (
     AttributionOut,
@@ -55,7 +58,29 @@ def _explain_linear(model: PredictProbaModel, item: ModelInput, top_k: int) -> E
     return model.explain_linear(item, top_k=top_k)  # type: ignore[attr-defined]
 
 
-EXPLAINERS: dict[str, Explainer] = {"linear_weights": _explain_linear}
+def _interactive(model, item, top_k, *, method):
+    explanation = explain_interactive(model, item, method)
+    explanation.attributions = sorted(
+        explanation.attributions, key=lambda a: abs(a.importance), reverse=True
+    )[:top_k]
+    return explanation
+
+
+EXPLAINERS: dict[str, Explainer] = {
+    "linear_weights": _explain_linear,
+    **{
+        method: partial(_interactive, method=method)
+        for method in (
+            "ig",
+            "grad_x_input",
+            "occlusion",
+            "random",
+            "lime",
+            "shap",
+            "attention_rollout",
+        )
+    },
+}
 
 
 def _locked(feature_id: str, settings: AppSettings) -> HTTPException:
@@ -243,11 +268,14 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
         spec = resolve_spec(body.model_id)
         item = _model_input(spec, body)
         model = load_model(spec)
-        probs = model.predict_proba([item])[0]  # type: ignore[list-item]
+        with registry.operation_lock(spec.id):
+            probs = model.predict_proba([item])[0]  # type: ignore[list-item]
+            coverage = model.input_coverage([item])[0] if hasattr(model, "input_coverage") else None
         predicted = int(probs.argmax())
         labels = _label_names(model, len(probs))
         return PredictOut(
             model_id=spec.id,
+            run_id=getattr(model, "run_id", None),
             task=spec.task,
             dataset_id=spec.dataset.id,
             task_type=spec.dataset.task_type,
@@ -256,9 +284,7 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
             probabilities=[float(value) for value in probs],
             predicted_index=predicted,
             predicted_label=labels[predicted],
-            input_coverage=(
-                model.input_coverage([item])[0] if hasattr(model, "input_coverage") else None # type: ignore
-            ),
+            input_coverage=coverage,
         )
 
     @app.post("/api/explain")
@@ -280,11 +306,19 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
             raise HTTPException(status_code=501, detail=f"Metoda '{method.id}' nie ma backendu.")
         item = _model_input(spec, body)
         model = load_model(spec)
-        explanation = explainer(model, item, body.top_k)
+        try:
+            with registry.operation_lock(spec.id):
+                explanation = explainer(model, item, body.top_k)
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+        label = explanation.predicted_label
+        if isinstance(label, Integral):
+            label = spec.dataset.labels[int(label)]
         return ExplainOut(
             model_id=spec.id,
+            run_id=getattr(model, "run_id", None),
             method=method.id,
-            predicted_label=str(explanation.predicted_label),
+            predicted_label=str(label),
             attributions=[
                 AttributionOut(
                     word=a.word,

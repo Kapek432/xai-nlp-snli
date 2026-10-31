@@ -29,6 +29,10 @@ def _tiny_sst2(_: Path) -> PredictProbaModel:
 def settings(tmp_path: Path) -> AppSettings:
     config = load_config()
     config["paths"]["results"] = str(tmp_path)
+    # This fixture explicitly exercises feature gating, independently of live defaults.
+    for feature in config["app"]["features"]:
+        if feature["id"] in {"method_ig", "method_lime"}:
+            feature["status"] = "locked"
     for item in config["app"]["models"]:
         item["path"] = str(tmp_path / f"{item['id']}.bin") if item["id"] == "tfidf_sst2" else None
     (tmp_path / "tfidf_sst2.bin").touch()
@@ -73,7 +77,7 @@ def test_locked_method_returns_conflict_with_stage(client: TestClient) -> None:
 
 
 def test_locked_model_returns_conflict(client: TestClient) -> None:
-    response = client.post("/api/predict", json={"model_id": "distilbert_sst2", "text": "ok"})
+    response = client.post("/api/predict", json={"model_id": "distilbert_snli", "text": "ok"})
     assert response.status_code == 409
 
 
@@ -168,7 +172,7 @@ def test_polish_sentiment_uses_text_input_and_four_labels(tmp_path):
     settings = AppSettings.from_config(config)
 
     def load_polish(_):
-        return TfidfLogRegBaseline(mode="sst2", min_df=1).fit(
+        return TfidfLogRegBaseline(mode="text", dataset_id="polemo2", min_df=1).fit(
             pd.DataFrame(
                 {
                     "text": ["fatalny lekarz", "świetny hotel", "opis wizyty", "plusy i minusy"],

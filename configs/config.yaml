@@ -229,6 +229,11 @@ app:
       status: live
       title: BiLSTM
       description: BiLSTM scratch dla obu zadań EN/PL; warianty embeddingów i bi-encoder w kolejnym etapie.
+    - id: model_distilbert_sst2
+      stage: 3
+      status: live
+      title: DistilBERT SST-2
+      description: Trzy własne fine-tuningi SST-2 dla seedów 42/43/44.
     - id: model_distilbert
       stage: 3
       status: locked
@@ -261,37 +266,37 @@ app:
       description: Dokładne atrybucje modelu liniowego.
     - id: method_ig
       stage: 3
-      status: locked
+      status: live
       title: Integrated Gradients
       description: Całkowanie gradientów po embeddingach (własna implementacja + Captum).
     - id: method_lime
       stage: 3
-      status: locked
+      status: live
       title: LIME
       description: Lokalny model zastępczy na perturbacjach słów.
     - id: method_shap
       stage: 3
-      status: locked
+      status: live
       title: SHAP
       description: Wartości Shapleya dla słów (aproksymacja).
     - id: method_attention_rollout
       stage: 3
-      status: locked
+      status: live
       title: Attention rollout
       description: Przepływ uwagi przez warstwy transformera.
     - id: method_occlusion
       stage: 3
-      status: locked
+      status: live
       title: Occlusion
       description: Spadek predykcji po zasłonięciu słowa.
     - id: method_grad_x_input
       stage: 3
-      status: locked
+      status: live
       title: Gradient x wejście
       description: Iloczyn embeddingu i gradientu.
     - id: method_random
       stage: 3
-      status: locked
+      status: live
       title: Losowe ważności
       description: Dolna granica w metrykach wierności.
     - id: method_comparison
@@ -335,7 +340,9 @@ app:
     - {id: tfidf_snli_hypothesis, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/snli_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
     - {id: bilstm_sst2, task: sst2, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/sst2.pt, train_hint: "uv run python scripts/train_bilstm.py"}
     - {id: bilstm_snli, task: snli, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/snli.pt, train_hint: "uv run python scripts/train_bilstm.py"}
-    - {id: distilbert_sst2, task: sst2, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
+    - {id: distilbert_sst2, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 42)", path: results/experiments/stage3_v1--train--cf8f8fada2478e0cb5a7a7b5cdd9cc8857bb920f1f020d70c70c42eff6ac6739/runs/20261027T021818393649Z-transformer_train-653583d2/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
+    - {id: distilbert_sst2_seed43, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 43)", path: results/experiments/stage3_v1--train--9e63a42312ea7199a9a899aabfa1df2a4dff61827f0e5dafc18ccca52c3d070a/runs/20261027T024708835194Z-transformer_train-fa7e3c86/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
+    - {id: distilbert_sst2_seed44, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 44)", path: results/experiments/stage3_v1--train--51db75dd08f200f8141f2e53813d2031ae36bb2c9007d5bec1ace4c6bb351c43/runs/20261027T032212321624Z-transformer_train-c7c87ee8/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
     - {id: distilbert_snli, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
     - {id: herbert_polemo2, task: polemo2, family: herbert, feature: model_herbert, title: "HerBERT", path: null, train_hint: "Etap 3"}
     - {id: herbert_cdsc_e, task: cdsc_e, family: herbert, feature: model_herbert, title: "HerBERT", path: null, train_hint: "Etap 3"}
