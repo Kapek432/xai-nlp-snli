@@ -64,6 +64,6 @@ Kontrola końcowa: `uv run --no-sync pytest -q` - 684 passed, 8 skipped (CUDA). 
 
 ## Granica tego pakietu
 
-Pakiet wejściowy jest przenośny. Historie już wykonanych treningów nie są jeszcze przenośnym mechanizmem wznowienia między różnymi VM, a notebook nie jest kontrolerem dużych treningów. Pilot CUDA i VRAM zostały odebrane. Przed dużymi przebiegami trzeba wdrożyć trwały eksport i wznowienie ukończonych prób poza VM. Nie należy uruchamiać całej dużej macierzy, zakładając, że ten krótki notebook zapewnia jej zewnętrzne checkpointy.
+Pakiet wejściowy jest przenośny. Historie już wykonanych treningów nie są jeszcze przenośnym mechanizmem wznowienia między różnymi VM, a notebook nie jest kontrolerem dużych treningów. Pilot CUDA i VRAM zostały odebrane. [Nowy pakiet i notebook 08](Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) wdrażają trwały eksport i wznowienie ukończonych prób poza VM; stary ZIP opisany tutaj zachowuje zakres pilota. Nie należy uruchamiać całej dużej macierzy, zakładając, że ten krótki notebook zapewnia jej zewnętrzne checkpointy.
 
 Oczekiwanie na komplet wcześniejszych wyników XAI PolEmo2, SNLI i CDSC-E pozostaje oddzielnym zadaniem. Zbudowanie tego pakietu nie kończy tamtych ewaluacji.

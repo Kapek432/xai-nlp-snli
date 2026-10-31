@@ -276,3 +276,7 @@ Zbudowano zweryfikowany ZIP około 71 MB z kodem, podstawowymi danymi czterech z
 ## Odbiór rzeczywistego pilota CUDA BiLSTM
 
 Użytkownik przekazał pełny ZIP z T4 i podał około 5 minut całego uruchomienia. Zweryfikowano 15/15 przypadków oraz dokładne powiązanie z wejściowym pakietem, kodem i danymi. Maksymalny treningowy peak allocated wyniósł 616,67 MiB; zgodność prawdopodobieństw zwykłej predykcji i ścieżki XAI mieści się w 5,96e-8. [Wyniki i ograniczenia](Etap3%20-%20odbior%20pilota%20CUDA%20BiLSTM.md). Kolejny krok to trwały eksport i wznowienie treningów między VM, następnie pełne tuningi i replikacje. Wyniki XAI Transformerów PolEmo2, SNLI i CDSC-E nadal są oczekujące.
+
+## Trwałe treningi BiLSTM między VM
+
+Dodano przenośny format ścieżek storage_schema=2, przyrostowe archiwa ukończonych prób/replikacji, dwa indeksy metadanych oraz automatyczny restore i kontynuację kolejki. Kopie zapisują się poza projektem; błąd backupu zatrzymuje następny trening. Test trzech świeżych procesów i katalogów zakończył się postępem 1 → 2 → 9 bez zmiany pierwszego checkpointu. Przygotowano nowy ZIP około 71 MB i notebook 08 z domyślną pełną macierzą oraz zapisem na Google Drive. [Instrukcja i ograniczenia](Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md). Rzeczywiste pełne treningi na Drive nadal wymagają wykonania; wcześniejszy pilot T4 pozostaje zgodny. Wyniki XAI PolEmo2, SNLI i CDSC-E nadal są oczekujące.

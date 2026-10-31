@@ -1,0 +1,72 @@
+# Etap 3 - trwały postęp treningów BiLSTM
+
+## Pakiet do pełnych treningów
+
+Nowy ZIP: `results/large/bilstm_training_durable_2019c109.zip` (71186029 bajtów, około 71 MB). Identyfikator: `41462daecf32ee5a688cdb97b98e01936e2d944d4a55c1ff1f907dc210dab48a`. Notebook: [08_colab_bilstm_training.ipynb](../notebooks/08_colab_bilstm_training.ipynb). Stary ZIP i notebook 07 zachowują swój zakres pilota; do pełnych treningów używamy nowego ZIP z kontrolerem.
+
+W paczce zachowano importowany, zgodny pilot CUDA 15/15 jako `resources/bilstm_cuda_readiness.json`. Jego fingerprinty danych, konfiguracji, modeli i ścieżki gradientowej zgadzają się z nową paczką. Dodanie kontrolera backupów nie zmieniło tych obliczeń, dlatego nie wymagamy ponowienia pilota tylko z powodu nowego mechanizmu zapisu. Przed treningiem kontroler sprawdza GPU, torch/CUDA i zgodność tych wejść. Modelowe pomiary T4 pozostają w [raporcie pilota](Etap3%20-%20odbior%20pilota%20CUDA%20BiLSTM.md).
+
+Notebook domyślnie realizuje wszystkie cztery zbiory i 15 wariantów. To 240 prób tuningu (15 × 16) i 45 końcowych treningów (15 × seedy 42/43/44), łącznie 285 ukończonych jobów oraz 15 selekcji walidacyjnych. Czas pięciominutowego pilota nie jest estymacją czasu tej macierzy. Budżety epok, siatka, wymiary, seedy oraz rozdzielenie train/val/test pozostają zgodne z konfiguracją.
+
+## Jak uruchomić i wznowić
+
+1. W nowym środowisku Colaba z T4 otwórz notebook 08. Nie zatrzymuj istniejącego XAI PolEmo2 na potrzeby tego przygotowania.
+2. Zamontuj swój Google Drive z komórki notebooka i wgraj nowy ZIP `bilstm_training_durable_2019c109.zip`.
+3. Wykonaj komórki kolejno. Bootstrap sprawdza ZIP, a kontroler automatycznie odtwarza zgodny postęp z Drive i kontynuuje brakujące próby, seedy i warianty. Domyślnie nie przełączamy ręcznie zbiorów ani faz.
+4. Backup jest zapisywany w `/content/drive/MyDrive/xai_bilstm_training/<bundle_id>/`. Na kolejnej VM użyj tego samego ZIP, tego samego Drive i tej samej ścieżki bazowej. Przypadkowa nazwa katalogu rozpakowania na `/content` nie wpływa na identyfikatory modeli.
+5. Po zakończeniu notebook pobiera mały JSON indeksu. Zachowaj na Drive również cały katalog `objects/`: JSON wskazuje checkpointy, ale sam nie zawiera wag.
+
+Jedna instancja kontrolera zapisuje do danego katalogu backupu. Nie uruchamiaj równolegle dwóch kontrolerów na tym samym indeksie. Kontrola zmiany head wykrywa obcy zapis i zatrzymuje pracę; nie jest protokołem rozproszonego współbieżnego scalania. Wznowienie jest automatyczne po ponownym uruchomieniu notebooka, nie w trakcie całkowicie odłączonej VM.
+
+Zainstalowane przez notebook wersje bibliotek danych są przypięte do odebranego pilota, a torch/CUDA pozostają z obrazu Colaba i są sprawdzane. Każdy run zapisuje Python, wersje bibliotek, GPU, ustawienia numeryczne oraz liczbę wątków. Zmiana tego środowiska przy istniejących wynikach blokuje kontynuację, zamiast po cichu mieszać różne konteksty. Kontroler uruchamia 4 wątki PyTorch i 1 inter-op. W razie błędu runtime należy odtworzyć zapisane środowisko lub przygotować jawnie nowy eksperyment.
+
+## Co jest trwałe
+
+Po każdej ukończonej próbie tuningu i każdej końcowej replikacji kontroler zapisuje immutable ZIP w `objects/<sha256>.zip`. Archiwum obejmuje manifest, wynik, snapshot źródeł i dokładnie jedną kopię checkpointu. Opublikowana lokalna kopia checkpointu jest odtwarzana z tego samego zweryfikowanego pliku. Nie wysyłamy całej wcześniejszej kolekcji modeli przy każdym zapisie.
+
+Indeks `latest.json` wskazuje wszystkie zapisane obiekty, a `previous.json` zachowuje poprzedni kompletny indeks metadanych. Payloady są przyrostowe i pozostają wspólne dla obu indeksów; to nie dwie pełne kopie wszystkich wag. Zapis pliku obiektu i indeksów obejmuje flush/fsync i odczyt kontrolny. Suma rozmiarów zapisanych obiektów jest raportowana jako `stored_bytes`. Folder z backupem musi mieć miejsce na rosnącą kolekcję modeli; kontroler nie usuwa starych obiektów automatycznie.
+
+Przed następnym treningiem backup musi się udać. Błąd zapisu, brak miejsca, zmiana indeksu lub zły hash zatrzymują kolejkę. Jeśli lokalny job już się ukończył, lecz jego backup się nie udał, nie zamykaj dostępnej VM przed usunięciem przyczyny i ponowieniem zapisu. Ukończone lokalne wyniki są sprawdzane i zapisywane przed podjęciem kolejnych obliczeń.
+
+Wznowienie działa na granicy ukończonych prób. Przerwana próba rozpoczyna się od początku z nowym run_id; stan optymalizatora wewnątrz epoki nie jest jeszcze checkpointowany. Pozostałe ukończone próby i seedy są zachowywane. Indeksy odnoszą się do jednej niezmiennej paczki; użycie innego ZIP tworzy odrębny namespace i nie konwertuje starszych wyników.
+
+## Odtwarzanie i integralność
+
+W runnerze zapisano `storage_schema=2`. Ścieżki wektorów, historii i checkpointów są przechowywane względem projektu. Absolutne ścieżki są rozwiązywane dopiero do wykonania w bieżącej VM. Kontekst eksperymentu zawiera dane, wektory, parametry, źródła i runtime, bez zależności od lokalnej nazwy katalogu. Starsze definicje z absolutnymi ścieżkami nie są przepisywane i nie są przedstawiane jako zgodne z nową przestrzenią wyników.
+
+Restore sprawdza wszystkie zdalne ZIP-y i ich dokładny inwentarz przed tworzeniem lokalnych artefaktów. Odtwarza dane w katalogu staging, sprawdza kompletność historii, snapshoty kodu i wyniki, odbudowuje opublikowane ścieżki wag i indeksy, a selekcję ponownie wiąże z pełną siatką prób i wynikami val. Weryfikuje zwycięzcę oraz regułę remisu. Sprawdza konflikty z istniejącymi plikami przed promocją pierwszego pliku. Inne istniejące bajty nie są nadpisywane.
+
+Uszkodzony obiekt, brakujące pliki lub cofnięty indeks powodują zatrzymanie. Poprzedni indeks pozostaje materiałem do jawnej kontroli odzyskiwania; nie wybieramy automatycznie starszego postępu po błędzie sum kontrolnych. Do ręcznego odbioru ukończonych modeli można użyć tego samego mechanizmu offline, bez uruchamiania treningu i bez lokalnej karty CUDA:
+
+```bash
+python scripts/restore_bilstm_training.py \
+  --project-root /path/to/extracted-same-input \
+  --backup-dir /path/to/copied-xai_bilstm_training
+```
+
+Ścieżka backup-dir wskazuje katalog bazowy, wewnątrz którego znajduje się folder bundle_id. Do odbioru potrzebne są `latest.json`, `previous.json` i `objects/`; nie wystarczy pobrany pojedynczy JSON. Odtworzenie artefaktów offline nie oznacza możliwości wznowienia treningu GPU na innym runtime.
+
+## Kontroler CLI
+
+W rozpakowanym projekcie na Colabie:
+
+```bash
+python -u scripts/run_colab_bilstm_training.py \
+  --backup-dir /content/drive/MyDrive/xai_bilstm_training
+```
+
+Opcjonalne `--datasets sst2` ogranicza jawnie zakres tego uruchomienia do wybranego zbioru. Domyślnie wykonywana jest pełna macierz. `--max-new-jobs 1` jest opcją diagnostyczną i nie jest wymagane w notebooku. Zakończenie takiej ograniczonej paczki ma status częściowy. CPU wymaga jawnego `--device cpu`; diagnostyki CPU mają odrębny runtime i nie należy zapisywać ich do katalogu rzeczywistych wyników CUDA.
+
+## Weryfikacja
+
+Testy obejmują dokończenie tuningu i finalnego seedu przez trzy różne katalogi VM, zachowanie oryginalnego run_id, brak ponownego treningu ukończonych prób, pojedynczą kopię wag w obiekcie, zgodność selekcji, uszkodzony ZIP, zmienione dane, obcy zapis indeksu i zatrzymanie na błędzie backupu. Zaktualizowano również dotychczasowe testy runnera pod jawny format ścieżek względnych.
+
+Osobno wykonano `scripts/verify_bilstm_resume.py`: trzy świeże procesy Pythona i trzy różne katalogi wejściowe. Na małych syntetycznych danych CPU liczba ukończonych jobów wzrosła 1 → 2 → 9, a pierwszy obiekt pozostał identyczny. Osiągnięto komplet trzech embeddingów testowego SST-2: po dwie próby i jednej końcowej replikacji. Dowód: `results/bilstm_training_resume_verification.json`; artefakty i logi zachowano w `results/large/bilstm_resume_selftest/`. To test przepływu i integralności, nie pomiar naukowej jakości modeli.
+
+Rzeczywisty nowy ZIP z pełnymi danymi i wektorami zbudowano, zweryfikowano i rozpakowano w osobnym katalogu: `results/bilstm_durable_bundle_verification.json`. Składnia komórek notebooka 08 została sprawdzona. Nie uruchamiano jeszcze pełnych treningów przez Google Drive w rzeczywistym Colabie; sprawdzony scenariusz trwałego storage korzysta z lokalnego katalogu poza katalogami VM. Wcześniejszy pilot tensorowy T4 15/15 pozostaje odebrany i zgodny.
+
+Kontrola końcowa: `uv run --no-sync pytest -q` - 695 passed, 8 skipped (CUDA). Ruff dla zmienionych plików Python i `git diff --check` przeszły.
+
+## Następny krok
+
+Uruchomić notebook 08 na T4, odebrać pierwszy zapis na Drive i kontynuować pełne tuningi/replikacje. Po wynikach wykonać import, porównanie embeddingów/A-B, kontrole IG dla wybranych nowych checkpointów i integrację modeli z aplikacją. Nadal oczekujemy wcześniejszych wyników XAI Transformerów PolEmo2, SNLI i CDSC-E.

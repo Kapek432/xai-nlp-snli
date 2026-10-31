@@ -57,13 +57,13 @@ uv run --no-sync python scripts/run_bilstm_variants.py \
 
 ## Integralność i rozdzielenie danych
 
-Tuning odczytuje wyłącznie train/val oraz summary.json; test.parquet może być nieobecny i tuning nadal działa. Summary może zawierać metadane testu z etapu przygotowania. Nazwa wariantu, seed, etap tuning/final, parametry, bajty danych/wektorów, źródła implementacji i wersje bibliotek wiążą definicję eksperymentu. Zmiana kontekstu prowadzi do nowego namespace i wymaga nowej selekcji. Ścieżki lokalnych wektorów i historii uczestniczą w kontekście; przenoszenie historii na inną maszynę nie jest jeszcze obsługiwanym wznowieniem.
+Tuning odczytuje wyłącznie train/val oraz summary.json; test.parquet może być nieobecny i tuning nadal działa. Summary może zawierać metadane testu z etapu przygotowania. Nazwa wariantu, seed, etap tuning/final, parametry, bajty danych/wektorów, źródła implementacji i wersje bibliotek wiążą definicję eksperymentu. Zmiana kontekstu prowadzi do nowego namespace i wymaga nowej selekcji. Nowe runy mają storage_schema=2: ścieżki wektorów, historii i checkpointów są względne. [Backup i wznowienie między VM](Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) zachowują ten sam kontekst na nowym katalogu; starsze runy z absolutnymi ścieżkami pozostają osobne.
 
 Przed końcowymi treningami runner odtwarza wszystkie identyfikatory prób i weryfikuje manifesty oraz hashe ich wyników i checkpointów, w tym opublikowanych kopii. Następnie ponownie wybiera maksimum na val i sprawdza zgodność z selection.json. Plik testu jest fingerprintowany jako wejście finalnego runu; jego rekordy są odczytywane i oceniane po treningu. Sprawdzana jest rozłączność tekstów/par testu z train/val. Zmiany wejść podczas runu blokują publikację.
 
 Checkpointy trafiają do `models/experiments/<protocol>/<variant>/seed-<n>/<experiment>/<run>/model.pt`, a wyniki i pełne manifesty do `results/experiments/<experiment>/runs/<run>/`. Wspólny `ExperimentRun` zapisuje historię i publikację w dozwolonym namespace. Nie publikujemy pod legacy `models/bilstm/sst2.pt`, `snli.pt`, `polemo2.pt` lub `cdsc_e.pt`. Wyniki zawierają liczby parametrów całkowitych i trenowanych, metryki, wybrany run val oraz raport embeddingów. Przed publikacją wykonywany jest round-trip wszystkich tensorów i metadanych checkpointu.
 
-Wznowienie dotyczy ukończonych prób i replikacji. Przerwana epoka jest restartowana jako nowe wykonanie; runner nie zapisuje jeszcze optymalizatora ani postępu wewnątrz epoki i nie zapewnia transportu ani backupów między VM Colaba. Nie zastępuje kontrolera oczekujących przebiegów XAI. Zepsute pliki cache są odrzucane, zamiast automatycznie uznawać je za nowe wyniki.
+Wznowienie dotyczy ukończonych prób i replikacji. Przerwana epoka jest restartowana jako nowe wykonanie; runner nie zapisuje jeszcze optymalizatora ani postępu wewnątrz epoki a [nowy kontroler](Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) zapewnia przyrostowy backup ukończonych runów i restore między VM. Nie zastępuje kontrolera oczekujących przebiegów XAI. Zepsute pliki cache są odrzucane, zamiast automatycznie uznawać je za nowe wyniki.
 
 ## Weryfikacja i status
 
