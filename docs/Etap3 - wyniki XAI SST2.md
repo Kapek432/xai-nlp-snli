@@ -26,7 +26,7 @@ Analiza obejmuje wszystkie 39 jobów badawczych i 30 sparowanych kontrastów met
 
 Dla szybkich metod kontrasty wykorzystują wspólne 872 ID. Porównania wolnych metod z pełnym randomem używają jawnego intersection na 250 ID z raportem pominiętych przykładów. Seedy nie są poolowane jako niezależne teksty. Przedziały są warunkowe na checkpoint i seed wyjaśnienia; nie estymują zmienności między treningami. Nie stosujemy korekty wielokrotnych porównań, p-value ani automatycznego wyboru zwycięzcy.
 
-Indeks i hash pełnego raportu: `results/sst2_xai_statistics_verification.json`. Duży raport pozostaje w wersjonowanej historii `results/statistics/<analysis_id>/`; jego rekordy są podstawą dalszych figur i interpretacji. Wyższe comp i niższe suff oznaczają korzystniejszy wynik w ramach konkretnego protokołu perturbacji, a nie dowód poprawności wyjaśnienia lub ogólnej przewagi języka/metody.
+Indeks i hash pełnego raportu: `results/sst2_xai_statistics_verification.json`. Na potrzeby bezpośrednich wspólnych figur przygotowano następnie osobną analizę wszystkich metod na tych samych 250 ID: [wykresy i wnioski](Etap3%20-%20wykresy%20i%20wnioski%20SST2.md). Oryginalne statystyki 872/250 pozostają zachowane. Duży raport pozostaje w wersjonowanej historii `results/statistics/<analysis_id>/`; jego rekordy są podstawą dalszych figur i interpretacji. Wyższe comp i niższe suff oznaczają korzystniejszy wynik w ramach konkretnego protokołu perturbacji, a nie dowód poprawności wyjaśnienia lub ogólnej przewagi języka/metody.
 
 ## Dalszy zakres
 

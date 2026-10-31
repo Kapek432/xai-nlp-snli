@@ -148,6 +148,8 @@ Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, mały
 
 **Odbiór na #3:** pierwsze krzywe comp/suff EN/PL z delete/mask, CI i czasami, podpisane n, model/run i seedami. W pełnym etapie kontynuujemy wszystkie wymagane replikacje.
 
+- [x] Przygotować pierwsze figury badawcze SST-2 na wspólnych 250 ID, z osobnymi seedami, warunkowymi CI i ograniczeniami interpretacji czasu. [Figury i wnioski](Etap3%20-%20wykresy%20i%20wnioski%20SST2.md). Pozostałe zbiory i wykres poprawności IG nadal pozostają otwarte.
+
 ### P6. Prawdziwe porównanie w aplikacji
 
 - [x] Udostępnić w eksploratorze trzy własne modele SST-2 i siedem metod XAI z poprawnymi etykietami, offsetami oraz interpretacją attention/random. [Integracja i weryfikacja](Etap3%20-%20integracja%20SST2%20w%20aplikacji.md). Pozostałe wyniki GPU są nadal oczekujące.
