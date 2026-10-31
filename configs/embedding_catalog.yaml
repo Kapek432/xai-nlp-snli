@@ -1,5 +1,5 @@
 # Planned sources only. Each local uncompressed file needs its own verified JSON manifest.
-status: pending_local_files
+status: prepared_local_compact_sources
 sources:
   glove_en_300:
     kind: glove
@@ -7,7 +7,8 @@ sources:
     dimension: 300
     version: glove.6B.300d
     member: glove.6B.300d.txt
-    archive: https://nlp.stanford.edu/data/glove.6B.zip
+    archive: https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip
+    archive_mirror: https://nlp.stanford.edu/data/wordvecs/glove.6B.zip
     documentation: https://github.com/stanfordnlp/GloVe
   fasttext_en_300:
     kind: fasttext

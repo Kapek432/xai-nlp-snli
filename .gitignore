@@ -18,6 +18,7 @@ build/
 .ipynb_checkpoints/
 
 # Data and model artifacts (large / regenerable)
+data/large/embeddings/
 data/raw/**
 !data/raw/.gitkeep
 data/processed/**
