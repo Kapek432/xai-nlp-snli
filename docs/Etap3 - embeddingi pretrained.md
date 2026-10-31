@@ -33,7 +33,7 @@ Checkpoint zapisuje źródło, wersję, język, SHA-256, format, wymiar, liczbę
 
 Wagi i metadane są samowystarczalne do odczytu checkpointu bez oryginalnego pliku wektorów. Wymaganie gradientu macierzy embeddingów również przechodzi round-trip. Starsze checkpointy bez nowych pól są nadal odczytywane jako scratch z aktualizowalnymi wagami. Gradient względem odłączonego wejścia embeddingowego działa również przy zamrożonej macierzy, co umożliwia IG i gradient × input.
 
-Nie zmieniono domyślnych konfiguracji ani opublikowanych checkpointów scratch. Obecne skrypty publikujące legacy checkpointy nie są jeszcze runnerem porównawczym pretrained. Przed dużymi treningami należy dodać osobne warianty i identyfikatory runów, uwzględnić plik wektorów w wejściach manifestu oraz nie przenosić automatycznie tuningu scratch na inne wymiary. Należy też wybrać konkretne wydania EN/PL i zmierzyć pokrycie oraz koszt na train/val.
+Nie zmieniono domyślnych konfiguracji ani opublikowanych checkpointów scratch. Obecne skrypty publikujące legacy checkpointy nie są jeszcze runnerem porównawczym pretrained. [Osobny runner wariantów](Etap3%20-%20runner%20wariantow%20BiLSTM.md) zapisuje oddzielne identyfikatory, uwzględnia plik wektorów w manifestach i nie przenosi historycznego tuningu scratch. Należy też wybrać konkretne wydania EN/PL i zmierzyć pokrycie oraz koszt na train/val.
 
 ## Weryfikacja
 
@@ -43,4 +43,4 @@ Kontrola końcowa: `uv run --no-sync pytest -q` - 655 passed, 8 skipped (testy C
 
 ## Kolejny krok
 
-Przygotować osobny runner wariantów pretrained z manifestami i selekcją na val, wskazać konkretne źródła wektorów oraz wdrożyć bi-encoder B z osobnym kodowaniem P/H. Pierwsze porównania wykonać z jawnym budżetem tuningu, wymiarem i liczbą parametrów. Oczekiwanie na komplet wyników XAI PolEmo2, SNLI i CDSC-E pozostaje osobnym zadaniem.
+Runner wariantów i katalog źródeł są przygotowane. Należy pobrać i zarejestrować właściwe pliki, zmierzyć pokrycie oraz wdrożyć bi-encoder B z osobnym kodowaniem P/H. Pierwsze porównania wykonać z jawnym budżetem tuningu, wymiarem i liczbą parametrów. Oczekiwanie na komplet wyników XAI PolEmo2, SNLI i CDSC-E pozostaje osobnym zadaniem.

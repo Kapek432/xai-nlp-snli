@@ -101,8 +101,9 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
 **Pliki:** nowy `neural/embeddings.py`, nowy `neural/biencoder.py`, istniejące moduły treningu, skrypty train/tune i paczki Colab; `tests/test_bilstm.py`, nowe `tests/test_embeddings.py` i `tests/test_biencoder.py`.
 
 - [ ] Dodać inicjalizację GloVe EN i fastText EN/PL. Raportować źródło/wersję, wymiar, pokrycie/OOV, obsługę PAD/UNK i aktualizowanie wag. Zweryfikować, czy używamy wektorów słownikowych czy także mechanizmu subword fastText.
-  - [x] Loader lokalnych GloVe/fastText `.vec`, integracja treningowa, metadane pokrycia, freeze i zgodność checkpointów. [Zakres i ograniczenia](Etap3%20-%20embeddingi%20pretrained.md). Właściwe źródła wektorów, pomiar pokrycia i runner wariantów pozostają otwarte.
+  - [x] Loader lokalnych GloVe/fastText `.vec`, integracja treningowa, metadane pokrycia, freeze i zgodność checkpointów. [Zakres i ograniczenia](Etap3%20-%20embeddingi%20pretrained.md). Katalog źródeł i runner wariantów są przygotowane; rzeczywiste pliki i pomiar pokrycia pozostają otwarte.
 - [ ] Porównać scratch/GloVe/fastText dla EN oraz scratch/fastText dla PL przy ustalonej architekturze. Zachować budżet tuningu; jawnie raportować różnice wymiarów i liczby parametrów.
+  - [x] Osobny [runner wariantów](Etap3%20-%20runner%20wariantow%20BiLSTM.md): wspólne 300d i 16 prób/warunek, selekcja train/val, trzy końcowe seedy, weryfikowane wznowienie ukończonych prób i checkpointy poza legacy. Duże treningi nie zostały wykonane.
 - [ ] Dodać B: osobne kodowanie P i H oraz jawnie zapisaną konstrukcję reprezentacji pary. Propozycja: współdzielony encoder i konkatenacja u, v, |u-v|, u*v; to decyzja projektowa do zamrożenia na walidacji, nie już istniejąca implementacja.
 - [ ] Porównać A/B na SNLI i CDSC-E przy tym samym embeddingu i protokole zgodnie z macierzą P0. Zapewnić gradienty i mapę P/H również dla B.
 - [ ] Testować inicjalizację wag, pokrycie, rozdzielenie segmentów, zapis/odczyt wariantów, zgodność starych checkpointów oraz własne model ID w API.
