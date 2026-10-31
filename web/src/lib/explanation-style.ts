@@ -2,7 +2,7 @@
 export function explanationLegend(method: string): string {
   if (method === 'attention_rollout') return 'Niebieski pokazuje rozkład uwagi modelu. Nie określa, czy słowo wspiera przewidzianą klasę.'
   if (method === 'random') return 'Losowe ważności służą jako punkt odniesienia. Nie są dowodem wpływu słów na decyzję modelu.'
-  return 'Zielony wspiera przewidzianą klasę, czerwony działa przeciw. N-gramy są tylko na wykresie.'
+  return 'Zielony wspiera przewidzianą klasę, czerwony działa przeciw.'
 }
 
 export function attributionColor(score: number, maxAbs: number, method = ''): string {

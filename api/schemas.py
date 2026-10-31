@@ -89,6 +89,13 @@ class ExplainIn(PredictIn):
     top_k: int = Field(default=12, ge=1, le=100)
 
 
+class CompareIn(PredictIn):
+    """Compare a bounded set of unique methods on one original prediction."""
+
+    methods: list[str] = Field(min_length=1, max_length=8)
+    include_faithfulness: bool = True
+
+
 class InputCoverageOut(BaseModel):
     """Report how many input tokens survive model truncation."""
 
@@ -110,6 +117,14 @@ class PredictOut(DatasetMetadata):
     input_coverage: InputCoverageOut | None = None
 
 
+class WordCoverageOut(BaseModel):
+    """Report word-based coverage for models without a neural tokenizer."""
+
+    total_words: int
+    retained_words: int
+    truncated: bool
+
+
 class AttributionOut(BaseModel):
     """Represent a signed token or feature contribution in the HTTP API."""
 
@@ -128,7 +143,43 @@ class ExplainOut(BaseModel):
     run_id: str | None = None
     method: str
     predicted_label: str
+    target_index: int | None = None
+    parameters: dict[str, Any] = Field(default_factory=dict)
+    input_coverage: InputCoverageOut | WordCoverageOut | None = None
     attributions: list[AttributionOut]
+
+
+class FaithfulnessPointOut(BaseModel):
+    """Keep per-k single-example measurements and their exact removal protocol."""
+
+    k_percent: float
+    selected_n: int
+    visible_n: int
+    comprehensiveness: float
+    sufficiency: float
+    target_index: int
+    removal: str
+    ranking: str
+
+
+class ComparisonMethodOut(BaseModel):
+    """Report one method, including partial failures without fabricated results."""
+
+    method: str
+    explanation: ExplainOut | None = None
+    explanation_seconds: float = 0
+    error: str | None = None
+    faithfulness: list[FaithfulnessPointOut] = Field(default_factory=list)
+    faithfulness_error: str | None = None
+
+
+class CompareOut(BaseModel):
+    """Bind every compared method to the same input and model prediction."""
+
+    prediction: PredictOut
+    input: PredictIn
+    include_faithfulness: bool
+    methods: list[ComparisonMethodOut]
 
 
 class MetricRow(DatasetMetadata):

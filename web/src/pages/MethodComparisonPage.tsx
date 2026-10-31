@@ -1,53 +1,93 @@
-import { HighlightedText } from "@/components/HighlightedText"
-import { PageHeader } from "@/components/Layout"
-import { SectionCard } from "@/components/SectionCard"
-import { SimpleTable } from "@/components/SimpleTable"
-import { fixed } from "@/lib/format"
-import { COMP_SUFF_EXAMPLE, METHOD_SAMPLES } from "@/mocks/stages"
-import { SAMPLE_SENTENCE } from "@/mocks/attributions"
+import { useState } from 'react'
+import { useMutation } from '@tanstack/react-query'
+import { Loader2Icon } from 'lucide-react'
+
+import { ComparisonResults } from '@/components/ComparisonResults'
+import { PageHeader } from '@/components/Layout'
+import { LockedOverlay } from '@/components/LockedOverlay'
+import { OptionSelect } from '@/components/OptionSelect'
+import { TextInputs } from '@/components/TextInputs'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { api, type DatasetInfo, type MethodInfo, type ModelInfo, type ModelInput } from '@/lib/api'
+import { comparisonKey, comparisonMatches, defaultComparisonMethods } from '@/lib/comparison'
+import { modelsForDataset } from '@/lib/datasets'
+import { useCapabilities, useDatasets, useFeature, useMethods, useModels } from '@/lib/queries'
+
+const usable = (model: ModelInfo) => model.status === 'live' && model.available
 
 export function MethodComparisonPage() {
-  return (
-    <>
-      <PageHeader
-        title="Porównanie metod"
-        featureId="method_comparison"
-        description="Wszystkie metody XAI dla jednego przykładu obok siebie, na wybranym modelu (TF-IDF, BiLSTM, DistilBERT)."
-      />
-      <div className="grid gap-4">
-        <SectionCard
-          featureId="method_comparison"
-          title="Heatmapy metod"
-          description={`DistilBERT, SST-2: "${SAMPLE_SENTENCE}"`}
-        >
-          <div className="grid gap-x-8 gap-y-3 md:grid-cols-2">
-            {METHOD_SAMPLES.map((sample) => (
-              <div key={sample.method}>
-                <p className="text-xs font-medium text-muted-foreground">{sample.method}</p>
-                <HighlightedText
-                  text={SAMPLE_SENTENCE}
-                  attributions={sample.attributions}
-                  segment="text"
-                />
-              </div>
-            ))}
-          </div>
-        </SectionCard>
-        <SectionCard
-          featureId="faithfulness_preview"
-          title="Comprehensiveness i sufficiency dla przykładu"
-          description="Comp: im wyżej, tym lepiej. Suff: im bliżej zera, tym lepiej. Średnia po k = 1, 5, 10, 20, 50%."
-        >
-          <SimpleTable
-            rows={COMP_SUFF_EXAMPLE}
-            columns={[
-              { header: "Metoda", cell: (row) => row.method },
-              { header: "comp", cell: (row) => fixed(row.comp), numeric: true },
-              { header: "suff", cell: (row) => fixed(row.suff), numeric: true },
-            ]}
-          />
-        </SectionCard>
-      </div>
-    </>
-  )
+  const datasets = useDatasets()
+  const models = useModels()
+  const methods = useMethods()
+  const capabilities = useCapabilities()
+  const [chosenDataset,setChosenDataset] = useState<string>('sst2')
+  const dataset = datasets.data?.find(item => item.id === chosenDataset) ?? datasets.data?.[0]
+  const error = [datasets,models,methods,capabilities].find(query => query.isError)?.error
+  return <>
+    <PageHeader title="Porównanie metod" featureId="method_comparison"
+      description="Rzeczywiste wyjaśnienia tego samego przykładu, modelu i przewidzianej klasy." />
+    {error && <Alert variant="destructive"><AlertDescription>{error.message}</AlertDescription></Alert>}
+    {!error && (!dataset || !models.data || !methods.data) && <p>Ładowanie modeli i metod…</p>}
+    {dataset && models.data && methods.data && <LockedOverlay featureId="method_comparison">
+      <div className="mb-4"><OptionSelect label="Dataset" value={dataset.id} onChange={setChosenDataset}
+        options={(datasets.data ?? []).map(item => ({value:item.id,label:`${item.title} (${item.language.toUpperCase()})`}))} /></div>
+      <DatasetComparison key={dataset.id} dataset={dataset} models={models.data} methods={methods.data} />
+    </LockedOverlay>}
+  </>
+}
+
+function DatasetComparison({dataset,models,methods}: {dataset:DatasetInfo; models:ModelInfo[]; methods:MethodInfo[]}) {
+  const [chosenModel,setChosenModel] = useState<string | null>(null)
+  const choices = modelsForDataset(models,dataset.id)
+  const model = choices.find(item => item.id === chosenModel)
+    ?? choices.find(item => usable(item) && ['distilbert','herbert'].includes(item.family))
+    ?? choices.find(usable) ?? choices[0]
+  return <>
+    <div className="mb-4"><OptionSelect label="Model" value={model?.id ?? ''} onChange={setChosenModel}
+      options={choices.map(item => ({value:item.id,label:item.title,disabled:!usable(item),suffix:!item.available ? 'brak checkpointu' : undefined}))} /></div>
+    {model && usable(model) ? <ComparisonWorkbench key={model.id} dataset={dataset} model={model} methods={methods} />
+      : <p>Brak dostępnego modelu dla tego zbioru. {model?.train_hint}</p>}
+  </>
+}
+
+function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model:ModelInfo;methods:MethodInfo[]}) {
+  const liveMethods = methods.filter(method => method.status === 'live' && method.families.includes(model.family))
+  const [selected,setSelected] = useState(() => defaultComparisonMethods(liveMethods.map(method=>method.id)))
+  const [input,setInput] = useState<ModelInput>({})
+  const [wantFaithfulness,setWantFaithfulness] = useState(true)
+  const canEvaluate = useFeature('faithfulness_preview')?.status === 'live'
+  const includeFaithfulness = canEvaluate && wantFaithfulness
+  const key = comparisonKey(model.id,input,selected,includeFaithfulness)
+  const run = useMutation({mutationFn:(args:{input:ModelInput;methods:string[];includeFaithfulness:boolean;key:string}) =>
+    api.compare(model.id,args.input,args.methods,args.includeFaithfulness)})
+  const current = run.data && run.variables?.key === key
+    && comparisonMatches(run.data,model.id,input,selected,includeFaithfulness)
+  return <div className="space-y-5">
+    <Card><CardContent>
+      <fieldset disabled={run.isPending} className="space-y-4 disabled:opacity-70">
+        <legend className="mb-3 text-sm font-medium">Metody do porównania</legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-3">
+          {liveMethods.map(method => <label key={method.id} className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={selected.includes(method.id)} onChange={event => {
+              setSelected(previous => event.target.checked ? [...previous,method.id] : previous.filter(id=>id!==method.id));run.reset()
+            }} />{method.title}
+          </label>)}
+        </div>
+        <p className="text-sm text-muted-foreground">Domyślnie wybrane są szybsze metody. IG: 50 kroków; LIME: 500 perturbacji; SHAP: budżet 2049 ocen. LIME i SHAP mogą liczyć dłużej. Metody losowe używają seeda 101.</p>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={includeFaithfulness} disabled={!canEvaluate}
+          onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Policz comp/suff dla tego przykładu przez usuwanie słów</label>
+        <TextInputs task={dataset.id} value={input} onChange={value=>{setInput(value);run.reset()}}
+          premiseHint={model.hypothesis_only ? 'Ten model widzi tylko hipotezę.' : undefined} />
+        <Button disabled={!selected.length || run.isPending} onClick={()=>run.mutate({input:{...input},methods:[...selected],includeFaithfulness,key})}>
+          {run.isPending && <Loader2Icon className="animate-spin" />}Porównaj metody
+        </Button>
+      </fieldset>
+    </CardContent></Card>
+    {run.isPending && <p role="status">Obliczanie wybranych metod dla jednego przykładu. Wyniki pojawią się po zakończeniu porównania.</p>}
+    {run.isError && <Alert variant="destructive"><AlertDescription>{run.error.message}</AlertDescription></Alert>}
+    {run.isSuccess && run.variables?.key === key && !current && <Alert variant="destructive"><AlertDescription>Odpowiedź nie pasuje do wybranego modelu lub wejścia. Uruchom porównanie ponownie.</AlertDescription></Alert>}
+    {current && run.data && <ComparisonResults result={run.data} methods={methods} hypothesisOnly={model.hypothesis_only} />}
+  </div>
 }

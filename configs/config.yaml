@@ -301,12 +301,12 @@ app:
       description: Dolna granica w metrykach wierności.
     - id: method_comparison
       stage: 3
-      status: locked
+      status: live
       title: Porównanie metod
       description: Heatmapy wszystkich metod dla jednego przykładu obok siebie.
     - id: faithfulness_preview
       stage: 3
-      status: locked
+      status: live
       title: Comp/suff dla przykładu
       description: Comprehensiveness i sufficiency liczone na żywo dla wybranego przykładu.
     - id: faithfulness

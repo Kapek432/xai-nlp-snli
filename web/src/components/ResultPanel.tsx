@@ -87,7 +87,7 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
               <p className="mb-2 text-xs text-muted-foreground">
                 {explanationLegend(explanation.method)}
                 {explanation.attributions.some(a => a.kind === "feature") &&
-                  " Wynik TF-IDF dotyczy całej cechy, a nie pojedynczego wystąpienia słowa. Wszystkie jej wystąpienia mają ten sam kolor."}
+                  " N-gramy są tylko na wykresie. Wynik TF-IDF dotyczy całej cechy, a nie pojedynczego wystąpienia słowa. Wszystkie jej wystąpienia mają ten sam kolor."}
               </p>
               <Highlights result={result} input={input} hypothesisOnly={hypothesisOnly} />
             </div>

@@ -11,18 +11,19 @@ import csv
 import logging
 from collections.abc import Callable
 from functools import partial
-from numbers import Integral
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
+from api.comparison import compare_model, explanation_response
 from api.explainers import explain_interactive
 from api.registry import ModelRegistry, ModelUnavailableError
 from api.schemas import (
-    AttributionOut,
     CapabilitiesOut,
+    CompareIn,
+    CompareOut,
     DatasetOut,
     ExplainIn,
     ExplainOut,
@@ -311,26 +312,33 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
                 explanation = explainer(model, item, body.top_k)
         except ValueError as error:
             raise HTTPException(status_code=422, detail=str(error)) from error
-        label = explanation.predicted_label
-        if isinstance(label, Integral):
-            label = spec.dataset.labels[int(label)]
-        return ExplainOut(
-            model_id=spec.id,
-            run_id=getattr(model, "run_id", None),
-            method=method.id,
-            predicted_label=str(label),
-            attributions=[
-                AttributionOut(
-                    word=a.word,
-                    importance=float(a.importance),
-                    segment=a.segment,
-                    kind=a.kind,
-                    start=a.start,
-                    end=a.end,
+        return explanation_response(spec, model, explanation, method=body.method)
+
+    @app.post("/api/compare")
+    def compare(body: CompareIn) -> CompareOut:
+        if not settings.is_live("method_comparison"):
+            raise _locked("method_comparison", settings)
+        if body.include_faithfulness and not settings.is_live("faithfulness_preview"):
+            raise _locked("faithfulness_preview", settings)
+        if len(set(body.methods)) != len(body.methods):
+            raise HTTPException(status_code=400, detail="Wybierz każdą metodę tylko raz.")
+        spec = resolve_spec(body.model_id)
+        for name in body.methods:
+            method = settings.methods.get(name)
+            if method is None:
+                raise HTTPException(status_code=404, detail=f"Nieznana metoda '{name}'.")
+            if spec.family not in method.families:
+                raise HTTPException(
+                    status_code=400, detail=f"Metoda '{name}' nie obsługuje tego modelu."
                 )
-                for a in explanation.attributions
-            ],
-        )
+            if not settings.is_live(method.feature):
+                raise _locked(method.feature, settings)
+            if name not in EXPLAINERS:
+                raise HTTPException(status_code=501, detail=f"Metoda '{name}' nie ma backendu.")
+        item = _model_input(spec, body)
+        model = load_model(spec)
+        with registry.operation_lock(spec.id):
+            return compare_model(model, spec, item, body)
 
     @app.get("/api/metrics")
     def metrics() -> list[MetricRow]:

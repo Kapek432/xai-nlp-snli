@@ -5,7 +5,13 @@ from __future__ import annotations
 from common.interface import Explanation, PredictProbaModel, TextInput
 
 
-def explain_interactive(model: PredictProbaModel, item: TextInput, method: str) -> Explanation:
+def explain_interactive(
+    model: PredictProbaModel,
+    item: TextInput,
+    method: str,
+    *,
+    target: int | None = None,
+) -> Explanation:
     """Explain the predicted class with the first evaluation configuration.
 
     Full attributions are computed before the HTTP layer selects display top-k.
@@ -19,7 +25,7 @@ def explain_interactive(model: PredictProbaModel, item: TextInput, method: str) 
     from explain.random_baseline import explain_random
     from explain.shap_expl import explain_shap
 
-    context = {"task": model.dataset_id}  # type: ignore[attr-defined]
+    context = {"task": model.dataset_id, "target": target}  # type: ignore[attr-defined]
     if method == "random":
         return explain_random([item], model=model, seed=101, **context)[0]
     functions = {

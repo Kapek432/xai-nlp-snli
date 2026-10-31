@@ -107,7 +107,37 @@ export interface ExplanationOut {
   model_id: string
   method: string
   predicted_label: string
+  target_index?: number | null
+  parameters?: Record<string, unknown>
+  input_coverage?: { truncated: boolean; total_tokens?: number; retained_tokens?: number; total_words?: number; retained_words?: number } | null
   attributions: Attribution[]
+}
+
+export interface FaithfulnessPoint {
+  k_percent: number
+  selected_n: number
+  visible_n: number
+  comprehensiveness: number
+  sufficiency: number
+  target_index: number
+  removal: string
+  ranking: string
+}
+
+export interface ComparisonMethod {
+  method: string
+  explanation: ExplanationOut | null
+  explanation_seconds: number
+  error: string | null
+  faithfulness: FaithfulnessPoint[]
+  faithfulness_error: string | null
+}
+
+export interface ComparisonResult {
+  prediction: Prediction
+  input: ModelInput
+  include_faithfulness: boolean
+  methods: ComparisonMethod[]
 }
 
 export interface MetricRow extends DatasetMetadata {
@@ -179,6 +209,11 @@ export const api = {
     request<Prediction>("/api/predict", {
       method: "POST",
       body: JSON.stringify({ model_id: modelId, ...input }),
+    }),
+  compare: (modelId: string, input: ModelInput, methods: string[], includeFaithfulness: boolean) =>
+    request<ComparisonResult>("/api/compare", {
+      method: "POST",
+      body: JSON.stringify({ model_id: modelId, ...input, methods, include_faithfulness: includeFaithfulness }),
     }),
   explain: (modelId: string, method: string, input: ModelInput, topK: number) =>
     request<ExplanationOut>("/api/explain", {
