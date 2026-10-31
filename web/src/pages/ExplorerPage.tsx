@@ -77,8 +77,8 @@ function DatasetExplorer({ dataset }: { dataset: DatasetInfo }) {
   if (isError) return <Alert variant="destructive"><AlertDescription>{error.message}</AlertDescription></Alert>
   return (
     <>
-      <div className="mb-4 flex items-end gap-3">
-        <div className="min-w-64"><OptionSelect label="Model" value={model?.id ?? ""}
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        <div className="min-w-0 flex-1 basis-64"><OptionSelect label="Model" value={model?.id ?? ""}
           options={modelOptions(taskModels)} onChange={setChosenModelId} /></div>
         <Button variant="outline" onClick={() => void refetch()}>Odśwież modele</Button>
       </div>
@@ -118,6 +118,9 @@ function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: Model
             <Slider min={5} max={30} step={1} value={[topK]} onValueChange={([value]) => setTopK(value)} disabled={!method} />
           </div>
         </div>
+        {(method?.id === "lime" || method?.id === "shap") && <p className="text-sm text-muted-foreground" role="status">
+          Obliczenie tej metody może potrwać dłużej.
+        </p>}
         <TextInputs task={dataset.id} value={input} onChange={setInput}
           premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined} />
         <Button disabled={!model || !isUsable(model) || run.isPending}

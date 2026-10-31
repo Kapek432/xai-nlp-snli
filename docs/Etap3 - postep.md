@@ -232,3 +232,7 @@ Końcowa regresja kontrolera CLI: 586 passed / 8 skipped CUDA; 15 testów nowego
 ## Praca równoległa: integracja aplikacji i oczekujące wyniki GPU
 
 Aktualne zadanie lokalne: integracja trzech własnych checkpointów SST-2 i siedmiu metod XAI z API oraz istniejącym eksploratorem. Nie wymaga oczekiwania na pozostałe wyniki GPU. SST-2 ma kompletny zweryfikowany import i analizę; PolEmo2, SNLI i CDSC-E nadal oczekują na kompletne wyniki i ich walidację/import. Częściowe kopie Colab CLI nie oznaczają zamknięcia tych eksperymentów. Po otrzymaniu wyników wracamy do kontroli archiwów, importu i porównania metod na zgodnych próbach; integracja UI nie zastępuje tego zadania.
+
+## P6: pierwsza integracja własnych SST-2 i siedmiu metod w eksploratorze
+
+Udostępniono trzy własne checkpointy SST-2 (42/43/44) i adaptery siedmiu metod XAI w istniejącym API/UI. Predykcja i wyjaśnienie zachowują etykiety, offsety oraz run_id; attention/random mają osobne legendy i kolory. Sprawdzono mały rzeczywisty Transformer, trzy zaimportowane modele i siedem metod przez lokalne API oraz IG/rollout w przeglądarce. Przegląd wykrył brak blokady tokenizatora podczas kontroli pokrycia i błędy obsługi niekompletnych checkpointów; oba przypadki odtworzono testami i poprawiono. [Zakres i uruchomienie](Etap3%20-%20integracja%20SST2%20w%20aplikacji.md). Pozostałe zbiory GPU nadal oczekują na komplet i import. P6 nie jest zamknięty: porównania metod, pozostałe modele i materiały spotkania wymagają dalszej pracy.

@@ -4,6 +4,7 @@ import { LockedOverlay, SampleDataNote } from "@/components/LockedOverlay"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import type { ModelInput } from "@/lib/api"
 import type { RunResult } from "@/lib/run"
+import { explanationLegend } from "@/lib/explanation-style"
 import { labelText } from "@/lib/datasets"
 import { SAMPLE_ATTRIBUTIONS, SAMPLE_SENTENCE } from "@/mocks/attributions"
 
@@ -18,7 +19,7 @@ interface ResultPanelProps {
 function Highlights({ result, input, hypothesisOnly }: Omit<ResultPanelProps, "lockedExplanationFeature">) {
   const attributions = result.explanation?.attributions ?? []
   if (result.prediction.task_type === "sentiment") {
-    return <HighlightedText text={input.text ?? ""} attributions={attributions} segment="text" />
+    return <HighlightedText text={input.text ?? ""} attributions={attributions} segment="text" method={result.explanation?.method} />
   }
   return (
     <div className="space-y-3">
@@ -29,7 +30,7 @@ function Highlights({ result, input, hypothesisOnly }: Omit<ResultPanelProps, "l
         {hypothesisOnly ? (
           <p className="leading-8 text-muted-foreground">{input.premise || "-"}</p>
         ) : (
-          <HighlightedText text={input.premise ?? ""} attributions={attributions} segment="premise" />
+          <HighlightedText text={input.premise ?? ""} attributions={attributions} method={result.explanation?.method} segment="premise" />
         )}
       </div>
       <div>
@@ -37,6 +38,7 @@ function Highlights({ result, input, hypothesisOnly }: Omit<ResultPanelProps, "l
         <HighlightedText
           text={input.hypothesis ?? ""}
           attributions={attributions}
+          method={result.explanation?.method}
           segment="hypothesis"
         />
       </div>
@@ -83,8 +85,7 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
                   ? "Podświetlenie cech unigramowych" : "Podświetlenie słów"}
               </p>
               <p className="mb-2 text-xs text-muted-foreground">
-                Zielony wspiera przewidzianą klasę, czerwony działa przeciw. N-gramy są tylko na
-                wykresie.
+                {explanationLegend(explanation.method)}
                 {explanation.attributions.some(a => a.kind === "feature") &&
                   " Wynik TF-IDF dotyczy całej cechy, a nie pojedynczego wystąpienia słowa. Wszystkie jej wystąpienia mają ten sam kolor."}
               </p>
@@ -101,7 +102,7 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
           </CardHeader>
           <CardContent>
             {explanation.attributions.length ? (
-              <AttributionChart attributions={explanation.attributions} />
+              <AttributionChart attributions={explanation.attributions} method={explanation.method} />
             ) : (
               <p className="text-sm text-muted-foreground">Brak aktywnych cech dla tego wejścia.</p>
             )}

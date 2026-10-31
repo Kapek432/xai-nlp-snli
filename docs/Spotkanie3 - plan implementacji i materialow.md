@@ -150,6 +150,8 @@ Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, mały
 
 ### P6. Prawdziwe porównanie w aplikacji
 
+- [x] Udostępnić w eksploratorze trzy własne modele SST-2 i siedem metod XAI z poprawnymi etykietami, offsetami oraz interpretacją attention/random. [Integracja i weryfikacja](Etap3%20-%20integracja%20SST2%20w%20aplikacji.md). Pozostałe wyniki GPU są nadal oczekujące.
+
 **Pliki:** `api/main.py`, `api/registry.py`, `api/schemas.py`, `api/settings.py`, `configs/config.yaml`, `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `ResultsPage.tsx`, `ProgressPage.tsx`; `tests/test_api.py` i odpowiednie testy w `web/tests/`.
 
 - [ ] Podłączyć loadery i dispatch metod do wyników P2-P5. Rozszerzyć odpowiedź wyjaśnienia o target, run, parametry i pokrycie; obecne API zwraca jedynie podstawowe atrybucje.

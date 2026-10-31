@@ -82,6 +82,7 @@ export interface ModelInput {
 }
 
 export interface Prediction extends DatasetMetadata {
+  run_id?: string | null
   model_id: string
   task: Task
   labels: string[]
@@ -102,6 +103,7 @@ export interface Attribution {
 }
 
 export interface ExplanationOut {
+  run_id?: string | null
   model_id: string
   method: string
   predicted_label: string

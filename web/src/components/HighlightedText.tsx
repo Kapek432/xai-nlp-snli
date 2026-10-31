@@ -1,19 +1,16 @@
 import type { Attribution, Segment } from "@/lib/api"
+import { attributionColor } from "@/lib/explanation-style"
 import { highlightParts } from "@/lib/highlights"
 
 interface HighlightedTextProps {
   text: string
   attributions: Attribution[]
   segment: Segment
-}
-
-function background(score: number, maxAbs: number): string {
-  const alpha = (0.15 + 0.6 * (Math.abs(score) / maxAbs)).toFixed(2)
-  return score >= 0 ? `rgba(22, 163, 74, ${alpha})` : `rgba(220, 38, 38, ${alpha})`
+  method?: string
 }
 
 /** Token spans or explicitly labelled lexical feature highlights. */
-export function HighlightedText({ text, attributions, segment }: HighlightedTextProps) {
+export function HighlightedText({ text, attributions, segment, method }: HighlightedTextProps) {
   const parts = highlightParts(text, attributions, segment)
   const maxAbs = Math.max(...parts.map(part => Math.abs(part.score ?? 0)), 1e-9)
   return (
@@ -22,7 +19,7 @@ export function HighlightedText({ text, attributions, segment }: HighlightedText
         <span key={index}>{part.text}</span>
       ) : (
         <span key={index} title={part.score.toFixed(3)} className="rounded py-0.5"
-          style={{ backgroundColor: background(part.score, maxAbs) }}>
+          style={{ backgroundColor: attributionColor(part.score, maxAbs, method) }}>
           {part.text}
         </span>
       ))}
