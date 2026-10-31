@@ -152,13 +152,15 @@ Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, mały
 
 - [x] Udostępnić w eksploratorze trzy własne modele SST-2 i siedem metod XAI z poprawnymi etykietami, offsetami oraz interpretacją attention/random. [Integracja i weryfikacja](Etap3%20-%20integracja%20SST2%20w%20aplikacji.md). Pozostałe wyniki GPU są nadal oczekujące.
 
+- [x] Rozszerzyć eksplorator na wszystkie 12 własnych Transformerów EN/PL, zweryfikować nazwy klas, seedy i osobne segmenty NLI. [Integracja modeli EN/PL](Etap3%20-%20integracja%20modeli%20EN%20PL.md). Oczekiwanie na pełne wyniki GPU pozostaje osobnym zadaniem.
+
 **Pliki:** `api/main.py`, `api/registry.py`, `api/schemas.py`, `api/settings.py`, `configs/config.yaml`, `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `ResultsPage.tsx`, `ProgressPage.tsx`; `tests/test_api.py` i odpowiednie testy w `web/tests/`.
 
 - [ ] Podłączyć loadery i dispatch metod do wyników P2-P5. Rozszerzyć odpowiedź wyjaśnienia o target, run, parametry i pokrycie; obecne API zwraca jedynie podstawowe atrybucje.
 - [ ] Dostępność sprawdzać dla konkretnego modelu i metody, nie tylko globalnej flagi rodziny. Dodać wybór wariantu embeddingu/A/B i runu, gdy istnieje.
 - [ ] Podmienić mocki porównania na prawdziwe heatmapy tego samego modelu/wejścia/targetu oraz comp/suff. Kosztowne pełne runy wykonywać offline, a UI zasilać ich wynikami; dla interaktywnych metod jawny budżet i stan oczekiwania/błędu.
 - [ ] Testować zmianę języka/datasetu/modelu, usuwanie starego wyniku i spóźnione odpowiedzi. Fragment obcięty nie może wyglądać jak fragment o zerowej ważności.
-- [ ] Po odbiorze aktualizować flagi `live` i etap 2 -> done, etap 3 -> current. Pełny dashboard wierności oraz artefakty odblokować dopiero po wdrożeniu ich rzeczywistych danych.
+- [x] Po odbiorze integracji modeli ustawić odpowiednie flagi `live` i etap 2 -> done, etap 3 -> current. Pełny dashboard wierności oraz artefakty pozostają zablokowane do wdrożenia ich rzeczywistych danych.
 
 **Odbiór:** demonstracja EN/PL na sentymencie i NLI, bez prezentowania danych przykładowych jako pomiarów.
 

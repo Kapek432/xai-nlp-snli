@@ -24,7 +24,7 @@ Top-k ogranicza wyłącznie wyświetlane słowa po obliczeniu wyjaśnienia, wed�
 
 Zielony i czerwony służą atrybucjom ze znakiem, odpowiednio wspierającym i przeciwnym przewidzianej klasie. Attention rollout ma niebieską skalę i jawnie opisuje rozkład uwagi, niezależny od klasy. Random ma szarą skalę i opis losowego punktu odniesienia. Kolory tekstu oraz wykresu używają tej samej semantyki; nie interpretujemy dodatnich wartości attention/random jako wsparcia klasy.
 
-Rejestr kontroluje obecność podstawowych plików checkpointu, odświeża cache po zmianie jego wewnętrznych plików i zamienia błędy wczytywania na HTTP 503. Operacje na współdzielonym modelu oraz tokenizatorze, łącznie z kontrolą pokrycia wejścia, są serializowane. Obsługa pozostałych datasetów w aplikacji nadal ma osobne blokady funkcji; nie odblokowano stron porównania metod, comp/suff ani ablacji.
+Rejestr kontroluje obecność podstawowych plików checkpointu, odświeża cache po zmianie jego wewnętrznych plików i zamienia błędy wczytywania na HTTP 503. Operacje na współdzielonym modelu oraz tokenizatorze, łącznie z kontrolą pokrycia wejścia, są serializowane. Obsługę pozostałych datasetów rozszerzono następnie na wszystkie własne checkpointy: [integracja EN/PL](Etap3%20-%20integracja%20modeli%20EN%20PL.md). Nie odblokowano stron porównania metod, comp/suff ani ablacji.
 
 ## Weryfikacja i dalszy zakres
 
