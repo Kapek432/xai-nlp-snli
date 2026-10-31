@@ -59,4 +59,4 @@ Pełny zestaw: `uv run --no-sync pytest -q` - 679 passed, 8 skipped (CUDA). Ruff
 
 ## Co dalej
 
-Przygotować przenośny pakiet treningowy i pilot CUDA/VRAM, a po ich kontroli uruchomić porównywalne tuningi i końcowe replikacje wariantów. Zachować oddzielne A/B i źródła, pełne budżety walidacyjne oraz test dopiero po selekcji. Powyższy pakiet nie kończy oczekujących ewaluacji XAI Transformerów: nadal wymagamy kompletnych wyników PolEmo2, SNLI i CDSC-E.
+[Przenośny pakiet i program pilota CUDA](Etap3%20-%20pakiet%20BiLSTM%20i%20pilot%20CUDA.md) są przygotowane i sprawdzone lokalnie; rzeczywisty pomiar GPU nadal czeka na wykonanie. Po jego odbiorze oraz wdrożeniu trwałego backupu/wznawiania uruchomić porównywalne tuningi i końcowe replikacje wariantów. Zachować oddzielne A/B i źródła, pełne budżety walidacyjne oraz test dopiero po selekcji. Powyższy pakiet nie kończy oczekujących ewaluacji XAI Transformerów: nadal wymagamy kompletnych wyników PolEmo2, SNLI i CDSC-E.

@@ -268,3 +268,7 @@ Wdrożono B dla SNLI i CDSC-E: osobne ścieżki P/H przez wspólny BiLSTM, repre
 ## Rzeczywiste embeddingi i pilot CPU
 
 Pobrano i zweryfikowano pełne GloVe 6B 300d oraz fastText EN/PL. Przygotowano zwarte słowniki wyłącznie z unii słowników train, zapisano hashe pełnych źródeł i pochodzenie filtracji, a pokrycie zmierzono osobno na train/val bez odczytu testu. Pilot obejmuje 15 rzeczywistych wariantów scratch/GloVe/fastText i A/B w izolowanych procesach CPU. Nie stanowi pełnych treningów ani pomiaru GPU. [Raport i ograniczenia](Etap3%20-%20rzeczywiste%20embeddingi%20i%20pilot%20BiLSTM.md). Kolejny krok to przenośny pakiet i pilot CUDA/VRAM. Nadal oczekujemy wyników XAI PolEmo2, SNLI i CDSC-E.
+
+## Przenośny pakiet BiLSTM i pilot CUDA
+
+Zbudowano zweryfikowany ZIP około 71 MB z kodem, podstawowymi danymi czterech zbiorów i trzema compactami wektorów, bez macOS-owych zależności ścieżek. Dodano automatyczny pilot 15 przypadków CUDA/VRAM, weryfikację wejść, eksport pełny/częściowy i notebook z jednym uruchomieniem całej serii. Na rozpakowanej kopii przeszły rzeczywiste diagnostyki CPU SNLI/B/fastText oraz CDSC-E/B/fastText i kontrola częściowego eksportu. CUDA pozostaje niewykonana; nie uruchamiano nowych sesji ani nie ingerowano w XAI PolEmo2. [Instrukcja i granice zakresu](Etap3%20-%20pakiet%20BiLSTM%20i%20pilot%20CUDA.md). Przed dużymi treningami nadal potrzebny jest odbiór VRAM oraz trwały backup/wznowienie poza VM. Nadal czekamy na wyniki XAI PolEmo2, SNLI i CDSC-E.
