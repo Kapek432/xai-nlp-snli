@@ -194,8 +194,8 @@ eval:
 app:
   stages:
     - {id: 1, title: Harmonogram, meeting: "Spotkanie 1", status: done}
-    - {id: 2, title: Fundament, meeting: "Spotkanie 2", status: current}
-    - {id: 3, title: Metody XAI, meeting: "Spotkanie 3", status: planned}
+    - {id: 2, title: Fundament, meeting: "Spotkanie 2", status: done}
+    - {id: 3, title: Metody XAI, meeting: "Spotkanie 3", status: current}
     - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: planned}
     - {id: 5, title: Oddanie, meeting: "Spotkanie 4", status: planned}
   features:
@@ -236,7 +236,7 @@ app:
       description: Trzy własne fine-tuningi SST-2 dla seedów 42/43/44.
     - id: model_distilbert
       stage: 3
-      status: locked
+      status: live
       title: DistilBERT
       description: Transformer po fine-tuningu na SST-2 i SNLI.
     - id: datasets_en_pl
@@ -246,7 +246,7 @@ app:
       description: SST-2 i SNLI (angielski), PolEmo2.0-IN i CDSC-E (polski); sentyment i NLI.
     - id: model_herbert
       stage: 3
-      status: locked
+      status: live
       title: HerBERT
       description: Polski transformer po fine-tuningu na PolEmo2.0-IN i CDSC-E.
     - id: pretrained_embeddings
@@ -343,9 +343,15 @@ app:
     - {id: distilbert_sst2, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 42)", path: results/experiments/stage3_v1--train--cf8f8fada2478e0cb5a7a7b5cdd9cc8857bb920f1f020d70c70c42eff6ac6739/runs/20261027T021818393649Z-transformer_train-653583d2/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
     - {id: distilbert_sst2_seed43, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 43)", path: results/experiments/stage3_v1--train--9e63a42312ea7199a9a899aabfa1df2a4dff61827f0e5dafc18ccca52c3d070a/runs/20261027T024708835194Z-transformer_train-fa7e3c86/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
     - {id: distilbert_sst2_seed44, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 44)", path: results/experiments/stage3_v1--train--51db75dd08f200f8141f2e53813d2031ae36bb2c9007d5bec1ace4c6bb351c43/runs/20261027T032212321624Z-transformer_train-c7c87ee8/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
-    - {id: distilbert_snli, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT", path: null, train_hint: "Sprint 2"}
-    - {id: herbert_polemo2, task: polemo2, family: herbert, feature: model_herbert, title: "HerBERT", path: null, train_hint: "Etap 3"}
-    - {id: herbert_cdsc_e, task: cdsc_e, family: herbert, feature: model_herbert, title: "HerBERT", path: null, train_hint: "Etap 3"}
+    - {id: distilbert_snli, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT SNLI / e-SNLI (seed 42)", path: results/experiments/stage3_v1--train--6b7787c7bbb289c10cd51d0c1f7486570bdab116b1a2620066886a153a30ceb3/runs/20261027T102635133371Z-transformer_train-68598ea3/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint snli z archiwum treningu."}
+    - {id: distilbert_snli_seed43, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT SNLI / e-SNLI (seed 43)", path: results/experiments/stage3_v1--train--eb22622e91b4f37ff44ab1d79fd51fafc8d66104bb451b75fcc29c821b0a09bb/runs/20261027T105908445345Z-transformer_train-bcc8c94d/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint snli z archiwum treningu."}
+    - {id: distilbert_snli_seed44, task: snli, family: distilbert, feature: model_distilbert, title: "DistilBERT SNLI / e-SNLI (seed 44)", path: results/experiments/stage3_v1--train--c385c4bd7175149de1821c6f7fda99177bbe644c0ca5d6449df9fe0ea42c3ec7/runs/20261027T120250739382Z-transformer_train-694906d9/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint snli z archiwum treningu."}
+    - {id: herbert_polemo2, task: polemo2, family: herbert, feature: model_herbert, title: "HerBERT PolEmo2.0-IN (seed 42)", path: results/experiments/stage3_v1--train--efe3f3a922be915afe1ea50d5728d15ed0cd17148f4436e08a5ce04fa74af7c0/runs/20261027T143317745297Z-transformer_train-4e7e7a17/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint polemo2 z archiwum treningu."}
+    - {id: herbert_polemo2_seed43, task: polemo2, family: herbert, feature: model_herbert, title: "HerBERT PolEmo2.0-IN (seed 43)", path: results/experiments/stage3_v1--train--8ca5d1038ac0be0c0b35fb032215bc8d911b6a27f4ac5bf614fc41704d019158/runs/20261027T150243451976Z-transformer_train-d94bad1a/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint polemo2 z archiwum treningu."}
+    - {id: herbert_polemo2_seed44, task: polemo2, family: herbert, feature: model_herbert, title: "HerBERT PolEmo2.0-IN (seed 44)", path: results/experiments/stage3_v1--train--6dbcb3d72cb5448b2248a0bac282d4858755143c2380735d61f50d7d338d7dd1/runs/20261027T153301687735Z-transformer_train-392e756f/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint polemo2 z archiwum treningu."}
+    - {id: herbert_cdsc_e, task: cdsc_e, family: herbert, feature: model_herbert, title: "HerBERT CDSC-E (seed 42)", path: results/experiments/stage3_v1--train--799636b96660f1324f83160f75226a3538fe709300d67daf0d7c31147bf0cb8d/runs/20261027T165207805265Z-transformer_train-4522c136/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint cdsc_e z archiwum treningu."}
+    - {id: herbert_cdsc_e_seed43, task: cdsc_e, family: herbert, feature: model_herbert, title: "HerBERT CDSC-E (seed 43)", path: results/experiments/stage3_v1--train--d5c9cd216592875b32997108866158f59e79cab6006a7bc90bf5ffc730fb0f9a/runs/20261027T170036114870Z-transformer_train-e2f1e6dc/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint cdsc_e z archiwum treningu."}
+    - {id: herbert_cdsc_e_seed44, task: cdsc_e, family: herbert, feature: model_herbert, title: "HerBERT CDSC-E (seed 44)", path: results/experiments/stage3_v1--train--60c45339ba4bd3642950777fc10b7f06a9d0b127ae41d1aca8a03222788024cd/runs/20261027T171058082474Z-transformer_train-65361323/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint cdsc_e z archiwum treningu."}
   # Which explanation method applies to which model family.
   methods:
     - {id: linear_weights, feature: method_linear_weights, families: [tfidf]}

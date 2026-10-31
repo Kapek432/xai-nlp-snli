@@ -59,7 +59,7 @@ def test_real_neural_explanations_preserve_labels_offsets_and_top_k(neural_clien
         assert np.isfinite(a["importance"])
 
 
-def test_only_own_sst2_transformers_are_enabled_by_default():
+def test_own_sst2_transformers_are_enabled_by_default():
     settings = AppSettings.from_config(load_config())
     for seed in (42, 43, 44):
         name = "distilbert_sst2" if seed == 42 else f"distilbert_sst2_seed{seed}"
@@ -67,7 +67,6 @@ def test_only_own_sst2_transformers_are_enabled_by_default():
         assert settings.is_live(model.feature)
         assert model.path is not None and "results/experiments/" in str(model.path)
         assert str(seed) in model.title
-    assert not settings.is_live(settings.models["distilbert_snli"].feature)
 
 
 def test_registry_refreshes_changed_files_inside_checkpoint(tmp_path):
@@ -134,3 +133,74 @@ def test_unusable_checkpoint_returns_unavailable_instead_of_server_error(tmp_pat
     client = TestClient(create_app(settings, registry), raise_server_exceptions=False)
     result = client.post("/api/predict", json={"model_id": "distilbert_sst2", "text": "good film"})
     assert result.status_code == 503, result.text
+
+
+_OTHER_DATASETS = [
+    ("snli", "distilbert_snli", {"premise": "a good film", "hypothesis": "a film"}),
+    ("polemo2", "herbert_polemo2", {"text": "kot śpi."}),
+    ("cdsc_e", "herbert_cdsc_e", {"premise": "kot śpi.", "hypothesis": "kot."}),
+]
+
+
+@pytest.fixture(params=_OTHER_DATASETS, ids=lambda row: row[0])
+def en_pl_client(request, tmp_path):
+    dataset, model_id, payload = request.param
+    wrapper = tiny_wrapper(dataset, max_len=30)
+    wrapper.run_id = f"own-{dataset}-42"
+    path = tmp_path / "checkpoint"
+    wrapper.save(path)
+    config = load_config()
+    for item in config["app"]["models"]:
+        if item["id"] == model_id:
+            item["path"] = str(path)
+    settings = AppSettings.from_config(config)
+    client = TestClient(create_app(settings, ModelRegistry(settings.models)))
+    return client, dataset, model_id, payload
+
+
+def test_en_pl_predictions_preserve_canonical_labels(en_pl_client):
+    from common.tasks import get_dataset
+
+    client, dataset, model_id, payload = en_pl_client
+    result = client.post("/api/predict", json={"model_id": model_id, **payload})
+    assert result.status_code == 200, result.text
+    data = result.json()
+    assert data["dataset_id"] == dataset
+    assert data["labels"] == list(get_dataset(dataset).labels)
+    assert data["run_id"] == f"own-{dataset}-42"
+    assert sum(data["probabilities"]) == pytest.approx(1)
+
+
+@pytest.mark.parametrize(
+    "method", ["ig", "grad_x_input", "occlusion", "random", "lime", "shap", "attention_rollout"]
+)
+def test_en_pl_explanations_keep_segments_and_unicode_offsets(en_pl_client, method):
+    from common.tasks import get_dataset
+
+    client, dataset, model_id, payload = en_pl_client
+    result = client.post(
+        "/api/explain", json={"model_id": model_id, "method": method, "top_k": 100, **payload}
+    )
+    assert result.status_code == 200, result.text
+    data = result.json()
+    assert data["predicted_label"] in get_dataset(dataset).labels
+    assert data["run_id"] == f"own-{dataset}-42"
+    seen = set()
+    for item in data["attributions"]:
+        segment = item["segment"]
+        assert segment in payload
+        assert payload[segment][item["start"] : item["end"]] == item["word"]
+        assert np.isfinite(item["importance"])
+        seen.add(segment)
+    assert seen == set(payload)
+
+
+def test_all_own_transformer_seeds_have_distinct_local_checkpoints():
+    settings = AppSettings.from_config(load_config())
+    models = [
+        model for model in settings.models.values() if model.family in {"distilbert", "herbert"}
+    ]
+    assert len(models) == 12
+    assert len({model.path for model in models}) == 12
+    assert all(settings.is_live(model.feature) for model in models)
+    assert all(model.path and "results/experiments/" in str(model.path) for model in models)

@@ -31,7 +31,7 @@ def settings(tmp_path: Path) -> AppSettings:
     config["paths"]["results"] = str(tmp_path)
     # This fixture explicitly exercises feature gating, independently of live defaults.
     for feature in config["app"]["features"]:
-        if feature["id"] in {"method_ig", "method_lime"}:
+        if feature["id"] in {"method_ig", "method_lime", "model_distilbert", "model_herbert"}:
             feature["status"] = "locked"
     for item in config["app"]["models"]:
         item["path"] = str(tmp_path / f"{item['id']}.bin") if item["id"] == "tfidf_sst2" else None
