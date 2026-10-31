@@ -7,6 +7,7 @@ import hashlib
 import importlib.metadata
 import itertools
 import json
+import platform
 import re
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,43 @@ SOURCES = [
 
 def _digest(value: Any) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def project_path(value: str | Path) -> Path:
+    """Resolve an internal path without accepting escape from the current project."""
+    path = Path(value)
+    resolved = (path if path.is_absolute() else PROJECT_ROOT / path).resolve()
+    if not resolved.is_relative_to(PROJECT_ROOT.resolve()):
+        raise ValueError("Portable training paths must remain inside the project")
+    return resolved
+
+
+def relative_path(value: str | Path) -> str:
+    """Return a root-independent training artifact or input path."""
+    return project_path(value).relative_to(PROJECT_ROOT.resolve()).as_posix()
+
+
+def training_runtime(device: torch.device) -> dict:
+    """Record numerical runtime settings that must agree when trials are resumed."""
+    return {
+        "python": platform.python_version(),
+        "versions": {
+            name: importlib.metadata.version(name)
+            for name in ("torch", "numpy", "pandas", "scikit-learn")
+        },
+        "device": device.type,
+        "torch_threads": torch.get_num_threads(),
+        "interop_threads": torch.get_num_interop_threads(),
+        "tf32_matmul": torch.backends.cuda.matmul.allow_tf32,
+        "tf32_cudnn": torch.backends.cudnn.allow_tf32,
+        "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+        "cuda": torch.version.cuda if device.type == "cuda" else None,
+        "cudnn": torch.backends.cudnn.version() if device.type == "cuda" else None,
+        "matmul_precision": torch.get_float32_matmul_precision(),
+        "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+        "cudnn_deterministic": torch.backends.cudnn.deterministic,
+        "cudnn_benchmark": torch.backends.cudnn.benchmark,
+    }
 
 
 def variant_grid(
@@ -112,7 +150,7 @@ def _checked_result(
     if fingerprint_files([directory / name for name in outputs], directory) != outputs:
         raise ValueError("Run output hash mismatch")
     result = json.loads((directory / "result.json").read_text())
-    checkpoint = Path(result["checkpoint"])
+    checkpoint = project_path(result["checkpoint"])
     if (
         fingerprint_files([checkpoint], checkpoint.parent).get(checkpoint.name)
         != outputs["model.pt"]
@@ -179,11 +217,19 @@ def run_variants(
             "architecture_b": "implemented",
             "status": "planned_not_executed",
         }
-    data_dir = Path(config["paths"]["data_processed"]) / dataset_id
+    # Canonical persisted parameters never contain the current VM root.
+    for entry in grid:
+        if "pretrained_embedding" in entry:
+            entry["pretrained_embedding"]["path"] = relative_path(
+                entry["pretrained_embedding"]["path"]
+            )
+    data_dir = project_path(config["paths"]["data_processed"]) / dataset_id
     splits, inputs = load_transformer_splits(data_dir, dataset_id)
     if source:
-        inputs.append(Path(source["path"]))
+        inputs.append(project_path(source["path"]))
     context = {
+        "storage_schema": 2,
+        "runtime": training_runtime(device),
         "inputs": fingerprint_files(inputs, PROJECT_ROOT),
         "grid": grid,
         "settings": settings,
@@ -194,7 +240,7 @@ def run_variants(
         },
     }
     context_id = _digest(context)
-    results = Path(config["paths"]["results"])
+    results = project_path(config["paths"]["results"])
     selection_path = (
         results / "bilstm_variants" / variant.variant_id / context_id / "selection.json"
     )
@@ -232,12 +278,17 @@ def run_variants(
         with ExperimentRun(
             PROJECT_ROOT, results, "bilstm_variant", run_config, job_inputs, experiment=identity
         ) as run:
+            runtime_hparams = copy.deepcopy(hparams)
+            if "pretrained_embedding" in runtime_hparams:
+                runtime_hparams["pretrained_embedding"]["path"] = str(
+                    project_path(runtime_hparams["pretrained_embedding"]["path"])
+                )
             wrapper, metrics = train_bilstm(
                 splits,
                 mode="text" if spec.task_type == "sentiment" else "pair",
                 dataset_id=dataset_id,
                 label_names=spec.label_names,
-                hparams=hparams,
+                hparams=runtime_hparams,
                 seed=job_seed,
                 device=device,
                 eval_splits=["val"],
@@ -275,7 +326,7 @@ def run_variants(
                 "experiment": identity.to_dict(),
                 "stage": stage,
                 "context_id": context_id,
-                "history_directory": str(run.directory),
+                "history_directory": relative_path(run.directory),
                 "metrics": {name: value.as_dict() for name, value in metrics.items()},
                 "hparams": hparams,
                 "embedding": wrapper.embedding_metadata,
@@ -283,7 +334,7 @@ def run_variants(
                 "trainable_parameter_count": sum(
                     p.numel() for p in wrapper.model.parameters() if p.requires_grad
                 ),
-                "checkpoint": str(destination / "model.pt"),
+                "checkpoint": relative_path(destination / "model.pt"),
                 "selection_split": "val",
                 "selection_run_id": selection["run_id"] if selection else None,
             }

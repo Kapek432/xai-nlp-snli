@@ -146,6 +146,43 @@ def build_input(root: Path, output: Path, datasets: list[str]) -> dict:
             (stage / f"resources/embeddings/{name}_provenance.json").write_text(
                 json.dumps(proof, indent=2) + "\n"
             )
+        readiness_path = root / "results/bilstm_cuda_pilot_import_verification.json"
+        if readiness_path.exists():
+            readiness = json.loads(readiness_path.read_text())
+            ready_jobs = [job for job in readiness.get("jobs", []) if job["dataset"] in datasets]
+            staged_fingerprints = fingerprint_files(
+                [p for p in stage.rglob("*") if p.is_file()], stage
+            )
+            if (
+                readiness.get("complete") is not True
+                or readiness.get("cuda_validated") is not True
+                or sorted(
+                    (
+                        {key: job[key] for key in ("dataset", "architecture", "embedding")}
+                        for job in ready_jobs
+                    ),
+                    key=str,
+                )
+                != sorted(jobs, key=str)
+                or any(
+                    staged_fingerprints.get(name) != info
+                    for job in ready_jobs
+                    for name, info in job["input_fingerprints"].items()
+                )
+            ):
+                raise ValueError(
+                    "Imported CUDA readiness no longer matches bundled model/data inputs"
+                )
+            proof = {
+                "complete": True,
+                "cuda_validated": True,
+                "reference_bundle_id": readiness["bundle_id"],
+                "jobs": ready_jobs,
+                "scope": "compatible model/data/gradient code; training controller added later",
+            }
+            path = stage / "resources/bilstm_cuda_readiness.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(proof, indent=2) + "\n")
         staged = [p for p in stage.rglob("*") if p.is_file()]
         files = fingerprint_files(staged, stage)
         result = write_archive(

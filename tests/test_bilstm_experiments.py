@@ -122,7 +122,7 @@ def test_resume_selection_then_replicas(setup_run, dataset, architecture):
     selection = json.loads(selection_path.read_text())
     assert len({trial["run_id"] for trial in selection["trials"]}) == 2
     for trial in selection["trials"]:
-        manifest = json.loads((Path(trial["history_directory"]) / "manifest.json").read_text())
+        manifest = json.loads(((root / trial["history_directory"]) / "manifest.json").read_text())
         assert not any(name.endswith("test.parquet") for name in manifest["inputs"])
         assert str(root / "vectors.vec") not in manifest["inputs"]  # project-relative key
         assert "vectors.vec" in manifest["inputs"]
@@ -137,7 +137,7 @@ def test_resume_selection_then_replicas(setup_run, dataset, architecture):
     for replica in final["replicas"]:
         assert set(replica["metrics"]) == {"val", "test"}
         assert replica["selection_run_id"] == selection["run_id"]
-        assert Path(replica["checkpoint"]).is_file()
+        assert (root / replica["checkpoint"]).is_file()
     assert experiments.run_variants(**args, phase="train") == final
 
 
@@ -158,7 +158,7 @@ def test_tampered_checkpoint_not_resumed(setup_run):
     config, root = setup_run
     prepare(config, "sst2")
     done = experiments.run_variants(config, "sst2", "scratch", phase="tune")
-    Path(done["best"]["checkpoint"]).write_bytes(b"corrupted")
+    (root / done["best"]["checkpoint"]).write_bytes(b"corrupted")
     with pytest.raises(ValueError, match="checkpoint hash"):
         experiments.run_variants(config, "sst2", "scratch", phase="tune")
 
