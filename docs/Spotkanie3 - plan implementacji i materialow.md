@@ -156,10 +156,10 @@ Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, mały
 
 **Pliki:** `api/main.py`, `api/registry.py`, `api/schemas.py`, `api/settings.py`, `configs/config.yaml`, `web/src/lib/api.ts`, `queries.ts`, `ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `ResultsPage.tsx`, `ProgressPage.tsx`; `tests/test_api.py` i odpowiednie testy w `web/tests/`.
 
-- [ ] Podłączyć loadery i dispatch metod do wyników P2-P5. Rozszerzyć odpowiedź wyjaśnienia o target, run, parametry i pokrycie; obecne API zwraca jedynie podstawowe atrybucje.
+- [x] Podłączyć loadery i dispatch wdrożonych modeli i metod P2-P5. Odpowiedź wyjaśnienia zawiera target, run, parametry i pokrycie. Brakujące warianty embeddingów/A-B nadal wymagają wykonania P3.
 - [ ] Dostępność sprawdzać dla konkretnego modelu i metody, nie tylko globalnej flagi rodziny. Dodać wybór wariantu embeddingu/A/B i runu, gdy istnieje.
-- [ ] Podmienić mocki porównania na prawdziwe heatmapy tego samego modelu/wejścia/targetu oraz comp/suff. Kosztowne pełne runy wykonywać offline, a UI zasilać ich wynikami; dla interaktywnych metod jawny budżet i stan oczekiwania/błędu.
-- [ ] Testować zmianę języka/datasetu/modelu, usuwanie starego wyniku i spóźnione odpowiedzi. Fragment obcięty nie może wyglądać jak fragment o zerowej ważności.
+- [x] Podmienić mocki porównania na prawdziwe heatmapy tego samego modelu/wejścia/targetu oraz comp/suff pojedynczego przykładu. Jawne budżety i stany oczekiwania/błędu są wdrożone. [Porównanie metod](Etap3%20-%20porownanie%20metod%20w%20aplikacji.md). Pełne runy pozostają offline; ich dashboard wymaga odebranych wyników.
+- [x] Testować zmianę datasetu/modelu/tekstu/metod, usuwanie starego wyniku i zgodność kontekstu odpowiedzi. Odpowiedź z obcego runu lub targetu jest odrzucana; obcięty tekst ma osobne oznaczenie.
 - [x] Po odbiorze integracji modeli ustawić odpowiednie flagi `live` i etap 2 -> done, etap 3 -> current. Pełny dashboard wierności oraz artefakty pozostają zablokowane do wdrożenia ich rzeczywistych danych.
 
 **Odbiór:** demonstracja EN/PL na sentymencie i NLI, bez prezentowania danych przykładowych jako pomiarów.

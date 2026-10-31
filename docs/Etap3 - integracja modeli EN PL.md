@@ -13,7 +13,7 @@ W aplikacji wybierz język, sentyment lub NLI, a następnie model z opisanym see
 
 PolEmo ma cztery klasy: negative, positive, neutral, ambiguous. SNLI i CDSC-E mają entailment, neutral, contradiction. Dla NLI przesłanka i hipoteza są osobnymi polami, a atrybucje zachowują osobne segmenty i offsety względem tekstu każdego pola. Model pełnej pary wymaga obu segmentów. Kierunek przygotowania CDSC-E w danych pozostaje B jako przesłanka i A jako hipoteza; aplikacja nie zamienia pól miejscami. Historyczne baseline'y tylko hipoteza pozostają osobnymi modelami, nie są wariantami pełnych Transformerów.
 
-Etap 2 oznaczono jako zakończony, a etap 3 jako bieżący. Nie odblokowano stron porównania metod, pełnej wierności, artefaktów ani ablacji; wymagają własnych danych i implementacji.
+Etap 2 oznaczono jako zakończony, a etap 3 jako bieżący. Następnie wdrożono [rzeczywiste porównanie metod i comp/suff pojedynczego przykładu](Etap3%20-%20porownanie%20metod%20w%20aplikacji.md). Pełny dashboard wierności, artefakty i ablacje nadal mają osobne blokady.
 
 ## Dowody działania
 

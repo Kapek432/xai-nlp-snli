@@ -240,3 +240,7 @@ Udostępniono trzy własne checkpointy SST-2 (42/43/44) i adaptery siedmiu metod
 ## P6: wszystkie własne modele Transformerów EN/PL w eksploratorze
 
 Rozszerzono konfigurację o dziewięć checkpointów: SNLI, PolEmo2 i CDSC-E dla seedów 42/43/44. Łącznie eksplorator udostępnia 12 własnych Transformerów z siedmioma metodami XAI. Testy i kontrola rzeczywistych modeli potwierdzają klasy, run_id, polskie znaki i odrębne offsety P/H. W przeglądarce sprawdzono IG dla polskiego sentymentu i polskiego NLI. Etap 2 ma status done, etap 3 current. [Zakres i dowody](Etap3%20-%20integracja%20modeli%20EN%20PL.md). Integracja modeli jest niezależna od oczekujących wyników GPU PolEmo2/SNLI/CDSC-E; pełna ewaluacja, porównania metod oraz pozostałe warunki P6 pozostają otwarte.
+
+## P6: rzeczywiste porównanie metod i comp/suff pojedynczego przykładu
+
+Strona porównania zastępuje mocki rzeczywistym endpointem /api/compare: jeden model/run, oryginalne wejście, jawny wspólny target, parametry i pokrycie oraz oddzielny błąd każdej metody. Comp/suff wykorzystują pełne atrybucje, delete, signed i pięć k; cechy liniowe TF-IDF nie są traktowane jak wystąpienia słów. Interfejs odrzuca stary kontekst odpowiedzi i oznacza obcięte fragmenty. Zweryfikowano prawdziwe SST-2, CDSC-E i TF-IDF: 12 wyjaśnień oraz 55 punktów comp/suff. [Zakres, API i ograniczenia](Etap3%20-%20porownanie%20metod%20w%20aplikacji.md). Pełne wyniki GPU PolEmo2/SNLI/CDSC-E nadal są oczekujące; to porównanie pojedynczych przykładów, nie pełny dashboard wyników badań.
