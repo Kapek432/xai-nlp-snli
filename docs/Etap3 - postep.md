@@ -272,3 +272,7 @@ Pobrano i zweryfikowano pełne GloVe 6B 300d oraz fastText EN/PL. Przygotowano z
 ## Przenośny pakiet BiLSTM i pilot CUDA
 
 Zbudowano zweryfikowany ZIP około 71 MB z kodem, podstawowymi danymi czterech zbiorów i trzema compactami wektorów, bez macOS-owych zależności ścieżek. Dodano automatyczny pilot 15 przypadków CUDA/VRAM, weryfikację wejść, eksport pełny/częściowy i notebook z jednym uruchomieniem całej serii. Na rozpakowanej kopii przeszły rzeczywiste diagnostyki CPU SNLI/B/fastText oraz CDSC-E/B/fastText i kontrola częściowego eksportu. CUDA pozostaje niewykonana; nie uruchamiano nowych sesji ani nie ingerowano w XAI PolEmo2. [Instrukcja i granice zakresu](Etap3%20-%20pakiet%20BiLSTM%20i%20pilot%20CUDA.md). Przed dużymi treningami nadal potrzebny jest odbiór VRAM oraz trwały backup/wznowienie poza VM. Nadal czekamy na wyniki XAI PolEmo2, SNLI i CDSC-E.
+
+## Odbiór rzeczywistego pilota CUDA BiLSTM
+
+Użytkownik przekazał pełny ZIP z T4 i podał około 5 minut całego uruchomienia. Zweryfikowano 15/15 przypadków oraz dokładne powiązanie z wejściowym pakietem, kodem i danymi. Maksymalny treningowy peak allocated wyniósł 616,67 MiB; zgodność prawdopodobieństw zwykłej predykcji i ścieżki XAI mieści się w 5,96e-8. [Wyniki i ograniczenia](Etap3%20-%20odbior%20pilota%20CUDA%20BiLSTM.md). Kolejny krok to trwały eksport i wznowienie treningów między VM, następnie pełne tuningi i replikacje. Wyniki XAI Transformerów PolEmo2, SNLI i CDSC-E nadal są oczekujące.

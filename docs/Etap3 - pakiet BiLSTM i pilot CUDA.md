@@ -16,7 +16,7 @@ W pakiecie ścieżki wektorów są względne, np. `resources/embeddings/fasttext
 4. Ostatnia komórka automatycznie wykonuje wszystkie 15 przypadków w osobnych procesach, eksportuje wyniki i pobiera jeden ZIP. Nie trzeba ręcznie wybierać kolejnych zbiorów ani embeddingów. Jeśli worker zgłosi błąd, notebook spróbuje wyeksportować ukończone przypadki jako wynik częściowy, o ile VM nadal działa.
 5. Przekaż pobrany ZIP do kontroli wyników. Poprawny pełny wynik GPU ma 15 przypadków, właściwy bundle_id, `complete: true`, `device: cuda` oraz `cuda_validated: true`. Wynik CPU lub częściowy nie zamyka kontroli CUDA.
 
-Nie uruchamiano tego notebooka w rzeczywistym Colabie w ramach lokalnej implementacji. Zweryfikowano składnię komórek i działanie bootstrapu, w tym odrzucenie zmienionych bajtów przed wykonaniem kodu. Rzeczywiste pomiary CUDA/VRAM nadal czekają na uruchomienie w dostępnym środowisku GPU; nie utworzono nowych sesji, nie zmieniono konta i nie użyto GPU trwającego XAI.
+Nie uruchamiano tego notebooka w rzeczywistym Colabie w ramach lokalnej implementacji. Zweryfikowano składnię komórek i działanie bootstrapu, w tym odrzucenie zmienionych bajtów przed wykonaniem kodu. Użytkownik później wykonał notebook na T4 i przekazał komplet 15/15. [Odbiór i pomiary CUDA](Etap3%20-%20odbior%20pilota%20CUDA%20BiLSTM.md) są zweryfikowane; lokalna implementacja nie tworzyła nowych sesji i nie ingerowała w trwający XAI.
 
 ## Co mierzy pilot
 
@@ -64,6 +64,6 @@ Kontrola końcowa: `uv run --no-sync pytest -q` - 684 passed, 8 skipped (CUDA). 
 
 ## Granica tego pakietu
 
-Pakiet wejściowy jest przenośny. Historie już wykonanych treningów nie są jeszcze przenośnym mechanizmem wznowienia między różnymi VM, a notebook nie jest kontrolerem dużych treningów. Przed dużymi przebiegami trzeba odebrać pilot CUDA, sprawdzić VRAM oraz wdrożyć trwały eksport i wznowienie ukończonych prób poza VM. Nie należy uruchamiać całej dużej macierzy, zakładając, że ten krótki notebook zapewnia jej zewnętrzne checkpointy.
+Pakiet wejściowy jest przenośny. Historie już wykonanych treningów nie są jeszcze przenośnym mechanizmem wznowienia między różnymi VM, a notebook nie jest kontrolerem dużych treningów. Pilot CUDA i VRAM zostały odebrane. Przed dużymi przebiegami trzeba wdrożyć trwały eksport i wznowienie ukończonych prób poza VM. Nie należy uruchamiać całej dużej macierzy, zakładając, że ten krótki notebook zapewnia jej zewnętrzne checkpointy.
 
 Oczekiwanie na komplet wcześniejszych wyników XAI PolEmo2, SNLI i CDSC-E pozostaje oddzielnym zadaniem. Zbudowanie tego pakietu nie kończy tamtych ewaluacji.
