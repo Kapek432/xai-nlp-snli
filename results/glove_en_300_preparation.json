@@ -1,0 +1,156 @@
+{
+  "source_id": "glove_en_300",
+  "source_manifest": "/Users/klipiec/Desktop/xai-nlp-snli/results/large/embedding_sources/glove_en_300--e91e2ba87998d14ab2f7fffaf8cacacc3393a5dcc245517f24dd91a6a3887010.json",
+  "upstream": {
+    "kind": "glove",
+    "language": "en",
+    "dimension": 300,
+    "version": "glove.6B.300d",
+    "member": "glove.6B.300d.txt",
+    "archive": "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip",
+    "archive_mirror": "https://nlp.stanford.edu/data/wordvecs/glove.6B.zip",
+    "documentation": "https://github.com/stanfordnlp/GloVe"
+  },
+  "extraction": {
+    "archive": "/Users/klipiec/Desktop/xai-nlp-snli/data/large/embeddings/downloads/glove.6B.zip",
+    "archive_fingerprint": {
+      "sha256": "6471382cdd837544bf3ac72497a38715e845897d265b2b424b4761832009c837",
+      "size": 862182753
+    },
+    "uncompressed_sha256": "a12599d41e3589c7160be27fffe5b0080eccd0f0c75f46666c59f90188093c40",
+    "source_vectors": 400001,
+    "dimension": 300,
+    "matched_union_types": 18853,
+    "path": "/Users/klipiec/Desktop/xai-nlp-snli/data/large/embeddings/compact/glove--e91e2ba87998d14ab2f7fffaf8cacacc3393a5dcc245517f24dd91a6a3887010.vec",
+    "derived_fingerprint": {
+      "sha256": "e91e2ba87998d14ab2f7fffaf8cacacc3393a5dcc245517f24dd91a6a3887010",
+      "size": 48961022
+    },
+    "filter": "exact_union_training_vocabulary_only",
+    "subword": false
+  },
+  "data_fingerprints": {
+    "data/processed/snli/summary.json": {
+      "sha256": "9c424eacc61fc36287d23957f4cb7a92fbc861f24f25e92da594af473bee17dd",
+      "size": 1138
+    },
+    "data/processed/snli/train.parquet": {
+      "sha256": "1a4a62f49f22436d90584f0e1fe2bf82565fa1126b7fbd4553cd2582c8ea4a10",
+      "size": 3126699
+    },
+    "data/processed/snli/val.parquet": {
+      "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+      "size": 386507
+    },
+    "data/processed/sst2/summary.json": {
+      "sha256": "29716a26be90b96cbb0291bd4fa4925fff331d739fbd13725c83759f149302bb",
+      "size": 813
+    },
+    "data/processed/sst2/train.parquet": {
+      "sha256": "65d89a2366b0f9d4fb4132c20f48762ffcd3c241e2569e81d601b3b27d70f6d4",
+      "size": 2312764
+    },
+    "data/processed/sst2/val.parquet": {
+      "sha256": "f07f76fba6219f45742b4683654fc35f0ad76e82972a9707030ac483cf3316a1",
+      "size": 266514
+    }
+  },
+  "min_freq": 2,
+  "coverage": {
+    "sst2": {
+      "vocabulary": {
+        "kind": "glove",
+        "source": "https://github.com/stanfordnlp/GloVe",
+        "version": "glove.6B.300d:train-vocab-union-v1",
+        "language": "en",
+        "sha256": "e91e2ba87998d14ab2f7fffaf8cacacc3393a5dcc245517f24dd91a6a3887010",
+        "format": "text_dictionary",
+        "subword": false,
+        "dimension": 300,
+        "source_vectors": 18853,
+        "vocabulary_types": 14103,
+        "matched_types": 13132,
+        "oov_types": 971,
+        "type_coverage": 0.9311494008367014,
+        "coverage_scope": "training_vocabulary_excluding_PAD_UNK_SEP",
+        "unmatched_initialization": "seeded_scratch",
+        "pad": "zero",
+        "unk_sep": "seeded_scratch",
+        "trainable": true
+      },
+      "occurrences": {
+        "train": {
+          "total_tokens_before_truncation": 572765,
+          "tokens_with_pretrained_vector": 566540,
+          "fraction": 0.9891316683107383,
+          "model_UNK_tokens": 616
+        },
+        "val": {
+          "total_tokens_before_truncation": 64559,
+          "tokens_with_pretrained_vector": 63714,
+          "fraction": 0.986911197509255,
+          "model_UNK_tokens": 262
+        }
+      }
+    },
+    "snli": {
+      "vocabulary": {
+        "kind": "glove",
+        "source": "https://github.com/stanfordnlp/GloVe",
+        "version": "glove.6B.300d:train-vocab-union-v1",
+        "language": "en",
+        "sha256": "e91e2ba87998d14ab2f7fffaf8cacacc3393a5dcc245517f24dd91a6a3887010",
+        "format": "text_dictionary",
+        "subword": false,
+        "dimension": 300,
+        "source_vectors": 18853,
+        "vocabulary_types": 10554,
+        "matched_types": 10024,
+        "oov_types": 530,
+        "type_coverage": 0.9497820731476218,
+        "coverage_scope": "training_vocabulary_excluding_PAD_UNK_SEP",
+        "unmatched_initialization": "seeded_scratch",
+        "pad": "zero",
+        "unk_sep": "seeded_scratch",
+        "trainable": true
+      },
+      "occurrences": {
+        "train": {
+          "total_tokens_before_truncation": 1114315,
+          "tokens_with_pretrained_vector": 1105499,
+          "fraction": 0.9920884130609388,
+          "model_UNK_tokens": 6028
+        },
+        "val": {
+          "total_tokens_before_truncation": 231398,
+          "tokens_with_pretrained_vector": 228485,
+          "fraction": 0.987411300011236,
+          "model_UNK_tokens": 2525
+        }
+      }
+    }
+  },
+  "source_fingerprints": {
+    "neural/embedding_preparation.py": {
+      "sha256": "a7102ff30a0275d324acd8b17fcce9a957631a50245bf171d94f1a044c474b21",
+      "size": 4210
+    },
+    "neural/embeddings.py": {
+      "sha256": "4468a35e64e23b043b28816e2f7ff7e6b4f6a67661042dc9e43e9921e152470f",
+      "size": 4768
+    },
+    "neural/tokenizer.py": {
+      "sha256": "d95c56ac3e77e812f6ab7698b8b6c391f45048f0334eef578804543a041d7ef8",
+      "size": 623
+    },
+    "neural/training.py": {
+      "sha256": "f04edf1bc9dad06a8293b29b89e07f7db7a8ec1f9bbb280fc583c2ad92bda25b",
+      "size": 13399
+    },
+    "scripts/prepare_pretrained_embeddings.py": {
+      "sha256": "082ff7f6317e8956ddb17a51dc7d8da909c432ed5cc46a4154cfb4c05d426e42",
+      "size": 5861
+    }
+  },
+  "scope": "train/val only; full-source validation, train-only compact vectors; no test"
+}

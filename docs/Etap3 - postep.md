@@ -264,3 +264,7 @@ Dodano osobne fazy plan/tune/train, jednakową siatkę 16 prób i wymiar 300, se
 ## Bi-encoder B
 
 Wdrożono B dla SNLI i CDSC-E: osobne ścieżki P/H przez wspólny BiLSTM, reprezentację u, v, |u-v|, u*v, zapis architektury i zgodność starszych checkpointów A. Adapter gradientowy zachowuje oryginalną strukturę segmentów, a runner rozdziela tuning i checkpointy A/B. Małe treningi CPU, wznowienie i own/Captum IG sprawdzono na obu zadaniach. [Opis i ograniczenia](Etap3%20-%20bi-encoder%20B.md). Duże treningi, CUDA B i pomiar jakości pozostają otwarte; nadal czekamy na wyniki XAI PolEmo2, SNLI i CDSC-E.
+
+## Rzeczywiste embeddingi i pilot CPU
+
+Pobrano i zweryfikowano pełne GloVe 6B 300d oraz fastText EN/PL. Przygotowano zwarte słowniki wyłącznie z unii słowników train, zapisano hashe pełnych źródeł i pochodzenie filtracji, a pokrycie zmierzono osobno na train/val bez odczytu testu. Pilot obejmuje 15 rzeczywistych wariantów scratch/GloVe/fastText i A/B w izolowanych procesach CPU. Nie stanowi pełnych treningów ani pomiaru GPU. [Raport i ograniczenia](Etap3%20-%20rzeczywiste%20embeddingi%20i%20pilot%20BiLSTM.md). Kolejny krok to przenośny pakiet i pilot CUDA/VRAM. Nadal oczekujemy wyników XAI PolEmo2, SNLI i CDSC-E.

@@ -1,0 +1,154 @@
+{
+  "source_id": "fasttext_pl_300",
+  "source_manifest": "/Users/klipiec/Desktop/xai-nlp-snli/results/large/embedding_sources/fasttext_pl_300--a867cfadd75de08d3e21560eea4969cb0e211dba06b197c646a3be2fa28400e9.json",
+  "upstream": {
+    "kind": "fasttext",
+    "language": "pl",
+    "dimension": 300,
+    "version": "cc.pl.300.vec",
+    "archive": "https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.pl.300.vec.gz",
+    "documentation": "https://fasttext.cc/docs/en/crawl-vectors.html"
+  },
+  "extraction": {
+    "archive": "/Users/klipiec/Desktop/xai-nlp-snli/data/large/embeddings/downloads/cc.pl.300.vec.gz",
+    "archive_fingerprint": {
+      "sha256": "8c07325809f838ac60eb6fcb2ee5911e98b70683a8ff7c5a5985569bd507e085",
+      "size": 1272639217
+    },
+    "uncompressed_sha256": "171edeb530852569ed575f338d30a908a6096d1d4ad700c266bf3d0e1d91fed9",
+    "source_vectors": 2000000,
+    "dimension": 300,
+    "matched_union_types": 31658,
+    "path": "/Users/klipiec/Desktop/xai-nlp-snli/data/large/embeddings/compact/fasttext--a867cfadd75de08d3e21560eea4969cb0e211dba06b197c646a3be2fa28400e9.vec",
+    "derived_fingerprint": {
+      "sha256": "a867cfadd75de08d3e21560eea4969cb0e211dba06b197c646a3be2fa28400e9",
+      "size": 71644079
+    },
+    "filter": "exact_union_training_vocabulary_only",
+    "subword": false
+  },
+  "data_fingerprints": {
+    "data/processed/cdsc_e/summary.json": {
+      "sha256": "7f0a54c5685e6ab055614e9f482a35bdb2050135387ad2a3a8331b78fa6dc517",
+      "size": 1779
+    },
+    "data/processed/cdsc_e/train.parquet": {
+      "sha256": "5f2882855c475a70591fda4f1560a77f73f748d62601d52b98730dc0fc86136e",
+      "size": 415754
+    },
+    "data/processed/cdsc_e/val.parquet": {
+      "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+      "size": 55507
+    },
+    "data/processed/polemo2/summary.json": {
+      "sha256": "0cda3b8c307cf6a85d0d44dcd29451c3f8e73648b50b4a8b467ce5e6a5d36d84",
+      "size": 1884
+    },
+    "data/processed/polemo2/train.parquet": {
+      "sha256": "4d6372f11f27732501f61b1fecf290a85842cce1f245236341d3b1beb31b17ab",
+      "size": 3160923
+    },
+    "data/processed/polemo2/val.parquet": {
+      "sha256": "4a09271cd58994e32d07f3adb116be05eb600a6de9c6f5b8369898b1a92b498d",
+      "size": 393834
+    }
+  },
+  "min_freq": 2,
+  "coverage": {
+    "polemo2": {
+      "vocabulary": {
+        "kind": "fasttext",
+        "source": "https://fasttext.cc/docs/en/crawl-vectors.html",
+        "version": "cc.pl.300.vec:train-vocab-union-v1",
+        "language": "pl",
+        "sha256": "a867cfadd75de08d3e21560eea4969cb0e211dba06b197c646a3be2fa28400e9",
+        "format": "text_dictionary",
+        "subword": false,
+        "dimension": 300,
+        "source_vectors": 31658,
+        "vocabulary_types": 30511,
+        "matched_types": 29675,
+        "oov_types": 836,
+        "type_coverage": 0.9726000458850906,
+        "coverage_scope": "training_vocabulary_excluding_PAD_UNK_SEP",
+        "unmatched_initialization": "seeded_scratch",
+        "pad": "zero",
+        "unk_sep": "seeded_scratch",
+        "trainable": true
+      },
+      "occurrences": {
+        "train": {
+          "total_tokens_before_truncation": 793080,
+          "tokens_with_pretrained_vector": 754758,
+          "fraction": 0.9516795279164776,
+          "model_UNK_tokens": 35929
+        },
+        "val": {
+          "total_tokens_before_truncation": 97166,
+          "tokens_with_pretrained_vector": 90023,
+          "fraction": 0.9264866311261141,
+          "model_UNK_tokens": 7022
+        }
+      }
+    },
+    "cdsc_e": {
+      "vocabulary": {
+        "kind": "fasttext",
+        "source": "https://fasttext.cc/docs/en/crawl-vectors.html",
+        "version": "cc.pl.300.vec:train-vocab-union-v1",
+        "language": "pl",
+        "sha256": "a867cfadd75de08d3e21560eea4969cb0e211dba06b197c646a3be2fa28400e9",
+        "format": "text_dictionary",
+        "subword": false,
+        "dimension": 300,
+        "source_vectors": 31658,
+        "vocabulary_types": 3303,
+        "matched_types": 3275,
+        "oov_types": 28,
+        "type_coverage": 0.9915228580078717,
+        "coverage_scope": "training_vocabulary_excluding_PAD_UNK_SEP",
+        "unmatched_initialization": "seeded_scratch",
+        "pad": "zero",
+        "unk_sep": "seeded_scratch",
+        "trainable": true
+      },
+      "occurrences": {
+        "train": {
+          "total_tokens_before_truncation": 197044,
+          "tokens_with_pretrained_vector": 196587,
+          "fraction": 0.9976807210572258,
+          "model_UNK_tokens": 256
+        },
+        "val": {
+          "total_tokens_before_truncation": 24308,
+          "tokens_with_pretrained_vector": 22915,
+          "fraction": 0.9426937633700839,
+          "model_UNK_tokens": 1385
+        }
+      }
+    }
+  },
+  "source_fingerprints": {
+    "neural/embedding_preparation.py": {
+      "sha256": "a7102ff30a0275d324acd8b17fcce9a957631a50245bf171d94f1a044c474b21",
+      "size": 4210
+    },
+    "neural/embeddings.py": {
+      "sha256": "4468a35e64e23b043b28816e2f7ff7e6b4f6a67661042dc9e43e9921e152470f",
+      "size": 4768
+    },
+    "neural/tokenizer.py": {
+      "sha256": "d95c56ac3e77e812f6ab7698b8b6c391f45048f0334eef578804543a041d7ef8",
+      "size": 623
+    },
+    "neural/training.py": {
+      "sha256": "f04edf1bc9dad06a8293b29b89e07f7db7a8ec1f9bbb280fc583c2ad92bda25b",
+      "size": 13399
+    },
+    "scripts/prepare_pretrained_embeddings.py": {
+      "sha256": "082ff7f6317e8956ddb17a51dc7d8da909c432ed5cc46a4154cfb4c05d426e42",
+      "size": 5861
+    }
+  },
+  "scope": "train/val only; full-source validation, train-only compact vectors; no test"
+}

@@ -100,8 +100,8 @@ Stan: wspólny wrapper, native/embedding forward, attention i zapis/odczyt są w
 
 **Pliki:** nowy `neural/embeddings.py`, nowy `neural/biencoder.py`, istniejące moduły treningu, skrypty train/tune i paczki Colab; `tests/test_bilstm.py`, nowe `tests/test_embeddings.py` i `tests/test_biencoder.py`.
 
-- [ ] Dodać inicjalizację GloVe EN i fastText EN/PL. Raportować źródło/wersję, wymiar, pokrycie/OOV, obsługę PAD/UNK i aktualizowanie wag. Zweryfikować, czy używamy wektorów słownikowych czy także mechanizmu subword fastText.
-  - [x] Loader lokalnych GloVe/fastText `.vec`, integracja treningowa, metadane pokrycia, freeze i zgodność checkpointów. [Zakres i ograniczenia](Etap3%20-%20embeddingi%20pretrained.md). Katalog źródeł i runner wariantów są przygotowane; rzeczywiste pliki i pomiar pokrycia pozostają otwarte.
+- [x] Dodać inicjalizację GloVe EN i fastText EN/PL. Rzeczywiste pliki zweryfikowano, zarejestrowano ich hashe i zmierzono pokrycie train/val; PAD/UNK i aktualizowanie wag są jawne. Używamy lookupu słownikowego, bez subwordów. [Źródła i pomiar](Etap3%20-%20rzeczywiste%20embeddingi%20i%20pilot%20BiLSTM.md).
+  - [x] Loader lokalnych GloVe/fastText `.vec`, integracja treningowa, metadane pokrycia, freeze i zgodność checkpointów. [Zakres i ograniczenia](Etap3%20-%20embeddingi%20pretrained.md). Katalog, rzeczywiste pliki, pomiar pokrycia i runner wariantów są przygotowane.
 - [ ] Porównać scratch/GloVe/fastText dla EN oraz scratch/fastText dla PL przy ustalonej architekturze. Zachować budżet tuningu; jawnie raportować różnice wymiarów i liczby parametrów.
   - [x] Osobny [runner wariantów](Etap3%20-%20runner%20wariantow%20BiLSTM.md): wspólne 300d i 16 prób/warunek, selekcja train/val, trzy końcowe seedy, weryfikowane wznowienie ukończonych prób i checkpointy poza legacy. Duże treningi nie zostały wykonane.
 - [x] Dodać B: osobne kodowanie P i H przez współdzielony encoder, konkatenacja u, v, |u-v|, u*v i jawny zapis architektury w checkpoincie. [Implementacja i weryfikacja CPU](Etap3%20-%20bi-encoder%20B.md). Jakość względem A i właściwe przebiegi CUDA pozostają do zbadania.
