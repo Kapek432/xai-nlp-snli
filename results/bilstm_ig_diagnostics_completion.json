@@ -1,0 +1,41 @@
+{
+  "campaign_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+  "complete": true,
+  "worker_exit_code": 0,
+  "planned_cases": 90,
+  "audited_case_files": 90,
+  "coverage": {
+    "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+    "planned": 90,
+    "counts": {
+      "accepted": 81,
+      "numerical_failure": 5,
+      "timeout": 4,
+      "execution_error": 0,
+      "pending": 0
+    },
+    "accepted_fraction_of_planned": 0.9,
+    "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+  },
+  "imported_cases": 5,
+  "measured_cases": 85,
+  "full_queue_resume_started_no_workers": true,
+  "all_90_case_hashes_unchanged_on_resume": true,
+  "initial_six_hashes_unchanged": true,
+  "index_unchanged_on_resume": true,
+  "plan_fingerprint": {
+    "sha256": "b012d8004897619a3ac773857f983978e326e4c5f2cd404840c4beea75eb23e9",
+    "size": 114182
+  },
+  "final_index_fingerprint": {
+    "sha256": "a5ec5826e3dfdbd685213a225f66eb9678edbc81683c160622eef87d62e5a126",
+    "size": 19670
+  },
+  "analysis_fingerprint": {
+    "sha256": "06777589735e8e29d2b8e4b1050e4b6316b458f7e60a546db01ec29d066cbbde",
+    "size": 153871
+  },
+  "production_protocol_adopted": false,
+  "scientific_metrics_computed": false,
+  "validation": "strict final auditor passed; data-only completion, no new code or model runs"
+}

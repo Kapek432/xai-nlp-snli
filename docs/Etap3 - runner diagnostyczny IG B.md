@@ -73,3 +73,13 @@ uv run --no-sync python scripts/analyze_bilstm_ig_diagnostics.py
 Oba tryby zapisują `results/bilstm_ig_diagnostics_analysis.json`, ale tylko jawny tryb częściowy dopuszcza `complete=false`. Domyślny audyt odrzuca niedokończoną macierz bez nadpisania poprzedniego raportu. Ukończenie wszystkich prób także nie oznacza przejścia kryteriów wszystkich wejść ani automatycznej kwalifikacji protokołu.
 
 Pierwszy zweryfikowany snapshot kontynuacji obejmuje 11 zapisanych prób: osiem `accepted`, jedno `numerical_failure`, dwa `timeout` i 79 `pending`. Proces nadal pracował podczas tego odczytu; nie jest to raport końcowy. Zachowano hashe sześciu początkowych plików. Testy bieżącego rozszerzenia: 48 przechodzi, w tym odczyt bez blokowania kolejki, ignorowanie niezindeksowanego pliku oraz odrzucenie zmienionego pliku i niezgodnego podsumowania. Dowód uruchomienia i kontroli: `results/bilstm_ig_diagnostics_continuation.json`.
+
+## Końcowy odbiór pełnej macierzy
+
+Seria zakończyła wszystkie 90 prób: 81 `accepted`, pięć `numerical_failure`, cztery `timeout`, zero błędów wykonania i zero oczekujących. Obejmuje pięć niezmienionych importów pilota i 85 zmierzonych przypadków, w tym wcześniejszy odbiór pojedynczego workera. Końcowy audyt bez `--allow-partial` przeszedł; `results/bilstm_ig_diagnostics_analysis.json` ma `complete=true`. To ukończenie diagnostyki, a nie automatyczna kwalifikacja ilościowego protokołu dla wszystkich wejść.
+
+Pięć niepowodzeń numerycznych wyczerpało 4096 punktów bez spełnienia stabilności ostatniej pary: cztery dotyczą SNLI B/scratch (seed 42: 18 i 30 tokenów; seed 43: 18 i 30 tokenów), jedno CDSC-E B/scratch (seed 43, 62 tokeny). Cztery timeouty dotyczą długiego wejścia SNLI o 111 tokenach: B/scratch dla seedów 42/43/44 oraz B/GloVe dla seedu 43. Te dziewięć przypadków pozostaje niedostępnych w widoku ilościowym; nie zastąpiono ich zerami ani inną metodą.
+
+Suma obserwowanych czasów 85 nowych workerów wyniosła 3201,96 s, a mediana 21,47 s. Osobno zachowano historyczne 471,80 s pięciu importów. Są to czasy procesów wraz z inicjalizacją; timeouty są ucięte limitem i nie wyznaczają czasu potrzebnego do ewentualnego sukcesu. Nie jest to porównanie wydajności GPU ani pomiar samej kwadratury.
+
+Sprawdzono hashe wszystkich 90 plików i wznowienie pełnej kolejki z limitem jednej nowej próby: nie uruchomiono żadnego workera, a pliki i indeks pozostały identyczne. Dowód odbioru: `results/bilstm_ig_diagnostics_completion.json`. Historyczne dowody sześciu prób i snapshotu 11 prób pozostają osobnymi zapisami wcześniejszego postępu. Ustawienia produkcyjne, dawne werdykty i pełny zakres badań pozostały bez zmian. Dalsza praca obejmuje odwzorowanie surowych pozycji na widoczne słowa i zgodną ewaluację metryk; P4 pozostaje otwarty.
