@@ -65,3 +65,7 @@ uv run --no-sync python scripts/compare_bilstm_training.py \
 ```
 
 Skrypt wymaga kompletnego, zweryfikowanego odbioru, odrzuca brakujące lub powielone seedy i różne konteksty w obrębie wariantu. Przed ładowaniem checkpointu sprawdza jego hash względem manifestu historii. Nie trenuje modeli ponownie. Wagi i odtworzone wejście pozostają w `results/large/`, poza Git.
+
+## Dalsza diagnostyka IG
+
+[Diagnostyka ścieżki IG](Etap3%20-%20diagnostyka%20sciezki%20IG%20BiLSTM.md) wyjaśnia problem wiersza 0 i pokazuje skuteczne całkowanie adaptacyjne. Dłuższy przykład ujawnił dodatkowe ograniczenie precyzji PAD. Eksperymentalny baseline UNK poprawia stabilność, ale nie przeszedł pełnej najostrzejszej kontroli na wszystkich trzech przykładach. Pełna ewaluacja IG nadal wymaga jawnego wariantu protokołu i walidacji; wcześniejsze błędy i wyniki zachowano.

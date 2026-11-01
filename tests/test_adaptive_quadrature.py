@@ -50,3 +50,11 @@ def test_primitive_control_detects_peak_missed_by_initial_grid():
     recovered, info = adaptive_simpson(gradient, panels=1, total_primitive=primitive)
     np.testing.assert_allclose(recovered, [1], atol=1e-5)
     assert info["converged"]
+
+
+def test_unresolvable_jump_is_not_reported_as_converged():
+    _, info = adaptive_simpson(
+        lambda x: np.array([0.0]), panels=1, total_primitive=lambda x: float(x >= 0.1)
+    )
+    assert not info["converged"]
+    assert info["stop_reason"] == "machine_precision"

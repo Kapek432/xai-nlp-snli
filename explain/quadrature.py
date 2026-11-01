@@ -54,10 +54,12 @@ def adaptive_simpson(
     heapq.heapify(queue)
     total = sum(item[4] for item in queue)
     error = sum(-item[0] for item in queue)
+    precision_exhausted = False
     while error > tolerance and len(cache) + 4 <= max_evaluations:
         negative_error, _, a, b, previous = heapq.heappop(queue)
         m = (a + b) / 2
         if m == a or m == b:
+            precision_exhausted = True
             heapq.heappush(queue, (negative_error, counter + 1, a, b, previous))
             break
         left, right = interval(a, m), interval(m, b)
@@ -67,6 +69,13 @@ def adaptive_simpson(
         heapq.heappush(queue, right)
     return total, {
         "converged": error <= tolerance,
+        "stop_reason": (
+            "tolerance_met"
+            if error <= tolerance
+            else "machine_precision"
+            if precision_exhausted
+            else "evaluation_budget"
+        ),
         "estimated_l1_error": error,
         "evaluations": len(cache),
         "tolerance": tolerance,
