@@ -2,7 +2,7 @@
 
 Plan: [Spotkanie 3 - implementacja i materiały](Spotkanie3%20-%20plan%20implementacji%20i%20materialow.md). Zakres i kolejność pozostają zgodne z zaakceptowanym planem; bez harmonogramu kalendarzowego.
 
-**Bieżący odbiór BiLSTM:** pełne treningi 240 tune + 45 final i porównanie klasyfikacji zostały odebrane. [Pełna walidacja IG dla B](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) zakończyła się 48/90 sukcesów; konfiguracja Gaussa 256/1024 nie jest globalnie przyjęta, a warunek P4 pozostaje otwarty. Dalsze sekcje zachowują historię kolejnych etapów i wcześniejszych ograniczeń.
+**Bieżący odbiór BiLSTM:** pełne treningi 240 tune + 45 final i porównanie klasyfikacji zostały odebrane. [Pełna walidacja IG dla B](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) zakończyła się 48/90 sukcesów. [Pilot doprecyzowania](Etap3%20-%20pilot%20doprecyzowania%20IG%20BiLSTM.md) dał 2/5 sukcesów, jedno wyczerpanie rozdzielczości i dwa timeouty; odzyskał jeden trudny przypadek. Żaden z tych protokołów nie został przyjęty globalnie, a warunek P4 pozostaje otwarty. Dalsze sekcje zachowują historię kolejnych etapów i wcześniejszych ograniczeń.
 
 ## Pierwszy odcinek P0: próbki XAI
 
@@ -290,3 +290,7 @@ Odebrano zweryfikowane 285 treningów: 240 prób tuningu oraz 45 końcowych mode
 Weryfikacja protokołu IG obejmuje 540 przypadków PAD/UNK, odrębny pilot budżetu, pilot Gaussa i pełną macierz 90 przypadków B/PAD. Ten ostatni pomiar ma 48 sukcesów, 42 przekroczenia stabilności, 7 przekroczeń zupełności przy 256 i 2 przy 1024, bez timeoutów i błędów wykonania. [Analiza i decyzja](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) zachowują wszystkie niepowodzenia. Dodatkowy, opisowy top5 jest zgodny jako zbiór w 89/90 przypadków i nie zmienia werdyktów.
 
 Stała konfiguracja Gaussa 256/1024 nie zostaje globalnym protokołem ilościowego IG dla B. Produkcyjne ustawienia i wagi pozostały bez zmian, nie uruchomiono kolejnej serii ani ponownych treningów. Obowiązek kwalifikacji nowych wariantów w P4 nadal jest otwarty; pełnego zakresu nie zmniejszono. Wnioski oraz wykres seedów można wykorzystać w materiale RQ2 na spotkanie. Stan eksperymentów Transformerów jest odrębnym zakresem i nie został zamknięty tym odbiorem.
+
+## Ograniczony pilot doprecyzowania IG
+
+Wykonano pięć świeżych prób z drabiną 256/512/1024/2048/4096 i limitem 180 sekund na przypadek. Kontrola dodatnia i graniczny CDSC-E przeszły przy parze 512/1024; krótki SNLI nie spełnił stabilności nawet przy 4096, a dwa długie osiągnęły timeout podczas 2048. [Raport](Etap3%20-%20pilot%20doprecyzowania%20IG%20BiLSTM.md) zachowuje wszystkie niepowodzenia, ograniczenia referencji i celowy dobór próby. Zweryfikowano wznowienie bez przeliczenia pięciu przypadków oraz niezmienione hashe wcześniejszych 630 wyników. P4 pozostaje otwarty; nie uruchomiono kolejnej pełnej macierzy ani nie zmieniono progów lub ustawień produkcyjnych.

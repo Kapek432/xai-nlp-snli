@@ -1,0 +1,1137 @@
+{
+  "pilot_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+  "complete": true,
+  "cases": [
+    {
+      "slot": 0,
+      "variant": "cdsc_e--bilstm--b--fasttext",
+      "seed": 42,
+      "example_index": 0,
+      "raw_token_count": 12,
+      "selection_reason": "positive_control",
+      "control_passed": true,
+      "control_seconds": 12.29441629210487,
+      "status": "completed",
+      "seconds": 15.208886458072811,
+      "passed": true,
+      "events": [
+        {
+          "event": "level_started",
+          "n_steps": 256
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 256,
+          "convergence_delta": -0.0007028306098435522,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 512
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 512,
+          "convergence_delta": -0.0009167221954893279,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": true
+            },
+            "max_token_difference": 0.0004001177870913697,
+            "assessed_steps": [
+              256,
+              512
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 1024
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 1024,
+          "convergence_delta": -6.640377279243381e-05,
+          "pair": {
+            "passed": true,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": true
+            },
+            "max_token_difference": 0.00024521402349697574,
+            "assessed_steps": [
+              512,
+              1024
+            ]
+          },
+          "reference_pass": true
+        }
+      ],
+      "case_fingerprint": {
+        "sha256": "1ac841223bdfb7aa642beb57351a3ed9b0bedb15a17c5ddba490d537763a6bb6",
+        "size": 6348
+      },
+      "result": {
+        "baseline": "pad",
+        "source_split": "val",
+        "rule": "gausslegendre_refinement",
+        "target": 1,
+        "output_delta": 5.448227025673895,
+        "prediction_precision_difference": 5.5209234517406e-08,
+        "controls": {
+          "prediction_precision_parity": true,
+          "finite_difference": true,
+          "captum_parity": true
+        },
+        "captum_max_raw_difference": 3.25096324860219e-10,
+        "finite_difference_checks": [
+          {
+            "alpha": 0.01,
+            "autograd": 2.8157401977541845,
+            "finite_difference": 2.8157401971151685,
+            "relative_difference": 2.269442158671047e-10
+          },
+          {
+            "alpha": 0.35546875,
+            "autograd": 6.349623327211857,
+            "finite_difference": 6.3496233271287394,
+            "relative_difference": 1.309014859451109e-11
+          },
+          {
+            "alpha": 0.5,
+            "autograd": 6.089788230622768,
+            "finite_difference": 6.089788224805659,
+            "relative_difference": 9.552236039245574e-10
+          },
+          {
+            "alpha": 0.99,
+            "autograd": 4.573036873480287,
+            "finite_difference": 4.573036864741198,
+            "relative_difference": 1.9110034958982057e-09
+          }
+        ],
+        "runs": [
+          {
+            "n_steps": 256,
+            "token_attributions": [
+              0.36665981795158176,
+              0.22992299077551603,
+              1.6321909984409633,
+              0.0,
+              -0.27962083806349436,
+              1.1339050799886308,
+              -0.9419100026351581,
+              2.3361246633107435,
+              -0.0396727702122097,
+              1.6537007072298615,
+              1.3163736046917258,
+              -1.9601500564141097
+            ],
+            "attribution_sum": 5.447524195064052,
+            "convergence_delta": -0.0007028306098435522,
+            "wall_seconds": 1.2355341670336202
+          },
+          {
+            "n_steps": 512,
+            "token_attributions": [
+              0.3666196506390342,
+              0.2298051078238859,
+              1.6319251481425288,
+              0.0,
+              -0.2795798166972508,
+              1.1340751574862786,
+              -0.9420773202249855,
+              2.3360223979400194,
+              -0.039518361590194735,
+              1.6535850503887226,
+              1.3162032281973859,
+              -1.9597499386270183
+            ],
+            "attribution_sum": 5.447310303478406,
+            "convergence_delta": -0.0009167221954893279,
+            "wall_seconds": 2.469569625100121
+          },
+          {
+            "n_steps": 1024,
+            "token_attributions": [
+              0.3666861106356698,
+              0.22988346704405305,
+              1.6320420236654298,
+              0.0,
+              -0.2796464794951181,
+              1.1343203715097756,
+              -0.9420190492048911,
+              2.336249714929524,
+              -0.039584278264161984,
+              1.6537497434652724,
+              1.3164061324984015,
+              -1.9599271348828524
+            ],
+            "attribution_sum": 5.448160621901103,
+            "convergence_delta": -6.640377279243381e-05,
+            "wall_seconds": 5.031077999970876
+          }
+        ],
+        "pair_history": [
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ],
+            "reference_max_difference": 0.00039273782795423706,
+            "reference_pass": true
+          },
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": true
+            },
+            "max_token_difference": 0.0004001177870913697,
+            "assessed_steps": [
+              256,
+              512
+            ],
+            "reference_max_difference": 0.00024781839066623235,
+            "reference_pass": true
+          },
+          {
+            "passed": true,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": true
+            },
+            "max_token_difference": 0.00024521402349697574,
+            "assessed_steps": [
+              512,
+              1024
+            ],
+            "reference_max_difference": 9.06471785735441e-05,
+            "reference_pass": true
+          }
+        ],
+        "selected_steps": 1024,
+        "stop_reason": "criteria_met",
+        "converged_simpson_max_token_difference": 9.06471785735441e-05,
+        "diagnostic_passed": true,
+        "scheduled_rule_gradient_steps": 1792,
+        "diagnostic_unique_gradient_points": 259,
+        "validation_row_position": 78
+      }
+    },
+    {
+      "slot": 1,
+      "variant": "cdsc_e--bilstm--b--fasttext",
+      "seed": 42,
+      "example_index": 1,
+      "raw_token_count": 20,
+      "selection_reason": "borderline_token_stability",
+      "control_passed": false,
+      "control_seconds": 17.37456625001505,
+      "status": "completed",
+      "seconds": 21.039005083963275,
+      "passed": true,
+      "events": [
+        {
+          "event": "level_started",
+          "n_steps": 256
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 256,
+          "convergence_delta": 0.0010264463265099444,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 512
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 512,
+          "convergence_delta": -0.0005067456368961221,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.001483481451764329,
+            "assessed_steps": [
+              256,
+              512
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 1024
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 1024,
+          "convergence_delta": 0.00034678663641729557,
+          "pair": {
+            "passed": true,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": true
+            },
+            "max_token_difference": 0.0005773384129024173,
+            "assessed_steps": [
+              512,
+              1024
+            ]
+          },
+          "reference_pass": true
+        }
+      ],
+      "case_fingerprint": {
+        "sha256": "aaae899e38bea48a00313ab1ec064a2c33594fa6369d37eca6e764515144338e",
+        "size": 7023
+      },
+      "result": {
+        "baseline": "pad",
+        "source_split": "val",
+        "rule": "gausslegendre_refinement",
+        "target": 1,
+        "output_delta": 1.7067932616696682,
+        "prediction_precision_difference": 3.929989329520822e-07,
+        "controls": {
+          "prediction_precision_parity": true,
+          "finite_difference": true,
+          "captum_parity": true
+        },
+        "captum_max_raw_difference": 2.1055417132043175e-10,
+        "finite_difference_checks": [
+          {
+            "alpha": 0.01,
+            "autograd": -2.2835298273776887,
+            "finite_difference": -2.2835298274515026,
+            "relative_difference": 3.232444921062541e-11
+          },
+          {
+            "alpha": 0.171875,
+            "autograd": 4.405778580942647,
+            "finite_difference": 4.405778579463782,
+            "relative_difference": 3.356648554315135e-10
+          },
+          {
+            "alpha": 0.5,
+            "autograd": 1.811491224381385,
+            "finite_difference": 1.811491219250172,
+            "relative_difference": 2.83259059772585e-09
+          },
+          {
+            "alpha": 0.99,
+            "autograd": 1.125115154233407,
+            "finite_difference": 1.1251151565971895,
+            "relative_difference": 2.1009249534800933e-09
+          }
+        ],
+        "runs": [
+          {
+            "n_steps": 256,
+            "token_attributions": [
+              -0.0643208701286469,
+              0.8198004858856077,
+              0.39651658870304607,
+              0.1961011641167732,
+              0.05653282649652125,
+              0.2103498141805379,
+              0.134564712279025,
+              0.1062364452684477,
+              -0.09748974987033035,
+              0.12387630222397744,
+              0.035164218847594055,
+              0.5428568091225419,
+              0.2558768639462695,
+              -0.33478606905601055,
+              0.0,
+              -0.06760079080424257,
+              0.13866813441269948,
+              -0.2357634053219303,
+              0.2388487485326155,
+              -0.7476125208383181
+            ],
+            "attribution_sum": 1.707819707996178,
+            "convergence_delta": 0.0010264463265099444,
+            "wall_seconds": 1.8600529170362279
+          },
+          {
+            "n_steps": 512,
+            "token_attributions": [
+              -0.06428425643158694,
+              0.819611287095781,
+              0.3965547574566244,
+              0.19622771561347457,
+              0.05669193344119058,
+              0.21088084828078996,
+              0.133213814572558,
+              0.10581170081076575,
+              -0.09729593459050762,
+              0.12239282077221311,
+              0.03504539097085071,
+              0.5430243824494279,
+              0.2554402689604188,
+              -0.33531646333628,
+              0.0,
+              -0.06762602587013529,
+              0.138483974749501,
+              -0.23443631228606088,
+              0.2389802696996631,
+              -0.747113656325916
+            ],
+            "attribution_sum": 1.706286516032772,
+            "convergence_delta": -0.0005067456368961221,
+            "wall_seconds": 3.6386660420103
+          },
+          {
+            "n_steps": 1024,
+            "token_attributions": [
+              -0.06432988467368905,
+              0.8201886255086834,
+              0.3967398142324774,
+              0.19630019452443165,
+              0.056560454468370554,
+              0.21065297766292795,
+              0.13337862869545858,
+              0.10597863238506,
+              -0.09746990084778871,
+              0.12255619704553175,
+              0.03505009316014112,
+              0.5432228734605742,
+              0.25536575784541676,
+              -0.3352007432874945,
+              0.0,
+              -0.06760575117704382,
+              0.13859254610088295,
+              -0.23456811773400485,
+              0.23889322656901515,
+              -0.7471655756328652
+            ],
+            "attribution_sum": 1.7071400483060855,
+            "convergence_delta": 0.00034678663641729557,
+            "wall_seconds": 7.580801040981896
+          }
+        ],
+        "pair_history": [
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          },
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.001483481451764329,
+            "assessed_steps": [
+              256,
+              512
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          },
+          {
+            "passed": true,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": true
+            },
+            "max_token_difference": 0.0005773384129024173,
+            "assessed_steps": [
+              512,
+              1024
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          }
+        ],
+        "selected_steps": 1024,
+        "stop_reason": "criteria_met",
+        "converged_simpson_max_token_difference": null,
+        "diagnostic_passed": true,
+        "scheduled_rule_gradient_steps": 1792,
+        "diagnostic_unique_gradient_points": 259,
+        "validation_row_position": 450
+      }
+    },
+    {
+      "slot": 2,
+      "variant": "snli--bilstm--b--scratch",
+      "seed": 43,
+      "example_index": 1,
+      "raw_token_count": 18,
+      "selection_reason": "fine_completeness_failure_short",
+      "control_passed": false,
+      "control_seconds": 14.790096375043504,
+      "status": "completed",
+      "seconds": 75.46656400000211,
+      "passed": false,
+      "events": [
+        {
+          "event": "level_started",
+          "n_steps": 256
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 256,
+          "convergence_delta": 0.07861752560046043,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 512
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 512,
+          "convergence_delta": -0.01764214757830551,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.04181041989241763,
+            "assessed_steps": [
+              256,
+              512
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 1024
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 1024,
+          "convergence_delta": -0.01394319970820046,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.0058359168100695635,
+            "assessed_steps": [
+              512,
+              1024
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 2048
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 2048,
+          "convergence_delta": 0.00032540402609892993,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.0076173054265118445,
+            "assessed_steps": [
+              1024,
+              2048
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 4096
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 4096,
+          "convergence_delta": -0.0012618128941142004,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.0012356725066752228,
+            "assessed_steps": [
+              2048,
+              4096
+            ]
+          },
+          "reference_pass": true
+        }
+      ],
+      "case_fingerprint": {
+        "sha256": "041d81631c08c45cae02c9de6a07a97a9bb0b53149d507e8cdb581bc06049178",
+        "size": 10244
+      },
+      "result": {
+        "baseline": "pad",
+        "source_split": "val",
+        "rule": "gausslegendre_refinement",
+        "target": 0,
+        "output_delta": 2.7960618724341018,
+        "prediction_precision_difference": 1.3520401020983286e-07,
+        "controls": {
+          "prediction_precision_parity": true,
+          "finite_difference": true,
+          "captum_parity": true
+        },
+        "captum_max_raw_difference": 1.746235045452238e-09,
+        "finite_difference_checks": [
+          {
+            "alpha": 0.01,
+            "autograd": -4.3238338746587885,
+            "finite_difference": -4.323833877606376,
+            "relative_difference": 6.817068251842528e-10
+          },
+          {
+            "alpha": 0.15625,
+            "autograd": 53.445655802565085,
+            "finite_difference": 53.44565580212013,
+            "relative_difference": 8.325392687319866e-12
+          },
+          {
+            "alpha": 0.5,
+            "autograd": 4.638279797053423,
+            "finite_difference": 4.638279793578448,
+            "relative_difference": 7.491947718732682e-10
+          },
+          {
+            "alpha": 0.99,
+            "autograd": -1.8843349131736051,
+            "finite_difference": -1.884334916990582,
+            "relative_difference": 2.0256361701110707e-09
+          }
+        ],
+        "runs": [
+          {
+            "n_steps": 256,
+            "token_attributions": [
+              -1.607365517692023,
+              0.9446107485083022,
+              -0.07111837104592976,
+              -0.4397534424623405,
+              -0.019415761223963768,
+              -0.5268725560532916,
+              -0.2775046327391813,
+              0.920313516076524,
+              -0.265422125318386,
+              -0.10690910659425758,
+              -2.022520692497724,
+              0.037325543586442786,
+              0.0,
+              1.1854332148534563,
+              2.3884625953175807,
+              2.113805452061501,
+              0.5461522037182738,
+              0.07545832953957976
+            ],
+            "attribution_sum": 2.874679398034562,
+            "convergence_delta": 0.07861752560046043,
+            "wall_seconds": 1.806119708926417
+          },
+          {
+            "n_steps": 512,
+            "token_attributions": [
+              -1.6491759375844406,
+              0.9300014799505648,
+              -0.07260257420003365,
+              -0.45911240466561726,
+              -0.023083117601088332,
+              -0.5278263968411053,
+              -0.27898004528554754,
+              0.9193243769825579,
+              -0.264233384043988,
+              -0.11009092149565472,
+              -2.0303944656000885,
+              0.03581428750028341,
+              0.0,
+              1.185105837519035,
+              2.3871611961440613,
+              2.114152290717994,
+              0.547068194786492,
+              0.07529130857237121
+            ],
+            "attribution_sum": 2.7784197248557962,
+            "convergence_delta": -0.01764214757830551,
+            "wall_seconds": 3.6027348339557648
+          },
+          {
+            "n_steps": 1024,
+            "token_attributions": [
+              -1.6453775292275739,
+              0.9241655631404952,
+              -0.07361239047795778,
+              -0.45614334661802763,
+              -0.02175825608775675,
+              -0.5266821997309213,
+              -0.2765964107487472,
+              0.9194494138012491,
+              -0.26551426954621066,
+              -0.10960145479766896,
+              -2.0294659445542695,
+              0.037787766803606224,
+              0.0,
+              1.1849597932495646,
+              2.3872070719203684,
+              2.1126525102217295,
+              0.5467177682049419,
+              0.07393058717307999
+            ],
+            "attribution_sum": 2.7821186727259013,
+            "convergence_delta": -0.01394319970820046,
+            "wall_seconds": 7.117763916961849
+          },
+          {
+            "n_steps": 2048,
+            "token_attributions": [
+              -1.6411237456963983,
+              0.9317828685670071,
+              -0.07263314345945321,
+              -0.45423502003350347,
+              -0.021279358406103607,
+              -0.5277188853987694,
+              -0.27729636485069276,
+              0.9194465253101761,
+              -0.26455432618989416,
+              -0.10870695873139788,
+              -2.029480137682872,
+              0.036848308047777084,
+              0.0,
+              1.184711105389992,
+              2.3866257952345507,
+              2.1132476866196006,
+              0.5464762183818509,
+              0.07427670935833008
+            ],
+            "attribution_sum": 2.7963872764602007,
+            "convergence_delta": 0.00032540402609892993,
+            "wall_seconds": 15.249063791939989
+          },
+          {
+            "n_steps": 4096,
+            "token_attributions": [
+              -1.6422206433583963,
+              0.9305471960603319,
+              -0.07258207437304136,
+              -0.4548126512870976,
+              -0.021383838237045802,
+              -0.527329718092107,
+              -0.2769650958105434,
+              0.9195778208643582,
+              -0.2648533272502613,
+              -0.10892867838834794,
+              -2.0294290736155167,
+              0.03730951212170798,
+              0.0,
+              1.1853160610380484,
+              2.387175991260262,
+              2.11278870693752,
+              0.5465372358917834,
+              0.07405263577833343
+            ],
+            "attribution_sum": 2.7948000595399876,
+            "convergence_delta": -0.0012618128941142004,
+            "wall_seconds": 39.81667579209898
+          }
+        ],
+        "pair_history": [
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          },
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.04181041989241763,
+            "assessed_steps": [
+              256,
+              512
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          },
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.0058359168100695635,
+            "assessed_steps": [
+              512,
+              1024
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          },
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.0076173054265118445,
+            "assessed_steps": [
+              1024,
+              2048
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          },
+          {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": true,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.0012356725066752228,
+            "assessed_steps": [
+              2048,
+              4096
+            ],
+            "reference_max_difference": null,
+            "reference_pass": true
+          }
+        ],
+        "selected_steps": null,
+        "stop_reason": "max_resolution",
+        "converged_simpson_max_token_difference": null,
+        "diagnostic_passed": false,
+        "scheduled_rule_gradient_steps": 7936,
+        "diagnostic_unique_gradient_points": 259,
+        "validation_row_position": 7281
+      }
+    },
+    {
+      "slot": 3,
+      "variant": "snli--bilstm--b--scratch",
+      "seed": 42,
+      "example_index": 5,
+      "raw_token_count": 111,
+      "selection_reason": "largest_token_disagreement",
+      "control_passed": false,
+      "control_seconds": 83.58003858395386,
+      "status": "timeout",
+      "seconds": 180.04485041706357,
+      "passed": false,
+      "events": [
+        {
+          "event": "level_started",
+          "n_steps": 256
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 256,
+          "convergence_delta": -0.4569312659075955,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 512
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 512,
+          "convergence_delta": 0.01764228009655966,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.23288784880845126,
+            "assessed_steps": [
+              256,
+              512
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 1024
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 1024,
+          "convergence_delta": -0.006162362641859431,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.02343622760532149,
+            "assessed_steps": [
+              512,
+              1024
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 2048
+        }
+      ],
+      "case_fingerprint": {
+        "sha256": "8b0e6a54b19ce747fcb360b2d2a41a6adb9519f31b258f4bf1665f53a637e940",
+        "size": 1860
+      },
+      "result": null,
+      "time_censored": true
+    },
+    {
+      "slot": 4,
+      "variant": "snli--bilstm--b--scratch",
+      "seed": 44,
+      "example_index": 5,
+      "raw_token_count": 111,
+      "selection_reason": "fine_completeness_failure_long",
+      "control_passed": false,
+      "control_seconds": 78.66474879195448,
+      "status": "timeout",
+      "seconds": 180.03998183296062,
+      "passed": false,
+      "events": [
+        {
+          "event": "level_started",
+          "n_steps": 256
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 256,
+          "convergence_delta": 0.9659579662812856,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": false
+            },
+            "max_token_difference": null,
+            "assessed_steps": [
+              256
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 512
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 512,
+          "convergence_delta": -0.01149561782512265,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": false,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.1375362499276851,
+            "assessed_steps": [
+              256,
+              512
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 1024
+        },
+        {
+          "event": "level_completed",
+          "n_steps": 1024,
+          "convergence_delta": -0.03049382559540348,
+          "pair": {
+            "passed": false,
+            "checks": {
+              "pair_available": true,
+              "minimum_resolution": true,
+              "finite_attributions": true,
+              "completeness_last_pair": false,
+              "token_stability_last_pair": false
+            },
+            "max_token_difference": 0.020567463071848008,
+            "assessed_steps": [
+              512,
+              1024
+            ]
+          },
+          "reference_pass": true
+        },
+        {
+          "event": "level_started",
+          "n_steps": 2048
+        }
+      ],
+      "case_fingerprint": {
+        "sha256": "c57410196a581d0c105ab0ed6b852b145b90588e1c76606db3841908d4e31187",
+        "size": 1859
+      },
+      "result": null,
+      "time_censored": true
+    }
+  ],
+  "passed": 2,
+  "completed_cases": 3,
+  "timeouts": 2,
+  "worker_errors": 0,
+  "sum_worker_seconds": 471.7992877920624,
+  "rescued_fixed_failures": 1,
+  "preserved_fixed_successes": 1,
+  "fixed_success_regressions": 0,
+  "source_90_regraded": false,
+  "protocol_adopted": false,
+  "interpretation": "five exploratory difficult/control inputs, fresh full-pipeline times; no population inference",
+  "inputs": {
+    "plan": {
+      "sha256": "8355015cf97fb6c5f4f4a91c80a2702dd26571400c792ed75212c6c2df8769fa",
+      "size": 3655
+    },
+    "index": {
+      "sha256": "4fca9faf24703ede020a013bb4989185043a7c31ff33e563ea85107bf22a1c4b",
+      "size": 897
+    },
+    "analysis_source": {
+      "sha256": "26b90fbc7d895010e06309a5a6447f8c67f355809fe00336c88a922b9472b79c",
+      "size": 9230
+    }
+  }
+}
