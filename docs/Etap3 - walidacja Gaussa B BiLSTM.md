@@ -2,7 +2,7 @@
 
 ## Zakres i uruchomienie
 
-Przygotowano i uruchomiono osobny wariant `bilstm_ig_gauss_B_validation_v1`: 5 wariantów B × 3 seedy 42/43/44 × 6 istniejących wejść val = 90 przypadków PAD. Cztery wcześniej zmierzone przypadki Gaussa wykorzystano ponownie po weryfikacji ich hashy, środowiska, danych, modeli i identyczności kryteriów. Pozostało zaplanowanych 86 nowych procesów pomiarowych. Pełna walidacja jest w toku; wstępny snapshot nie jest wynikiem końcowym.
+Przygotowano i uruchomiono osobny wariant `bilstm_ig_gauss_B_validation_v1`: 5 wariantów B × 3 seedy 42/43/44 × 6 istniejących wejść val = 90 przypadków PAD. Cztery wcześniej zmierzone przypadki Gaussa wykorzystano ponownie po weryfikacji ich hashy, środowiska, danych, modeli i identyczności kryteriów. Pozostało zaplanowanych 86 nowych procesów pomiarowych. Przy uruchomieniu pełna walidacja była w toku; obecny wynik końcowy opisano poniżej. Wstępny snapshot pozostaje dowodem uruchomienia, nie raportem końcowym.
 
 Wszystkie warianty to dwie konfiguracje CDSC-E (scratch, fastText) i trzy SNLI (scratch, GloVe, fastText). Każdy model/seed ma te same sześć stałych rang długości val co w pierwotnej walidacji. Nie dobierano tekstów po etykiecie, poprawności predykcji ani wyniku IG. Ta kohorta jest celową próbą stresową, nie reprezentatywną próbą populacyjną. SST-2 i PolEmo2 nie mają architektury B i nie wchodzą do tych 90 przypadków.
 
@@ -47,3 +47,7 @@ Rzeczywiście zaimportowano cztery zweryfikowane wyniki, uruchomiono nowe pomiar
 - [Kontroler i polecenia](../scripts/run_bilstm_ig_gauss_validation.py).
 
 Po wykonaniu 90 przypadków trzeba zweryfikować inwentarz, odtworzyć werdykty i pokazać pokrycie, typy niepowodzeń oraz koszty według wariantu, seedu i długości. Wynik 4/4 pilota nie zastępuje tej kontroli. Samo zakończenie kolejki nie zatwierdza protokołu. Nie uruchamiano ponownie treningów ani pierwotnej macierzy 540 PAD/UNK. Dla nowych 86 procesów suma limitów to najwyżej 4 h 18 min czasu workerów; jest to pułap budżetu, nie estymacja czasu rzeczywistego.
+
+## Wynik końcowy i decyzja
+
+Zakończono 90/90 przypadków: 48 spełniło kryteria, 42 nie. Nie było timeoutów ani błędów wykonania. [Pełna analiza](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) rozdziela niepowodzenia stabilności tokenów, zupełność przy obu liczbach punktów, diagnostykę top5 i koszty nowych/importowanych pomiarów. Stała konfiguracja 256/1024 nie zostaje globalnym protokołem B; P4 pozostaje otwarty.

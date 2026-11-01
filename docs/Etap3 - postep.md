@@ -2,6 +2,8 @@
 
 Plan: [Spotkanie 3 - implementacja i materiały](Spotkanie3%20-%20plan%20implementacji%20i%20materialow.md). Zakres i kolejność pozostają zgodne z zaakceptowanym planem; bez harmonogramu kalendarzowego.
 
+**Bieżący odbiór BiLSTM:** pełne treningi 240 tune + 45 final i porównanie klasyfikacji zostały odebrane. [Pełna walidacja IG dla B](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) zakończyła się 48/90 sukcesów; konfiguracja Gaussa 256/1024 nie jest globalnie przyjęta, a warunek P4 pozostaje otwarty. Dalsze sekcje zachowują historię kolejnych etapów i wcześniejszych ograniczeń.
+
 ## Pierwszy odcinek P0: próbki XAI
 
 Zaimplementowano `data_io/explain_subsets.py` i `scripts/prepare_explain_subsets.py`. Z rzeczywistych lokalnych danych przygotowano osobną wersję `data/processed/xai/full_v1/`: SST-2 872/250, SNLI 1000/250, PolEmo2.0-IN 722/250, CDSC-E 1000/250 (pełna próba / zagnieżdżona próba wolnych metod). Konfiguracja rozmiarów, seedu i katalogu jest w `configs/config.yaml`.
@@ -280,3 +282,11 @@ Użytkownik przekazał pełny ZIP z T4 i podał około 5 minut całego uruchomie
 ## Trwałe treningi BiLSTM między VM
 
 Dodano przenośny format ścieżek storage_schema=2, przyrostowe archiwa ukończonych prób/replikacji, dwa indeksy metadanych oraz automatyczny restore i kontynuację kolejki. Kopie zapisują się poza projektem; błąd backupu zatrzymuje następny trening. Test trzech świeżych procesów i katalogów zakończył się postępem 1 → 2 → 9 bez zmiany pierwszego checkpointu. Przygotowano nowy ZIP około 71 MB i notebook 08 z domyślną pełną macierzą oraz zapisem na Google Drive. [Instrukcja i ograniczenia](Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md). Rzeczywiste pełne treningi na Drive nadal wymagają wykonania; wcześniejszy pilot T4 pozostaje zgodny. Wyniki XAI PolEmo2, SNLI i CDSC-E nadal są oczekujące.
+
+## Pełny odbiór BiLSTM i decyzja o IG dla B
+
+Odebrano zweryfikowane 285 treningów: 240 prób tuningu oraz 45 końcowych modeli dla seedów 42/43/44, z 15 selekcjami val. Porównanie jakości embeddingów i A/B, z wartościami trzech seedów i ich SD, jest w [raporcie treningów](Etap3%20-%20porownanie%20treningow%20BiLSTM.md); dowód importu: results/bilstm_training_import_verification.json. API i pełna ewaluacja XAI pozostają osobnymi warunkami odbioru.
+
+Weryfikacja protokołu IG obejmuje 540 przypadków PAD/UNK, odrębny pilot budżetu, pilot Gaussa i pełną macierz 90 przypadków B/PAD. Ten ostatni pomiar ma 48 sukcesów, 42 przekroczenia stabilności, 7 przekroczeń zupełności przy 256 i 2 przy 1024, bez timeoutów i błędów wykonania. [Analiza i decyzja](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) zachowują wszystkie niepowodzenia. Dodatkowy, opisowy top5 jest zgodny jako zbiór w 89/90 przypadków i nie zmienia werdyktów.
+
+Stała konfiguracja Gaussa 256/1024 nie zostaje globalnym protokołem ilościowego IG dla B. Produkcyjne ustawienia i wagi pozostały bez zmian, nie uruchomiono kolejnej serii ani ponownych treningów. Obowiązek kwalifikacji nowych wariantów w P4 nadal jest otwarty; pełnego zakresu nie zmniejszono. Wnioski oraz wykres seedów można wykorzystać w materiale RQ2 na spotkanie. Stan eksperymentów Transformerów jest odrębnym zakresem i nie został zamknięty tym odbiorem.
