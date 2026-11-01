@@ -80,3 +80,5 @@ Porównanie 45 modeli i diagnostyka 15 checkpointów seedu 42 są gotowe: [rapor
 Diagnostyka numeryczna została wykonana: [raport ścieżki IG](Etap3%20-%20diagnostyka%20sciezki%20IG%20BiLSTM.md). Pierwszy przypadek PAD został rozwiązany adaptacyjnie, ale długi tekst nadal wyczerpuje precyzję float64. Następny krok to walidacja jawnego wariantu IG i kontrolowane raportowanie niepowodzeń przed pełnym benchmarkiem.
 
 Przygotowano [zamrożoną walidację protokołu IG](Etap3%20-%20walidacja%20protokolu%20IG%20BiLSTM.md): 24 wejścia val, 45 modeli, 540 przypadków PAD/UNK, limity kosztu i wznowienie po każdym przypadku. Sprawdzono dwa przypadki oraz odczyt statusu; pełna walidacja pozostaje do wykonania.
+
+Pełną walidację 540 przypadków zakończono i zweryfikowano: [analiza PAD/UNK i limitów całkowania](Etap3%20-%20analiza%20walidacji%20IG%20BiLSTM.md). Kolejny krok to odrębny pilot zwiększonego budżetu architektury B; 196 z 201 niepowodzeń dotyczy wyłącznie nieosiągniętej tolerancji estymatora. Treningi pozostają kompletne.
