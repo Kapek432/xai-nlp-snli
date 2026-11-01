@@ -298,3 +298,7 @@ Wykonano pięć świeżych prób z drabiną 256/512/1024/2048/4096 i limitem 180
 ## Jawne niepowodzenia numeryczne IG
 
 Dodano osobny kontrakt pięciu statusów i blokadę dostępu metryk do niezaliczonych atrybucji. Podsumowania zachowują pełny mianownik planu oraz oczekujące przypadki, a porównania sparowane korzystają z przecięcia zaliczonych ID. Odtworzenie na 95 zapisanych próbach zachowało 48/90 sukcesów stałego Gaussa i 2/5 doprecyzowania; wspólna zaliczona próba tych pięciu wejść ma jeden przypadek. [Kontrakt, dowody i dalszy odbiór](Etap3%20-%20statusy%20numeryczne%20IG.md). Nie uruchomiono modeli ani nie zmieniono historycznych werdyktów. Integracja nowego kontraktu z przyszłym runnerem B i kwalifikacja protokołu pozostają otwarte w P4.
+
+## Runner diagnostyczny B z kontraktem statusów
+
+Podłączono kontrakt do osobnej kolejki 90 przypadków B/PAD, z domyślnym limitem jednej nowej próby, timeoutem 180 sekund i kontrolą checkpointu, wejścia, targetu oraz zachowanych tokenów. Zaimportowano wszystkie pięć wyników doprecyzowania, także niepowodzenia. Nowy rzeczywisty przypadek SNLI B/fastText/42 przeszedł przy 1024 w 11,18 s na CPU. Stan odbioru: trzy zaliczone, jedno niepowodzenie numeryczne, dwa timeouty i 84 oczekujące. [Runner, komendy i ograniczenia](Etap3%20-%20runner%20diagnostyczny%20IG%20B.md). Regresja obejmuje 81 testów oraz niezmienność plików i indeksu przy wznowieniu bez nowych prób. Pełnego przebiegu ani metryk comp/suff nie wykonano; P4 pozostaje otwarty.

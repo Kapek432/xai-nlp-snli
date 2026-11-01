@@ -1,6 +1,6 @@
 # Etap 3 - statusy numeryczne IG
 
-Przygotowano kontrakt jawnych wyników IG i sprawdzono go na 95 zapisanych próbach, bez nowych obliczeń modeli. Kontrakt zachowuje wcześniejsze kryteria i nie kwalifikuje protokołu globalnie. `eval/ig_outcomes.py` jest osobnym modułem do integracji z przyszłą ewaluacją; istniejący runner, API i format dawnych eksperymentów pozostały bez zmian. P4 nadal wymaga odbioru ilościowego IG dla B.
+Przygotowano kontrakt jawnych wyników IG i sprawdzono go na 95 zapisanych próbach, bez nowych obliczeń modeli w tym odtworzeniu. Kontrakt zachowuje wcześniejsze kryteria i nie kwalifikuje protokołu globalnie. `eval/ig_outcomes.py` podłączono następnie do osobnego [runnera diagnostycznego B](Etap3%20-%20runner%20diagnostyczny%20IG%20B.md); istniejący runner pełnej ewaluacji, API i format dawnych eksperymentów pozostały bez zmian. P4 nadal wymaga odbioru ilościowego IG dla B.
 
 ## Znaczenie statusów
 
@@ -32,4 +32,4 @@ Wynik jest w `results/bilstm_ig_outcome_policy_replay.json`; zawiera osobne prot
 
 ## Dalszy odbiór P4
 
-Obsługa braków jest gotowym elementem przyszłego runnera, lecz nie rozwiązuje numerycznej dokładności trudnych SNLI. Kolejny krok to jawnie wersjonowany runner diagnostyczny B z limitem zasobów, zapisem tych statusów i kontrolą zgodności pełnego kontekstu metryk. Jego wyniki muszą zachowywać planowaną macierz oraz dostępność każdego przypadku. Pełnego zakresu metod i modeli nie zmniejszono; nowe statusy nie zamykają badań ani oczekujących wyników Transformerów.
+Obsługę braków podłączono do wersjonowanego runnera diagnostycznego B, lecz nie rozwiązuje ona numerycznej dokładności trudnych SNLI. Runner zachowuje pełną planowaną macierz i kontekst surowych atrybucji. Dalszy odbiór obejmuje pozostałe przypadki oraz zgodne odwzorowanie atrybucji na widoczne słowa przed metrykami comp/suff. Pełnego zakresu metod i modeli nie zmniejszono; nowe statusy nie zamykają badań ani oczekujących wyników Transformerów.
