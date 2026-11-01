@@ -7,12 +7,16 @@ import heapq
 import numpy as np
 
 
-def adaptive_simpson(function, *, tolerance=1e-5, panels=16, max_evaluations=12000):
+def adaptive_simpson(
+    function, *, tolerance=1e-5, panels=16, max_evaluations=12000, total_primitive=None
+):
     """Integrate a vector on [0,1] with an L1 error estimate and an explicit budget.
 
     The estimate is heuristic for smooth functions, not a rigorous error bound.
     Vector errors are measured before summation to avoid cancellation. Endpoints
-    are sampled, and exhausting the budget returns converged=False.
+    are sampled, and exhausting the budget returns converged=False. If supplied,
+    total_primitive is the known primitive of the sum of vector coordinates:
+    local completeness residuals drive refinement, never rescale the integral.
     """
     if tolerance <= 0 or panels < 1 or max_evaluations < 4 * panels + 1:
         raise ValueError("Invalid adaptive quadrature budget")
@@ -37,8 +41,14 @@ def adaptive_simpson(function, *, tolerance=1e-5, panels=16, max_evaluations=120
         coarse = (b - a) / 6 * (fa + 4 * fm + fb)
         correction = (left + right - coarse) / 15
         error = float(np.abs(correction).sum())
+        corrected = left + right + correction
+        if total_primitive is not None:
+            exact_delta = total_primitive(b) - total_primitive(a)
+            if not np.isfinite(exact_delta):
+                raise ValueError("Nonfinite primitive")
+            error = max(error, abs(float(corrected.sum()) - exact_delta))
         counter += 1
-        return (-error, counter, a, b, left + right + correction)
+        return (-error, counter, a, b, corrected)
 
     queue = [interval(i / panels, (i + 1) / panels) for i in range(panels)]
     heapq.heapify(queue)

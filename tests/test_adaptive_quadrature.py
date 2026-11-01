@@ -36,3 +36,17 @@ def test_budget_exhaustion_is_explicit():
 def test_nonfinite_gradient_is_rejected():
     with pytest.raises(ValueError, match="Nonfinite"):
         adaptive_simpson(lambda x: np.array([np.nan]))
+
+
+def test_primitive_control_detects_peak_missed_by_initial_grid():
+    def primitive(x):
+        return 0.5 * (1 + math.erf((x - 0.001) / 0.0001))
+
+    def gradient(x):
+        return np.array([math.exp(-(((x - 0.001) / 0.0001) ** 2)) / (0.0001 * math.sqrt(math.pi))])
+
+    missed, _ = adaptive_simpson(gradient, panels=1)
+    assert abs(float(missed.sum())) < 1e-10
+    recovered, info = adaptive_simpson(gradient, panels=1, total_primitive=primitive)
+    np.testing.assert_allclose(recovered, [1], atol=1e-5)
+    assert info["converged"]
