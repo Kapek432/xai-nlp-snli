@@ -60,3 +60,9 @@ Przygotowano i zweryfikowano plan 540 przypadków. Wykonano dwa przypadki: najkr
 W osobnym wywołaniu odczytano status, sprawdzono hashe i potwierdzono brak zmiany dwóch plików przypadków oraz brak nowych obliczeń. Dodatkowo test uruchamia rzeczywisty śpiący podproces, wymusza timeout i potwierdza, że wznowienie go nie uruchamia ponownie. Pozostałe testy obejmują niezależność próbki od etykiet, deduplikację, długości par, niekompletną macierz i modyfikację zapisanych wyników. Łącznie z kontrolami całkowania i IG: 40 passed. Ruff i git diff --check przeszły.
 
 Dowód: [bilstm_ig_validation_preparation_verification.json](../results/bilstm_ig_validation_preparation_verification.json). Aktualnie 2/540 przypadków zostały wykonane, 538 pozostaje. Protokół nie został przyjęty, a wcześniejsze wyniki XAI Transformerów są osobnym zakresem.
+
+## Uruchomienie pełnej kolejki
+
+Uruchomiono kontroler z `--all` na CPU. [Dowód uruchomienia](../results/bilstm_ig_validation_launch_verification.json) jest wyłącznie początkowym snapshotem, nie raportem końcowym; zawarte w nim liczniki mogą być starsze niż bieżący stan. Aktualny postęp należy odczytywać z `results/large/bilstm_ig_validation/<plan_id>/latest.json`. Liczba wykonanych przypadków obejmuje także niepowodzenia i timeouty, a powodzenia numeryczne mają osobny licznik. Protokół nie jest automatycznie zatwierdzany.
+
+W trakcie aktywnego kontrolera indeks można czytać bezpośrednio jako JSON. Obecna komenda `--status` uzyskuje tę samą blokadę co kontroler, więc używamy jej po zakończeniu lub przerwaniu procesu. Nie uruchamiaj drugiego kontrolera dla tego samego planu. Po przerwaniu `--all` wznowi brakujące przypadki na podstawie zapisanych wyników. Zakończenie etapu wymaga sprawdzenia końcowego indeksu i analizy wszystkich zapisanych rezultatów; samo uruchomienie kolejki nie zamyka walidacji.
