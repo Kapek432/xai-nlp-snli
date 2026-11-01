@@ -51,3 +51,25 @@ Stan odbioru: sześć prób zapisanych z 90, w tym pięć importowanych i jedna 
 Zweryfikowano wznowienie z limitem zero i odczyt statusu bez zmiany sześciu plików lub indeksu. Regresja: 81 testów przechodzi, Ruff i kontrola białych znaków przechodzą. Testy obejmują rzeczywiste krótkie podprocesy z timeoutem, błędem i brakiem outputu, blokadę drugiego zapisującego procesu, odzyskanie pliku bez indeksu, zachowanie nieudanego importu, kontrolę budżetu i odrzucanie niespójnych wyników.
 
 Mały stan odbioru: `results/bilstm_ig_diagnostics_status.json`. Dowód hashy, importu i wznowienia: `results/bilstm_ig_diagnostics_verification.json`. Pełna ewaluacja XAI, metryki słowne oraz kwalifikacja ilościowego protokołu B pozostają otwarte; ten odbiór nie zmniejsza zakresu modeli, metod ani replikacji.
+
+## Kontynuacja pozostałych przypadków i audyt
+
+Po odbiorze uruchomiono kontynuację wszystkich 84 pozostałych prób przez `--run --max-new-cases 84`, bez zmiany planu, metody lub zapisanych wyników. Proces działa lokalnie na CPU, a postęp zapisuje w tym samym magazynie. Dziennik znajduje się w `results/large/bilstm_ig_diagnostics/<campaign_id>/continuation.log`. `latest.json` jest bieżącym źródłem postępu; wcześniejszy `bilstm_ig_diagnostics_status.json` pozostaje historycznym odbiorem sześciu prób. Aktywna kolejka trzyma blokadę zapisu, dlatego do odczytu w trakcie pracy służy nowy audyt snapshotu, nie drugie uruchomienie kolejki.
+
+Dodano `scripts/analyze_bilstm_ig_diagnostics.py`: odczytuje jedną atomową wersję indeksu, sprawdza tylko wskazane w niej niezmienne pliki i ponownie wykonuje audyt statusów. Może działać równolegle z workerem. Nowy plik zapisany przez workera, ale jeszcze nieobjęty przechwyconym indeksem, trafi do następnego raportu. Raport zawiera hash dokładnie odczytanych bajtów indeksu, pełny mianownik 90, podział wariant/seed, przyczyny niepowodzeń i osobne koszty importowanych oraz nowych workerów. Timeouty są jawnie oznaczone jako obserwacje czasu ucięte limitem.
+
+Raport częściowy w trakcie pracy:
+
+```bash
+uv run --no-sync python scripts/analyze_bilstm_ig_diagnostics.py --allow-partial
+```
+
+Audyt końcowy, wymagający wszystkich 90 prób:
+
+```bash
+uv run --no-sync python scripts/analyze_bilstm_ig_diagnostics.py
+```
+
+Oba tryby zapisują `results/bilstm_ig_diagnostics_analysis.json`, ale tylko jawny tryb częściowy dopuszcza `complete=false`. Domyślny audyt odrzuca niedokończoną macierz bez nadpisania poprzedniego raportu. Ukończenie wszystkich prób także nie oznacza przejścia kryteriów wszystkich wejść ani automatycznej kwalifikacji protokołu.
+
+Pierwszy zweryfikowany snapshot kontynuacji obejmuje 11 zapisanych prób: osiem `accepted`, jedno `numerical_failure`, dwa `timeout` i 79 `pending`. Proces nadal pracował podczas tego odczytu; nie jest to raport końcowy. Zachowano hashe sześciu początkowych plików. Testy bieżącego rozszerzenia: 48 przechodzi, w tym odczyt bez blokowania kolejki, ignorowanie niezindeksowanego pliku oraz odrzucenie zmienionego pliku i niezgodnego podsumowania. Dowód uruchomienia i kontroli: `results/bilstm_ig_diagnostics_continuation.json`.
