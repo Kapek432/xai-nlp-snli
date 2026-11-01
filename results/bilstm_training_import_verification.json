@@ -1,0 +1,167 @@
+{
+  "bundle_id": "41462daecf32ee5a688cdb97b98e01936e2d944d4a55c1ff1f907dc210dab48a",
+  "complete": true,
+  "backup_directory": "/Users/klipiec/Downloads/xai_bilstm_training/41462daecf32ee5a688cdb97b98e01936e2d944d4a55c1ff1f907dc210dab48a",
+  "restored_root": "/Users/klipiec/Desktop/xai-nlp-snli/results/large/bilstm_training_received_41462daecf32",
+  "latest_sha256": "e1f5809749e33049506ce2808d1771dc5815ddd9efeacc843793f467d3964ff2",
+  "stored_bytes": 4883552222,
+  "verified_objects": 300,
+  "completed_jobs": 285,
+  "tuning_jobs": 240,
+  "final_jobs": 45,
+  "selections": 15,
+  "matrix": {
+    "polemo2--bilstm--text--fasttext": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "polemo2--bilstm--text--scratch": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "snli--bilstm--b--scratch": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "sst2--bilstm--text--scratch": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "snli--bilstm--a--scratch": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "cdsc_e--bilstm--b--scratch": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "snli--bilstm--a--fasttext": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "snli--bilstm--b--glove": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "sst2--bilstm--text--fasttext": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "snli--bilstm--b--fasttext": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "cdsc_e--bilstm--b--fasttext": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "cdsc_e--bilstm--a--scratch": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "snli--bilstm--a--glove": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "sst2--bilstm--text--glove": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "cdsc_e--bilstm--a--fasttext": {
+      "tuning": 16,
+      "final": 3,
+      "final_seeds": [
+        42,
+        43,
+        44
+      ]
+    }
+  },
+  "verification": {
+    "restore_exit_code": 0,
+    "input_bundle_inventory_and_hashes": "passed",
+    "archive_inventory_crc_and_sha256": "passed",
+    "portable_history_inputs_sources_outputs_and_weights": "passed",
+    "validation_selection_grid_and_winner": "passed",
+    "final_seeds_per_variant": [
+      42,
+      43,
+      44
+    ],
+    "test_metrics_only_in_final_results": "passed",
+    "existing_conflicts": "none",
+    "training_executed_locally": false,
+    "prediction_smoke_test": "not_run",
+    "scientific_comparison": "pending"
+  }
+}

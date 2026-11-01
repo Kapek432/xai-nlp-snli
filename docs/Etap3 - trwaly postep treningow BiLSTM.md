@@ -63,10 +63,16 @@ Testy obejmują dokończenie tuningu i finalnego seedu przez trzy różne katalo
 
 Osobno wykonano `scripts/verify_bilstm_resume.py`: trzy świeże procesy Pythona i trzy różne katalogi wejściowe. Na małych syntetycznych danych CPU liczba ukończonych jobów wzrosła 1 → 2 → 9, a pierwszy obiekt pozostał identyczny. Osiągnięto komplet trzech embeddingów testowego SST-2: po dwie próby i jednej końcowej replikacji. Dowód: `results/bilstm_training_resume_verification.json`; artefakty i logi zachowano w `results/large/bilstm_resume_selftest/`. To test przepływu i integralności, nie pomiar naukowej jakości modeli.
 
-Rzeczywisty nowy ZIP z pełnymi danymi i wektorami zbudowano, zweryfikowano i rozpakowano w osobnym katalogu: `results/bilstm_durable_bundle_verification.json`. Składnia komórek notebooka 08 została sprawdzona. Nie uruchamiano jeszcze pełnych treningów przez Google Drive w rzeczywistym Colabie; sprawdzony scenariusz trwałego storage korzysta z lokalnego katalogu poza katalogami VM. Wcześniejszy pilot tensorowy T4 15/15 pozostaje odebrany i zgodny.
+Rzeczywisty nowy ZIP z pełnymi danymi i wektorami zbudowano, zweryfikowano i rozpakowano w osobnym katalogu: `results/bilstm_durable_bundle_verification.json`. Składnia komórek notebooka 08 została sprawdzona. Na etapie przygotowania paczki nie uruchamiano jeszcze pełnych treningów przez Google Drive w rzeczywistym Colabie; ówczesny test trwałego storage korzystał z lokalnego katalogu poza katalogami VM. Późniejszy odbiór rzeczywistych treningów opisano poniżej. Wcześniejszy pilot tensorowy T4 15/15 pozostaje odebrany i zgodny.
 
 Kontrola końcowa: `uv run --no-sync pytest -q` - 695 passed, 8 skipped (CUDA). Ruff dla zmienionych plików Python i `git diff --check` przeszły.
 
+## Odbiór pełnych treningów
+
+Odebrano kompletny backup z rzeczywistego Colaba/Drive: 300 archiwów, 4883552222 bajtów, 285 ukończonych treningów i 15 selekcji. Każdy z 15 wariantów zawiera 16 prób tuningu oraz końcowe seedy 42/43/44. Pełne odtwarzanie offline zakończyło się kodem 0: sprawdzono wejściowy ZIP, inwentarze i sumy archiwów, snapshoty kodu, wyniki, wagi oraz powiązania selekcji ze wszystkimi próbami i zwycięzcą na val. Potwierdzono, że wyniki testowe są zapisane tylko dla 45 treningów końcowych.
+
+Wyniki i modele odtworzono w odizolowanej kopii dokładnego wejścia `results/large/bilstm_training_received_41462daecf32/`. Ścieżki checkpointów w wynikach są względne wobec tego katalogu. Nie nadpisano bieżących modeli ani źródeł projektu i nie wykonywano ponownie treningów. Duże artefakty pozostają poza Git. Dowód odbioru i pełna macierz: [bilstm_training_import_verification.json](../results/bilstm_training_import_verification.json). Jest to weryfikacja integralności i kompletności, bez ponownego wykonania predykcji i bez oceny jakości naukowej.
+
 ## Następny krok
 
-Uruchomić notebook 08 na T4, odebrać pierwszy zapis na Drive i kontynuować pełne tuningi/replikacje. Po wynikach wykonać import, porównanie embeddingów/A-B, kontrole IG dla wybranych nowych checkpointów i integrację modeli z aplikacją. Nadal oczekujemy wcześniejszych wyników XAI Transformerów PolEmo2, SNLI i CDSC-E.
+Przygotować porównanie jakości końcowych modeli dla embeddingów i architektur A/B, zweryfikować predykcje oraz IG dla wybranych nowych checkpointów, a następnie zintegrować modele z aplikacją. Wcześniejsze eksperymenty XAI Transformerów są osobnym zakresem; odbiór treningów BiLSTM nie zamyka ich kompletności.
