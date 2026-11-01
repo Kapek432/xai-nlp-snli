@@ -1,0 +1,1926 @@
+{
+  "policy_id": "ig_audited_outcomes_v1",
+  "production_protocol_adopted": false,
+  "existing_runner_changed": false,
+  "new_model_measurements": false,
+  "scientific_metrics_computed": false,
+  "source_case_verdicts_changed": false,
+  "interpretation": "numerical gate replay on purposive validation inputs; not population coverage",
+  "campaigns": [
+    {
+      "campaign_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+      "source_plan": {
+        "sha256": "cfc3569c54a414ec459b989ca1e7511b5efdc4f60feb2ee14c653dbb046daf61",
+        "size": 17742
+      },
+      "source_analysis": {
+        "sha256": "efa51618eaf7b42e32611026cec5be7ee66cb58e34e7e2444320bcbd3ae24f89",
+        "size": 125101
+      },
+      "source_audit_receipt": {
+        "sha256": "7764c7f9383cc111b1c0d997db32c874bdb78e8a244dbe201e77653de6658bf1",
+        "size": 1193
+      },
+      "coverage": {
+        "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+        "planned": 90,
+        "counts": {
+          "accepted": 48,
+          "numerical_failure": 42,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.5333333333333333,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      "by_variant_seed": [
+        {
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 4,
+            "numerical_failure": 2,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.6666666666666666,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 5,
+            "numerical_failure": 1,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.8333333333333334,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 2,
+            "numerical_failure": 4,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.3333333333333333,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 6,
+            "numerical_failure": 0,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 1.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 1,
+            "numerical_failure": 5,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.16666666666666666,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 0,
+            "numerical_failure": 6,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 4,
+            "numerical_failure": 2,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.6666666666666666,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 6,
+            "numerical_failure": 0,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 1.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 6,
+            "numerical_failure": 0,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 1.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 4,
+            "numerical_failure": 2,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.6666666666666666,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 4,
+            "numerical_failure": 2,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.6666666666666666,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 5,
+            "numerical_failure": 1,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.8333333333333334,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 0,
+            "numerical_failure": 6,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 0,
+            "numerical_failure": 6,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+          "planned": 6,
+          "counts": {
+            "accepted": 1,
+            "numerical_failure": 5,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.16666666666666666,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "9ae834e2927a76fab72afea0be39a275f1dc10b84d9c4e4ce7498e05457affbf",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 12,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-0.json",
+          "source_fingerprint": {
+            "sha256": "e50886050e5286775c909a97b2adb1c2fada3b33fe83990a191b55d82901daff",
+            "size": 26885
+          }
+        },
+        {
+          "case_id": "a46c581c07581cc9255696d1d4163df7291964634970051e661c29d26a1dfe38",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 62,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-1.json",
+          "source_fingerprint": {
+            "sha256": "e28624e279fc4b1177921fd1f5cd4b59b63f39b6a37775f70aa391cbd2dc83fb",
+            "size": 30529
+          }
+        },
+        {
+          "case_id": "8d85227827209a1e23dbe4903893cb6b5f88e041d50937bb82ffc1f910b26e6a",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 7,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-2.json",
+          "source_fingerprint": {
+            "sha256": "f3ec29b8a9b54db80728e3bf13243f2804d47196be1382b594031a99f9492a8f",
+            "size": 26963
+          }
+        },
+        {
+          "case_id": "cc80e614413a287efa9ab25d12db561a59831a5421ac2fc76897708c09d3dcba",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 111,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-3.json",
+          "source_fingerprint": {
+            "sha256": "638b4e15c08621b30306158a669cd08b6114f4f592a623769cf261621b7b7cb8",
+            "size": 33658
+          }
+        },
+        {
+          "case_id": "532ddca6d510d1c02220f40f75bd4b2412bbb907243238281a0f52208954a7e3",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-4.json",
+          "source_fingerprint": {
+            "sha256": "1f4ee6f311621c02fe266d3c206bc50aa54b347f322e7b6c4572f9b5e6b45e18",
+            "size": 27528
+          }
+        },
+        {
+          "case_id": "a1cec3ebd700e232346801176ae4fb5af62ac640116b9d61feab77d3c726c0c8",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 23,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-5.json",
+          "source_fingerprint": {
+            "sha256": "5eba2a680787dea459b87f176d6de3e331fe7b3745276b7a9677a1a6b61b358f",
+            "size": 27725
+          }
+        },
+        {
+          "case_id": "186612eea2b63f00251f5862ecb528e1e724ca5baec834eb253259f9fae8bf5b",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 26,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-6.json",
+          "source_fingerprint": {
+            "sha256": "8d3f55001ae7dcebb2e7f0ba9b2652082084d936128362e7945161f0c0f77402",
+            "size": 27619
+          }
+        },
+        {
+          "case_id": "c5662172afaffca2ada90a1cb346a103aae005cf692596d07bcc94111b436966",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-7.json",
+          "source_fingerprint": {
+            "sha256": "1d7b743a18db52902ed6fb1059a57d03551c78f33474c7da7974483935f4d374",
+            "size": 27868
+          }
+        },
+        {
+          "case_id": "61c00a5049010ff1868dec14a3c51c28e91dbd3ccabd93ec23c2711c1b727f26",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-8.json",
+          "source_fingerprint": {
+            "sha256": "43a061529de7894da2a617d68487d1933e7867192487a7384c1801167d929d1c",
+            "size": 26540
+          }
+        },
+        {
+          "case_id": "8ea0db28c33cfeebc356bfa5f189088a1c01e867f8cdd816a9e88458ac0b3fb5",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 20,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-9.json",
+          "source_fingerprint": {
+            "sha256": "4686f76ba965455327e8e0965fa647ab90ec46d77ff48f2ae4035dda7610a8e8",
+            "size": 27299
+          }
+        },
+        {
+          "case_id": "ac3fcb38742fcd0c68f0eb1b045b4ddfe8673ba3dcb28c95815a0457d31ab04d",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 23,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-10.json",
+          "source_fingerprint": {
+            "sha256": "60e8cf2d36c37a3f26f866341bfdda829d44f4cf57bacdcf9cc28c518c3cad02",
+            "size": 27554
+          }
+        },
+        {
+          "case_id": "fb407dc1c1db1c17b4faf28518740b1788524723de94c307645a2f9a00ed071d",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 26,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-11.json",
+          "source_fingerprint": {
+            "sha256": "8de33a0b105f806692315ec778a908a84456afb13b03e2ca8ce6414565f9d009",
+            "size": 27772
+          }
+        },
+        {
+          "case_id": "b93c8fbb09ecdfb538f411667c470584e831c4a4d7cee35592f68a37733d802c",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-12.json",
+          "source_fingerprint": {
+            "sha256": "d9d93099fdc04333ae2345e7a7a41f313a697eacfc1e380881af659365b88714",
+            "size": 27944
+          }
+        },
+        {
+          "case_id": "6956feba6cde90dd6354a192829e873e0a747ddf762cb2a9c5c2dc96e84c9c94",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 62,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-13.json",
+          "source_fingerprint": {
+            "sha256": "81546dede42ffc2d4a14a2d0b85f64100830dd68a6daef164ffeb7979f34f2c5",
+            "size": 29958
+          }
+        },
+        {
+          "case_id": "28955cf667d4985ec4ca7e771c1471e5602407470f4248d0a178639911391d27",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 12,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-14.json",
+          "source_fingerprint": {
+            "sha256": "ad3a14194148e141af6aafd32d06ec24af50b314e588d7acc5d72acbd5611916",
+            "size": 26538
+          }
+        },
+        {
+          "case_id": "ba07e6993f3a86005f06797e27c34bb30cbb6f65e2c27ea8bd6f096177c368ae",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-15.json",
+          "source_fingerprint": {
+            "sha256": "c98f2247a127e9653cb85f1d758ce888558d7d4c9126960a6c33f7889eecafee",
+            "size": 27243
+          }
+        },
+        {
+          "case_id": "e0b8b09aad91eb0b6c3c3e967b6f66a7755e03af96e7519a1123a85750731215",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 2,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-16.json",
+          "source_fingerprint": {
+            "sha256": "76e06324b02278fec7eda88397fda2552f83e443589785bbba4009eb7be56cc7",
+            "size": 27563
+          }
+        },
+        {
+          "case_id": "e9c8dd8881524fb7cd28742f89e764f667a0fe8c90873e78ef083867fdd98593",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 3,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-17.json",
+          "source_fingerprint": {
+            "sha256": "8b562d967ca04d233813a9cf69e6322964ea38bc9c83f9a7fcffe8ebdc71454d",
+            "size": 27784
+          }
+        },
+        {
+          "case_id": "9f5a5f19bf4de0188914f957a756f9d8992cbadf6752816cf8547670bc18c554",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-18.json",
+          "source_fingerprint": {
+            "sha256": "5714f9cc9c19a12edf9f6073cba478396743bc634767aa314ae702ba980d1d39",
+            "size": 27837
+          }
+        },
+        {
+          "case_id": "00f9ab0e8d02132b8f12db5a2528fb166e6c79bdc8fea2102767e56f4511eacd",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-19.json",
+          "source_fingerprint": {
+            "sha256": "67afc391aa6cc057602cc37a6bd12f42b0df1bf02161a772ef7c29b9a6ecde3a",
+            "size": 29962
+          }
+        },
+        {
+          "case_id": "af10c8a003123326d5f4ddb55f747ade5bb6995d0c7fa376b053cdb17c733ea8",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 12,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-20.json",
+          "source_fingerprint": {
+            "sha256": "5357a0c575b9b0453c06aa3e74b8c63c07cec63c962810e19af63e57e31f2ea5",
+            "size": 26592
+          }
+        },
+        {
+          "case_id": "1f78a7d6d6ce953f6dcf2e47e589e9918d649196eb2625d4583a46b87808afcf",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 20,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-21.json",
+          "source_fingerprint": {
+            "sha256": "dc6fc28351d892943e85196c96b5c53602362f450ceb603f09e8f385a73ca579",
+            "size": 27417
+          }
+        },
+        {
+          "case_id": "c1f2048aa420b46df1a8b1333da7ed5129f7f7fb5366c9a0ef5d432c9d76841c",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 23,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-22.json",
+          "source_fingerprint": {
+            "sha256": "ff025ae598658b5821f98bf78dcc0a5d783affd57b3c1a6f738dc81f2361fd79",
+            "size": 27532
+          }
+        },
+        {
+          "case_id": "1dc64339e04f30fe59e81da72bc6e2bc28a417027f4d3d056cbb3f61753f82db",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 26,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-23.json",
+          "source_fingerprint": {
+            "sha256": "b2b55c6ab84c93ec0c63ba199f6c3248b8c4ad8678475f653d8e8d83b02f22a8",
+            "size": 27701
+          }
+        },
+        {
+          "case_id": "c198571a0ab4e0b9b7cf1315c1eb329bbc3fc0877bd557ea440fde2c65e7d3f4",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-24.json",
+          "source_fingerprint": {
+            "sha256": "b09998474fb3cd45afe654a1ae96fd480758888a12a9fbe9062a9453710157f5",
+            "size": 27793
+          }
+        },
+        {
+          "case_id": "a16cd293206d2cba00cbfdd6faf7b2bec87ca3c92bae4222e4ed561cf7b4e254",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 62,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-25.json",
+          "source_fingerprint": {
+            "sha256": "2cd6367969ab45657f6b095b65e9b81f9da26de8476399a50db3e5a71a7d7f06",
+            "size": 30070
+          }
+        },
+        {
+          "case_id": "334ce79ed46d05735f7111adb177134aebb5b5d9c9f46c674be6bb20d76a5058",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-26.json",
+          "source_fingerprint": {
+            "sha256": "b41e3404398c2fa8aec9da39ae0fddd9695af8a1705e526d52b123de46402bc0",
+            "size": 26675
+          }
+        },
+        {
+          "case_id": "9e681c8a3f6caa27cd5db0a412ddead1899a90cbbea6e2b45b2dfa8434db4d0f",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-27.json",
+          "source_fingerprint": {
+            "sha256": "afce060cb3cd9e935f36c03ec5142602a45e0b919b85696f50e1023036781110",
+            "size": 27361
+          }
+        },
+        {
+          "case_id": "8ce669ddf28ca9def823098e542a4f819f1916fa702c65c93a2eeaa7a4d586bf",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 23,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-28.json",
+          "source_fingerprint": {
+            "sha256": "7d2217c718292a2b333b7d1bd5c0b9e845b64b0c75694ae72dc00bd183f11b2f",
+            "size": 27815
+          }
+        },
+        {
+          "case_id": "ad7b09827fcba929776014d631a2f57ee54bb74290fd2723a4c65c10b044efdb",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 3,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-29.json",
+          "source_fingerprint": {
+            "sha256": "22c4baf7fb68e9c9207a47717dfe3a07f10c132cfd65b4a68cae3eefa5643a06",
+            "size": 27690
+          }
+        },
+        {
+          "case_id": "4799586cb644ebe8bbe0313fba2f44af901d2bc3bb0c221726bfd7c10d29c450",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-30.json",
+          "source_fingerprint": {
+            "sha256": "5a251709f28aec5ffaa603337d04eeba034db720a6f360d8997c6601ab174d68",
+            "size": 27820
+          }
+        },
+        {
+          "case_id": "96c1b96f7bcaa59f08415da9ab658c75a9fc7ba053187238f1f7b719892ed912",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-31.json",
+          "source_fingerprint": {
+            "sha256": "4e7c06c0017ff7621e95c4cb12bcaa98747864019c6cd7f6fe0ae53a70437b95",
+            "size": 29934
+          }
+        },
+        {
+          "case_id": "66658d5fcc356e43fcc8c52fcde587f37cef0b9c674b579f71b1236fd7a3fa9d",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-32.json",
+          "source_fingerprint": {
+            "sha256": "ee925039260e8dbdafcc092a3911d30591cdbfe69ae001063b6fd28b12ed8f8a",
+            "size": 26812
+          }
+        },
+        {
+          "case_id": "b52d29ab7b3a4215729366b09592997f3ebd292e2223fb1a620160640818f08b",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-33.json",
+          "source_fingerprint": {
+            "sha256": "1232058fb515ddb95239f1259f51a6de699ccfcbc433c534d9be711c15c374d4",
+            "size": 27473
+          }
+        },
+        {
+          "case_id": "6d08e5a3a564aaee2cffe0008b1c530a737375be6c133b0e39c9ad3692f72ad6",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 2,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-34.json",
+          "source_fingerprint": {
+            "sha256": "85b2c07adc6e12f58f2fc1c1565f44351cc542b2f5e9e0ac6bc522249f25d738",
+            "size": 27543
+          }
+        },
+        {
+          "case_id": "20087d2309610a1253485c5ed40048a0418881b38bb5304ae8e7a580e6c58d82",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 3,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-35.json",
+          "source_fingerprint": {
+            "sha256": "a16f6ca294a719a9c3533e10fd54b1e55498b43fd39bc797659ca389c1b39c31",
+            "size": 27636
+          }
+        },
+        {
+          "case_id": "0fc16e58ebcb28720cfdca72432ec26abf626821e66a1bbd2ed175bfed5873ed",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-36.json",
+          "source_fingerprint": {
+            "sha256": "a9831d47ed850e885a4a1522ab4b5dca0b0bca1fa460216f339e7891ef7ec3f0",
+            "size": 27956
+          }
+        },
+        {
+          "case_id": "f27e69233cf6e6d3fa5054ebbca73c2378ad98ef22269f5043e52332694fcfcd",
+          "variant": "cdsc_e--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-37.json",
+          "source_fingerprint": {
+            "sha256": "11d8bfc63e7278d9ee61feeb6e7d55c146142129e49e18e069773671c2633b8d",
+            "size": 30040
+          }
+        },
+        {
+          "case_id": "0365af8b5ac2614a2cead74558924da84422f6f0ca49e37ec03a4f7a1ae5f667",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-38.json",
+          "source_fingerprint": {
+            "sha256": "a7076ba31129876febe113cbd236511564c8ec0e1ddec810100213dacdba04c1",
+            "size": 27021
+          }
+        },
+        {
+          "case_id": "37a4a160a3f4946536204f5cab149f064c2431dfb7fac6c3758b2d7187ac2ecc",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-39.json",
+          "source_fingerprint": {
+            "sha256": "4f8216a0cd8dadd0e41c174705d07928706d01f6aa58921cb4e9e324d3e43812",
+            "size": 27283
+          }
+        },
+        {
+          "case_id": "ac9d1e5c3d6271c877b7dd116258a2734ed8d272c181b24da2ab9a2ff7dbaf39",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 21,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-40.json",
+          "source_fingerprint": {
+            "sha256": "c247c96b6d95b761272ed830122701cc791b16275490717971f7dec14f84050a",
+            "size": 27653
+          }
+        },
+        {
+          "case_id": "2b1ecb8696638203b7f5494f25c35f5d347294f4f91f020d4b8ba7622604160e",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-41.json",
+          "source_fingerprint": {
+            "sha256": "9895c63cb61ccb627e215390752ae310fb4d2896987187778188514072d8dd43",
+            "size": 27856
+          }
+        },
+        {
+          "case_id": "5541cc10f7a345efde90a60c577811be8c4f2d215ddd5dec4488c9b4eb05bf67",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-42.json",
+          "source_fingerprint": {
+            "sha256": "522aa55a130faba38460440cfffab1e301df833c73a8b49c63ff5819292f665f",
+            "size": 28187
+          }
+        },
+        {
+          "case_id": "9e30b06da7afbb0d89b3f84ce92d0c8f1ffd6cff1ba59f15383276f136c9d80a",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 111,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-43.json",
+          "source_fingerprint": {
+            "sha256": "6a5cf7ca8dee7decae7a708ff47b25e030a87a515802f4f490a89ffb94f5d7c3",
+            "size": 33510
+          }
+        },
+        {
+          "case_id": "28596c65e3bad9a556a3fafd66dac763b1dd6841647c6c3775df4ad728621b92",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 7,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-44.json",
+          "source_fingerprint": {
+            "sha256": "12540ec7dcf0ce8b66771b36b61bfa3dc9a984fc754e9d5307d3a02fa6e0da09",
+            "size": 26589
+          }
+        },
+        {
+          "case_id": "117403b8611ae671e09f93fb6005746d9c3a92f192bf0583b563fd9e503a3104",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 18,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-45.json",
+          "source_fingerprint": {
+            "sha256": "5026108b7a5fa37f65f6a8ffb46c5b7d690cf865d70b98909b23f580853e7fdc",
+            "size": 27297
+          }
+        },
+        {
+          "case_id": "1116e8479c9568725ac634974f237d48670c3ae53875928536ce09209dcb487a",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 21,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-46.json",
+          "source_fingerprint": {
+            "sha256": "dae01675863ae9d3f365a085cb621981fd07043b86ea6cacd78cdd63bd6c3379",
+            "size": 27706
+          }
+        },
+        {
+          "case_id": "5b1f5b0e2673c7d39ed725f045d5af56276ccd4c31452f9cf2a8091bbaa6c551",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-47.json",
+          "source_fingerprint": {
+            "sha256": "fa473964057a58121afbde1f4da61ff6695cc283ddf07e743afec143f1a16844",
+            "size": 27849
+          }
+        },
+        {
+          "case_id": "615d12ac9c382ca01e7e8f0025889f59418f9617134ba80fa48f1260f914526a",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-48.json",
+          "source_fingerprint": {
+            "sha256": "7d0a3f30c416940adec3cff5643439dabd0a46a4d6d11c08c0de0d2d0babb62f",
+            "size": 28156
+          }
+        },
+        {
+          "case_id": "69b23c1d12b8936bacf15404ceda7cea362700df3d21f6726a7bae05ce553b8a",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 43,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 111,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-49.json",
+          "source_fingerprint": {
+            "sha256": "dab4a7c9f4f6eb97a381775248449ccee145b622c61fce359b278c78cd701047",
+            "size": 33287
+          }
+        },
+        {
+          "case_id": "60ee6a59b5b2fb4395b8ac42dfc34efb9a3b77484e8f609e1918e89ba36ec5e4",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 7,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-50.json",
+          "source_fingerprint": {
+            "sha256": "5dffa90ea641c00c1bdb36486f606505ad755ed87b4a06510e23eeeec016321c",
+            "size": 26594
+          }
+        },
+        {
+          "case_id": "8251718517fc2fc926ef8a8e4f2c2c53d40e4eba5dc52fd2dc50c1c0a4c464f9",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 18,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-51.json",
+          "source_fingerprint": {
+            "sha256": "d6c5cf010e1c011a80ea1b85b65185215c11966c52608403b11c803dca708eb8",
+            "size": 27253
+          }
+        },
+        {
+          "case_id": "dbd7913715fc864ba726ba685424ea00e1a0a69167a88024feb445871455a39c",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 21,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-52.json",
+          "source_fingerprint": {
+            "sha256": "09aeb601b1cfb936a59bb3b465e3d3c2bb9ed8a203895d7ec6ac193933f20eef",
+            "size": 27949
+          }
+        },
+        {
+          "case_id": "c1be8b0966494ecdfc83cd431b6c59cafde33fcbe90d9f702c68a4e61798db36",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-53.json",
+          "source_fingerprint": {
+            "sha256": "25f462a69c915b1db60063abf473a4b37e95d59a1ea1a563d66b4a63e8a473a6",
+            "size": 28184
+          }
+        },
+        {
+          "case_id": "4e4c3e2afe43a413a29a0eb108d18dd49aa6e14aa3403ccc05d16ffacc006e74",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-54.json",
+          "source_fingerprint": {
+            "sha256": "1b069810a03a6c9a69e49045854a7d519e9b20f5151ec8bb3eb776927d974f59",
+            "size": 28128
+          }
+        },
+        {
+          "case_id": "fb1076ce4b3886a71e5e57d4bb906e395b647d1005aa8154fb51bf5af0a1daf5",
+          "variant": "snli--bilstm--b--fasttext",
+          "seed": 44,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 111,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-55.json",
+          "source_fingerprint": {
+            "sha256": "573278cdc8e66ea17e13145a4c713af2c8b15f4df42bdd85457f7f3a81df4520",
+            "size": 33445
+          }
+        },
+        {
+          "case_id": "223d7fe8e9ea5bf93d2256e9b4ae9d5a869b50092edd90ed6012f60b810b5619",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-56.json",
+          "source_fingerprint": {
+            "sha256": "404245f9b0f798ec18048aeda0254ec1dc16641345ddc458a20026288607847f",
+            "size": 27216
+          }
+        },
+        {
+          "case_id": "bc1a4f01cf0bb411ce84fd3779a1454c2451e283ce1a1fb4477d44973dfcf99a",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "example_index": 2,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-57.json",
+          "source_fingerprint": {
+            "sha256": "f26bb3a4c7e6e4846b5d3b24059f42c9d29269aa370685e6ced6e704eab2ea3b",
+            "size": 27686
+          }
+        },
+        {
+          "case_id": "82f3defde1e8b231732b23c5db3a4c01b9bd0fad890d8ecb4335d261575e0c2f",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-58.json",
+          "source_fingerprint": {
+            "sha256": "f9aca541702638a7a49a9a6e66ba41f5060373effe7812e4557c45297607c5df",
+            "size": 28000
+          }
+        },
+        {
+          "case_id": "9ebccd0e6ab1a0ec2f68134b0c14cb23a8dd4251a43189994e04cb47c492b291",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 42,
+          "example_index": 4,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 30,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-59.json",
+          "source_fingerprint": {
+            "sha256": "bfa087d65327dc380b63e2fdeff077cc10aab3d9608a2088efb01192aacfc601",
+            "size": 28077
+          }
+        },
+        {
+          "case_id": "4ff7fbec26c2e445c62ecd800a7a2b3ed2c8336a42627279a8249054310cdf03",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 7,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-60.json",
+          "source_fingerprint": {
+            "sha256": "369aee4964cdad83a5a53008c2531e23a26d05b1e9d13536eab9a4c869689ce1",
+            "size": 26676
+          }
+        },
+        {
+          "case_id": "efa1581bac2a0330322d8f25e76381d78fe30a2337e7b0c4590e36e59750c637",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 18,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-61.json",
+          "source_fingerprint": {
+            "sha256": "ecaf73a2cfccf3842cee2c8e87219af93f885e356f3ea182a5d54c2a6b86b82a",
+            "size": 27199
+          }
+        },
+        {
+          "case_id": "df732d54d911f108519e59d2841153feccf99d1312e4f5e5d387433927d82067",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 21,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-62.json",
+          "source_fingerprint": {
+            "sha256": "f7df43d48e5fe7bc9712037c242c7296a02d691a3f9760585c8eff0b2feec496",
+            "size": 27500
+          }
+        },
+        {
+          "case_id": "44d83c7939a915808561cb8493ae42eec6060b951f2d4a3061d180e2241a7163",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-63.json",
+          "source_fingerprint": {
+            "sha256": "d2d73b4ef6f1a764683ce913216dc7741a238fa1d4cef561b84b9fe196ee0efa",
+            "size": 27923
+          }
+        },
+        {
+          "case_id": "d3a6a362d7980b52ab081a59452af569241d85b48025e2ffd8501a9e23091d76",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-64.json",
+          "source_fingerprint": {
+            "sha256": "7836388b0353b3a65ec47bd7d4d498fb1a465f7c25397bb982d2f40416b58cb3",
+            "size": 28052
+          }
+        },
+        {
+          "case_id": "dd18f2bb6df26487d32f3167a75763c97417d23073c22d21023383a8d2c93ade",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 43,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-65.json",
+          "source_fingerprint": {
+            "sha256": "a84856a70614957b7e7ca571aa820814f4931227d3c149721729306b01df5623",
+            "size": 33238
+          }
+        },
+        {
+          "case_id": "66e69f854f4b0cca17a87406a66e86cfb596ad3c74ebf384ee285ebe7692c475",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 7,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-66.json",
+          "source_fingerprint": {
+            "sha256": "c199b58452a7aac0bbf09637c64c0dd586035bed74c57b0fa5f19e603ec7766b",
+            "size": 26526
+          }
+        },
+        {
+          "case_id": "9f6c8bcc835578d6f49b1a4f51a676668441e0a46a6dbce9d618e19f7cb843fe",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 18,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-67.json",
+          "source_fingerprint": {
+            "sha256": "2e570080d9c2245f0b5aebae1965fec03fe8731bfafbb8a7a0136b783e557c23",
+            "size": 27272
+          }
+        },
+        {
+          "case_id": "a1675d77de2767bb96faa71bcac9d6e5a6a5f16ea5cbd67414d6b9737344aaf6",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "example_index": 2,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 21,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-68.json",
+          "source_fingerprint": {
+            "sha256": "02c96bb3872bedc851cd898799af377b2857b83bedcff33a0009259b0077ce8b",
+            "size": 27634
+          }
+        },
+        {
+          "case_id": "c72c8a06cdf8f4b8548a4ba204344a0663d37d809797e595260836751c9d6d9b",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-69.json",
+          "source_fingerprint": {
+            "sha256": "f7860f498d1331c39c08154e4d926e094e447b8b98766f5d52811771cf43b7ef",
+            "size": 28099
+          }
+        },
+        {
+          "case_id": "efdd01043a08bcf7d82176c607ed340601a97d981eb2a984ac1227cfbbe3771c",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-70.json",
+          "source_fingerprint": {
+            "sha256": "3688f8ceca292d75bc2c26b160854c53cb722a5afdf3fc2b47416fd87744cd15",
+            "size": 28158
+          }
+        },
+        {
+          "case_id": "4a9b28feaa9b7ff4a4877fc546362b8c62bba2f3abfd3e163eea06601891191a",
+          "variant": "snli--bilstm--b--glove",
+          "seed": 44,
+          "example_index": 5,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 111,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-71.json",
+          "source_fingerprint": {
+            "sha256": "866d3069c8cada9ac575ec5a5d1acd7ab3e3f2f1ef85f9af2f9a2742ee605c84",
+            "size": 33203
+          }
+        },
+        {
+          "case_id": "06bd47f601919489fb63d2b8d1882b1834814c2b59defdc838ae97ec121156bb",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-72.json",
+          "source_fingerprint": {
+            "sha256": "a52aa45bb5f1fcb02d2259fc7dcdd12aab07bc9b30a4cbc055692d6513fccd86",
+            "size": 26570
+          }
+        },
+        {
+          "case_id": "94fbf0b77cb180668e3e888eff8a8d7089fc60ec57d9d1568fdf3543c5bfa71a",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-73.json",
+          "source_fingerprint": {
+            "sha256": "bb79168217488738f0ac36c35588d1cb277d2d6ac488cfa7801b50d27c684b49",
+            "size": 27404
+          }
+        },
+        {
+          "case_id": "2fe8f5260f30d5d380c36dea949afaf19e52dfbfbc7e6d116fcf23ee372bc1ab",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 2,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-74.json",
+          "source_fingerprint": {
+            "sha256": "ffc81e41d1a2977520e75a12b2fbd642388c8b03a3fb283b9dbe40084522a036",
+            "size": 27754
+          }
+        },
+        {
+          "case_id": "e78c13519f17308f5e1a3c370d26d04d97140c4a2fa459b09cdb77591bfddaa5",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 3,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-75.json",
+          "source_fingerprint": {
+            "sha256": "2e2b352ce3dce9cd5464ef71242f2b6080956caeb5a8342c58f3c1ec28408f3d",
+            "size": 27919
+          }
+        },
+        {
+          "case_id": "7b32538ab16ecc4937a0b57dba80d1a66cce43eb06e7a1f3fbddf241e1c71246",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-76.json",
+          "source_fingerprint": {
+            "sha256": "763a14612031661308a17297216ca7266be5729daec1049f7e8f7f0c6d8e694a",
+            "size": 28271
+          }
+        },
+        {
+          "case_id": "d7d16d4a88930973ac746c9490e294beaf1337c8cb833534da365818898769f8",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-77.json",
+          "source_fingerprint": {
+            "sha256": "36cd6082ac099a9d41e4f69210c33bda21d4bfb67a751794bc12c1c9a964ff2f",
+            "size": 33271
+          }
+        },
+        {
+          "case_id": "f38b0fa0c0729705d04b436b5cdda93f7d060bd7bca6df291b57a17a652b2bbb",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-78.json",
+          "source_fingerprint": {
+            "sha256": "9ca88145e6996213cd6b1f37b3efe4d7ec612df15b2a9079baad3b2eead8393c",
+            "size": 26628
+          }
+        },
+        {
+          "case_id": "d08efd3bb5177d4e56b9c8553d605da08b3e562d0b4d4cbd17ff806981b0b296",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-79.json",
+          "source_fingerprint": {
+            "sha256": "14ce8048a59aeb21d27d763c462f3613672d5c1e81cde4926408fce986441893",
+            "size": 27401
+          }
+        },
+        {
+          "case_id": "e0cc82bab4e3fb83b5bfee8bc656a5e50868d605392b720cf4c8b0d5a01a6c11",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 2,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-80.json",
+          "source_fingerprint": {
+            "sha256": "0a553fd021370a50417d24ddf9c933f3dfb9d27e79b1ce16accfcca2f255f9af",
+            "size": 27650
+          }
+        },
+        {
+          "case_id": "e49bdc3c6aa1d5fe573ffebef8a28a336309a780119c95f2220e22a8648529e1",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 3,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-81.json",
+          "source_fingerprint": {
+            "sha256": "7d618b2fa11134277395fce84e33b75a2857d26066f6c64d8c7137c2f489b7ed",
+            "size": 27818
+          }
+        },
+        {
+          "case_id": "5b75715a8011cb27cd928a5a3888853acecb3a036936cd12909eb270dde04cb5",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-82.json",
+          "source_fingerprint": {
+            "sha256": "e50c86cd72440cd59df6bfb2fe072a45a24e5c6f85d29481f388233e3202d823",
+            "size": 28238
+          }
+        },
+        {
+          "case_id": "b5e34487e6329fcc1600bc84ad3a9a3d1c29b428d3c43dd19cebec0ff799880b",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-83.json",
+          "source_fingerprint": {
+            "sha256": "5517097d31e67df5ee29951d4fd6f074f3fe4f54aee6c89c970dca9f4bd48499",
+            "size": 33207
+          }
+        },
+        {
+          "case_id": "1dcc1e1c6db21c5df986bda4edaa0e482da0804040e298108754e302404de8fa",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 0,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-84.json",
+          "source_fingerprint": {
+            "sha256": "15e6e576b38aa9b4703d61c93065a8d4dbe4a70a3ece95af2d4575d2a63e6653",
+            "size": 26512
+          }
+        },
+        {
+          "case_id": "181270db985a9760d98c92e3252ab70aaa969a36bf79427cd91d776a98865d42",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-85.json",
+          "source_fingerprint": {
+            "sha256": "3e195cc9de5a689e3772f69f5015feb5d9a2f8dcd24bbb28da2cd9edc1905c35",
+            "size": 27274
+          }
+        },
+        {
+          "case_id": "03fa859e6bafdee6366bd37ff8bfdc9a439e3f87d3d7c44b799986931a3994be",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 2,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-86.json",
+          "source_fingerprint": {
+            "sha256": "f6a2a08b9166764d44683a55401e63a385ccf15616a7911e8a4e5e4757c94ba1",
+            "size": 27851
+          }
+        },
+        {
+          "case_id": "ddb0fd9a990b6ef3d03cb3ab2047b774a38f3c3b34c9fcef16d7c025b58f52aa",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 3,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 25,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-87.json",
+          "source_fingerprint": {
+            "sha256": "cf7f6a170722a727f26b0c420ec553028220e5057c538389a7e90ec68b19628d",
+            "size": 27882
+          }
+        },
+        {
+          "case_id": "46f3741093880bc1003278a38d39b24adfd908cd3b1b074b3c25e544c3198dd1",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 4,
+          "status": "numerical_failure",
+          "reasons": [
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-88.json",
+          "source_fingerprint": {
+            "sha256": "72ed14e619acc5c34f0601fdcdbcb152ff40fcc43be12c47ba2cc16ae1b94a0c",
+            "size": 28256
+          }
+        },
+        {
+          "case_id": "0aac6f4cf15446dc6f0116e320c4abfe76f08256b664912ee96224a14c3e16d9",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 5,
+          "status": "numerical_failure",
+          "reasons": [
+            "completeness_both",
+            "token_stability"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_gauss_B_validation/21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf/case-89.json",
+          "source_fingerprint": {
+            "sha256": "b15e052c97993f8bb54b171e5ae08e85ffc66b27f7a414da410deebc74f9cd8b",
+            "size": 33214
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+      "source_plan": {
+        "sha256": "8355015cf97fb6c5f4f4a91c80a2702dd26571400c792ed75212c6c2df8769fa",
+        "size": 3655
+      },
+      "source_analysis": {
+        "sha256": "d93b054c61deb04e6937063d6fd53678d0b6eba0e846c67a99cc682d2bda6edc",
+        "size": 34496
+      },
+      "source_audit_receipt": {
+        "sha256": "eebc79b6f46273a9fd0abc4643c527ec4879956140c518eaa2c80dbaebad0399",
+        "size": 2456
+      },
+      "coverage": {
+        "protocol_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+        "planned": 5,
+        "counts": {
+          "accepted": 2,
+          "numerical_failure": 1,
+          "timeout": 2,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.4,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      "by_variant_seed": [
+        {
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "protocol_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+          "planned": 2,
+          "counts": {
+            "accepted": 2,
+            "numerical_failure": 0,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 1.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "protocol_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+          "planned": 1,
+          "counts": {
+            "accepted": 0,
+            "numerical_failure": 0,
+            "timeout": 1,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "protocol_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+          "planned": 1,
+          "counts": {
+            "accepted": 0,
+            "numerical_failure": 1,
+            "timeout": 0,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        },
+        {
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "protocol_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+          "planned": 1,
+          "counts": {
+            "accepted": 0,
+            "numerical_failure": 0,
+            "timeout": 1,
+            "execution_error": 0,
+            "pending": 0
+          },
+          "accepted_fraction_of_planned": 0.0,
+          "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "9ae834e2927a76fab72afea0be39a275f1dc10b84d9c4e4ce7498e05457affbf",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 0,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 12,
+          "source": "results/large/bilstm_ig_refinement_pilot/96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943/case-0.json",
+          "source_fingerprint": {
+            "sha256": "1ac841223bdfb7aa642beb57351a3ed9b0bedb15a17c5ddba490d537763a6bb6",
+            "size": 6348
+          }
+        },
+        {
+          "case_id": "532ddca6d510d1c02220f40f75bd4b2412bbb907243238281a0f52208954a7e3",
+          "variant": "cdsc_e--bilstm--b--fasttext",
+          "seed": 42,
+          "example_index": 1,
+          "status": "accepted",
+          "reasons": [],
+          "diagnostic_metric_eligible": true,
+          "accessible_score_count": 20,
+          "source": "results/large/bilstm_ig_refinement_pilot/96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943/case-1.json",
+          "source_fingerprint": {
+            "sha256": "aaae899e38bea48a00313ab1ec064a2c33594fa6369d37eca6e764515144338e",
+            "size": 7023
+          }
+        },
+        {
+          "case_id": "d08efd3bb5177d4e56b9c8553d605da08b3e562d0b4d4cbd17ff806981b0b296",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 43,
+          "example_index": 1,
+          "status": "numerical_failure",
+          "reasons": [
+            "max_resolution",
+            "token_stability_last_pair"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_refinement_pilot/96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943/case-2.json",
+          "source_fingerprint": {
+            "sha256": "041d81631c08c45cae02c9de6a07a97a9bb0b53149d507e8cdb581bc06049178",
+            "size": 10244
+          }
+        },
+        {
+          "case_id": "d7d16d4a88930973ac746c9490e294beaf1337c8cb833534da365818898769f8",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 42,
+          "example_index": 5,
+          "status": "timeout",
+          "reasons": [
+            "time_limit"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_refinement_pilot/96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943/case-3.json",
+          "source_fingerprint": {
+            "sha256": "8b0e6a54b19ce747fcb360b2d2a41a6adb9519f31b258f4bf1665f53a637e940",
+            "size": 1860
+          }
+        },
+        {
+          "case_id": "0aac6f4cf15446dc6f0116e320c4abfe76f08256b664912ee96224a14c3e16d9",
+          "variant": "snli--bilstm--b--scratch",
+          "seed": 44,
+          "example_index": 5,
+          "status": "timeout",
+          "reasons": [
+            "time_limit"
+          ],
+          "diagnostic_metric_eligible": false,
+          "accessible_score_count": null,
+          "source": "results/large/bilstm_ig_refinement_pilot/96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943/case-4.json",
+          "source_fingerprint": {
+            "sha256": "c57410196a581d0c105ab0ed6b852b145b90588e1c76606db3841908d4e31187",
+            "size": 1859
+          }
+        }
+      ]
+    }
+  ],
+  "paired_selected_five": {
+    "planned": 5,
+    "fixed_coverage": {
+      "protocol_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+      "planned": 5,
+      "counts": {
+        "accepted": 1,
+        "numerical_failure": 4,
+        "timeout": 0,
+        "execution_error": 0,
+        "pending": 0
+      },
+      "accepted_fraction_of_planned": 0.2,
+      "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+    },
+    "refined_coverage": {
+      "protocol_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+      "planned": 5,
+      "counts": {
+        "accepted": 2,
+        "numerical_failure": 1,
+        "timeout": 2,
+        "execution_error": 0,
+        "pending": 0
+      },
+      "accepted_fraction_of_planned": 0.4,
+      "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+    },
+    "common_accepted_ids": [
+      "9ae834e2927a76fab72afea0be39a275f1dc10b84d9c4e4ce7498e05457affbf"
+    ],
+    "interpretation": "posthoc selected inputs; no metric contrast computed"
+  },
+  "implementation": {
+    "eval/ig_outcomes.py": {
+      "sha256": "c565665f3170aa1f3e109845d63627f378bc6c7c860a7aeb41d73544db77dcc8",
+      "size": 5848
+    },
+    "scripts/prepare_bilstm_ig_outcomes.py": {
+      "sha256": "2f710ac1d346b381b77454985164c74039acce562a56c27c5c4854a61fc74f5f",
+      "size": 8210
+    }
+  }
+}

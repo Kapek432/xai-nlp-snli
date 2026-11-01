@@ -294,3 +294,7 @@ Stała konfiguracja Gaussa 256/1024 nie zostaje globalnym protokołem ilościowe
 ## Ograniczony pilot doprecyzowania IG
 
 Wykonano pięć świeżych prób z drabiną 256/512/1024/2048/4096 i limitem 180 sekund na przypadek. Kontrola dodatnia i graniczny CDSC-E przeszły przy parze 512/1024; krótki SNLI nie spełnił stabilności nawet przy 4096, a dwa długie osiągnęły timeout podczas 2048. [Raport](Etap3%20-%20pilot%20doprecyzowania%20IG%20BiLSTM.md) zachowuje wszystkie niepowodzenia, ograniczenia referencji i celowy dobór próby. Zweryfikowano wznowienie bez przeliczenia pięciu przypadków oraz niezmienione hashe wcześniejszych 630 wyników. P4 pozostaje otwarty; nie uruchomiono kolejnej pełnej macierzy ani nie zmieniono progów lub ustawień produkcyjnych.
+
+## Jawne niepowodzenia numeryczne IG
+
+Dodano osobny kontrakt pięciu statusów i blokadę dostępu metryk do niezaliczonych atrybucji. Podsumowania zachowują pełny mianownik planu oraz oczekujące przypadki, a porównania sparowane korzystają z przecięcia zaliczonych ID. Odtworzenie na 95 zapisanych próbach zachowało 48/90 sukcesów stałego Gaussa i 2/5 doprecyzowania; wspólna zaliczona próba tych pięciu wejść ma jeden przypadek. [Kontrakt, dowody i dalszy odbiór](Etap3%20-%20statusy%20numeryczne%20IG.md). Nie uruchomiono modeli ani nie zmieniono historycznych werdyktów. Integracja nowego kontraktu z przyszłym runnerem B i kwalifikacja protokołu pozostają otwarte w P4.

@@ -1,0 +1,36 @@
+{
+  "policy_id": "ig_audited_outcomes_v1",
+  "complete": true,
+  "report_fingerprint": {
+    "sha256": "fc48db600f4f2856edb4d169b8f0f9e29ad7cea1c4ec92ae13e8d7f52b94b6bb",
+    "size": 79437
+  },
+  "repeated_replay_bitwise_identical": true,
+  "verified_raw_case_files": 95,
+  "accepted_score_views": 50,
+  "blocked_score_views": 45,
+  "paired_common_accepted": 1,
+  "verification": {
+    "tests_passed": 62,
+    "test_batches": [
+      58,
+      4
+    ],
+    "ruff": "passed",
+    "diff_check": "passed",
+    "new_model_measurements": false,
+    "historical_verdicts_changed": false,
+    "main_runner_changed": false,
+    "production_protocol_adopted": false
+  },
+  "tests": {
+    "tests/test_ig_outcomes.py": {
+      "sha256": "a8ee0051022890c46ba25e76690630fd3cf2d265b6a127f3982c1ece0a89684a",
+      "size": 3529
+    },
+    "tests/test_ig_outcome_replay.py": {
+      "sha256": "4b747d657aa1dcbe3d8873c1493d778a7872e3eb3d1fa31f4de059ab76994735",
+      "size": 2689
+    }
+  }
+}
