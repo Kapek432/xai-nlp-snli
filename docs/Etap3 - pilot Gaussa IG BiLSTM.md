@@ -35,7 +35,7 @@ Wybór czterech przypadków był eksploracyjny po poprzedniej walidacji, ale zos
 
 ## Dalszy krok
 
-Kandydat wymaga kontroli na pełnej istniejącej kohorcie B: 5 wariantów × 3 seedy × 6 wejść val = 90 przypadków PAD, z tymi samymi nowymi kryteriami, Captum i limitem czasu. Nie trzeba ponownie trenować modeli ani powtarzać pierwotnych 540 prób PAD/UNK. Te 90 przypadków nie zostało jeszcze uruchomionych. Dopiero taka kontrola pokaże pokrycie na wszystkich wariantach B; nie wybieramy po wyniku dodatkowych łatwiejszych tekstów i nie ukrywamy niepowodzeń.
+Kandydat wymaga kontroli na pełnej istniejącej kohorcie B: 5 wariantów × 3 seedy × 6 wejść val = 90 przypadków PAD, z tymi samymi nowymi kryteriami, Captum i limitem czasu. Nie trzeba ponownie trenować modeli ani powtarzać pierwotnych 540 prób PAD/UNK. Na etapie pilota tych 90 przypadków jeszcze nie uruchomiono; późniejsze uruchomienie opisano poniżej. Dopiero taka kontrola pokaże pokrycie na wszystkich wariantach B; nie wybieramy po wyniku dodatkowych łatwiejszych tekstów i nie ukrywamy niepowodzeń.
 
 ## Artefakty i odtworzenie
 
@@ -54,3 +54,5 @@ uv run --no-sync python scripts/analyze_bilstm_ig_gauss_pilot.py
 Surowe przypadki i indeks znajdują się w `results/large/bilstm_ig_gauss_pilot/<pilot_id>/`. Sprawdzono ponowne uruchomienie po zakończeniu: nie uruchomiło żadnego workera i zachowało identyczne bajty czterech wyników. Ponownie zweryfikowano wszystkie 540 historycznych przypadków i ich oryginalne werdykty. Nowy wariant jest oddzielną przestrzenią wyników.
 
 Kontrole: 54 passed, Ruff i git diff --check. Testy sprawdzają momenty reguł 256/1024 do stopnia 6, dodatniość wag i ich sumę, dokładną atrybucję wielomianu oraz zgodność z Captum, a także rzeczywisty timeout procesu, brak powtórzeń po wznowieniu, zmienione bajty i blokadę drugiego kontrolera. Momentowe testy reguły i przykład wielomianowy nie gwarantują dokładności dla dowolnego LSTM.
+
+Przygotowano i uruchomiono [walidację Gaussa na 90 przypadkach B](Etap3%20-%20walidacja%20Gaussa%20B%20BiLSTM.md): cztery wyniki przejęto z pilota bez ponownych obliczeń, a 86 nowych pomiarów realizuje kolejka z checkpointami i odczytem statusu w trakcie pracy. Wyniki końcowe pozostają do zebrania i analizy; protokół nie jest automatycznie zatwierdzany.
