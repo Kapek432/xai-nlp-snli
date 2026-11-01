@@ -78,3 +78,5 @@ Wyniki i modele odtworzono w odizolowanej kopii dokładnego wejścia `results/la
 Porównanie 45 modeli i diagnostyka 15 checkpointów seedu 42 są gotowe: [raport porównania](Etap3%20-%20porownanie%20treningow%20BiLSTM.md). Przed pełną ewaluacją IG rozwiązać brak zbieżności PolEmo2 scratch i sprawdzić budżet integracji na większej próbce. Następnie wykonać pełną ewaluację XAI nowych modeli i integrację z aplikacją. Wcześniejsze eksperymenty XAI Transformerów są osobnym zakresem; odbiór treningów BiLSTM nie zamyka ich kompletności.
 
 Diagnostyka numeryczna została wykonana: [raport ścieżki IG](Etap3%20-%20diagnostyka%20sciezki%20IG%20BiLSTM.md). Pierwszy przypadek PAD został rozwiązany adaptacyjnie, ale długi tekst nadal wyczerpuje precyzję float64. Następny krok to walidacja jawnego wariantu IG i kontrolowane raportowanie niepowodzeń przed pełnym benchmarkiem.
+
+Przygotowano [zamrożoną walidację protokołu IG](Etap3%20-%20walidacja%20protokolu%20IG%20BiLSTM.md): 24 wejścia val, 45 modeli, 540 przypadków PAD/UNK, limity kosztu i wznowienie po każdym przypadku. Sprawdzono dwa przypadki oraz odczyt statusu; pełna walidacja pozostaje do wykonania.

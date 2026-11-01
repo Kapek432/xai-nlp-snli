@@ -53,3 +53,5 @@ Testy analityczne obejmują wielomiany, wąski pik i znoszące się współrzęd
 ## Co dalej
 
 Domyślne produkcyjne IG, baseline PAD i wcześniejsze eksperymenty pozostają bez zmian. Nie przeliczano treningów, nie zmieniano checkpointów i nie zamieniono dotychczasowych wyników wyjaśnieniami UNK. Pełna ewaluacja IG BiLSTM nie jest jeszcze gotowa: następny krok to jawny wariant protokołu z baseline, tolerancją i limitami kosztu, kontrolowany na większej, z góry ustalonej próbce oraz wszystkich trzech seedach. Nieprzechodzące przypadki muszą pozostać oznaczone jako nieudane. Treningi modeli są kompletne i nie wymagają z tego powodu powtórzenia.
+
+Przygotowano [zamrożoną walidację protokołu IG](Etap3%20-%20walidacja%20protokolu%20IG%20BiLSTM.md): 24 wejścia val, 45 modeli, 540 przypadków PAD/UNK, limity kosztu i wznowienie po każdym przypadku. Sprawdzono dwa przypadki oraz odczyt statusu; pełna walidacja pozostaje do wykonania.

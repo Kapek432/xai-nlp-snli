@@ -20,7 +20,9 @@ from neural.bilstm import BiLSTMPredictProba
 from scripts.compare_bilstm_training import fingerprint
 
 
-def diagnose(model, text, position, *, local_completeness=False, baseline_kind="pad"):
+def diagnose(
+    model, text, position, *, local_completeness=False, baseline_kind="pad", max_evaluations=12000
+):
     """Check the same target and baseline in float64 using two quadrature budgets."""
     batch = model.encode_for_attribution([text])
     actual, baseline = model.attribution_embeddings(batch)
@@ -76,6 +78,7 @@ def diagnose(model, text, position, *, local_completeness=False, baseline_kind="
             gradient,
             tolerance=tolerance,
             panels=panels,
+            max_evaluations=max_evaluations,
             total_primitive=(lambda alpha: cache[alpha][0]) if local_completeness else None,
         )
         vectors.append(integrated)
@@ -102,6 +105,7 @@ def diagnose(model, text, position, *, local_completeness=False, baseline_kind="
         "dtype": "float64",
         "local_completeness_control": local_completeness,
         "token_count": int(batch.lengths[0]),
+        "unique_gradient_evaluations": len(cache),
         "output_delta": delta,
         "float64_midpoint_128_convergence_delta": float(
             np.mean([point[2] for point in scan[1::2]]) - delta
