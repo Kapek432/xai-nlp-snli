@@ -76,3 +76,7 @@ uv run --no-sync python scripts/analyze_bilstm_ig_validation.py
 ```
 
 Skrypt wymaga kompletnego końcowego inwentarza, weryfikuje hashe wszystkich zapisanych przypadków i odtwarza werdykty z pierwotnych kryteriów. Odrzuca niekompletne lub powielone pary oraz różne klasy celu wewnątrz pary. Nie wykonuje ponownie IG. Kontrola kodu: 44 passed, Ruff i git diff --check. Oba wykresy PNG sprawdzono wizualnie.
+
+## Wykonany pilot większego budżetu
+
+[Raport pilota 8192 ocen](Etap3%20-%20pilot%20budzetu%20IG%20BiLSTM.md): dwa sukcesy CDSC-E, jedno wyczerpanie budżetu SNLI i jeden timeout SNLI. Pierwotne wyniki 540 przypadków zachowano. Nie zwiększamy limitu dla całej macierzy i nie przyjmujemy automatycznie jednego protokołu.

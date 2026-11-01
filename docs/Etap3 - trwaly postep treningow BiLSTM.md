@@ -82,3 +82,5 @@ Diagnostyka numeryczna została wykonana: [raport ścieżki IG](Etap3%20-%20diag
 Przygotowano [zamrożoną walidację protokołu IG](Etap3%20-%20walidacja%20protokolu%20IG%20BiLSTM.md): 24 wejścia val, 45 modeli, 540 przypadków PAD/UNK, limity kosztu i wznowienie po każdym przypadku. Sprawdzono dwa przypadki oraz odczyt statusu; pełna walidacja pozostaje do wykonania.
 
 Pełną walidację 540 przypadków zakończono i zweryfikowano: [analiza PAD/UNK i limitów całkowania](Etap3%20-%20analiza%20walidacji%20IG%20BiLSTM.md). Kolejny krok to odrębny pilot zwiększonego budżetu architektury B; 196 z 201 niepowodzeń dotyczy wyłącznie nieosiągniętej tolerancji estymatora. Treningi pozostają kompletne.
+
+[Odrębny pilot budżetu IG](Etap3%20-%20pilot%20budzetu%20IG%20BiLSTM.md) zakończono: większy limit pomógł w dwóch przypadkach CDSC-E, ale nie zapewnił gotowości SNLI w limicie czasu. Treningów i pełnej walidacji nie powtarzano. Dalsza kalibracja IG wymaga ograniczonego porównania reguł lub jawnego praktycznego wariantu protokołu, nie kolejnego masowego podnoszenia limitu.
