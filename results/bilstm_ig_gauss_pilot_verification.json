@@ -1,0 +1,46 @@
+{
+  "pilot_id": "9eb6f46130ce051568b9cd5843385ff3601befbf739aa19ede5039ad01dba17a",
+  "complete": true,
+  "passed_new_gauss_gates": 4,
+  "timeouts": 0,
+  "worker_errors": 0,
+  "case_fingerprints": {
+    "case-0.json": {
+      "sha256": "ddb989ef4d6bd31f8e00ea7a8c024722a2c86c691e442647a4c739ae5f6d861a",
+      "size": 26617
+    },
+    "case-1.json": {
+      "sha256": "ce540c6aa08b4c2ee39076d4166c1c292c55abf1ea20e3401d1327a31b1d66a3",
+      "size": 30261
+    },
+    "case-2.json": {
+      "sha256": "871d8b0904b7b79abbdc197c0ff39bed4d0ac3ddc868d7cff2cf0942062bee68",
+      "size": 26695
+    },
+    "case-3.json": {
+      "sha256": "5f9b4559b5e19312bb7014af4dc526b8b049ff02d3b7562e366b83e68823ca46",
+      "size": 33390
+    }
+  },
+  "completed_resume_without_workers": true,
+  "measurement_exit_code": 0,
+  "old_cases_reverified": 540,
+  "old_verdicts": {
+    "passed": 339,
+    "failed": 201
+  },
+  "analysis_fingerprint": {
+    "sha256": "238ddc8a4d4c72ae4199c975f7e565c16738e5e2f249fd8133e900a5db30aaa7",
+    "size": 31143
+  },
+  "verification": {
+    "tests_passed": 54,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "gauss_moments_256_1024": "passed",
+    "analytic_cubic_and_captum_reference": "passed",
+    "production_defaults_changed": false,
+    "simpson_error_estimator_gate_not_claimed": true,
+    "global_protocol_adopted": false
+  }
+}

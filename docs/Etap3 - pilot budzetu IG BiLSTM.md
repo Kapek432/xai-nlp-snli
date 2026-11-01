@@ -46,3 +46,5 @@ Pomiary zapisano poza Git w `results/large/bilstm_ig_budget_pilot/<pilot_id>/`. 
 - [Skrypt analizy](../scripts/analyze_bilstm_ig_budget_pilot.py).
 
 Kontrole kodu: 45 passed, Ruff i git diff --check. Selekcja testowa wymusza dokładnie dwa zadeklarowane modele, seed 42, skrajne rangi kohort i wyłącznie PAD. Wyniki bazowe oraz wszystkie poprzednie źródła pozostały zgodne z zamrożonym planem.
+
+[Odrębny pilot Gaussa-Legendre’a](Etap3%20-%20pilot%20Gaussa%20IG%20BiLSTM.md) zakończono: 4/4 przypadki spełniły nowe robocze kontrole, bez timeoutów. Kryterium estymatora Simpsona 1e-5 nie dotyczy stałej reguły; wcześniejszych werdyktów nie przepisano. Kolejny krok to walidacja kandydata na 90 przypadkach B ze wszystkimi seedami i wariantami, bez zmiany kohorty val.

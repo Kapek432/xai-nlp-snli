@@ -84,3 +84,5 @@ Przygotowano [zamrożoną walidację protokołu IG](Etap3%20-%20walidacja%20prot
 Pełną walidację 540 przypadków zakończono i zweryfikowano: [analiza PAD/UNK i limitów całkowania](Etap3%20-%20analiza%20walidacji%20IG%20BiLSTM.md). Kolejny krok to odrębny pilot zwiększonego budżetu architektury B; 196 z 201 niepowodzeń dotyczy wyłącznie nieosiągniętej tolerancji estymatora. Treningi pozostają kompletne.
 
 [Odrębny pilot budżetu IG](Etap3%20-%20pilot%20budzetu%20IG%20BiLSTM.md) zakończono: większy limit pomógł w dwóch przypadkach CDSC-E, ale nie zapewnił gotowości SNLI w limicie czasu. Treningów i pełnej walidacji nie powtarzano. Dalsza kalibracja IG wymaga ograniczonego porównania reguł lub jawnego praktycznego wariantu protokołu, nie kolejnego masowego podnoszenia limitu.
+
+[Odrębny pilot Gaussa-Legendre’a](Etap3%20-%20pilot%20Gaussa%20IG%20BiLSTM.md) zakończono: 4/4 przypadki spełniły nowe robocze kontrole, bez timeoutów. Kryterium estymatora Simpsona 1e-5 nie dotyczy stałej reguły; wcześniejszych werdyktów nie przepisano. Kolejny krok to walidacja kandydata na 90 przypadkach B ze wszystkimi seedami i wariantami, bez zmiany kohorty val.
