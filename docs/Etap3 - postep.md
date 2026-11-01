@@ -310,3 +310,7 @@ Uruchomiono pozostałe 84 próby lokalnie na CPU, z zachowaniem dotychczasowych 
 ## Odbiór 90/90 diagnostycznych prób B
 
 Pełna seria zakończona i zweryfikowana audytem końcowym: 81 zaliczonych, pięć niepowodzeń numerycznych, cztery timeouty i zero błędów wykonania. Nie ma oczekujących przypadków. Zachowano wszystkie pięć importów, a pełne wznowienie nie uruchomiło żadnego workera ani nie zmieniło 90 plików lub indeksu. [Wyniki, lokalizacja dziewięciu braków i ograniczenia](Etap3%20-%20runner%20diagnostyczny%20IG%20B.md#końcowy-odbiór-pełnej-macierzy). Raport `results/bilstm_ig_diagnostics_analysis.json` ma `complete=true`, dowód odbioru to `results/bilstm_ig_diagnostics_completion.json`. Ilościowy protokół nadal nie został przyjęty globalnie; metryki słowne i dalszy odbiór P4 pozostają otwarte.
+
+## Projekcja IG B na słowa i comp/suff
+
+Odebrano integrację zapisanych IG z widocznymi wystąpieniami słów i metrykami: 81 dostępnych przypadków, dziewięć jawnych braków, 810 wierszy delete/mask na siatce 1/5/10/20/50% i 162 warunki kontroli końców siatki. Zachowano segmenty, offsety, surową masę atrybucji, oryginalny target i checkpoint. [Zakres, pliki i weryfikacja](Etap3%20-%20IG%20B%20na%20slowach%20i%20comp%20suff.md). Wszystkie 81 projekcji odtworzono identycznie, wznowienie nie zmieniło wyników, a 83 testy przechodzą. To warunkowe metryki na celowej próbie val SNLI/CDSC-E, bez ponownego liczenia IG lub użycia testu. Porównania metod, pełny zakres eksperymentów i kwalifikacja P4 nadal pozostają otwarte.
