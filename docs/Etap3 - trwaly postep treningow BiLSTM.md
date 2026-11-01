@@ -75,4 +75,4 @@ Wyniki i modele odtworzono w odizolowanej kopii dokładnego wejścia `results/la
 
 ## Następny krok
 
-Przygotować porównanie jakości końcowych modeli dla embeddingów i architektur A/B, zweryfikować predykcje oraz IG dla wybranych nowych checkpointów, a następnie zintegrować modele z aplikacją. Wcześniejsze eksperymenty XAI Transformerów są osobnym zakresem; odbiór treningów BiLSTM nie zamyka ich kompletności.
+Porównanie 45 modeli i diagnostyka 15 checkpointów seedu 42 są gotowe: [raport porównania](Etap3%20-%20porownanie%20treningow%20BiLSTM.md). Przed pełną ewaluacją IG rozwiązać brak zbieżności PolEmo2 scratch i sprawdzić budżet integracji na większej próbce. Następnie wykonać pełną ewaluację XAI nowych modeli i integrację z aplikacją. Wcześniejsze eksperymenty XAI Transformerów są osobnym zakresem; odbiór treningów BiLSTM nie zamyka ich kompletności.
