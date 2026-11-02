@@ -1,6 +1,6 @@
 # Spotkanie 3 - plan mówienia
 
-Notatki odpowiadają 35 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
+Notatki odpowiadają 36 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
 
 ## Przed prezentacją
 
@@ -42,15 +42,29 @@ Przedstawiamy dwa tory: jakość wytrenowanych modeli oraz ocenę ich wyjaśnie�
 
 **Uwaga do interpretacji:** Zakres docelowego wystąpienia nie jest deklaracją, że wyniki są już dziś zaimportowane.
 
-## 5. Dane i zakres wnioskowania
+## 5. Jakość predykcji: pełne zbiory testowe
 
-**Główna myśl:** Zakres próby określa zakres wniosku.
+**Główna myśl:** Jakość predykcji liczymy na pełnym teście, a nie na próbie do wyjaśnień.
 
-Jakość klasyfikacji mierzymy na testach. SST-2 ma 872 przykłady, bo rolę testu pełni publiczna walidacja GLUE. Wspólna próba porównania metod XAI zawiera 250 wejść. Diagnostyka BiLSTM B korzysta z sześciu celowo dobranych przykładów walidacyjnych na model i nie jest drugim testem jakości całego systemu.
+Accuracy i macro-F1 każdego wytrenowanego modelu obliczamy na całym teście właściwego zbioru: SST-2 na 872 przykładach, SNLI na 9824, PolEmo2 na 722 i CDSC-E na 1000. SST-2 wykorzystuje publiczną walidację GLUE w roli testu. Podane liczby są liczebnościami testu na jeden model.
 
-**Uwaga do interpretacji:** Nie łączymy wyników z testu i małej próby walidacyjnej w jedną średnią.
+Każdy z trzech końcowych seedów oceniamy na tych samych wejściach testowych. Potem liczymy średnią i SD z wyników trzech modeli. Nie oznacza to trzykrotnie większej liczby różnych tekstów. Przykładowo DistilBERT dla SST-2 oceniamy trzy razy na tych samych 872 wejściach, a nie na 2616 różnych wejściach.
 
-## 6. BiLSTM: reprezentacja tekstu i pary NLI
+**Uwaga do interpretacji:** Małe liczby 250 i 6 z kolejnego slajdu dotyczą oceny wyjaśnień, a nie obliczania jakości klasyfikacji na tym slajdzie.
+
+## 6. XAI: na ilu wejściach porównujemy wyjaśnienia?
+
+**Główna myśl:** SST-2 porównujemy na 250 wspólnych wejściach; BiLSTM B jest oddzielną, małą diagnostyką.
+
+Dla XAI SST-2 szybsze metody wykonano na wszystkich 872 wejściach testowych, a kosztowniejsze na zagnieżdżonej próbie 250. Aby porównać wszystkie metody uczciwie, także wyniki szybszych metod ograniczamy na wspólnych wykresach do tych samych 250 wejść. Zatem odpowiedź na pytanie „na ilu porównujemy metody XAI SST-2?” brzmi: na 250, mimo że część pełnych przebiegów ma 872 wejścia. Powtórzenia metod i treningów nie zwiększają liczby różnych tekstów tej próby.
+
+BiLSTM B to osobny eksperyment diagnostyczny na 12 różnych parach walidacyjnych: 6 z SNLI i 6 z CDSC-E. Te same pary są oceniane przez wiele modeli właściwego zbioru. Mamy 5 wariantów NLI: SNLI/scratch, SNLI/GloVe, SNLI/fastText, CDSC-E/scratch i CDSC-E/fastText. Każdy wariant ma 3 wytrenowane modele, po jednym na seed 42, 43 i 44, czyli 15 modeli. Dla każdego planujemy 6 wejść: 15 × 6 = 90 par model-wejście. To 90 ocen model-wejście dla wspomnianych 12 różnych par, a nie 90 różnych tekstów.
+
+IG spełniło kryteria w 81 z tych 90 przypadków, a 9 jest niedostępnych. Na danym modelu porównujemy wszystkie metody na tych samych zaakceptowanych wejściach; zależnie od modelu zostaje od 3 do 6 wejść. Nie łączymy ich w jeden test na 81 niezależnych tekstach. Ilustracyjne wykresy B/fastText dla seeda 42 mają po 6 wejść osobno dla SNLI i CDSC-E.
+
+**Uwaga do interpretacji:** Nie oceniamy całego projektu „na sześciu przykładach”. To tylko mała diagnostyka B; jakość modeli pochodzi z pełnych testów, a główne porównanie XAI SST-2 ze wspólnych 250 wejść. Dla pozostałych Transformerów wielkości prób wpiszemy po weryfikacji wyników, na ich osobnych slajdach.
+
+## 7. BiLSTM: reprezentacja tekstu i pary NLI
 
 **Główna myśl:** Co faktycznie zmienia wariant B?
 
@@ -68,7 +82,7 @@ Porównujemy inicjalizacje scratch, GloVe i fastText. Hiperparametry A i B wybie
 
 **Uwaga do interpretacji:** Nie nazywamy B dowodem poprawnego rozumowania; lepszy wynik klasyfikacji nie wyklucza artefaktów.
 
-## 7. Skąd 15 wariantów BiLSTM?
+## 8. Skąd 15 wariantów BiLSTM?
 
 **Główna myśl:** Piętnaście to suma kombinacji zbioru, kodowania i embeddingów.
 
@@ -78,7 +92,7 @@ Każdy z tych 15 wariantów powtarzamy z trzema seedami treningu: 42, 43 i 44. O
 
 **Uwaga do interpretacji:** Wariant to nie pojedynczy trening i nie pojedynczy zestaw hiperparametrów z siatki strojenia. Każdy wariant najpierw przechodzi osobny dobór ustawień.
 
-## 8. Skąd 12 treningów Transformerów?
+## 9. Skąd 12 treningów Transformerów?
 
 **Główna myśl:** Cztery zadania ze zbiorami razy trzy seedy dają dwanaście dostrojonych modeli.
 
@@ -88,7 +102,7 @@ Seed ustawia generator losowy, który wpływa m.in. na inicjalizację uczonych p
 
 **Uwaga do interpretacji:** Dwa modele bazowe nie oznaczają dwóch wspólnych klasyfikatorów dla wszystkich zbiorów. Każdy zbiór ma własne dostrojone wagi.
 
-## 9. Strojenie a treningi końcowe
+## 10. Strojenie a treningi końcowe
 
 **Główna myśl:** Próby strojenia wybierają ustawienia, a treningi końcowe mierzą wynik po tym wyborze.
 
@@ -100,7 +114,7 @@ W tabelach wyników podajemy średnią i próbne odchylenie standardowe z trzech
 
 **Uwaga do interpretacji:** Jedna próba strojenia lub trening końcowy może obejmować wiele epok. Liczby 16, 8, 45 i 12 nie są liczbami epok ani zadań XAI.
 
-## 10. BiLSTM: wyniki testowe EN
+## 11. BiLSTM: wyniki testowe EN
 
 **Główna myśl:** W EN korzyść z B jest wyraźna w badanych wariantach.
 
@@ -108,7 +122,7 @@ Dla SST-2 wyniki embeddingów są dość bliskie; fastText i scratch osiągają 
 
 **Uwaga do interpretacji:** Nie wybieramy modelu po wyniku testu; tabela opisuje zaplanowane konfiguracje i ich końcowe pomiary.
 
-## 11. BiLSTM: wyniki testowe PL
+## 12. BiLSTM: wyniki testowe PL
 
 **Główna myśl:** Pretraining nie daje jednolitej przewagi.
 
@@ -116,7 +130,7 @@ Na PolEmo2 fastText poprawia średnie macro-F1 względem scratch. Na CDSC-E sytu
 
 **Uwaga do interpretacji:** Nie przypisujemy tej różnicy samemu językowi polskiemu ani nie twierdzimy, że scratch jest ogólnie lepszy.
 
-## 12. NLI: różnica B minus A
+## 13. NLI: różnica B minus A
 
 **Główna myśl:** Różnice liczymy po tych samych seedach.
 
@@ -124,7 +138,7 @@ Od wyniku B odejmujemy wynik A osobno dla seedów 42, 43 i 44, a dopiero potem o
 
 **Uwaga do interpretacji:** Nie odejmujemy odchyleń standardowych i nie ogłaszamy istotności statystycznej na podstawie samych średnich.
 
-## 13. Transformery: wyniki testowe EN/PL
+## 14. Transformery: wyniki testowe EN/PL
 
 **Główna myśl:** Wszystkie modele transformerowe są już wytrenowane.
 
@@ -132,7 +146,7 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Uwaga do interpretacji:** Wyższa jakość predykcji nie oznacza automatycznie bardziej wiernych wyjaśnień.
 
-## 14. Wspólny kontrakt porównania metod
+## 15. Wspólny kontrakt porównania metod
 
 **Główna myśl:** Porównanie wymaga stałego celu i wspólnych słów.
 
@@ -140,7 +154,7 @@ Wyjaśniamy klasę przewidzianą na oryginalnym wejściu i zachowujemy ją podcz
 
 **Uwaga do interpretacji:** Nie porównujemy bezpośrednio surowych wielkości atrybucji logitowych i probabilistycznych. Attention rollout nie jest gwarantowanym wyjaśnieniem przyczynowym.
 
-## 15. IG: co sprawdzamy przed interpretacją?
+## 16. IG: co sprawdzamy przed interpretacją?
 
 **Główna myśl:** Kontrola numeryczna poprzedza interpretację.
 
@@ -148,7 +162,7 @@ Zupełność sprawdza, czy suma atrybucji odtwarza różnicę logitu między wej
 
 **Uwaga do interpretacji:** Błąd zupełności ma jednostkę logitu. Kontrola Captum nie obejmowała całej adaptacyjnej drabiny, a zupełność nie wystarcza do dowodu wierności rankingu.
 
-## 16. BiLSTM B: dostępność zaakceptowanych IG
+## 17. BiLSTM B: dostępność zaakceptowanych IG
 
 **Główna myśl:** Braki IG są częścią wyniku.
 
@@ -156,7 +170,7 @@ Z 90 zaplanowanych przypadków zaakceptowano 81. Pięć nie przeszło kryteriów
 
 **Uwaga do interpretacji:** Nie zastępujemy braków zerowymi atrybucjami. Wyniki po wykluczeniu przypadków są warunkowe i wykluczenia mogą być systematyczne.
 
-## 17. Jak mierzymy wierność wyjaśnień?
+## 18. Jak mierzymy wierność wyjaśnień?
 
 **Główna myśl:** Dwie metryki odpowiadają na różne pytania.
 
@@ -164,7 +178,7 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Uwaga do interpretacji:** Delete usuwa słowa, a mask pozostawia znaczniki w ich miejscach. W modelu BiLSTM jest to <unk>, a nie specjalny token Transformerów.
 
-## 18. SST-2: pełny odbiór XAI, wspólna próba
+## 19. SST-2: pełny odbiór XAI, wspólna próba
 
 **Główna myśl:** Liczba ocen nie jest liczbą unikalnych tekstów.
 
@@ -172,7 +186,7 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Uwaga do interpretacji:** Pasma są punktowymi przedziałami bootstrap po wejściach, warunkowymi względem checkpointu i seeda metody; nie służą do twierdzenia o ogólnej istotności całych krzywych.
 
-## 19. SST-2 / DistilBERT: usuwanie słów
+## 20. SST-2 / DistilBERT: usuwanie słów
 
 **Główna myśl:** SST-2: ocena przez delete.
 
@@ -180,7 +194,7 @@ Najpierw czytamy osie i kierunki obu metryk. Przy 20% słów comp. LIME wynosi 6
 
 **Uwaga do interpretacji:** Różnica LIME-SHAP jest mała; nie ogłaszamy zwycięzcy na podstawie samego położenia średnich lub nakładania pasm.
 
-## 20. SST-2 / DistilBERT: maskowanie słów
+## 21. SST-2 / DistilBERT: maskowanie słów
 
 **Główna myśl:** SST-2: ta sama ocena z maskowaniem.
 
@@ -188,7 +202,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Ujemna sufficiency jest dopuszczalną różnicą prawdopodobieństw; nie jest ujemną pewnością modelu.
 
-## 21. PolEmo2 / HerBERT: usuwanie słów
+## 22. PolEmo2 / HerBERT: usuwanie słów
 
 **Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
 
@@ -196,7 +210,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 22. PolEmo2 / HerBERT: maskowanie słów
+## 23. PolEmo2 / HerBERT: maskowanie słów
 
 **Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
 
@@ -204,7 +218,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 23. SNLI / DistilBERT: usuwanie słów
+## 24. SNLI / DistilBERT: usuwanie słów
 
 **Główna myśl:** SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
 
@@ -212,7 +226,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 24. SNLI / DistilBERT: maskowanie słów
+## 25. SNLI / DistilBERT: maskowanie słów
 
 **Główna myśl:** SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
 
@@ -220,7 +234,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 25. CDSC-E / HerBERT: usuwanie słów
+## 26. CDSC-E / HerBERT: usuwanie słów
 
 **Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
 
@@ -228,7 +242,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 26. CDSC-E / HerBERT: maskowanie słów
+## 27. CDSC-E / HerBERT: maskowanie słów
 
 **Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
 
@@ -236,7 +250,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 27. Transformery EN/PL: porównanie wierności
+## 28. Transformery EN/PL: porównanie wierności
 
 **Główna myśl:** Które obserwacje powtarzają się w EN/PL?
 
@@ -244,7 +258,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Porównania między zbiorami opisują różne zadania i domeny. Różnice językowe nie są izolowanym czynnikiem.
 
-## 28. Transformery: czy perturbacja zmienia ocenę metod?
+## 29. Transformery: czy perturbacja zmienia ocenę metod?
 
 **Główna myśl:** Jak zmiana perturbacji wpływa na porównanie metod?
 
@@ -252,7 +266,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Porównania między zbiorami opisują różne zadania i domeny. Różnice językowe nie są izolowanym czynnikiem.
 
-## 29. SNLI / BiLSTM B: porównanie na walidacji
+## 30. SNLI / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
 
@@ -260,7 +274,7 @@ Pokazujemy B/fastText z seedem 42 i sześć wspólnych zaakceptowanych wejść. 
 
 **Uwaga do interpretacji:** Bez przedziałów populacyjnych, bez porównywania wielkości efektu z testowym SST-2 jako równoważnych oszacowań.
 
-## 30. CDSC-E / BiLSTM B: porównanie na walidacji
+## 31. CDSC-E / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** CDSC-E: ta sama procedura, inne dane.
 
@@ -268,7 +282,7 @@ W polskim NLI wykorzystujemy tę samą rodzinę modelu i ustawienia ilustracji, 
 
 **Uwaga do interpretacji:** Inny zbiór i inny checkpoint pozostają czynnikami zakłócającymi interpretację językową.
 
-## 31. Wynik zależy od sposobu perturbacji
+## 32. Wynik zależy od sposobu perturbacji
 
 **Główna myśl:** Sposób oceny może zmienić znak kontrastu.
 
@@ -276,7 +290,7 @@ W tabeli odejmujemy wynik occlusion/delete od IG dla tych samych wejść. Dla co
 
 **Uwaga do interpretacji:** Nazwa occlusion/delete dotyczy tworzenia atrybucji, a kolumna perturbacja sposobu mierzenia ich wierności. To dwa różne ustawienia.
 
-## 32. Przykład EN: te same słowa, różne atrybucje
+## 33. Przykład EN: te same słowa, różne atrybucje
 
 **Główna myśl:** Krótki przykład EN ułatwia odczyt map.
 
@@ -284,7 +298,7 @@ Przesłanka brzmi „Trucks racing”, hipoteza „There are vehicles.”. Pokaz
 
 **Uwaga do interpretacji:** Przykład to najkrótsze wejście rangi 0 w zaplanowanej kohorcie walidacyjnej; nie wybieraliśmy go po atrakcyjności wyjaśnienia lub poprawności predykcji.
 
-## 33. Przykład PL: wyjaśnienie pary zdań
+## 34. Przykład PL: wyjaśnienie pary zdań
 
 **Główna myśl:** Polska para ujawnia także wkład interpunkcji.
 
@@ -292,7 +306,7 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
 
-## 34. Ograniczenia interpretacji
+## 35. Ograniczenia interpretacji
 
 **Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
@@ -300,7 +314,7 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 35. Wnioski i następny krok
+## 36. Wnioski i następny krok
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 

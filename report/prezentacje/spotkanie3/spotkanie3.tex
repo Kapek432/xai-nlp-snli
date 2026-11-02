@@ -78,7 +78,7 @@ Porównać metody XAI na ustalonych modelach i tych samych wejściach.
 \smallnote{Wersja robocza: slajdy oznaczone jako placeholder uzupełnimy wynikami przed wystąpieniem.}
 \end{frame}
 % slide: data
-\begin{frame}{Dane i zakres wnioskowania}
+\begin{frame}{Jakość predykcji: pełne zbiory testowe}
 \centering
 \begin{tabular}{@{}llrr@{}}
 \toprule
@@ -90,10 +90,21 @@ PolEmo2-IN & sentyment PL & 4 & 722 \\
 CDSC-E & NLI PL & 3 & 1000 \\
 \bottomrule
 \end{tabular}
-\begin{block}{Trzy różne poziomy oceny}
-Jakość modeli: test. XAI SST-2: wspólne 250 wejść testowych. Diagnostyka BiLSTM B: celowo dobrane wejścia walidacyjne, po 6 na model.
+\begin{block}{Na czym liczymy accuracy i macro-F1?}
+Każdy model oceniamy na całym teście swojego zbioru: 872, 9824, 722 albo 1000 przykładów. Tabela dotyczy jakości predykcji, nie wielkości próby XAI.
 \end{block}
-\smallnote{SST-2: oficjalna walidacja GLUE jako test. Próba B nie reprezentuje populacji testowej.}
+\smallnote{Trzy seedy oznaczają trzy modele oceniane na tych samych przykładach testowych. SST-2: oficjalna walidacja GLUE jako test.}
+\end{frame}
+
+% slide: xai-samples
+\begin{frame}{XAI: na ilu wejściach porównujemy wyjaśnienia?}
+\begin{block}{SST-2 / DistilBERT: wspólne porównanie na 250 tekstach}
+Metody szybsze policzono na 872 wejściach testowych, kosztowniejsze na 250. Na wykresach porównawczych \textbf{wszystkie metody korzystają z tych samych 250 wejść}.
+\end{block}
+\begin{block}{BiLSTM B: 12 różnych par zdań z walidacji}
+6 par SNLI + 6 par CDSC-E ocenianych przez różne modele. 5 wariantów $\times$ 3 seedy $\times$ 6 par $=90$ ocen. Po kontroli IG: 81 zaakceptowanych ocen, czyli \textbf{od 3 do 6 wspólnych par na model}.
+\end{block}
+\smallnote{Mała diagnostyka B nie zastępuje testu jakości modeli. Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E. Liczebności XAI pozostałych Transformerów uzupełnimy na ich slajdach po imporcie wyników.}
 \end{frame}
 
 \section{Modele i wyniki predykcji}

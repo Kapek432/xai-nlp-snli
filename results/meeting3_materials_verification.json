@@ -1,13 +1,14 @@
 {
   "scope": "meeting3 deck and report preparation from existing results",
   "complete": true,
-  "slide_count": 35,
+  "slide_count": 36,
   "slide_ids": [
     "title",
     "agenda",
     "research",
     "status",
     "data",
+    "xai-samples",
     "architecture",
     "bilstm-counts",
     "transformer-counts",
@@ -84,7 +85,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "35 pages reviewed previously; revised architecture slide 6 rendered and inspected after adding feature rationale",
+    "deck": "all 36 pages via rendered contact sheets; detailed pages 5 and 6 for sample sizes",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -104,20 +105,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "f1112524adf175ad70d82bf03abe6204f83b54e4872fde9bdad6be7dcb63ba4c",
-      "size": 5198
+      "sha256": "1f53a5acc3319ef51c989722ee055e1b2ffa974a79c26f39e4c8c75290dd110a",
+      "size": 5849
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "69decd05517801e7b797968dfa7edfd15498994c70661c51b9cbc9531a4fbc5a",
-      "size": 3773
+      "sha256": "e4959be429f6a78a764927cc4c7b637e03c2b6ddb95241d2d6978f29ca9dfd95",
+      "size": 4005
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "11242a2014a8d61191c2ffe70a1e294fba34b75cf7b8b631d5fd3b02c85961bb",
-      "size": 24748
+      "sha256": "f9de51da4d36896c0954eca5678c3183090f4999498756981ff04e60ffd17f00",
+      "size": 27022
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "4c8f5c4702f21864736c2f395d5d41028adec2e412ffda6bd07b2db6247ff90e",
-      "size": 7543
+      "sha256": "b4c8c17cf148e650e6c43e1ed069ed1b6207c1f4e698ef275faaaac719e632b9",
+      "size": 7994
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -192,12 +193,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "80f1d893c344e054f92c6523581843729917c919d4f643264492480165521218",
-      "size": 259117
+      "sha256": "fcfa82b8b0f7db624896326568d2f567dcd90147c118bc9012368c0c5563befc",
+      "size": 264865
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "2da6139bd0acf93cc9e37c924917e49281879577a927f8edb4f249b942805ffe",
-      "size": 20770
+      "sha256": "deb32f88d72cb23247c72be6429928ac5e11ee55f4bddceec7d18b71eaa3a18d",
+      "size": 21726
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -230,42 +231,42 @@
   },
   "placeholder_slides": [
     {
-      "number": 21,
+      "number": 22,
       "id": "polemo2-transformer-delete",
       "title": "PolEmo2 / HerBERT: usuwanie słów"
     },
     {
-      "number": 22,
+      "number": 23,
       "id": "polemo2-transformer-mask",
       "title": "PolEmo2 / HerBERT: maskowanie słów"
     },
     {
-      "number": 23,
+      "number": 24,
       "id": "snli-transformer-delete",
       "title": "SNLI / DistilBERT: usuwanie słów"
     },
     {
-      "number": 24,
+      "number": 25,
       "id": "snli-transformer-mask",
       "title": "SNLI / DistilBERT: maskowanie słów"
     },
     {
-      "number": 25,
+      "number": 26,
       "id": "cdsc-transformer-delete",
       "title": "CDSC-E / HerBERT: usuwanie słów"
     },
     {
-      "number": 26,
+      "number": 27,
       "id": "cdsc-transformer-mask",
       "title": "CDSC-E / HerBERT: maskowanie słów"
     },
     {
-      "number": 27,
+      "number": 28,
       "id": "transformer-enpl",
       "title": "Transformery EN/PL: porównanie wierności"
     },
     {
-      "number": 28,
+      "number": 29,
       "id": "transformer-perturbations",
       "title": "Transformery: czy perturbacja zmienia ocenę metod?"
     }
@@ -340,6 +341,27 @@
     },
     "raw_bilstm_tuning_counts_and_axes": "passed; all 240 recorded trials inspected"
   },
+  "sample_sizes": {
+    "prediction_tests": {
+      "sst2": 872,
+      "snli": 9824,
+      "polemo2": 722,
+      "cdsc_e": 1000
+    },
+    "sst2_xai_all_method_comparison_unique_inputs": 250,
+    "sst2_fast_method_full_inputs": 872,
+    "b_validation_unique_pairs": {
+      "snli": 6,
+      "cdsc_e": 6
+    },
+    "b_model_input_evaluations": 90,
+    "b_accepted_model_input_evaluations": 81,
+    "b_matched_inputs_per_model_range": [
+      3,
+      6
+    ],
+    "distinct_b_inputs_verified_from": "input_digest of all 90 imported IG records"
+  },
   "architecture_head_explanation": {
     "source": "neural/bilstm.py",
     "sha256": "1d3651512ce0931c18443a2f716f7811b8e4ff42224b43d87eb07da406eb2d99",
@@ -350,12 +372,6 @@
       "abs(u-v)",
       "u*v"
     ],
-    "notes_explain": [
-      "ordered sentence roles",
-      "absolute feature differences",
-      "elementwise interactions",
-      "linear classifier limitation",
-      "no direct entailment guarantee"
-    ]
+    "explanation_in_notes": true
   }
 }
