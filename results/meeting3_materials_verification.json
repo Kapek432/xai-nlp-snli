@@ -88,7 +88,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 39 pages via rendered contact sheets; detailed IG sequence pages 16-19",
+    "deck": "39 pages reviewed previously; revised Captum/Gauss slide 18 rendered and inspected",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -116,8 +116,8 @@
       "size": 4554
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "57508118b58581347d7d36b9df75fabee8b02d87e964b07567a71f42a02c6a30",
-      "size": 37266
+      "sha256": "8c75657d2e7eea9a8eefae51f92dea601ac3fcb854f6f87fd76329832afe7bf1",
+      "size": 38351
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
       "sha256": "5c4c79cc366bb10f97051b5306ea2b425ce67b87fa35a333fb6d753a18f51df1",
@@ -196,12 +196,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "933c3b1423434c371686dea2c890bc64f338b9d0b5941e1b4fb3e1ef6338fd62",
-      "size": 277583
+      "sha256": "1c773f9c9009084b1746cd9d0e4b90be815ec3b72cc43a5d5854fb23e4bf2bef",
+      "size": 279128
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "6e9ef7b17182bf6a64eeb4c1f804aae911b80639590252f513314849c056e836",
-      "size": 24304
+      "sha256": "ccb7481e077b6394f56cb6b156b43d046ff8eea203de5d78e2479f1d06838d25",
+      "size": 24421
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -452,5 +452,15 @@
       "sha256": "0df326f15c11d3961c90a6a8ca35928b86b748a24163d031c2798a430ec3bc25",
       "size": 2038
     }
+  },
+  "gauss_explanation": {
+    "slide": 18,
+    "source": "explain/gauss_diagnostic.py",
+    "source_sha256": "964f22642fc4af428289b24457e5c3787b7af6c233458fbbd60bf00d07a5a67e",
+    "rule": "Gauss-Legendre, mapped to [0,1]",
+    "fixed_nodes": 256,
+    "nonuniform_nodes_verified": true,
+    "positive_weights_sum_to_one_verified": true,
+    "distinguishes_quadrature_weights_from_model_parameters": true
   }
 }

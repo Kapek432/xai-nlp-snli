@@ -208,7 +208,13 @@ Idealna własność IG dotyczy całki. W kodzie całkę przybliżamy skończoną
 
 Captum jest biblioteką zawierającą implementację IG. Porównujemy ją z naszą implementacją, aby wychwycić różnice w kodzie. Taki test ma sens tylko wtedy, gdy obie dostają ten sam model, te same embeddingi wejścia i odniesienia, tę samą klasę docelową, precyzję oraz ten sam sposób przybliżenia całki. Inny punkt odniesienia lub schemat całkowania mógłby dawać inny wynik mimo poprawnego kodu.
 
-W tej osobnej kontroli użyliśmy kwadratury Gaussa z 256 punktami. Kwadratura to przybliżenie całki przez ważoną sumę obliczeń w wybranych punktach. Schemat Gaussa wskazuje miejsca na drodze, w których liczymy gradient, oraz wagi, z jakimi uwzględniamy wyniki w sumie. „Punkty” oznaczają pozycje obliczeń na drodze między odniesieniem a wejściem. Nie chodzi o 256 tekstów, kroków optymalizatora ani epok treningu. Nie zmieniamy wag modelu: jedynie liczymy wyjaśnienie już wytrenowanej sieci.
+**Co oznacza tu „Gauss”?** Chodzi o kwadraturę Gaussa-Legendre’a, czyli matematyczną metodę przybliżania całki. IG wymaga zebrania gradientów wzdłuż całej drogi od wektorów odniesienia do rzeczywistych embeddingów. Komputer nie oblicza gradientu w nieskończenie wielu miejscach tej drogi, więc wybieramy skończoną liczbę punktów i przybliżamy całkę ich ważoną sumą.
+
+Można myśleć o tym jak o szacowaniu pola pod krzywą: zamiast znać każdy punkt krzywej, odczytujemy wartości w wybranych miejscach i nadajemy im odpowiedni udział w wyniku. W metodzie Gaussa-Legendre’a miejsca pomiarów oraz współczynniki ich ważenia wynikają z ustalonej reguły matematycznej. Punkty nie tworzą zwykłej równomiernej siatki. Przy tej samej liczbie punktów obie implementacje korzystają z odpowiadających sobie miejsc i wag, dzięki czemu porównujemy ten sam sposób przybliżenia całki.
+
+W naszym porównaniu 256 punktów oznacza 256 miejsc na drodze od odniesienia do wejścia, w których liczymy gradient. Współczynnik wagi mówi, z jakim udziałem dany gradient trafia do sumy. Są to wagi reguły całkowania, a nie uczone parametry sieci. Nie trenujemy modelu, nie zmieniamy jego wag i nie dodajemy 256 tekstów: obliczamy wyjaśnienie pojedynczego wejścia dla ustalonego modelu.
+
+Dlaczego używamy takiego schematu? Pozwala przybliżyć całkę z określonym budżetem obliczeń. Nie zakładamy jednak, że sam wybór Gaussa zapewnia dokładny wynik w każdej sieci. Dlatego dalej sprawdzamy zupełność i stabilność przy zwiększaniu liczby punktów.
 
 Maksymalna różnica surowych atrybucji wyniosła około 3,98 × 10⁻⁹. Oznacza to praktycznie zgodne wyniki obu implementacji przy tym konkretnym ustawieniu. Nie mylimy tej różnicy z błędem zupełności z poprzedniego slajdu: tam porównywaliśmy sumę z różnicą logitów, tutaj porównujemy atrybucje dwóch implementacji.
 

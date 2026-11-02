@@ -260,15 +260,14 @@ Logit rośnie z 2 do 5, więc wkłady powinny sumować się do 3. Jeśli sumują
 \end{frame}
 % slide: ig-captum
 \begin{frame}{Kontrola 2: czy nasze IG zgadza się z Captum?}
-\begin{itemize}
-\item Captum dostarcza drugą implementację IG, z którą porównujemy nasz kod.
-\item Ustalamy ten sam model, wejście, cel i punkt odniesienia.
-\item W obu implementacjach stosujemy ten sam schemat Gaussa: 256 punktów na drodze od odniesienia do wejścia.
-\end{itemize}
-\begin{exampleblock}{Wynik kontroli dla BiLSTM B}
+Porównujemy własne IG z implementacją w Captum dla tego samego modelu, wejścia, klasy docelowej i punktu odniesienia.
+\begin{block}{Czym jest kwadratura Gaussa-Legendre'a?}
+To sposób przybliżenia całki: liczymy gradienty w wybranych punktach drogi i sumujemy je z odpowiednimi wagami. Punkty i wagi wynikają z reguły matematycznej; nie są uczone przez sieć.
+\end{block}
+\begin{exampleblock}{Wynik przy tym samym schemacie z 256 punktami}
 Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$. Implementacje dają praktycznie zgodne wyniki w tym ustawieniu.
 \end{exampleblock}
-\smallnote{256 to liczba punktów przybliżenia całki, nie tekstów ani epok. Zgodność dwóch implementacji na tej samej rozdzielczości nie dowodzi jeszcze zbieżności przybliżenia.}
+\smallnote{256 punktów to 256 miejsc obliczania gradientu między odniesieniem a wejściem, nie tekstów ani epok. Zgodność dwóch implementacji nie dowodzi jeszcze zbieżności przybliżenia.}
 \end{frame}
 % slide: ig-convergence
 \begin{frame}{Kontrola 3: czy wynik stabilizuje się?}
