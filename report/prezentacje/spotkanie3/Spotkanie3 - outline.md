@@ -26,7 +26,7 @@ Prezentacja: 41 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 20. **Kontrola 3: czy wynik stabilizuje się?** - Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
 21. **BiLSTM B: dostępność zaakceptowanych IG** - Braki IG są częścią wyniku.
 22. **Jak mierzymy wierność wyjaśnień?** - Dwie metryki odpowiadają na różne pytania.
-23. **SST-2: pełny odbiór XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
+23. **SST-2: pełne XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
 24. **SST-2 / DistilBERT: usuwanie słów** - W tym ustawieniu LIME i SHAP wyraźnie przewyższają losowy ranking w obu metrykach.
 25. **SST-2 / DistilBERT: maskowanie słów** - Ten sam ranking otrzymuje inne wartości wierności po zmianie usuwania na maskowanie.
 26. **PolEmo2 / HerBERT: usuwanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.

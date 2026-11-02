@@ -221,7 +221,6 @@ W tych eksperymentach Transformery mają wyższe średnie macro-F1 od wszystkich
 \begin{exampleblock}{Wniosek: przewaga w każdym z czterech zbiorów}
 \footnotesize Średnie macro-F1 Transformera jest wyższe o 5,89-9,80 p.p. Największą różnicę obserwujemy w PolEmo2, najmniejszą w SST-2.
 \end{exampleblock}
-\smallnote{Bez Transformera: najwyższe odnotowane macro-F1 w badanych wariantach; jest to opis wyników testowych. Słupki: średnie z 3 treningów, kreski: $\pm$ SD.}
 \end{frame}
 
 \section{Metody XAI i kontrola poprawności}
@@ -260,7 +259,7 @@ Zmianę logitu ustalonej klasy między punktem odniesienia a rzeczywistym wejśc
 \item $F_c(x)-F_c(x')$: zmiana logitu klasy $c$ między wejściem a punktem odniesienia.
 \item $\sum_i a_i$: suma policzonych wkładów; $\varepsilon$: ich rozbieżność z tą zmianą.
 \end{itemize}
-\begin{exampleblock}{Przykład rachunkowy, nie wynik eksperymentu}
+\begin{exampleblock}{Przykład rachunkowy}
 Logit rośnie z 2 do 5, więc wkłady powinny sumować się do 3. Jeśli sumują się do 2,98, błąd zupełności wynosi 0,02.
 \end{exampleblock}
 \smallnote{Mały błąd sumy nie gwarantuje dobrego rankingu: błędy wkładów poszczególnych słów mogą się znosić. Dlatego potrzebne są dalsze kontrole.}
@@ -287,7 +286,6 @@ $256\ \rightarrow\ 512\ \rightarrow\ 1024\ \rightarrow\ 2048\ \rightarrow\ 4096$
 \item \textbf{Stabilność:} największa zmiana wkładu słowa między tymi poziomami $\leq0{,}001$.
 \item Najwcześniejsza akceptacja: 1024 punkty; limit czasu: 180 sekund na przypadek.
 \end{itemize}
-\smallnote{To empiryczna kontrola w diagnostyce BiLSTM B, nie ścisłe oszacowanie błędu całki ani uniwersalne progi dla IG. Akceptacja wymaga również pozostałych kontroli protokołu.}
 \end{frame}
 % slide: coverage
 \begin{frame}{BiLSTM B: dostępność zaakceptowanych IG}
@@ -307,12 +305,12 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{block}{Sufficiency: zostawiamy ważne słowa}
 \[\operatorname{suff}(k)=p_c(x)-p_c(R_k)\qquad\downarrow\]
 \end{block}
-\smallnote{DeYoung i in. (2020). $k\in\{1,5,10,20,50\}$. Dwie interwencje: delete i mask. Zachowujemy także ujemne różnice. Maska: znacznik modelu, w BiLSTM \texttt{<unk>}.}
+\smallnote{DeYoung i in. (2020). $k\in\{1,5,10,20,50\}$. Dwie interwencje: delete i mask. Maska: znacznik modelu, w BiLSTM \texttt{<unk>}.}
 \end{frame}
 
 \section{Wyniki porównania wyjaśnień}
 % slide: sst-scope
-\begin{frame}{SST-2: pełny odbiór XAI, wspólna próba}
+\begin{frame}{SST-2: pełne XAI, wspólna próba}
 \begin{itemize}
 \item 39 zakończonych zadań właściwej oceny XAI.
 \item Metody szybsze: 18 zadań po 872 wejścia.
@@ -481,9 +479,9 @@ Osobno dla każdego zbioru, modelu i progu ważnych słów.
 \end{frame}
 % slide: snli-b
 \begin{frame}{SNLI / BiLSTM B: porównanie na walidacji}
-\slideplot{snli_b_delete.pdf}
+\centering\includegraphics[width=.81\linewidth]{snli_b_delete.pdf}
 \begin{exampleblock}{Wniosek na 6 parach przy 20\% słów}
-\footnotesize LIME, SHAP i okluzja/usuwanie mają większe comp. i mniejsze suff. niż IG. Comp. wynosi dla nich ok. 60 p.p., a dla IG 46,73 p.p.
+\footnotesize LIME, SHAP i okluzja/usuwanie mają większe comp. i mniejsze suff. niż IG. Comp. wynosi dla nich ok. 60 p.p., a dla IG 46,73 p.p. \textbf{Ujemna suff.} oznacza $p_c(R_k)>p_c(x)$: model jest pewniejszy po pozostawieniu wskazanych słów. Nie jest to ujemne prawdopodobieństwo ani dowód semantycznej wystarczalności.
 \end{exampleblock}
 \smallnote{B/fastText, trening 42, metody losowe 101; usuwanie, wspólne $n=6$ z walidacji. To opis próby diagnostycznej, bez populacyjnego rankingu metod.}
 \end{frame}
@@ -529,7 +527,6 @@ Eksplorator i porównanie metod korzystają z własnych wytrenowanych modeli ora
 \item \textbf{Porównanie metod:} heatmapy dla tego samego modelu, wejścia i klasy docelowej.
 \item \textbf{Comp./suff. pojedynczego przykładu:} ocena przez usuwanie słów.
 \end{itemize}
-\smallnote{Interaktywne demo nie zastępuje oceny na zbiorze testowym. Pełne widoki wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane.}
 \end{frame}
 
 \section{Ograniczenia i dalsze prace}
@@ -548,7 +545,7 @@ Wyniki testowe Transformerów i diagnostyka BiLSTM B mają różne próby i zakr
 % slide: conclusions
 \begin{frame}{Wnioski i następny krok}
 \begin{exampleblock}{Co już wiemy?}
-B przewyższa A w zbadanych konfiguracjach NLI. Transformery podnoszą jakość predykcji. Poprawność IG wymaga kontroli numerycznej, a porównanie metod zależy od interwencji.
+W NLI B - osobne kodowanie przesłanki i hipotezy - przewyższa A, gdzie para jest jednym ciągiem. Transformery podnoszą jakość predykcji. Poprawność IG wymaga kontroli numerycznej, a porównanie metod zależy od interwencji.
 \end{exampleblock}
 \begin{enumerate}
 \item Domknąć diagnostykę użycia przesłanki i analizę e-SNLI.

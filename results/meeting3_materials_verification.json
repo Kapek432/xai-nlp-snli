@@ -90,7 +90,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 41 pages via rendered contact sheets; detailed new comparison slide 15; existing local presentation edits retained",
+    "deck": "recompiled 41 pages; slides 34 and 41 rendered and inspected after explanatory annotations; prior full contact-sheet verification retained for unchanged graphics",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -114,12 +114,12 @@
       "size": 8400
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "f56b769ed4b84d6eea5455f7ebcde425dc409a11526e39732b2905e2401663cf",
-      "size": 5121
+      "sha256": "40aec5e76381e97daf6c8b651568e67a99f6bd6b558a23560af57c31905d559e",
+      "size": 5113
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "01652b03f4d1e5779ebad81c68985b890f491c116094e0f451ab48e148a9bb4f",
-      "size": 50891
+      "sha256": "49af39649f94993ae22a1b545efdcfbae2e22047540c5b7c1ecbb6c43c6c8cfa",
+      "size": 52022
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
       "sha256": "9dc3a78e6196907b1a16a7e580071aad42ef492d3a7bb73bdabc067f90dee774",
@@ -218,12 +218,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "7567bdcbb7a718046f95f7723511235df1927b27e0b462161e322d6adc07acb4",
-      "size": 314604
+      "sha256": "899921c855e3650fff1bc0a512aecc56f55be4dabba06a7ddc049efcda455770",
+      "size": 315460
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "0944a7844d4d39837667d4c0360c2ab02dcd89b8f68758da61381fabb334222f",
-      "size": 26188
+      "sha256": "9e18ba10131f8a67a8330733b9f7c3246a0f0095cc1b167f46b1fef4466af428",
+      "size": 25884
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",

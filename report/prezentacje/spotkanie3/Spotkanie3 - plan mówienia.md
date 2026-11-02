@@ -272,7 +272,7 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Uwaga do interpretacji:** Delete usuwa słowa, a mask pozostawia znaczniki w ich miejscach. W modelu BiLSTM jest to <unk>, a nie specjalny token Transformerów.
 
-## 23. SST-2: pełny odbiór XAI, wspólna próba
+## 23. SST-2: pełne XAI, wspólna próba
 
 **Główna myśl:** Liczba ocen nie jest liczbą unikalnych tekstów.
 
@@ -388,7 +388,11 @@ Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne ko
 
 **Ważne rozróżnienie legendy:** Okluzja/usuwanie i okluzja/maskowanie oznaczają dwie metody tworzenia rankingu. Na tym wykresie obie oceniamy przez usuwanie słów. Tryb budowy wyjaśnienia i interwencja ewaluacyjna są oddzielnymi ustawieniami.
 
-**Uwaga do interpretacji:** Mała celowo dobrana próba, jeden checkpoint i seed metod 101 ograniczają zakres wniosku. Ujemna suff. nie oznacza ujemnej pewności ani dowodu semantycznie poprawnego rozumowania.
+**Jak rozumieć ujemną sufficiency:** Definicja to `suff(k) = p_c(x) - p_c(R_k)`, gdzie `R_k` zawiera tylko wskazane słowa, a `c` jest klasą przewidzianą dla pełnego wejścia. Wartość ujemna oznacza więc `p_c(R_k) > p_c(x)`: po pozostawieniu fragmentu model przypisał średnio wyższe prawdopodobieństwo tej samej klasie niż przed interwencją. Na tym slajdzie dotyczy to przy 20% okluzji/usuwanie (-14,97 p.p.), LIME (-17,70 p.p.) i SHAP (-21,07 p.p.). Nie jest to ujemne prawdopodobieństwo.
+
+**Granica wniosku z ujemnej wartości:** Pominięte słowa mogły osłabiać wynik klasy, ale skrócona para zdań jest też nowym, potencjalnie nienaturalnym wejściem dla modelu. Dlatego ujemna sufficiency jest obserwacją o reakcji modelu na tę konkretną interwencję, a nie dowodem, że pozostawione słowa są semantycznie wystarczające ani że metoda jest ogólnie najlepsza.
+
+**Uwaga do interpretacji:** Mała celowo dobrana próba, jeden checkpoint i seed metod 101 ograniczają zakres wniosku.
 
 ## 35. CDSC-E / BiLSTM B: porównanie na walidacji
 
@@ -454,6 +458,6 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 
-Zachowujemy wnioski o jakości modeli, kontroli IG i wrażliwości na perturbację. Po uzupełnieniu ośmiu placeholderów dodajemy tu krótką syntezę XAI czterech zbiorów, opartą na ich porównaniu. Dalsze prace dotyczą użycia przesłanki, e-SNLI, ablacji i odpowiedzi na pytania badawcze w raporcie.
+W NLI wariant A podaje całą parę zdań do jednego BiLSTM, a B osobno koduje przesłankę i hipotezę, po czym porównuje ich wektory w głowicy. Dlatego zdanie o przewadze B oznacza przewagę tego drugiego sposobu reprezentacji pary w zbadanych konfiguracjach, nie uniwersalną przewagę każdej architektury oznaczonej literą B. Zachowujemy też wnioski o Transformerach, kontroli IG i wrażliwości na perturbację. Po uzupełnieniu ośmiu placeholderów dodajemy tu krótką syntezę XAI czterech zbiorów, opartą na ich porównaniu. Dalsze prace dotyczą użycia przesłanki, e-SNLI, ablacji i odpowiedzi na pytania badawcze w raporcie.
 
 **Uwaga do interpretacji:** Nie przygotowujemy końcowego rankingu metod przed analizą nowych wyników.
