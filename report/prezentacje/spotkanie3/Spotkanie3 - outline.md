@@ -1,6 +1,6 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 36 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Osobno pokazujemy liczebności testów predykcji i prób XAI oraz pochodzenie liczby treningów. Osiem jawnych placeholderów rezerwuje miejsce na wyniki XAI i zestawienia.
+Prezentacja: 39 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Kontrolę IG rozbito na cztery slajdy: intuicję, zupełność, zgodność z Captum i zbieżność. Osiem jawnych placeholderów rezerwuje miejsce na wyniki XAI i zestawienia.
 
 ## Kolejność slajdów
 
@@ -18,25 +18,28 @@ Prezentacja: 36 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 12. **BiLSTM: wyniki testowe PL** - Na CDSC-E wariant B wyraźnie przewyższa A przy obu inicjalizacjach embeddingów.
 13. **NLI: różnica B minus A** - Różnice liczymy po tych samych seedach.
 14. **Transformery: wyniki testowe EN/PL** - Wszystkie modele transformerowe są już wytrenowane.
-15. **Wspólny kontrakt porównania metod** - Porównanie wymaga stałego celu i wspólnych słów.
-16. **IG: co sprawdzamy przed interpretacją?** - Kontrola numeryczna poprzedza interpretację.
-17. **BiLSTM B: dostępność zaakceptowanych IG** - Braki IG są częścią wyniku.
-18. **Jak mierzymy wierność wyjaśnień?** - Dwie metryki odpowiadają na różne pytania.
-19. **SST-2: pełny odbiór XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
-20. **SST-2 / DistilBERT: usuwanie słów** - SST-2: ocena przez delete.
-21. **SST-2 / DistilBERT: maskowanie słów** - SST-2: ta sama ocena z maskowaniem.
-22. **PolEmo2 / HerBERT: usuwanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
-23. **PolEmo2 / HerBERT: maskowanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
-24. **SNLI / DistilBERT: usuwanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
-25. **SNLI / DistilBERT: maskowanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
-26. **CDSC-E / HerBERT: usuwanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
-27. **CDSC-E / HerBERT: maskowanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
-28. **Transformery EN/PL: porównanie wierności** - [PLACEHOLDER] Które obserwacje powtarzają się w EN/PL?
-29. **Transformery: czy perturbacja zmienia ocenę metod?** - [PLACEHOLDER] Jak zmiana perturbacji wpływa na porównanie metod?
-30. **SNLI / BiLSTM B: porównanie na walidacji** - SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
-31. **CDSC-E / BiLSTM B: porównanie na walidacji** - CDSC-E: ta sama procedura, inne dane.
-32. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
-33. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
-34. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
-35. **Ograniczenia interpretacji** - Omawiamy ograniczenia badania, a nie status pobierania wyników.
-36. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
+15. **Wspólny kontrakt porównania metod** - Metody mogą liczyć ważność inaczej, ale muszą być oceniane przy tym samym modelu, celu i zestawie słów.
+16. **IG: od punktu odniesienia do wkładu słowa** - IG przypisuje wkłady do zmiany wyniku względem wybranego odniesienia.
+17. **Kontrola 1: czy suma wkładów się zgadza?** - Suma atrybucji powinna odtwarzać różnicę logitu między wejściem a odniesieniem.
+18. **Kontrola 2: czy nasze IG zgadza się z Captum?** - Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
+19. **Kontrola 3: czy wynik stabilizuje się?** - Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
+20. **BiLSTM B: dostępność zaakceptowanych IG** - Braki IG są częścią wyniku.
+21. **Jak mierzymy wierność wyjaśnień?** - Dwie metryki odpowiadają na różne pytania.
+22. **SST-2: pełny odbiór XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
+23. **SST-2 / DistilBERT: usuwanie słów** - SST-2: ocena przez delete.
+24. **SST-2 / DistilBERT: maskowanie słów** - SST-2: ta sama ocena z maskowaniem.
+25. **PolEmo2 / HerBERT: usuwanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
+26. **PolEmo2 / HerBERT: maskowanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
+27. **SNLI / DistilBERT: usuwanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
+28. **SNLI / DistilBERT: maskowanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
+29. **CDSC-E / HerBERT: usuwanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
+30. **CDSC-E / HerBERT: maskowanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
+31. **Transformery EN/PL: porównanie wierności** - [PLACEHOLDER] Które obserwacje powtarzają się w EN/PL?
+32. **Transformery: czy perturbacja zmienia ocenę metod?** - [PLACEHOLDER] Jak zmiana perturbacji wpływa na porównanie metod?
+33. **SNLI / BiLSTM B: porównanie na walidacji** - SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
+34. **CDSC-E / BiLSTM B: porównanie na walidacji** - CDSC-E: ta sama procedura, inne dane.
+35. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
+36. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
+37. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
+38. **Ograniczenia interpretacji** - Omawiamy ograniczenia badania, a nie status pobierania wyników.
+39. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.

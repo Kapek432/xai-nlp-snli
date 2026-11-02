@@ -1,6 +1,6 @@
 # Spotkanie 3 - plan mówienia
 
-Notatki odpowiadają 36 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
+Notatki odpowiadają 39 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
 
 ## Przed prezentacją
 
@@ -174,23 +174,75 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Uwaga do interpretacji:** Wspólny protokół umożliwia porównanie metod, ale nie gwarantuje, że ich rankingi są wierne. Szczególnie attention rollout nie jest sam w sobie wyjaśnieniem przyczynowym konkretnej klasy. Kontrolę poprawności obliczeń i pomiar wierności omawiamy oddzielnie.
 
-## 16. IG: co sprawdzamy przed interpretacją?
+## 16. IG: od punktu odniesienia do wkładu słowa
 
-**Główna myśl:** Kontrola numeryczna poprzedza interpretację.
+**Główna myśl:** IG przypisuje wkłady do zmiany wyniku względem wybranego odniesienia.
 
-Zupełność sprawdza, czy suma atrybucji odtwarza różnicę logitu między wejściem a punktem odniesienia. Własne IG i Captum są bardzo bliskie dla identycznego schematu 256 punktów Gaussa. Osobno kontrolujemy zbieżność przy coraz większej liczbie punktów. Akceptacja wymaga także stabilizacji atrybucji między rozdzielczościami; najwcześniej następuje przy 1024 punktach.
+Zaczynamy od intuicji, bez testów i progów. Model przetwarza wektory słów, czyli embeddingi. Wybieramy punkt odniesienia x′: na pozycjach treści podstawiamy embedding PAD, zachowując długość wejścia, tokeny strukturalne i przynależność do przesłanki lub hipotezy. PAD jest tu konkretnym wektorem odniesienia; nie oznacza, że przekazujemy modelowi pusty tekst albo usuwamy te pozycje z obliczeń.
 
-**Uwaga do interpretacji:** Błąd zupełności ma jednostkę logitu. Kontrola Captum nie obejmowała całej adaptacyjnej drabiny, a zupełność nie wystarcza do dowodu wierności rankingu.
+Następnie przesuwamy wektory od odniesienia do rzeczywistego wejścia x. W połowie drogi są to pośrednie wektory, a nie zdanie z połową dopisanych słów. Gradient mówi, jak mała zmiana reprezentacji wpływa na wynik wybranej klasy. IG zbiera te gradienty wzdłuż drogi i uwzględnia różnicę między wejściem a odniesieniem. Wkłady wymiarów i podsłów agregujemy do słów według wspólnej reguły.
 
-## 17. BiLSTM B: dostępność zaakceptowanych IG
+Wyjaśniamy ustaloną klasę c przewidzianą na oryginalnym wejściu. W tej diagnostyce F_c to logit tej klasy: surowy wynik przed przeliczeniem na prawdopodobieństwo. Wkłady są względne wobec wybranego punktu odniesienia. Samo PAD nie jest gwarantowanym semantycznie neutralnym zdaniem.
+
+**Przejście:** Skoro obliczamy wkłady do zmiany wyniku, najpierw sprawdźmy, czy ich suma odtwarza tę zmianę.
+
+**Uwaga do interpretacji:** To objaśnienie IG i wyboru odniesienia. Kontrole na kolejnych slajdach dotyczą konkretnej diagnostyki BiLSTM B.
+
+## 17. Kontrola 1: czy suma wkładów się zgadza?
+
+**Główna myśl:** Suma atrybucji powinna odtwarzać różnicę logitu między wejściem a odniesieniem.
+
+Czytamy wzór od środka. x to reprezentacja rzeczywistego wejścia, x′ to reprezentacja odniesienia, a F_c oznacza logit ustalonej klasy. Różnica F_c(x) - F_c(x′) mówi, o ile zmienił się wynik modelu. a_i to policzony wkład danej cechy, a suma a_i zbiera wszystkie wkłady. Wartość bezwzględna różnicy tych dwóch liczb to błąd zupełności ε.
+
+Przykład wyłącznie rachunkowy: F_c(x′) = 2, F_c(x) = 5. Zmiana wynosi 3, więc oczekujemy sumy wkładów równej 3. Jeżeli obliczone atrybucje sumują się do 2,98, rozbieżność wynosi |2,98 - 3| = 0,02. Nie jest to 2% ani zmiana prawdopodobieństwa o 0,02: jednostką jest logit. W naszym protokole próg wynosi 0,01, więc taki błąd nie spełniłby tego kryterium na danej rozdzielczości.
+
+Idealna własność IG dotyczy całki. W kodzie całkę przybliżamy skończoną liczbą punktów, więc sprawdzamy wielkość pozostałego błędu. Niewielki ε jest przydatną kontrolą obliczeń, ale nie wystarcza. Dwa słowa mogą mieć błędy przeciwnych znaków, które znikną po zsumowaniu, mimo że poszczególne wkłady i ranking są niedokładne.
+
+**Przejście:** Dlatego oprócz sumy porównujemy również atrybucje z drugim sposobem implementacji.
+
+**Uwaga do interpretacji:** Przykład 2 → 5 i suma 2,98 objaśniają wzór; nie są pomiarem z naszych modeli ani dowodem jakości wyjaśnień.
+
+## 18. Kontrola 2: czy nasze IG zgadza się z Captum?
+
+**Główna myśl:** Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
+
+Captum jest biblioteką zawierającą implementację IG. Porównujemy ją z naszą implementacją, aby wychwycić różnice w kodzie. Taki test ma sens tylko wtedy, gdy obie dostają ten sam model, te same embeddingi wejścia i odniesienia, tę samą klasę docelową, precyzję oraz ten sam sposób przybliżenia całki. Inny punkt odniesienia lub schemat całkowania mógłby dawać inny wynik mimo poprawnego kodu.
+
+W tej osobnej kontroli użyliśmy kwadratury Gaussa z 256 punktami. Kwadratura to przybliżenie całki przez ważoną sumę obliczeń w wybranych punktach. Schemat Gaussa wskazuje miejsca na drodze, w których liczymy gradient, oraz wagi, z jakimi uwzględniamy wyniki w sumie. „Punkty” oznaczają pozycje obliczeń na drodze między odniesieniem a wejściem. Nie chodzi o 256 tekstów, kroków optymalizatora ani epok treningu. Nie zmieniamy wag modelu: jedynie liczymy wyjaśnienie już wytrenowanej sieci.
+
+Maksymalna różnica surowych atrybucji wyniosła około 3,98 × 10⁻⁹. Oznacza to praktycznie zgodne wyniki obu implementacji przy tym konkretnym ustawieniu. Nie mylimy tej różnicy z błędem zupełności z poprzedniego slajdu: tam porównywaliśmy sumę z różnicą logitów, tutaj porównujemy atrybucje dwóch implementacji.
+
+Obie implementacje mogą zgodnie przybliżać całkę zbyt małą liczbą punktów. Dlatego zgodność przy 256 nie kończy kontroli. Nie twierdzimy też, że Captum porównywano na wszystkich 512, 1024, 2048 i 4096 punktach.
+
+**Przejście:** Teraz zwiększamy liczbę punktów i sprawdzamy, czy wynik przestaje się istotnie zmieniać.
+
+**Uwaga do interpretacji:** Zgodność implementacji nie oznacza jeszcze zbieżności przybliżenia ani wierności rankingu słów.
+
+## 19. Kontrola 3: czy wynik stabilizuje się?
+
+**Główna myśl:** Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
+
+Korzystamy z kolejnych rozdzielczości: 256, 512, 1024, 2048 i 4096 punktów Gaussa. Więcej punktów oznacza gęstsze przybliżenie całki, a nie trening modelu na większej liczbie danych. Porównujemy dwie ostatnie rozdzielczości i sprawdzamy dwa główne warunki jednocześnie.
+
+Pierwszy warunek to zupełność: bezwzględny błąd sumy wkładów względem zmiany logitu musi wynosić najwyżej 0,01 na obu ostatnich poziomach. Drugi to stabilność: porównujemy wkład każdego słowa między tymi poziomami i bierzemy największą bezwzględną różnicę. Musi być nie większa niż 0,001. Dzięki temu nie ograniczamy się do sprawdzenia samej sumy, w której błędy mogłyby się znosić.
+
+Przykładowo para 512/1024 może być pierwszą akceptowaną parą, bo protokół wymaga co najmniej 1024 punktów na dokładniejszym poziomie. Jeśli warunki nie przechodzą, próbujemy 2048, a potem 4096. Zatrzymujemy się przy pierwszej parze spełniającej kryteria i pozostałe kontrole. Cały przypadek ma limit 180 sekund; timeout oznacza brak dostępnego IG, a nie zerowe atrybucje.
+
+Pozostałe kontrole obejmują zgodność wyjściowego logitu przy zmianie precyzji obliczeń oraz sprawdzenie gradientu przez małe zaburzenie wejścia. Ich zadaniem jest wychwycenie dodatkowych problemów numerycznych. Progi i drabina są naszym ustalonym protokołem diagnostycznym dla BiLSTM B, nie uniwersalną receptą dla dowolnego modelu. Stabilność między dwoma przybliżeniami jest kontrolą empiryczną, nie ścisłym dowodem błędu całki.
+
+**Przejście:** Po tych kontrolach możemy pokazać, dla ilu przypadków mamy zaakceptowane wyjaśnienie: 81 z 90 par model-wejście.
+
+**Uwaga do interpretacji:** Również zaakceptowany wynik numeryczny wymaga osobnej oceny wierności metodami perturbacyjnymi.
+
+## 20. BiLSTM B: dostępność zaakceptowanych IG
 
 **Główna myśl:** Braki IG są częścią wyniku.
 
-Z 90 zaplanowanych przypadków zaakceptowano 81. Pięć nie przeszło kryteriów numerycznych, cztery przekroczyły limit 180 sekund. Dostępność jest nierówna między wariantami, szczególnie dla SNLI/scratch. Porównania ograniczamy do tych samych zaakceptowanych wejść dla wszystkich metod danego modelu.
+Z 90 zaplanowanych przypadków model-wejście, opartych na 12 różnych parach walidacyjnych, zaakceptowano 81. Pięć nie przeszło kryteriów numerycznych, cztery przekroczyły limit 180 sekund. Dostępność jest nierówna między wariantami, szczególnie dla SNLI/scratch. Porównania ograniczamy do tych samych zaakceptowanych wejść dla wszystkich metod danego modelu.
 
 **Uwaga do interpretacji:** Nie zastępujemy braków zerowymi atrybucjami. Wyniki po wykluczeniu przypadków są warunkowe i wykluczenia mogą być systematyczne.
 
-## 18. Jak mierzymy wierność wyjaśnień?
+## 21. Jak mierzymy wierność wyjaśnień?
 
 **Główna myśl:** Dwie metryki odpowiadają na różne pytania.
 
@@ -198,7 +250,7 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Uwaga do interpretacji:** Delete usuwa słowa, a mask pozostawia znaczniki w ich miejscach. W modelu BiLSTM jest to <unk>, a nie specjalny token Transformerów.
 
-## 19. SST-2: pełny odbiór XAI, wspólna próba
+## 22. SST-2: pełny odbiór XAI, wspólna próba
 
 **Główna myśl:** Liczba ocen nie jest liczbą unikalnych tekstów.
 
@@ -206,7 +258,7 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Uwaga do interpretacji:** Pasma są punktowymi przedziałami bootstrap po wejściach, warunkowymi względem checkpointu i seeda metody; nie służą do twierdzenia o ogólnej istotności całych krzywych.
 
-## 20. SST-2 / DistilBERT: usuwanie słów
+## 23. SST-2 / DistilBERT: usuwanie słów
 
 **Główna myśl:** SST-2: ocena przez delete.
 
@@ -214,7 +266,7 @@ Najpierw czytamy osie i kierunki obu metryk. Przy 20% słów comp. LIME wynosi 6
 
 **Uwaga do interpretacji:** Różnica LIME-SHAP jest mała; nie ogłaszamy zwycięzcy na podstawie samego położenia średnich lub nakładania pasm.
 
-## 21. SST-2 / DistilBERT: maskowanie słów
+## 24. SST-2 / DistilBERT: maskowanie słów
 
 **Główna myśl:** SST-2: ta sama ocena z maskowaniem.
 
@@ -222,7 +274,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Ujemna sufficiency jest dopuszczalną różnicą prawdopodobieństw; nie jest ujemną pewnością modelu.
 
-## 22. PolEmo2 / HerBERT: usuwanie słów
+## 25. PolEmo2 / HerBERT: usuwanie słów
 
 **Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
 
@@ -230,7 +282,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 23. PolEmo2 / HerBERT: maskowanie słów
+## 26. PolEmo2 / HerBERT: maskowanie słów
 
 **Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
 
@@ -238,7 +290,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 24. SNLI / DistilBERT: usuwanie słów
+## 27. SNLI / DistilBERT: usuwanie słów
 
 **Główna myśl:** SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
 
@@ -246,7 +298,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 25. SNLI / DistilBERT: maskowanie słów
+## 28. SNLI / DistilBERT: maskowanie słów
 
 **Główna myśl:** SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
 
@@ -254,7 +306,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 26. CDSC-E / HerBERT: usuwanie słów
+## 29. CDSC-E / HerBERT: usuwanie słów
 
 **Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
 
@@ -262,7 +314,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 27. CDSC-E / HerBERT: maskowanie słów
+## 30. CDSC-E / HerBERT: maskowanie słów
 
 **Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
 
@@ -270,7 +322,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 28. Transformery EN/PL: porównanie wierności
+## 31. Transformery EN/PL: porównanie wierności
 
 **Główna myśl:** Które obserwacje powtarzają się w EN/PL?
 
@@ -278,7 +330,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Porównania między zbiorami opisują różne zadania i domeny. Różnice językowe nie są izolowanym czynnikiem.
 
-## 29. Transformery: czy perturbacja zmienia ocenę metod?
+## 32. Transformery: czy perturbacja zmienia ocenę metod?
 
 **Główna myśl:** Jak zmiana perturbacji wpływa na porównanie metod?
 
@@ -286,7 +338,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Porównania między zbiorami opisują różne zadania i domeny. Różnice językowe nie są izolowanym czynnikiem.
 
-## 30. SNLI / BiLSTM B: porównanie na walidacji
+## 33. SNLI / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
 
@@ -294,7 +346,7 @@ Pokazujemy B/fastText z seedem 42 i sześć wspólnych zaakceptowanych wejść. 
 
 **Uwaga do interpretacji:** Bez przedziałów populacyjnych, bez porównywania wielkości efektu z testowym SST-2 jako równoważnych oszacowań.
 
-## 31. CDSC-E / BiLSTM B: porównanie na walidacji
+## 34. CDSC-E / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** CDSC-E: ta sama procedura, inne dane.
 
@@ -302,7 +354,7 @@ W polskim NLI wykorzystujemy tę samą rodzinę modelu i ustawienia ilustracji, 
 
 **Uwaga do interpretacji:** Inny zbiór i inny checkpoint pozostają czynnikami zakłócającymi interpretację językową.
 
-## 32. Wynik zależy od sposobu perturbacji
+## 35. Wynik zależy od sposobu perturbacji
 
 **Główna myśl:** Sposób oceny może zmienić znak kontrastu.
 
@@ -310,7 +362,7 @@ W tabeli odejmujemy wynik occlusion/delete od IG dla tych samych wejść. Dla co
 
 **Uwaga do interpretacji:** Nazwa occlusion/delete dotyczy tworzenia atrybucji, a kolumna perturbacja sposobu mierzenia ich wierności. To dwa różne ustawienia.
 
-## 33. Przykład EN: te same słowa, różne atrybucje
+## 36. Przykład EN: te same słowa, różne atrybucje
 
 **Główna myśl:** Krótki przykład EN ułatwia odczyt map.
 
@@ -318,7 +370,7 @@ Przesłanka brzmi „Trucks racing”, hipoteza „There are vehicles.”. Pokaz
 
 **Uwaga do interpretacji:** Przykład to najkrótsze wejście rangi 0 w zaplanowanej kohorcie walidacyjnej; nie wybieraliśmy go po atrakcyjności wyjaśnienia lub poprawności predykcji.
 
-## 34. Przykład PL: wyjaśnienie pary zdań
+## 37. Przykład PL: wyjaśnienie pary zdań
 
 **Główna myśl:** Polska para ujawnia także wkład interpunkcji.
 
@@ -326,7 +378,7 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
 
-## 35. Ograniczenia interpretacji
+## 38. Ograniczenia interpretacji
 
 **Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
@@ -334,7 +386,7 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 36. Wnioski i następny krok
+## 39. Wnioski i następny krok
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 

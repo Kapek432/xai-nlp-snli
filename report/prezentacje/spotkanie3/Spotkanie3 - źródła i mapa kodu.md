@@ -20,28 +20,30 @@ Na slajdzie 8 liczby wariantów po zbiorach wynikają bezpośrednio z macierzy w
 
 Na slajdzie 9 liczba czterech konfiguracji wynika z osobnego dostrajania dla czterech zbiorów, a liczba trzech powtórzeń z seedów 42/43/44. Siatka w `configs/config.yaml` obejmuje dwa learning rate, dwa weight decay i dwa limity długości wejścia na zbiór: 8 prób na zbiór. Zgodność liczby ośmiu prób i trzech końcowych seedów potwierdza raport odbioru archiwów. Slajd 10 pokazuje 32 próby strojenia i 12 treningów końcowych.
 
-## Slajdy 15-18: metody, IG i metryki
+## Slajdy 15-21: metody, IG i metryki
 
 Implementacje: `explain/ig.py`, `grad_x_input.py`, `occlusion.py`, `lime_expl.py`, `shap_expl.py`, `attention.py`, `random_baseline.py`. Uzgodnienie słów i perturbacji: `explain/perturbation_context.py`, `eval/`. Definicja IG: Sundararajan i in. (2017), cytowanie `sundararajan2017`; metryki comp./suff.: DeYoung i in. (2020), `deyoung2020`. Pełna bibliografia jest w `report/literatura.bib`, lokalna dokumentacja dowodów literaturowych w `report/citation_evidence_audit.md`.
 
 Kontrola Captum przy 256 punktach: `results/bilstm_ig_gauss_B_validation_analysis.json`; maksymalna różnica surowych atrybucji wynosi dokładnie `3.984412855206898e-09`, na slajdzie zaokrąglona do `3.98e-09`. Adaptacyjna diagnostyka: `results/bilstm_ig_diagnostics_completion.json`. To odrębne kontrole; nie twierdzimy, że Captum sprawdzono na wszystkich rozdzielczościach adaptacyjnych. Tabela dostępności pochodzi z grup w zweryfikowanych danych wykresów BiLSTM B.
 
-## Slajdy 19-21: SST-2 XAI
+Slajdy 16-19 rozdzielają intuicję IG, zupełność, porównanie implementacji i kontrolę zbieżności. Protokół i progi: `results/bilstm_ig_diagnostics_plan.json`; warunki ostatniej pary rozdzielczości: `explain/gauss_refinement_diagnostic.py`. Kryteria dotyczą ostatnich dwóch kolejnych poziomów, a dokładniejszy musi mieć co najmniej 1024 punkty. Przykład sumy wkładów 2,98 przy zmianie logitu 3 nie pochodzi z pomiarów. Slajd 20 pokazuje dostępność zaakceptowanych ocen model-wejście, a 21 metryki wierności.
+
+## Slajdy 22-24: SST-2 XAI
 
 Dowody odbioru i statystyk: `results/sst2_xai_import_verification.json`, `results/sst2_xai_statistics_verification.json`, `results/sst2_xai_figures_verification.json`. Właściwe dane: wskazany w ostatnim pliku `statistics_path` z analizą `sst2-common250`. Generator kontroluje SHA-256 źródła. Na slajdach pokazano siedem metod dla treningu 42 i seeda metod losowych 101. Każda krzywa korzysta z tych samych 250 wejść, nie z mieszanki prób 872/250. Przedziały: percentylowy bootstrap 1000 losowań, 95%, punktowo i warunkowo względem checkpointu oraz seeda metody. Krzywe nie agregują zmienności treningów.
 
-## Slajdy 22-29: placeholdery na nowe wyniki Transformerów
+## Slajdy 25-32: placeholdery na nowe wyniki Transformerów
 
-Slajdy 22-23: PolEmo2/HerBERT, 24-25: SNLI/DistilBERT, 26-27: CDSC-E/HerBERT. Dla każdego zbioru rezerwujemy osobno usuwanie i maskowanie słów. Slajd 28 zestawia wierność w czterech zbiorach, a 29 kontrasty perturbacji. W obecnej wersji są to wyłącznie miejsca na treść, bez wyników liczbowych, wykresów ani empirycznych wniosków. Przed uzupełnieniem sprawdzamy odbiór całej kampanii, wspólne identyfikatory wejść, checkpointy, seedy i zakres niepewności; dokumentujemy nowe źródła w manifeście. Nie przenosimy wartości ani wniosków ze SST-2 do pozostałych zbiorów. Notatki są instrukcją uzupełnienia, nie gotowym opisem nieotrzymanych wyników.
+Slajdy 25-26: PolEmo2/HerBERT, 27-28: SNLI/DistilBERT, 29-30: CDSC-E/HerBERT. Dla każdego zbioru rezerwujemy osobno usuwanie i maskowanie słów. Slajd 31 zestawia wierność w czterech zbiorach, a 32 kontrasty perturbacji. W obecnej wersji są to wyłącznie miejsca na treść, bez wyników liczbowych, wykresów ani empirycznych wniosków. Przed uzupełnieniem sprawdzamy odbiór całej kampanii, wspólne identyfikatory wejść, checkpointy, seedy i zakres niepewności; dokumentujemy nowe źródła w manifeście. Nie przenosimy wartości ani wniosków ze SST-2 do pozostałych zbiorów. Notatki są instrukcją uzupełnienia, nie gotowym opisem nieotrzymanych wyników.
 
-## Slajdy 30-32: BiLSTM B
+## Slajdy 33-35: BiLSTM B
 
 Źródła: `results/bilstm_method_comparison_completion.json`, `results/bilstm_method_comparison_analysis.json`, `results/bilstm_method_figures_verification.json`. Dane krzywych: `results/figures/bilstm-methods-9554969945a38ad4/plot_data.json`, sprawdzane po SHA-256. Slajdy wykorzystują B/fastText, seed treningu 42, sześć wspólnych zaakceptowanych wejść każdego zbioru. Metody losowe: seed 101. Tabela wrażliwości pokazuje różnicę IG minus occlusion/delete dla k=20% w p.p. prawdopodobieństwa. Nazwa metody occlusion/delete i perturbacja użyta do jej oceny są oddzielnymi ustawieniami. Brak populacyjnych CI i testów istotności dla celowo dobranej próby B.
 
-## Slajdy 33-34: rzeczywiste mapy atrybucji
+## Slajdy 36-37: rzeczywiste mapy atrybucji
 
 Wybrano najkrótsze wejście rangi 0 z kohorty diagnostycznej dla SNLI i CDSC-E, przed interpretacją wyniku. SNLI: pozycja źródłowa 5363, CDSC-E: 78, oba podział `val`. Model B/fastText, trening 42. IG, occlusion/delete, LIME 101 i SHAP 101 korzystają z tej samej pierwotnej klasy docelowej. SNLI: model przewiduje contradiction dla „Trucks racing” i „There are vehicles.”; CDSC-E: neutral dla pokazanej polskiej pary. To predykcje modelu, nie twierdzenia o etykietach wzorcowych. Znak i słowa pochodzą bezpośrednio z zapisanych atrybucji. Natężenie kolorów normalizowane jest przez maksymalny moduł wkładu osobno dla każdej metody, wyłącznie wizualnie. Pełne konteksty, identyfikatory wejść i zadań zawiera manifest źródeł. `eval/bilstm_figure_data.py:verified_comparison` weryfikuje wszystkie surowe rekordy bez wykonywania modeli.
 
-## Slajdy 35-36: ograniczenia i dalsze prace
+## Slajdy 38-39: ograniczenia i dalsze prace
 
 Slajdy końcowe są przygotowane pod docelowe wystąpienie po uzupełnieniu wyników. Wersja robocza zachowuje jawne placeholdery; nie deklaruje ich wcześniejszego importu. Odbiór trzech kampanii nie jest przedstawiany jako przyszły temat spotkania. Małe porównanie B oraz gotowa aplikacja nie zastępują tych wyników. Nie wnioskujemy o samym efekcie języka, nie utożsamiamy udziału hipotezy z ignorowaniem przesłanki i nie traktujemy zgodności z Captum jako dowodu semantycznej poprawności wyjaśnienia. RQ3, e-SNLI i pełna macierz ablacji pozostają otwarte.

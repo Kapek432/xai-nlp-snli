@@ -233,27 +233,64 @@ IG i gradient: atrybucje w skali logitu. Metody perturbacyjne: zmiany prawdopodo
 \smallnote{SHAP: PermutationExplainer; rollout opisuje przepływ uwagi, bez gwarancji przyczynowej wierności.}
 \end{frame}
 % slide: ig-check
-\begin{frame}{IG: co sprawdzamy przed interpretacją?}
-\begin{block}{Zupełność dla ustalonego logitu $F_c$}
+\begin{frame}{IG: od punktu odniesienia do wkładu słowa}
+\begin{enumerate}
+\item \textbf{Punkt odniesienia:} zastępujemy wektory słów treści embeddingami PAD. Zachowujemy długość i strukturę pary.
+\item \textbf{Droga do wejścia:} płynnie przechodzimy od tych wektorów do embeddingów rzeczywistych słów.
+\item \textbf{Atrybucje:} zbieramy gradienty na tej drodze i obliczamy wkłady przypisane słowom.
+\end{enumerate}
+\begin{block}{Co wyjaśniamy?}
+Zmianę logitu ustalonej klasy między punktem odniesienia a rzeczywistym wejściem. Logit to wynik modelu przed przeliczeniem na prawdopodobieństwo.
+\end{block}
+\smallnote{Obliczenia wykonujemy na wektorach, nie na zdaniach powstających przez dopisywanie słów. Punkt odniesienia jest wyborem metody, a nie neutralnym tekstem. Sundararajan i in. (2017).}
+\end{frame}
+% slide: ig-completeness
+\begin{frame}{Kontrola 1: czy suma wkładów się zgadza?}
+\begin{block}{Zupełność IG}
 \[\varepsilon=\left|\sum_i a_i-\big(F_c(x)-F_c(x')\big)\right|.\]
-Punkt odniesienia: embeddingi PAD dla treści; struktura pary pozostaje ustalona.
 \end{block}
 \begin{itemize}
-\item Własne IG vs Captum: ten sam schemat Gaussa, 256 punktów.
-\item Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$.
-\item Osobno: adaptacyjne 256/512/1024/2048/4096 punktów.
-\item Akceptacja: błąd zupełności $\leq0{,}01$ logitu i stabilizacja $\leq0{,}001$.
+\item $F_c(x)-F_c(x')$: zmiana logitu klasy $c$ między wejściem a punktem odniesienia.
+\item $\sum_i a_i$: suma policzonych wkładów; $\varepsilon$: ich rozbieżność z tą zmianą.
 \end{itemize}
-\smallnote{Sundararajan i in. (2017). Zgodność implementacji nie dowodzi jakości rankingu słów; kontrola Captum dotyczy 256 punktów.}
+\begin{exampleblock}{Przykład rachunkowy, nie wynik eksperymentu}
+Logit rośnie z 2 do 5, więc wkłady powinny sumować się do 3. Jeśli sumują się do 2,98, błąd zupełności wynosi 0,02.
+\end{exampleblock}
+\smallnote{Mały błąd sumy nie gwarantuje dobrego rankingu: błędy wkładów poszczególnych słów mogą się znosić. Dlatego potrzebne są dalsze kontrole.}
+\end{frame}
+% slide: ig-captum
+\begin{frame}{Kontrola 2: czy nasze IG zgadza się z Captum?}
+\begin{itemize}
+\item Captum dostarcza drugą implementację IG, z którą porównujemy nasz kod.
+\item Ustalamy ten sam model, wejście, cel i punkt odniesienia.
+\item W obu implementacjach stosujemy ten sam schemat Gaussa: 256 punktów na drodze od odniesienia do wejścia.
+\end{itemize}
+\begin{exampleblock}{Wynik kontroli dla BiLSTM B}
+Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$. Implementacje dają praktycznie zgodne wyniki w tym ustawieniu.
+\end{exampleblock}
+\smallnote{256 to liczba punktów przybliżenia całki, nie tekstów ani epok. Zgodność dwóch implementacji na tej samej rozdzielczości nie dowodzi jeszcze zbieżności przybliżenia.}
+\end{frame}
+% slide: ig-convergence
+\begin{frame}{Kontrola 3: czy wynik stabilizuje się?}
+\begin{block}{Zwiększamy dokładność przybliżenia}
+\centering
+$256\ \rightarrow\ 512\ \rightarrow\ 1024\ \rightarrow\ 2048\ \rightarrow\ 4096$ punktów.
+\end{block}
+\begin{itemize}
+\item \textbf{Zupełność:} błąd $\leq0{,}01$ logitu na dwóch ostatnich poziomach.
+\item \textbf{Stabilność:} największa zmiana wkładu słowa między tymi poziomami $\leq0{,}001$.
+\item Najwcześniejsza akceptacja: 1024 punkty; limit czasu: 180 sekund na przypadek.
+\end{itemize}
+\smallnote{To empiryczna kontrola w diagnostyce BiLSTM B, nie ścisłe oszacowanie błędu całki ani uniwersalne progi dla IG. Akceptacja wymaga również pozostałych kontroli protokołu.}
 \end{frame}
 % slide: coverage
 \begin{frame}{BiLSTM B: dostępność zaakceptowanych IG}
 \centering\small
 \input{generated/coverage.tex}
-\begin{alertblock}{81 z 90 wejść, nie 90 z 90}
+\begin{alertblock}{81 z 90 przypadków model-wejście}
 5 przypadków nie spełniło kryteriów numerycznych, 4 przekroczyły limit czasu. Nie zastępujemy braków zerami.
 \end{alertblock}
-\smallnote{Po 6 wejść walidacyjnych na model. Porównania wszystkich metod ograniczamy do wspólnych, zaakceptowanych wejść danego modelu.}
+\smallnote{12 różnych par walidacyjnych ocenianych przez wiele modeli. Porównania metod ograniczamy do tych samych zaakceptowanych wejść danego modelu.}
 \end{frame}
 % slide: metrics
 \begin{frame}{Jak mierzymy wierność wyjaśnień?}
