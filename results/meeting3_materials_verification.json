@@ -85,7 +85,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 36 pages via rendered contact sheets; detailed pages 5 and 6 for sample sizes",
+    "deck": "36-page deck reviewed previously; revised PL results slide 12 rendered and inspected",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -109,12 +109,12 @@
       "size": 5849
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "e4959be429f6a78a764927cc4c7b637e03c2b6ddb95241d2d6978f29ca9dfd95",
-      "size": 4005
+      "sha256": "7afadbf1e637b1561146866449bfd0939e0fff6e8ea19f4e50c9706202dbe785",
+      "size": 4046
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "f9de51da4d36896c0954eca5678c3183090f4999498756981ff04e60ffd17f00",
-      "size": 27022
+      "sha256": "20bcf12e4427d0acc58786022fe2cb29c948e6a32cdfe5f67bf624b5e55e0413",
+      "size": 27805
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
       "sha256": "b4c8c17cf148e650e6c43e1ed069ed1b6207c1f4e698ef275faaaac719e632b9",
@@ -193,12 +193,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "fcfa82b8b0f7db624896326568d2f567dcd90147c118bc9012368c0c5563befc",
-      "size": 264865
+      "sha256": "1048e344ae20aa33630c948b8977d8dee9437995a725fdafc132c133c0a3f8f9",
+      "size": 265338
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "deb32f88d72cb23247c72be6429928ac5e11ee55f4bddceec7d18b71eaa3a18d",
-      "size": 21726
+      "sha256": "1b8efe7960b0d62c402a1a9f0780fd90e304e24487ac15459492e257f8761ec6",
+      "size": 21862
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -373,5 +373,17 @@
       "u*v"
     ],
     "explanation_in_notes": true
+  },
+  "pl_results_main_conclusion": {
+    "scope": "CDSC-E B-minus-A, mean paired training seeds",
+    "macro_f1_gain_pp": {
+      "fasttext": 26.33,
+      "scratch": 25.61
+    },
+    "accuracy_gain_pp": {
+      "fasttext": 10.47,
+      "scratch": 13.63
+    },
+    "source": "results/bilstm_training_comparison.json"
   }
 }

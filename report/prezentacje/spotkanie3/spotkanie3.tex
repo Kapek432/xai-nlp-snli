@@ -193,10 +193,10 @@ Transformery & 4 & $4\times8=32$ & $4\times3=12$ \\
 \begin{frame}{BiLSTM: wyniki testowe PL}
 \centering\footnotesize
 \input{generated/bilstm_pl.tex}
-\begin{exampleblock}{Nie ma jednej najlepszej inicjalizacji}
-Na CDSC-E wariant B/scratch osiąga macro-F1 84,46\%, a B/fastText 79,17\%. Na PolEmo2 przewagę ma fastText.
+\begin{exampleblock}{CDSC-E: wyraźna przewaga B nad A}
+Macro-F1 rośnie o \textbf{26,33 p.p. dla fastText} i \textbf{25,61 p.p. dla scratch}. Przewaga B występuje przy obu inicjalizacjach embeddingów.
 \end{exampleblock}
-\smallnote{Średnia $\pm$ SD z 3 treningów. PolEmo2: $n=722$, CDSC-E: $n=1000$.}
+\smallnote{Druga obserwacja: na CDSC-E B/scratch przewyższa B/fastText; na PolEmo2 fastText przewyższa scratch. Średnia $\pm$ SD z 3 treningów. PolEmo2: $n=722$, CDSC-E: $n=1000$.}
 \end{frame}
 % slide: paired
 \begin{frame}{NLI: różnica B minus A}

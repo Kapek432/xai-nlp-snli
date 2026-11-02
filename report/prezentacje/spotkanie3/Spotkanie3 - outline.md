@@ -15,7 +15,7 @@ Prezentacja: 36 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 9. **Skąd 12 treningów Transformerów?** - Cztery zadania ze zbiorami razy trzy seedy dają dwanaście dostrojonych modeli.
 10. **Strojenie a treningi końcowe** - Próby strojenia wybierają ustawienia, a treningi końcowe mierzą wynik po tym wyborze.
 11. **BiLSTM: wyniki testowe EN** - W EN korzyść z B jest wyraźna w badanych wariantach.
-12. **BiLSTM: wyniki testowe PL** - Pretraining nie daje jednolitej przewagi.
+12. **BiLSTM: wyniki testowe PL** - Na CDSC-E wariant B wyraźnie przewyższa A przy obu inicjalizacjach embeddingów.
 13. **NLI: różnica B minus A** - Różnice liczymy po tych samych seedach.
 14. **Transformery: wyniki testowe EN/PL** - Wszystkie modele transformerowe są już wytrenowane.
 15. **Wspólny kontrakt porównania metod** - Porównanie wymaga stałego celu i wspólnych słów.

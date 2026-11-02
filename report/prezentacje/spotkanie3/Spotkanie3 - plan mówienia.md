@@ -124,11 +124,13 @@ Dla SST-2 wyniki embeddingów są dość bliskie; fastText i scratch osiągają 
 
 ## 12. BiLSTM: wyniki testowe PL
 
-**Główna myśl:** Pretraining nie daje jednolitej przewagi.
+**Główna myśl:** Na CDSC-E wariant B wyraźnie przewyższa A przy obu inicjalizacjach embeddingów.
 
-Na PolEmo2 fastText poprawia średnie macro-F1 względem scratch. Na CDSC-E sytuacja jest odwrotna dla B: scratch ma 84,46%, a fastText 79,17%. To pokazuje, dlaczego potrzebne jest zestawienie wariantów zamiast założenia, że embedding pretrenowany zawsze pomaga.
+Najpierw porównujemy A i B przy tym samym rodzaju embeddingów. Dla fastText macro-F1 rośnie z 52,85% do 79,17%, czyli o 26,33 p.p. Dla scratch rośnie z 58,85% do 84,46%, czyli o 25,61 p.p. Różnice obliczono na niezaokrąglonych wynikach, dlatego mogą odbiegać o 0,01 p.p. od odejmowania wartości widocznych w tabeli. Rośnie również accuracy: o 10,47 p.p. dla fastText i 13,63 p.p. dla scratch. To główny wniosek tego slajdu: przewaga B jest duża w obu zbadanych konfiguracjach CDSC-E, a nie tylko przy jednym rodzaju embeddingów.
 
-**Uwaga do interpretacji:** Nie przypisujemy tej różnicy samemu językowi polskiemu ani nie twierdzimy, że scratch jest ogólnie lepszy.
+Dopiero potem omawiamy inicjalizację embeddingów. Na CDSC-E B/scratch ma wyższe macro-F1 niż B/fastText. Na PolEmo2 przewagę ma fastText nad scratch. W PolEmo2 nie porównujemy A/B, ponieważ to klasyfikacja pojedynczego tekstu, a nie relacji dwóch zdań. Nie ma więc jednej najlepszej inicjalizacji we wszystkich zadaniach.
+
+**Uwaga do interpretacji:** To duża zaobserwowana różnica jakości wariantów po osobnym strojeniu w takim samym budżecie, a nie wynik testu istotności ani izolowany dowód korzyści z pojedynczego bloku cech. Nie przypisujemy różnicy samemu językowi polskiemu.
 
 ## 13. NLI: różnica B minus A
 
