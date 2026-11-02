@@ -1,7 +1,9 @@
 \section{Wnioski}\label{sec:wnioski}
 
-\subsection{Odpowiedzi na pytania badawcze}
-Odpowiedzi na pytania badawcze nie są jeszcze dostępne, ponieważ wymagają zakończenia eksperymentów XAI.
+\subsection{Częściowe odpowiedzi na pytania badawcze}
+Dla RQ1 dostępne są pełne wyniki XAI SST-2 oraz diagnostyczne porównanie metod dla BiLSTM B. Wnioski muszą uwzględniać sposób perturbacji, wspólne wejścia i oddzielne źródła losowości; nie wskazujemy uniwersalnego zwycięzcy. Dla RQ2 potwierdzono zgodność własnego IG i Captum przy ustalonym schemacie Gaussa, a adaptacyjna kontrola numeryczna ujawniła dziewięć niedostępnych przypadków z 90. To wynik kontroli implementacji i zbieżności, a nie dowód semantycznej jakości wyjaśnień.
 
-\subsection{Kierunki dalszych prac}
-Szczegółowe kierunki dalszych badań zostaną sformułowane po analizie wyników eksperymentów XAI.
+RQ3 pozostaje otwarte do czasu przeprowadzenia testów użycia przesłanki i zestawienia ich z atrybucjami. Dla RQ4 diagnostyka obejmuje SNLI i CDSC-E, lecz pełne porównanie XAI Transformerów EN/PL wymaga jeszcze trzech kompletnych odbiorów. Różnic między zadaniami nie można przypisać wyłącznie językowi.
+
+\subsection{Dalsze prace}
+Następny krok to zakończenie, weryfikacja i import XAI dla PolEmo2, SNLI i CDSC-E. Następnie należy zestawić metody na wspólnych wejściach z oddzielnym raportowaniem seedów treningu i metody, domknąć interwencje NLI, analizę zaznaczeń e-SNLI oraz zaplanowane ablacje. Obecny raport zachowuje status pracy w toku i rozdziela ukończone pomiary od brakujących eksperymentów.

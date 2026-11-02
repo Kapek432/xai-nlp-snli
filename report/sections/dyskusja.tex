@@ -1,10 +1,18 @@
 \section{Dyskusja}\label{sec:dyskusja}
 
 \subsection{Interpretacja wyników}
-Na CDSC-E przewaga accuracy pary TF-IDF nad klasą większościową wynosi 1,6 p.p., podczas gdy różnica macro-F1 jest większa. Nierówny rozkład klas musi pozostać widoczny w interpretacji. Podobny wynik hipotezy i pary jest sygnałem diagnostycznym; nie zastępuje interwencyjnego testu użycia przesłanki.
+Wcześniejsze wyniki bazowe TF-IDF pokazują, że nierówny rozkład klas CDSC-E musi pozostać widoczny w interpretacji: sama trafność niewiele ponad klasę większościową nie zastępuje macro-F1. Podobny wynik hipotezy i pary jest sygnałem diagnostycznym; nie zastępuje interwencyjnego testu użycia przesłanki.
+
+Rozszerzone eksperymenty obejmują już trzy treningi końcowe każdego wariantu BiLSTM i Transformera. W zbadanych parach konfiguracji NLI wariant B poprawia średnie macro-F1 względem A. Ponieważ hiperparametry wybierano osobno, a głowice się różnią, obserwacja dotyczy całego wariantu modelu. Przewaga Transformerów w jakości predykcji również nie stanowi dowodu przewagi ich wyjaśnień. Embeddingi pretrenowane nie dają jednolitej przewagi: wynik CDSC-E B/scratch przewyższa B/fastText.
+
+Wierność jest zależna od operacjonalizacji interwencji. Delete usuwa słowo i zmienia długość wejścia; mask zachowuje miejsce ze znacznikiem modelu. Różnice między nimi nie są jedynie szumem pomiarowym. Wyniki diagnostyczne BiLSTM B, w tym zmiana znaku kontrastu IG minus occlusion/delete, uzasadniają raportowanie obu sposobów oceny. Przykładowe mapy atrybucji pokazują różne rozkłady wkładu na tych samych słowach; nie są samodzielnym dowodem poprawnego rozumowania modelu.
 
 \subsection{Ograniczenia}
-Przedstawione wyniki pochodzą z pojedynczych treningów, dlatego nie pozwalają ocenić zmienności między treningami ani istotności niewielkich różnic. Ocena metod XAI i modeli transformerowych nie jest jeszcze dostępna. Bootstrap po przykładach nie oszacuje zmienności pomiędzy treningami. BiLSTM przeucza się na PolEmo (accuracy train 0,995 wobec val 0,772); nie przewyższa tam TF-IDF. Na CDSC-E poprawia macro-F1, lecz recall entailment wynosi tylko 0,179. Skrócenie wejścia dotyczyło 50 z 722 opinii testowych PolEmo (6,93\%); w CDSC-E nie obcięto żadnej pary testowej. Porównanie wyjaśnień z ludzkimi zaznaczeniami obejmuje wyłącznie e-SNLI.
+Starsze wyniki bazowe pochodzą z pojedynczych treningów; rozszerzony etap raportuje średnią i SD z trzech seedów. Trzy powtórzenia nadal nie pozwalają stabilnie oszacować wszystkich źródeł zmienności. Bootstrap po przykładach SST-2 jest warunkowy względem checkpointu i seeda metody; nie zastępuje analizy zmienności między treningami, a punktowe przedziały nie są jednoczesnymi pasmami dla całych krzywych.
+
+Próba BiLSTM B jest mała, celowo dobrana na walidacji i obejmuje braki numeryczne IG. Akceptacja 81 z 90 przypadków ogranicza zakres porównania; wykluczenia mogą być systematyczne. Nie wyznaczamy na tej podstawie populacyjnych przedziałów ufności ani ogólnego rankingu metod. Zgodność własnego IG z Captum dla 256 punktów Gaussa nie weryfikuje całej adaptacyjnej drabiny ani wierności atrybucji.
+
+Ocena XAI Transformerów jest kompletna dla SST-2; pełne wyniki PolEmo2, SNLI i CDSC-E wymagają jeszcze odbioru i weryfikacji. Testy interwencyjne NLI, zgodność z zaznaczeniami e-SNLI oraz pełna macierz ablacji pozostają otwarte. Zgodność z ludzkimi zaznaczeniami dotyczy wyłącznie e-SNLI i jest innym kryterium niż wierność modelowi.
 
 \subsection{Zagrożenia dla trafności}
-Różnice EN--PL obejmują język, domenę, rozmiar danych, liczbę klas i planowane modele transformerowe. Nie można przypisywać różnic accuracy samemu językowi. Dla XAI porównamy rankingi i trendy wewnątrz datasetów na wspólnych próbkach metod; nie utożsamiamy wiarygodności dla człowieka z wiernością modelowi. Losowa podmiana przesłanki tworzy parę bez automatycznie znanej prawidłowej etykiety.
+Różnice EN/PL obejmują język, domenę, rozmiar danych, liczbę klas i różne modele pretrenowane. Nie przypisujemy różnic jakości samemu językowi. Dla XAI porównujemy rankingi i trendy wewnątrz zbiorów na wspólnych wejściach; nie utożsamiamy wiarygodności dla człowieka z wiernością modelowi. Losowa podmiana przesłanki tworzy parę bez automatycznie znanej prawidłowej etykiety. Sam udział atrybucji hipotezy nie dowodzi ignorowania przesłanki.
