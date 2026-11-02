@@ -1,7 +1,7 @@
 {
   "scope": "meeting3 deck and report preparation from existing results",
   "complete": true,
-  "slide_count": 25,
+  "slide_count": 33,
   "slide_ids": [
     "title",
     "agenda",
@@ -21,6 +21,14 @@
     "sst-scope",
     "sst-delete",
     "sst-mask",
+    "polemo2-transformer-delete",
+    "polemo2-transformer-mask",
+    "snli-transformer-delete",
+    "snli-transformer-mask",
+    "cdsc-transformer-delete",
+    "cdsc-transformer-mask",
+    "transformer-enpl",
+    "transformer-perturbations",
     "snli-b",
     "cdsc-b",
     "sensitivity",
@@ -74,7 +82,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 25 pages via rendered contact sheets; detailed pages 8, 13, 17, 23",
+    "deck": "all 33 pages via rendered contact sheets; detailed placeholder page 19 and final page 33",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -84,8 +92,7 @@
       "heatmap colors and word alignment",
       "footers",
       "no clipped content"
-    ],
-    "language_correction": "all four regenerated plots; compiled slide 17 and report page 15 checked after Polish labels; both occlusion variants distinguished"
+    ]
   },
   "ruff": "passed",
   "diff_check": "passed",
@@ -95,20 +102,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "d63060d8ca4763e211c11cfd8f8feab99efe667e580919794a7cb98073edbe95",
-      "size": 3556
+      "sha256": "678d1d62bdd0c505d41a89e084791ccbe0b0286a8520a4a0da41ab819ef4d05d",
+      "size": 4567
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "4e3da1049cd8dc6e954de221320c91d5e993ac755ee306f0020ff7f71f5238fa",
-      "size": 2363
+      "sha256": "717cf63e90dafefbaec83be8f337db8d010bcd7bc1354426f93c7bc3e7ec73aa",
+      "size": 3478
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "535599ff2a3c0159047069d0316749ad365b050dd559aa540638ae3014ad4cf2",
-      "size": 14564
+      "sha256": "86ba13210249194f23cd041e0bc8475d51a29d52b609c2d6d1044f6816070788",
+      "size": 19651
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "31d7e78e18fb0db85ed610cfbbfb6aff8a969b6ff03330121b93c6574fe5beaa",
-      "size": 5544
+      "sha256": "79bdf4856fb23ad6280f0beda69ca63c4d6c657554b71af91f596a202d6fa019",
+      "size": 6439
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -183,12 +190,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "a34ddda1f1c591ba8fafff02c58b1e2152f9ad3ce07f522e88a1bd76e0783836",
-      "size": 227978
+      "sha256": "7a67a5a73b9ebe9aa2fc43d11ca0aa541fe5e8866a508edc0e02cb72f9892bd3",
+      "size": 251814
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "d78b3b7cf383ffd303a4a8a226384509841d7a7825cd8ec1f75716c4871d77f7",
-      "size": 13175
+      "sha256": "50dac090d501be84b65240277a4ca9a5ac3f08b595ba78664f87f3060533280b",
+      "size": 18808
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -219,5 +226,51 @@
       "size": 15790
     }
   },
+  "placeholder_slides": [
+    {
+      "number": 19,
+      "id": "polemo2-transformer-delete",
+      "title": "PolEmo2 / HerBERT: usuwanie słów"
+    },
+    {
+      "number": 20,
+      "id": "polemo2-transformer-mask",
+      "title": "PolEmo2 / HerBERT: maskowanie słów"
+    },
+    {
+      "number": 21,
+      "id": "snli-transformer-delete",
+      "title": "SNLI / DistilBERT: usuwanie słów"
+    },
+    {
+      "number": 22,
+      "id": "snli-transformer-mask",
+      "title": "SNLI / DistilBERT: maskowanie słów"
+    },
+    {
+      "number": 23,
+      "id": "cdsc-transformer-delete",
+      "title": "CDSC-E / HerBERT: usuwanie słów"
+    },
+    {
+      "number": 24,
+      "id": "cdsc-transformer-mask",
+      "title": "CDSC-E / HerBERT: maskowanie słów"
+    },
+    {
+      "number": 25,
+      "id": "transformer-enpl",
+      "title": "Transformery EN/PL: porównanie wierności"
+    },
+    {
+      "number": 26,
+      "id": "transformer-perturbations",
+      "title": "Transformery: czy perturbacja zmienia ocenę metod?"
+    }
+  ],
+  "placeholder_count": 8,
+  "ready_for_final_presentation": false,
+  "remaining_editorial_work": "replace the eight marked placeholder slides, update their speaking notes and final synthesis with verified results",
+  "scientific_status_unchanged": true,
   "plot_language": "pl; established metric and method names retained"
 }

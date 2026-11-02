@@ -24,14 +24,18 @@ Kontrola Captum przy 256 punktach: `results/bilstm_ig_gauss_B_validation_analysi
 
 Dowody odbioru i statystyk: `results/sst2_xai_import_verification.json`, `results/sst2_xai_statistics_verification.json`, `results/sst2_xai_figures_verification.json`. Właściwe dane: wskazany w ostatnim pliku `statistics_path` z analizą `sst2-common250`. Generator kontroluje SHA-256 źródła. Na slajdach pokazano siedem metod dla treningu 42 i seeda metod losowych 101. Każda krzywa korzysta z tych samych 250 wejść, nie z mieszanki prób 872/250. Przedziały: percentylowy bootstrap 1000 losowań, 95%, punktowo i warunkowo względem checkpointu oraz seeda metody. Krzywe nie agregują zmienności treningów.
 
-## Slajdy 19-21: BiLSTM B
+## Slajdy 19-26: placeholdery na nowe wyniki Transformerów
+
+Slajdy 19-20: PolEmo2/HerBERT, 21-22: SNLI/DistilBERT, 23-24: CDSC-E/HerBERT. Dla każdego zbioru rezerwujemy osobno usuwanie i maskowanie słów. Slajd 25 zestawia wierność w czterech zbiorach, a 26 kontrasty perturbacji. W obecnej wersji są to wyłącznie miejsca na treść, bez wyników liczbowych, wykresów ani empirycznych wniosków. Przed uzupełnieniem sprawdzamy odbiór całej kampanii, wspólne identyfikatory wejść, checkpointy, seedy i zakres niepewności; dokumentujemy nowe źródła w manifeście. Nie przenosimy wartości ani wniosków ze SST-2 do pozostałych zbiorów. Notatki są instrukcją uzupełnienia, nie gotowym opisem nieotrzymanych wyników.
+
+## Slajdy 27-29: BiLSTM B
 
 Źródła: `results/bilstm_method_comparison_completion.json`, `results/bilstm_method_comparison_analysis.json`, `results/bilstm_method_figures_verification.json`. Dane krzywych: `results/figures/bilstm-methods-9554969945a38ad4/plot_data.json`, sprawdzane po SHA-256. Slajdy wykorzystują B/fastText, seed treningu 42, sześć wspólnych zaakceptowanych wejść każdego zbioru. Metody losowe: seed 101. Tabela wrażliwości pokazuje różnicę IG minus occlusion/delete dla k=20% w p.p. prawdopodobieństwa. Nazwa metody occlusion/delete i perturbacja użyta do jej oceny są oddzielnymi ustawieniami. Brak populacyjnych CI i testów istotności dla celowo dobranej próby B.
 
-## Slajdy 22-23: rzeczywiste mapy atrybucji
+## Slajdy 30-31: rzeczywiste mapy atrybucji
 
 Wybrano najkrótsze wejście rangi 0 z kohorty diagnostycznej dla SNLI i CDSC-E, przed interpretacją wyniku. SNLI: pozycja źródłowa 5363, CDSC-E: 78, oba podział `val`. Model B/fastText, trening 42. IG, occlusion/delete, LIME 101 i SHAP 101 korzystają z tej samej pierwotnej klasy docelowej. SNLI: model przewiduje contradiction dla „Trucks racing” i „There are vehicles.”; CDSC-E: neutral dla pokazanej polskiej pary. To predykcje modelu, nie twierdzenia o etykietach wzorcowych. Znak i słowa pochodzą bezpośrednio z zapisanych atrybucji. Natężenie kolorów normalizowane jest przez maksymalny moduł wkładu osobno dla każdej metody, wyłącznie wizualnie. Pełne konteksty, identyfikatory wejść i zadań zawiera manifest źródeł. `eval/bilstm_figure_data.py:verified_comparison` weryfikuje wszystkie surowe rekordy bez wykonywania modeli.
 
-## Slajdy 24-25: ograniczenia i dalsze prace
+## Slajdy 32-33: ograniczenia i dalsze prace
 
-Nie deklarujemy zakończenia trzech pozostałych ocen XAI Transformerów: PolEmo2, SNLI, CDSC-E. Małe porównanie B oraz gotowa aplikacja nie zastępują tych wyników. Nie wnioskujemy o samym efekcie języka, nie utożsamiamy udziału hipotezy z ignorowaniem przesłanki i nie traktujemy zgodności z Captum jako dowodu semantycznej poprawności wyjaśnienia. RQ3, e-SNLI i pełna macierz ablacji pozostają otwarte.
+Slajdy końcowe są przygotowane pod docelowe wystąpienie po uzupełnieniu wyników. Wersja robocza zachowuje jawne placeholdery; nie deklaruje ich wcześniejszego importu. Odbiór trzech kampanii nie jest przedstawiany jako przyszły temat spotkania. Małe porównanie B oraz gotowa aplikacja nie zastępują tych wyników. Nie wnioskujemy o samym efekcie języka, nie utożsamiamy udziału hipotezy z ignorowaniem przesłanki i nie traktujemy zgodności z Captum jako dowodu semantycznej poprawności wyjaśnienia. RQ3, e-SNLI i pełna macierz ablacji pozostają otwarte.

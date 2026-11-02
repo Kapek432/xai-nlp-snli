@@ -1,13 +1,13 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 25 slajdów, układ AGH 16:9 jak w prezentacji ze spotkania 2. Zakres: postęp eksperymentów; bez dat kalendarzowych. Orientacyjnie 20-25 minut plus dyskusja.
+Prezentacja: 33 slajdy, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Osiem jawnych placeholderów czeka na nowe wyniki XAI i zestawienia. Kolejność jest przygotowana pod docelowe wystąpienie.
 
 ## Kolejność slajdów
 
 1. **Tytuł** - Przejście od fundamentu do pomiarów.
 2. **Plan prezentacji** - Pięć części wystąpienia.
 3. **Od jakości predykcji do wierności wyjaśnień** - Pytania badawcze pozostają te same.
-4. **Co jest już gotowe?** - Oddzielamy trening od XAI.
+4. **Zakres spotkania 3** - Zakres prezentacji obejmuje modele, kontrole i XAI wszystkich czterech zbiorów.
 5. **Dane i zakres wnioskowania** - Zakres próby określa zakres wniosku.
 6. **BiLSTM: reprezentacja tekstu i pary NLI** - Co faktycznie zmienia wariant B?
 7. **Dobór modeli i powtórzenia** - Seedy treningu i metod to różne źródła losowości.
@@ -22,10 +22,18 @@ Prezentacja: 25 slajdów, układ AGH 16:9 jak w prezentacji ze spotkania 2. Zakr
 16. **SST-2: pełny odbiór XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
 17. **SST-2 / DistilBERT: usuwanie słów** - SST-2: ocena przez delete.
 18. **SST-2 / DistilBERT: maskowanie słów** - SST-2: ta sama ocena z maskowaniem.
-19. **SNLI / BiLSTM B: porównanie na walidacji** - SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
-20. **CDSC-E / BiLSTM B: porównanie na walidacji** - CDSC-E: ta sama procedura, inne dane.
-21. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
-22. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
-23. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
-24. **Co pozostaje otwarte?** - Lista otwartych zadań jest jawna.
-25. **Wnioski i następny krok** - Podsumowujemy wyniki, zachowując granice wniosków.
+19. **PolEmo2 / HerBERT: usuwanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
+20. **PolEmo2 / HerBERT: maskowanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
+21. **SNLI / DistilBERT: usuwanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
+22. **SNLI / DistilBERT: maskowanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
+23. **CDSC-E / HerBERT: usuwanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
+24. **CDSC-E / HerBERT: maskowanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
+25. **Transformery EN/PL: porównanie wierności** - [PLACEHOLDER] Które obserwacje powtarzają się w EN/PL?
+26. **Transformery: czy perturbacja zmienia ocenę metod?** - [PLACEHOLDER] Jak zmiana perturbacji wpływa na porównanie metod?
+27. **SNLI / BiLSTM B: porównanie na walidacji** - SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
+28. **CDSC-E / BiLSTM B: porównanie na walidacji** - CDSC-E: ta sama procedura, inne dane.
+29. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
+30. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
+31. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
+32. **Ograniczenia interpretacji** - Omawiamy ograniczenia badania, a nie status pobierania wyników.
+33. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.

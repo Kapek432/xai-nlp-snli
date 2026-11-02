@@ -1,11 +1,12 @@
 # Spotkanie 3 - plan mówienia
 
-Notatki odpowiadają dokładnie 25 slajdom `spotkanie3.pdf`. Prowadzimy narrację jak w poprzedniej prezentacji: cel, decyzje metodologiczne, dane, wyniki i dalsze prace. Trzy brakujące oceny XAI Transformerów pozostają jawnie otwarte.
+Notatki odpowiadają 33 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
 
 ## Przed prezentacją
 
-- Otwieramy aktualny raport i wskazujemy rozszerzoną metodologię, nowe tabele wyników oraz ograniczenia. Wcześniejsze baseline’y pozostają opisane jako osobny etap.
-- Następnie przechodzimy do slajdów; nie czytamy wszystkich wierszy tabel. Objaśniamy wzorzec, jednostki i zakres porównania.
+- Uzupełnić wszystkie slajdy oznaczone `placeholder` w źródle TeX, a następnie ich notatki i końcową syntezę.
+- Sprawdzić wspólne wejścia, seedy, wielkości prób i niepewność; zachować polskie opisy wykresów.
+- Usunąć oznaczenia placeholderów dopiero po wstawieniu sprawdzonych wyników. Następnie otworzyć aktualny raport i prezentację.
 
 ## 1. Tytuł
 
@@ -31,13 +32,13 @@ RQ1 dotyczy wierności, RQ2 poprawności implementacji, RQ3 zależności od hipo
 
 **Uwaga do interpretacji:** Wierność oznacza związek wyjaśnienia z zachowaniem modelu; nie jest tym samym co intuicyjna poprawność uzasadnienia.
 
-## 4. Co jest już gotowe?
+## 4. Zakres spotkania 3
 
-**Główna myśl:** Oddzielamy trening od XAI.
+**Główna myśl:** Zakres prezentacji obejmuje modele, kontrole i XAI wszystkich czterech zbiorów.
 
-Zakończyliśmy 45 końcowych treningów BiLSTM i 12 Transformerów. Dla SST-2 mamy pełną ocenę XAI, a dla wariantu B BiLSTM ukończoną diagnostykę i małe porównanie metod. PolEmo2, SNLI i CDSC-E nadal wymagają kompletnych wyników XAI Transformerów.
+Przedstawiamy dwa tory: jakość wytrenowanych modeli oraz ocenę ich wyjaśnień. Docelowo omawiamy SST-2, PolEmo2, SNLI i CDSC-E. W tej wersji roboczej osiem slajdów ma oznaczone miejsca na brakujące wyniki. Przed wystąpieniem uzupełniamy je po weryfikacji źródeł.
 
-**Uwaga do interpretacji:** Nie przedstawiamy częściowych kopii zapasowych jako zakończonych eksperymentów i nie opisujemy ich jako brakujących treningów.
+**Uwaga do interpretacji:** Zakres docelowego wystąpienia nie jest deklaracją, że wyniki są już dziś zaimportowane.
 
 ## 5. Dane i zakres wnioskowania
 
@@ -151,7 +152,71 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Uwaga do interpretacji:** Ujemna sufficiency jest dopuszczalną różnicą prawdopodobieństw; nie jest ujemną pewnością modelu.
 
-## 19. SNLI / BiLSTM B: porównanie na walidacji
+## 19. PolEmo2 / HerBERT: usuwanie słów
+
+**Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
+
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+
+**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
+
+## 20. PolEmo2 / HerBERT: maskowanie słów
+
+**Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
+
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+
+**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
+
+## 21. SNLI / DistilBERT: usuwanie słów
+
+**Główna myśl:** SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
+
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+
+**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
+
+## 22. SNLI / DistilBERT: maskowanie słów
+
+**Główna myśl:** SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
+
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+
+**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
+
+## 23. CDSC-E / HerBERT: usuwanie słów
+
+**Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
+
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+
+**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
+
+## 24. CDSC-E / HerBERT: maskowanie słów
+
+**Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
+
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+
+**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
+
+## 25. Transformery EN/PL: porównanie wierności
+
+**Główna myśl:** Które obserwacje powtarzają się w EN/PL?
+
+**PLACEHOLDER - do uzupełnienia:** Przygotować wspólne zestawienie z czterech zbiorów po imporcie i kontroli kompletności. Zachować rozdzielenie modeli, seedów, prób i progów. Wniosek sformułować dopiero po odczycie porównań; nie zakładać uniwersalnego zwycięzcy.
+
+**Uwaga do interpretacji:** Porównania między zbiorami opisują różne zadania i domeny. Różnice językowe nie są izolowanym czynnikiem.
+
+## 26. Transformery: czy perturbacja zmienia ocenę metod?
+
+**Główna myśl:** Jak zmiana perturbacji wpływa na porównanie metod?
+
+**PLACEHOLDER - do uzupełnienia:** Przygotować wspólne zestawienie z czterech zbiorów po imporcie i kontroli kompletności. Zachować rozdzielenie modeli, seedów, prób i progów. Wniosek sformułować dopiero po odczycie porównań; nie zakładać uniwersalnego zwycięzcy.
+
+**Uwaga do interpretacji:** Porównania między zbiorami opisują różne zadania i domeny. Różnice językowe nie są izolowanym czynnikiem.
+
+## 27. SNLI / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
 
@@ -159,7 +224,7 @@ Pokazujemy B/fastText z seedem 42 i sześć wspólnych zaakceptowanych wejść. 
 
 **Uwaga do interpretacji:** Bez przedziałów populacyjnych, bez porównywania wielkości efektu z testowym SST-2 jako równoważnych oszacowań.
 
-## 20. CDSC-E / BiLSTM B: porównanie na walidacji
+## 28. CDSC-E / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** CDSC-E: ta sama procedura, inne dane.
 
@@ -167,7 +232,7 @@ W polskim NLI wykorzystujemy tę samą rodzinę modelu i ustawienia ilustracji, 
 
 **Uwaga do interpretacji:** Inny zbiór i inny checkpoint pozostają czynnikami zakłócającymi interpretację językową.
 
-## 21. Wynik zależy od sposobu perturbacji
+## 29. Wynik zależy od sposobu perturbacji
 
 **Główna myśl:** Sposób oceny może zmienić znak kontrastu.
 
@@ -175,7 +240,7 @@ W tabeli odejmujemy wynik occlusion/delete od IG dla tych samych wejść. Dla co
 
 **Uwaga do interpretacji:** Nazwa occlusion/delete dotyczy tworzenia atrybucji, a kolumna perturbacja sposobu mierzenia ich wierności. To dwa różne ustawienia.
 
-## 22. Przykład EN: te same słowa, różne atrybucje
+## 30. Przykład EN: te same słowa, różne atrybucje
 
 **Główna myśl:** Krótki przykład EN ułatwia odczyt map.
 
@@ -183,7 +248,7 @@ Przesłanka brzmi „Trucks racing”, hipoteza „There are vehicles.”. Pokaz
 
 **Uwaga do interpretacji:** Przykład to najkrótsze wejście rangi 0 w zaplanowanej kohorcie walidacyjnej; nie wybieraliśmy go po atrakcyjności wyjaśnienia lub poprawności predykcji.
 
-## 23. Przykład PL: wyjaśnienie pary zdań
+## 31. Przykład PL: wyjaśnienie pary zdań
 
 **Główna myśl:** Polska para ujawnia także wkład interpunkcji.
 
@@ -191,18 +256,18 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
 
-## 24. Co pozostaje otwarte?
+## 32. Ograniczenia interpretacji
 
-**Główna myśl:** Lista otwartych zadań jest jawna.
+**Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
-Do pełnego porównania brakuje trzech kompletnych ocen XAI Transformerów. Mała diagnostyka B nie zastępuje tego etapu. Nie mamy też jeszcze zamkniętych testów użycia przesłanki, analizy zaznaczeń e-SNLI i pełnych ablacji. Wysoki udział hipotezy sam nie dowodzi ignorowania przesłanki.
+Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz różne zakresy prób ograniczają porównania. Dla EN/PL zmienia się również domena i pretraining. Bootstrap po wejściach nie zastępuje zmienności treningu, a sama masa hipotezy nie dowodzi ignorowania przesłanki.
 
-**Uwaga do interpretacji:** Nie ma izolowanego eksperymentu efektu języka; zadania EN i PL różnią się także domeną i pretrainingiem.
+**Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 25. Wnioski i następny krok
+## 33. Wnioski i następny krok
 
-**Główna myśl:** Podsumowujemy wyniki, zachowując granice wniosków.
+**Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 
-Ukończyliśmy treningi i przechodzimy do porównania wyjaśnień. B poprawia wyniki zbadanych konfiguracji NLI, a Transformery podnoszą jakość predykcji. Kontrola numeryczna IG ujawniła realne braki, zaś wyniki wierności wymagają jawnego sposobu perturbacji. Kolejno odbieramy trzy zestawy XAI, robimy wspólne zestawienia i domykamy analizę NLI.
+Zachowujemy wnioski o jakości modeli, kontroli IG i wrażliwości na perturbację. Po uzupełnieniu ośmiu placeholderów dodajemy tu krótką syntezę XAI czterech zbiorów, opartą na ich porównaniu. Dalsze prace dotyczą użycia przesłanki, e-SNLI, ablacji i odpowiedzi na pytania badawcze w raporcie.
 
-**Uwaga do interpretacji:** Kończymy pytaniami. Nie deklarujemy zakończenia całego projektu ani uniwersalnej najlepszej metody XAI.
+**Uwaga do interpretacji:** Nie przygotowujemy końcowego rankingu metod przed analizą nowych wyników.

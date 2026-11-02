@@ -52,29 +52,30 @@ Porównać metody XAI na ustalonych modelach i tych samych wejściach.
 \smallnote{Dzisiaj: wyniki modeli, kontrole RQ2 oraz częściowe dane do RQ1 i RQ4.}
 \end{frame}
 % slide: status
-\begin{frame}{Co jest już gotowe?}
+\begin{frame}{Zakres spotkania 3}
 \begin{columns}[T]
 \begin{column}{.49\textwidth}
-\begin{exampleblock}{Zakończone}
+\begin{exampleblock}{Modele i kontrola obliczeń}
 \begin{itemize}
 \item BiLSTM: 15 wariantów, 45 treningów końcowych.
 \item Transformery: 12 treningów końcowych.
-\item SST-2: pełne 39 zadań XAI.
-\item BiLSTM B: diagnostyka IG i porównanie metod.
+\item Diagnostyka numeryczna IG.
+\item Porównanie metod dla BiLSTM B.
 \end{itemize}
 \end{exampleblock}
 \end{column}
 \begin{column}{.47\textwidth}
-\begin{alertblock}{Do domknięcia}
+\begin{block}{Ocena wyjaśnień EN/PL}
 \begin{itemize}
-\item XAI Transformerów: PolEmo2, SNLI, CDSC-E.
-\item Pełne porównanie EN/PL.
-\item Testy użycia przesłanki i zgodność z e-SNLI.
+\item SST-2 i PolEmo2: sentyment.
+\item SNLI i CDSC-E: NLI.
+\item Usuwanie i maskowanie słów.
+\item Wspólne zestawienie metod XAI.
 \end{itemize}
-\end{alertblock}
+\end{block}
 \end{column}
 \end{columns}
-\smallnote{Trening modelu i ocena jego wyjaśnień to oddzielne etapy.}
+\smallnote{Wersja robocza: slajdy oznaczone jako placeholder uzupełnimy wynikami przed wystąpieniem.}
 \end{frame}
 % slide: data
 \begin{frame}{Dane i zakres wnioskowania}
@@ -239,6 +240,148 @@ Jeden model (seed 42), metody losowe (seed 101). Punkty: średnie; pasma: punkto
 \slideplot{sst2_mask.pdf}
 \smallnote{To samo $n=250$, te same wyjaśnienia i seedy co poprzednio. Zmieniamy interwencję ewaluacyjną; delete i mask nie są zamienne.}
 \end{frame}
+% slide: polemo2-transformer-delete
+% placeholder: polemo2-transformer-delete
+\begin{frame}{PolEmo2 / HerBERT: usuwanie słów}
+\begin{block}{Placeholder: wykres porównania metod XAI}
+\centering
+\medskip
+Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
+\par\medskip
+\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Zestawić metody na tych samych wejściach.
+\item Wskazać wielkość próby, seed treningu i seedy metod.
+\item Uzupełnić odczyt krzywych oraz zakres niepewności.
+\end{itemize}
+\smallnote{PolEmo2 / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\end{frame}
+% slide: polemo2-transformer-mask
+% placeholder: polemo2-transformer-mask
+\begin{frame}{PolEmo2 / HerBERT: maskowanie słów}
+\begin{block}{Placeholder: wykres porównania metod XAI}
+\centering
+\medskip
+Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
+\par\medskip
+\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Zestawić metody na tych samych wejściach.
+\item Wskazać wielkość próby, seed treningu i seedy metod.
+\item Uzupełnić odczyt krzywych oraz zakres niepewności.
+\end{itemize}
+\smallnote{PolEmo2 / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\end{frame}
+% slide: snli-transformer-delete
+% placeholder: snli-transformer-delete
+\begin{frame}{SNLI / DistilBERT: usuwanie słów}
+\begin{block}{Placeholder: wykres porównania metod XAI}
+\centering
+\medskip
+Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
+\par\medskip
+\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Zestawić metody na tych samych wejściach.
+\item Wskazać wielkość próby, seed treningu i seedy metod.
+\item Uzupełnić odczyt krzywych oraz zakres niepewności.
+\end{itemize}
+\smallnote{SNLI / DistilBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\end{frame}
+% slide: snli-transformer-mask
+% placeholder: snli-transformer-mask
+\begin{frame}{SNLI / DistilBERT: maskowanie słów}
+\begin{block}{Placeholder: wykres porównania metod XAI}
+\centering
+\medskip
+Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
+\par\medskip
+\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Zestawić metody na tych samych wejściach.
+\item Wskazać wielkość próby, seed treningu i seedy metod.
+\item Uzupełnić odczyt krzywych oraz zakres niepewności.
+\end{itemize}
+\smallnote{SNLI / DistilBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\end{frame}
+% slide: cdsc-transformer-delete
+% placeholder: cdsc-transformer-delete
+\begin{frame}{CDSC-E / HerBERT: usuwanie słów}
+\begin{block}{Placeholder: wykres porównania metod XAI}
+\centering
+\medskip
+Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
+\par\medskip
+\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Zestawić metody na tych samych wejściach.
+\item Wskazać wielkość próby, seed treningu i seedy metod.
+\item Uzupełnić odczyt krzywych oraz zakres niepewności.
+\end{itemize}
+\smallnote{CDSC-E / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\end{frame}
+% slide: cdsc-transformer-mask
+% placeholder: cdsc-transformer-mask
+\begin{frame}{CDSC-E / HerBERT: maskowanie słów}
+\begin{block}{Placeholder: wykres porównania metod XAI}
+\centering
+\medskip
+Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
+\par\medskip
+\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Zestawić metody na tych samych wejściach.
+\item Wskazać wielkość próby, seed treningu i seedy metod.
+\item Uzupełnić odczyt krzywych oraz zakres niepewności.
+\end{itemize}
+\smallnote{CDSC-E / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\end{frame}
+% slide: transformer-enpl
+% placeholder: transformer-enpl
+\begin{frame}{Transformery EN/PL: porównanie wierności}
+\begin{block}{Placeholder: wspólne zestawienie czterech zbiorów}
+\centering\medskip
+SST-2 / PolEmo2 oraz SNLI / CDSC-E.
+\par\medskip
+\textbf{Miejsce na zestawienie comp./suff. dla tych samych progów i perturbacji.}
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Pokazać, które obserwacje powtarzają się między zadaniami.
+\item Oddzielić seedy treningu od seedów metod.
+\item Uwzględnić różnice domen, klas i modeli pretrenowanych.
+\end{itemize}
+\smallnote{Do uzupełnienia po scaleniu wyników. Nie przypisujemy różnic między zbiorami wyłącznie językowi.}
+\end{frame}
+% slide: transformer-perturbations
+% placeholder: transformer-perturbations
+\begin{frame}{Transformery: czy perturbacja zmienia ocenę metod?}
+\begin{block}{Placeholder: kontrasty usuwanie vs maskowanie}
+\centering\medskip
+\textbf{Miejsce na sparowane różnice na wspólnych wejściach.}
+\par\medskip
+Osobno dla każdego zbioru, modelu i progu ważnych słów.
+\par\medskip
+\end{block}
+\begin{itemize}
+\item Wskazać zmiany kierunku lub wielkości różnic między metodami.
+\item Rozdzielić comprehensiveness i sufficiency.
+\item Uzupełnić wniosek tylko w zakresie potwierdzonym danymi.
+\end{itemize}
+\smallnote{To podsumowanie czterech zbiorów; nie mieszamy różnych prób ani checkpointów w jeden kontrast.}
+\end{frame}
 % slide: snli-b
 \begin{frame}{SNLI / BiLSTM B: porównanie na walidacji}
 \slideplot{snli_b_delete.pdf}
@@ -273,16 +416,16 @@ Dla comp. dodatnia różnica sprzyja IG; dla suff. ujemna. Nawet znak różnicy 
 
 \section{Ograniczenia i dalsze prace}
 % slide: limits
-\begin{frame}{Co pozostaje otwarte?}
-\begin{alertblock}{Pełne porównanie XAI Transformerów EN/PL}
-Czekamy na pełne wyniki i weryfikację archiwów: PolEmo2, SNLI, CDSC-E. Zakończenie treningów nie zamyka tego zadania.
-\end{alertblock}
+\begin{frame}{Ograniczenia interpretacji}
 \begin{itemize}
 \item BiLSTM B: mała próba walidacyjna i 9 niedostępnych IG.
 \item EN/PL różnią się też domeną, danymi i modelami pretrenowanymi.
+\item Przedziały po przykładach nie obejmują zmienności treningów.
 \item Udział hipotezy nie wystarcza do dowodu ignorowania przesłanki.
-\item Nadal potrzebne interwencje NLI, e-SNLI i pełne ablacje.
 \end{itemize}
+\begin{block}{Granice porównań}
+Wyniki testowe Transformerów i diagnostyka BiLSTM B mają różne próby i zakres wnioskowania. Zgodność z e-SNLI oraz interwencje NLI to oddzielne analizy.
+\end{block}
 \end{frame}
 % slide: conclusions
 \begin{frame}{Wnioski i następny krok}
@@ -290,10 +433,11 @@ Czekamy na pełne wyniki i weryfikację archiwów: PolEmo2, SNLI, CDSC-E. Zakoń
 B przewyższa A w zbadanych konfiguracjach NLI. Transformery podnoszą jakość predykcji. Poprawność IG wymaga kontroli numerycznej, a porównanie metod zależy od interwencji.
 \end{exampleblock}
 \begin{enumerate}
-\item Odebrać i zweryfikować trzy pozostałe zestawy XAI.
-\item Zestawić metody na wspólnych wejściach, z rozdzieleniem seedów.
-\item Domknąć diagnostykę przesłanki i analizę zaznaczeń e-SNLI.
+\item Domknąć diagnostykę użycia przesłanki i analizę e-SNLI.
+\item Rozszerzyć analizę wrażliwości i zaplanowane ablacje.
+\item Uporządkować odpowiedzi na RQ1-RQ4 w raporcie.
 \end{enumerate}
+\smallnote{Do uzupełnienia przed wystąpieniem: końcowa synteza XAI czterech zbiorów ze slajdów porównawczych.}
 \centering\medskip\textbf{Pytania i dyskusja}
 \end{frame}
 \end{document}
