@@ -1,0 +1,41 @@
+{
+  "analysis_id": "bilstm-methods-9554969945a38ad4",
+  "complete": true,
+  "source_plan_id": "643621469f477adb9105c7e5c22becf6cb04b2a309e30cb443552ce0c624bb15",
+  "figure_directory": "results/figures/bilstm-methods-9554969945a38ad4",
+  "figure_pairs": 23,
+  "main_figures": 3,
+  "appendix_figures": 20,
+  "curve_cells": 1950,
+  "illustrative_contrasts": 360,
+  "common_inputs": 81,
+  "planned_inputs": 90,
+  "unavailable_IG": 9,
+  "figure_index_fingerprint": {
+    "sha256": "694a283bf91c9f385375a6f632cbcda4d22ce583a8a635a8e501afd4a17a751f",
+    "size": 16152
+  },
+  "plot_data_fingerprint": {
+    "sha256": "b22a09d591f050b8c9c2e9d84acd636297558f09a0b892d9786ab1dafa272d58",
+    "size": 2234016
+  },
+  "presentation_directory": "report/prezentacje/spotkanie3/figures/bilstm-methods-9554969945a38ad4",
+  "presentation_manifest_fingerprint": {
+    "sha256": "892f05c2a545f93696682bd1e5be23788d3c1db6d1d4937323225e18f65c7ec8",
+    "size": 1316
+  },
+  "archive": "results/large/bilstm-methods-9554969945a38ad4_figures.zip",
+  "archive_fingerprint": {
+    "sha256": "eda6f12128a58157953a01d5d37d0b89f3995d4f6694c99da34da6b422d6ea73",
+    "size": 8729258
+  },
+  "visual_inspection": "passed",
+  "new_model_calls": false,
+  "population_CIs": false,
+  "visual_inspection_scope": "3 main PNGs, all 20 appendix layouts via contact sheet, 2 detailed appendix examples, all 3 rendered meeting PDF pages",
+  "meeting_pdf_pages": 3,
+  "artifact_reuse_hashes_unchanged": true,
+  "tests_passed": 24,
+  "ruff": "passed",
+  "diff_check": "passed"
+}

@@ -2,7 +2,7 @@
 
 Plan: [Spotkanie 3 - implementacja i materiały](Spotkanie3%20-%20plan%20implementacji%20i%20materialow.md). Zakres i kolejność pozostają zgodne z zaakceptowanym planem; bez harmonogramu kalendarzowego.
 
-**Bieżący odbiór BiLSTM:** pełne treningi 240 tune + 45 final i porównanie klasyfikacji zostały odebrane. [Pełna walidacja IG dla B](Etap3%20-%20analiza%20Gaussa%20B%20BiLSTM.md) zakończyła się 48/90 sukcesów. [Pilot doprecyzowania](Etap3%20-%20pilot%20doprecyzowania%20IG%20BiLSTM.md) dał 2/5 sukcesów, jedno wyczerpanie rozdzielczości i dwa timeouty; odzyskał jeden trudny przypadek. Żaden z tych protokołów nie został przyjęty globalnie, a warunek P4 pozostaje otwarty. Dalsze sekcje zachowują historię kolejnych etapów i wcześniejszych ograniczeń.
+**Bieżący odbiór BiLSTM:** pełne treningi 240 tune + 45 final i porównanie klasyfikacji zostały odebrane. Diagnostyka IG B ma 81/90 zaliczonych wejść i dziewięć jawnych braków; porównanie metod zakończyło 1170 rekordów. [Figury i wnioski na spotkanie](Etap3%20-%20figury%20i%20wnioski%20BiLSTM%20B.md) obejmują wspólne wejścia, osobne seedy i kontrolę wizualną PDF. Ilościowy protokół nie został przyjęty globalnie, a pełny odbiór P4/P5 pozostaje otwarty. Dalsze sekcje zachowują historię kolejnych etapów i wcześniejszych ograniczeń.
 
 ## Pierwszy odcinek P0: próbki XAI
 
@@ -322,3 +322,7 @@ Zamrożono 13 warunków na pełnych 90 wejściach val: importowane IG, random/10
 ## Odbiór porównania metod B
 
 Porównanie diagnostyczne zakończone: 1170/1170 rekordów, 1080 ukończonych wyjaśnień referencyjnych i dziewięć zachowanych braków IG, bez błędów wykonania. [Końcowy odbiór i opisowe przykłady EN/PL](Etap3%20-%20porownanie%20metod%20BiLSTM%20B.md#końcowy-odbiór-i-opisowa-ilustracja). Audyt sprawdził 11 610 wierszy metryk i odtworzył 1950 podsumowań warunków oraz 1800 kontrastów na wspólnych ID; sprawdził 1170 plików, 15 checkpointów i pełne wznowienie bez zmian. Dowód to `results/bilstm_method_comparison_completion.json`, raport `results/bilstm_method_comparison_analysis.json` ma `complete=true`. Wyniki opisują celową próbę val, z osobnymi modelami i seedami; pełna ewaluacja testowa i pozostały odbiór P4/P5 pozostają otwarte.
+
+## Figury BiLSTM B do materiałów na spotkanie
+
+Przygotowano 23 figury PNG/PDF, trzystronicowy pakiet główny i notatki w docelowym katalogu prezentacji. [Opis eksportów, testów i interpretacji](Etap3%20-%20figury%20i%20wnioski%20BiLSTM%20B.md). Referencje przeliczono na te same ID dostępne dla IG, z n=3-6/6 osobno dla każdego modelu; figury paired pokazują pojedyncze wejścia i średnie, bez CI populacyjnych lub uśredniania seedów. Przeszły 24 testy i kontrola wizualna trzech stron PDF oraz układów aneksu. Modele i eksperymenty źródłowe pozostały bez zmian. Notatki przedstawiają wyniki warunkowe na val; pełna prezentacja i dalszy odbiór P4/P5 pozostają otwarte.

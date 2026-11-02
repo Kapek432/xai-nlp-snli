@@ -1,0 +1,40 @@
+{
+  "analysis_id": "bilstm-methods-9554969945a38ad4",
+  "source_figure_index": {
+    "sha256": "694a283bf91c9f385375a6f632cbcda4d22ce583a8a635a8e501afd4a17a751f",
+    "size": 16152
+  },
+  "files": {
+    "coverage.png": {
+      "sha256": "2432525cb20b11996918d57ecb1174ba442066dfe6542361e66ac51753f29986",
+      "size": 91753
+    },
+    "coverage.pdf": {
+      "sha256": "c292b15e35ab4b522d3395fa220b5f932bf5f62c722c4b40cacc558bd1f4da2b",
+      "size": 25342
+    },
+    "overview-delete.png": {
+      "sha256": "a7a5306a33335b5388be39e41fcabd18f6f0a662eaeeb053692eb7e1e5fe5c72",
+      "size": 330469
+    },
+    "overview-delete.pdf": {
+      "sha256": "2759e143c8f40516b74e828532ee76c91b6ba8053199350737ceeb203d517657",
+      "size": 36576
+    },
+    "overview-mask.png": {
+      "sha256": "6189b2450ca78173883c092cd4be59e2089e351d4f06cde0bb1ff94a4e6a772a",
+      "size": 328376
+    },
+    "overview-mask.pdf": {
+      "sha256": "c57bfa5b36115a294830ba18419b752f8a592e48ae88e72c75261e647006bbb5",
+      "size": 36605
+    },
+    "bilstm_b_meeting_figures.pdf": {
+      "sha256": "463b0f66618dfc3e3ddcb957f1fac5fb343a8d028db5b87fb3ef098c52a57fc8",
+      "size": 62265
+    }
+  },
+  "scope": "descriptive purposive val; fixed IG-accepted cohort per model for every curve",
+  "common_inputs": 81,
+  "planned_inputs": 90
+}

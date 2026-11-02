@@ -155,6 +155,7 @@ Stan: rdzeń comp/suff jest wdrożony i sprawdzony na modelu analitycznym, mały
 **Odbiór na #3:** pierwsze krzywe comp/suff EN/PL z delete/mask, CI i czasami, podpisane n, model/run i seedami. W pełnym etapie kontynuujemy wszystkie wymagane replikacje.
 
 - [x] Przygotować pierwsze figury badawcze SST-2 na wspólnych 250 ID, z osobnymi seedami, warunkowymi CI i ograniczeniami interpretacji czasu. [Figury i wnioski](Etap3%20-%20wykresy%20i%20wnioski%20SST2.md). Pozostałe zbiory nadal pozostają otwarte; wykres poprawności IG wykonano w P4.
+- [x] Przygotować opisowe figury diagnostyczne BiLSTM B na wspólnych ID dostępnych dla IG, z osobnymi seedami, delete/mask i jawnym pokryciem. [23 figury, pakiet PDF i notatki](Etap3%20-%20figury%20i%20wnioski%20BiLSTM%20B.md) są odebrane; celowa próba val nie zastępuje pełnych eksperymentów testowych ani ich CI.
 
 ### P6. Prawdziwe porównanie w aplikacji
 
@@ -186,6 +187,8 @@ Tempo wynika z postępu i dostępności GPU. Pomiar kosztu na 10 zróżnicowanyc
 ## 7. Materiały na spotkanie 3
 
 Katalog docelowy: `report/prezentacje/spotkanie3/`. Materiały tworzymy po pojawieniu się rzeczywistych wyników. Proponowana liczba slajdów: 20-25, do dostosowania do czasu wystąpienia; nie ustalono długości prezentacji.
+
+Odebrany moduł wyników B: [figury i notatki do omówienia](../report/prezentacje/spotkanie3/bilstm_b_wyniki.md), z trzystronicowym pakietem głównych figur i pełnym aneksem. To materiał do włączenia do docelowej prezentacji, z jawną diagnostyczną próbą val i ograniczeniami interpretacji.
 
 - **Krótki powrót do punktu wyjścia:** 1-2 slajdy z rodzinami modeli i pytaniami RQ1-RQ4. Literatura ze spotkania 2 stanowi odniesienie, bez ponownego rozbudowanego przeglądu.
 - **Modele i warianty:** DistilBERT/HerBERT, embeddingi i A/B; accuracy, macro-F1, wyniki klasowe, truncation oraz jawna liczba wykonanych seedów. Pierwsze porównania mają wspólne warunki i zaznaczone ograniczenia.
