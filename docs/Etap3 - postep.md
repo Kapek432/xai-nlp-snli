@@ -314,3 +314,11 @@ Pełna seria zakończona i zweryfikowana audytem końcowym: 81 zaliczonych, pię
 ## Projekcja IG B na słowa i comp/suff
 
 Odebrano integrację zapisanych IG z widocznymi wystąpieniami słów i metrykami: 81 dostępnych przypadków, dziewięć jawnych braków, 810 wierszy delete/mask na siatce 1/5/10/20/50% i 162 warunki kontroli końców siatki. Zachowano segmenty, offsety, surową masę atrybucji, oryginalny target i checkpoint. [Zakres, pliki i weryfikacja](Etap3%20-%20IG%20B%20na%20slowach%20i%20comp%20suff.md). Wszystkie 81 projekcji odtworzono identycznie, wznowienie nie zmieniło wyników, a 83 testy przechodzą. To warunkowe metryki na celowej próbie val SNLI/CDSC-E, bez ponownego liczenia IG lub użycia testu. Porównania metod, pełny zakres eksperymentów i kwalifikacja P4 nadal pozostają otwarte.
+
+## Porównanie metod na zgodnych wejściach B
+
+Zamrożono 13 warunków na pełnych 90 wejściach val: importowane IG, random/101/102/103, occlusion delete/mask, gradient × input, LIME/101/102/103 i SHAP/101/102/103. Plan obejmuje 1170 rekordów metoda-wejście, bez filtrowania referencji przez niepowodzenia IG. Po odbiorze 90 importów i sześciu referencji uruchomiono pozostałą kolejkę lokalnie na CPU. [Zakres, metody i trwały zapis](Etap3%20-%20porownanie%20metod%20BiLSTM%20B.md). Kontrasty zachowują wspólne ID, checkpointy, klasy, offsety i osobne seedy; nie mają interpretacji populacyjnej. Regresja obejmuje 157 testów i wznowienie pierwszych 96 rekordów bez zmian. Pełny odbiór kolejki, dalszy zakres P4/P5 i badania testowe pozostają otwarte.
+
+## Odbiór porównania metod B
+
+Porównanie diagnostyczne zakończone: 1170/1170 rekordów, 1080 ukończonych wyjaśnień referencyjnych i dziewięć zachowanych braków IG, bez błędów wykonania. [Końcowy odbiór i opisowe przykłady EN/PL](Etap3%20-%20porownanie%20metod%20BiLSTM%20B.md#końcowy-odbiór-i-opisowa-ilustracja). Audyt sprawdził 11 610 wierszy metryk i odtworzył 1950 podsumowań warunków oraz 1800 kontrastów na wspólnych ID; sprawdził 1170 plików, 15 checkpointów i pełne wznowienie bez zmian. Dowód to `results/bilstm_method_comparison_completion.json`, raport `results/bilstm_method_comparison_analysis.json` ma `complete=true`. Wyniki opisują celową próbę val, z osobnymi modelami i seedami; pełna ewaluacja testowa i pozostały odbiór P4/P5 pozostają otwarte.

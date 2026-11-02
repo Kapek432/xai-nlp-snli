@@ -1,0 +1,33 @@
+{
+  "plan_id": "643621469f477adb9105c7e5c22becf6cb04b2a309e30cb443552ce0c624bb15",
+  "complete": true,
+  "raw_records_audited": 1170,
+  "source_IG_imports_preserved": 90,
+  "reference_explanations_completed": 1080,
+  "unavailable_IG_cases_preserved": 9,
+  "metric_rows_audited": 11610,
+  "summary_conditions_recomputed": 1950,
+  "paired_contrasts_recomputed": 1800,
+  "paired_case_condition_points_audited": 9720,
+  "checkpoint_files_verified": 15,
+  "complete_resume_checked": true,
+  "plan_fingerprint": {
+    "sha256": "c6162c52ae100aeaf1a5f5549439f06f6691aa6baa7f007096949f3c5180cbc8",
+    "size": 302025
+  },
+  "index_fingerprint": {
+    "sha256": "7bb01d67fe252f6d25143d0b5f359895b5c27cfc6dc5d2ce2069f94ccb56677f",
+    "size": 231487
+  },
+  "analysis_fingerprint": {
+    "sha256": "7094e502ca828d2e34688602815b5a370012ffaf1f6bd816594d10c418017da4",
+    "size": 2759929
+  },
+  "audit_source": {
+    "sha256": "1c80afd86800615738f363a375655191de19b87a45c81090ff119eab2f4433b7",
+    "size": 4963
+  },
+  "scope": "descriptive fixed-target paired diagnostics on purposive val inputs",
+  "new_IG_computations": false,
+  "production_protocol_adopted": false
+}
