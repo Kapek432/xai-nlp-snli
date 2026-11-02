@@ -1,0 +1,290 @@
+{
+  "scope": "descriptive comparison of reported test macro-F1; no deployment selection",
+  "criterion": "highest mean test macro-F1 among 15 BiLSTM variants; checked against saved baseline scores",
+  "hyperparameter_selection": "validation within each predeclared variant, unchanged",
+  "replications": [
+    42,
+    43,
+    44
+  ],
+  "uncertainty": "sample SD between three training runs, not CI",
+  "posthoc_best_non_transformer_summary": true,
+  "new_model_calls": false,
+  "rows": [
+    {
+      "dataset": "sst2",
+      "test_n": 872,
+      "bilstm_variant": "sst2--bilstm--text--fasttext",
+      "bilstm_label": "BiLSTM / fastText",
+      "bilstm_mean_pct": 84.23993247023856,
+      "bilstm_sd_pp": 0.6951343333268363,
+      "bilstm_run_ids": [
+        "20261031T185123222454Z-bilstm_variant-9aa93000",
+        "20261031T185319627677Z-bilstm_variant-3a262854",
+        "20261031T185557717347Z-bilstm_variant-ce37ce57"
+      ],
+      "transformer": "DistilBERT",
+      "transformer_mean_pct": 90.12592750843322,
+      "transformer_sd_pp": 0.41230153753916016,
+      "transformer_run_ids": [
+        "20261027T021818393649Z-transformer_train-653583d2",
+        "20261027T024708835194Z-transformer_train-fa7e3c86",
+        "20261027T032212321624Z-transformer_train-c7c87ee8"
+      ],
+      "delta_macro_f1_pp": 5.885995038194669,
+      "other_non_transformer_test_results_checked": [
+        {
+          "model": "sst2_tfidf_lr",
+          "f1_macro": 0.8215377383777047,
+          "n": 872,
+          "source": "results/baseline_metrics.csv"
+        },
+        {
+          "model": "sst2_bilstm",
+          "f1_macro": 0.805947410073174,
+          "n": 872,
+          "source": "results/bilstm_metrics.csv"
+        },
+        {
+          "model": "sst2_majority",
+          "f1_macro": 0.3373860182370821,
+          "n": 872,
+          "source": "results/en_majority_metrics.csv"
+        }
+      ]
+    },
+    {
+      "dataset": "snli",
+      "test_n": 9824,
+      "bilstm_variant": "snli--bilstm--b--glove",
+      "bilstm_label": "BiLSTM B / GloVe",
+      "bilstm_mean_pct": 74.6633865039713,
+      "bilstm_sd_pp": 0.09888519290900454,
+      "bilstm_run_ids": [
+        "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "20261101T114315416551Z-bilstm_variant-14434ef2"
+      ],
+      "transformer": "DistilBERT",
+      "transformer_mean_pct": 83.6423855212946,
+      "transformer_sd_pp": 0.37624942274344614,
+      "transformer_run_ids": [
+        "20261027T102635133371Z-transformer_train-68598ea3",
+        "20261027T105908445345Z-transformer_train-bcc8c94d",
+        "20261027T120250739382Z-transformer_train-694906d9"
+      ],
+      "delta_macro_f1_pp": 8.978999017323307,
+      "other_non_transformer_test_results_checked": [
+        {
+          "model": "snli_tfidf_lr",
+          "f1_macro": 0.6197268520583253,
+          "n": 9824,
+          "source": "results/baseline_metrics.csv"
+        },
+        {
+          "model": "snli_hypothesis_only_tfidf_lr",
+          "f1_macro": 0.6262516932483481,
+          "n": 9824,
+          "source": "results/baseline_metrics.csv"
+        },
+        {
+          "model": "snli_bilstm",
+          "f1_macro": 0.6233052015388373,
+          "n": 9824,
+          "source": "results/bilstm_metrics.csv"
+        },
+        {
+          "model": "snli_majority",
+          "f1_macro": 0.17020416413988274,
+          "n": 9824,
+          "source": "results/en_majority_metrics.csv"
+        }
+      ]
+    },
+    {
+      "dataset": "polemo2",
+      "test_n": 722,
+      "bilstm_variant": "polemo2--bilstm--text--fasttext",
+      "bilstm_label": "BiLSTM / fastText",
+      "bilstm_mean_pct": 78.94294069877266,
+      "bilstm_sd_pp": 0.7049998430534203,
+      "bilstm_run_ids": [
+        "20261101T135224379009Z-bilstm_variant-1a4b62f4",
+        "20261101T135318177932Z-bilstm_variant-f410b06b",
+        "20261101T135417636845Z-bilstm_variant-7fed19aa"
+      ],
+      "transformer": "HerBERT",
+      "transformer_mean_pct": 88.73804828198686,
+      "transformer_sd_pp": 0.599119380790678,
+      "transformer_run_ids": [
+        "20261027T143317745297Z-transformer_train-4e7e7a17",
+        "20261027T150243451976Z-transformer_train-d94bad1a",
+        "20261027T153301687735Z-transformer_train-392e756f"
+      ],
+      "delta_macro_f1_pp": 9.795107583214202,
+      "other_non_transformer_test_results_checked": [
+        {
+          "model": "tfidf_polemo2",
+          "f1_macro": 0.7860868771630193,
+          "n": 722,
+          "source": "results/polemo2_baseline_metrics.csv"
+        },
+        {
+          "model": "majority_polemo2",
+          "f1_macro": 0.14677103718199608,
+          "n": 722,
+          "source": "results/polemo2_baseline_metrics.csv"
+        },
+        {
+          "model": "bilstm_polemo2",
+          "f1_macro": 0.7579865869922665,
+          "n": 722,
+          "source": "results/polemo2_bilstm_metrics.csv"
+        }
+      ]
+    },
+    {
+      "dataset": "cdsc_e",
+      "test_n": 1000,
+      "bilstm_variant": "cdsc_e--bilstm--b--scratch",
+      "bilstm_label": "BiLSTM B / scratch",
+      "bilstm_mean_pct": 84.45709015834544,
+      "bilstm_sd_pp": 0.9742315509583629,
+      "bilstm_run_ids": [
+        "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "20261101T142142371777Z-bilstm_variant-691127fe"
+      ],
+      "transformer": "HerBERT",
+      "transformer_mean_pct": 90.67926618836101,
+      "transformer_sd_pp": 1.4667506525717573,
+      "transformer_run_ids": [
+        "20261027T165207805265Z-transformer_train-4522c136",
+        "20261027T170036114870Z-transformer_train-e2f1e6dc",
+        "20261027T171058082474Z-transformer_train-65361323"
+      ],
+      "delta_macro_f1_pp": 6.22217603001557,
+      "other_non_transformer_test_results_checked": [
+        {
+          "model": "tfidf_cdsc_e_pair",
+          "f1_macro": 0.5185549608515604,
+          "n": 1000,
+          "source": "results/cdsc_e_baseline_metrics.csv"
+        },
+        {
+          "model": "tfidf_cdsc_e_hypothesis",
+          "f1_macro": 0.44080344332855087,
+          "n": 1000,
+          "source": "results/cdsc_e_baseline_metrics.csv"
+        },
+        {
+          "model": "majority_cdsc_e",
+          "f1_macro": 0.28440366972477066,
+          "n": 1000,
+          "source": "results/cdsc_e_baseline_metrics.csv"
+        },
+        {
+          "model": "bilstm_cdsc_e",
+          "f1_macro": 0.6038782459977708,
+          "n": 1000,
+          "source": "results/cdsc_e_bilstm_metrics.csv"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "results/bilstm_training_comparison.json": {
+      "sha256": "aee8a97c29146cf88fe4941fec7ecedfc11d4726c414fc30c662e9902a2a6caf",
+      "size": 22211
+    },
+    "results/transformer_training_archives_verification.json": {
+      "sha256": "3a40392f3a8767672f421d247e18ee47788a48975cc10a69ff4b20b7455814bc",
+      "size": 94511
+    },
+    "results/transformer_training_local_import.json": {
+      "sha256": "24e78e48de50834748b6785234c35ef66743af8b6e71fd573e2df74c5849d331",
+      "size": 12091
+    },
+    "results/baseline_metrics.csv": {
+      "sha256": "44caaa181ffc15ca866f5af1db4b548fd5a26271972186a1d3dd5926124156b1",
+      "size": 1487
+    },
+    "results/bilstm_metrics.csv": {
+      "sha256": "cc3f8744a67615cf009054ea30704c9d50e3d314ce6c1ba4d1118a2af4404fad",
+      "size": 783
+    },
+    "results/en_majority_metrics.csv": {
+      "sha256": "1587f1892175ca2d0c5fe8afc388d0a8f975c57b49bb276cf77a9980281a1849",
+      "size": 1119
+    },
+    "results/polemo2_baseline_metrics.csv": {
+      "sha256": "88bfb05a1a2622aae1649bacaabdf615a7d6115d629255d2102c06975adb91e9",
+      "size": 1924
+    },
+    "results/cdsc_e_baseline_metrics.csv": {
+      "sha256": "5cfb6250659b086cce7ef60c6901ef6fee95f269faf42dc95d4c64d8f8bd362e",
+      "size": 2632
+    },
+    "results/polemo2_bilstm_metrics.csv": {
+      "sha256": "a1893481567831f4c98e3277fcce4e84abb598be1341a38b0bd1e1c79673f1b3",
+      "size": 1001
+    },
+    "results/cdsc_e_bilstm_metrics.csv": {
+      "sha256": "6be5d80af4f474a79f0d7032f16be33841e180cfd37dbae5de50313e5ad56816",
+      "size": 916
+    },
+    "results/experiments/stage3_v1--train--cf8f8fada2478e0cb5a7a7b5cdd9cc8857bb920f1f020d70c70c42eff6ac6739/runs/20261027T021818393649Z-transformer_train-653583d2/result.json": {
+      "sha256": "e06a35d9eac80930771297312fd6ce6992a162fc1d522cacfb22728b9e5e7610",
+      "size": 10029
+    },
+    "results/experiments/stage3_v1--train--9e63a42312ea7199a9a899aabfa1df2a4dff61827f0e5dafc18ccca52c3d070a/runs/20261027T024708835194Z-transformer_train-fa7e3c86/result.json": {
+      "sha256": "58030b56ce9e2183e480a3c7d1bde8266ba0bd9a44607c7b61439f2fe61efc9a",
+      "size": 10258
+    },
+    "results/experiments/stage3_v1--train--51db75dd08f200f8141f2e53813d2031ae36bb2c9007d5bec1ace4c6bb351c43/runs/20261027T032212321624Z-transformer_train-c7c87ee8/result.json": {
+      "sha256": "f9bee767ffc239be8ffbd34ebd43960a4eebaecdbeb5b7707dd471a4b53a4178",
+      "size": 10274
+    },
+    "results/experiments/stage3_v1--train--6b7787c7bbb289c10cd51d0c1f7486570bdab116b1a2620066886a153a30ceb3/runs/20261027T102635133371Z-transformer_train-68598ea3/result.json": {
+      "sha256": "d1ae36c3991b0a7a63443f5b928f272c6abd63f162a8c68f3d0d9e5cede3b90b",
+      "size": 11402
+    },
+    "results/experiments/stage3_v1--train--eb22622e91b4f37ff44ab1d79fd51fafc8d66104bb451b75fcc29c821b0a09bb/runs/20261027T105908445345Z-transformer_train-bcc8c94d/result.json": {
+      "sha256": "04db4ed91a7e67246e4f3bc816db8acac4eac46f2b66380e0595c2ffc1af3917",
+      "size": 11400
+    },
+    "results/experiments/stage3_v1--train--c385c4bd7175149de1821c6f7fda99177bbe644c0ca5d6449df9fe0ea42c3ec7/runs/20261027T120250739382Z-transformer_train-694906d9/result.json": {
+      "sha256": "d328b35d6934fc1350fa2239b8e893faa3a2122900a86ea3b10b413dec5ad686",
+      "size": 11398
+    },
+    "results/experiments/stage3_v1--train--efe3f3a922be915afe1ea50d5728d15ed0cd17148f4436e08a5ce04fa74af7c0/runs/20261027T143317745297Z-transformer_train-4e7e7a17/result.json": {
+      "sha256": "99f2dfd02b66e60bba9054e8d27c8ed3adfbbd6b334c06c8e51d1af75d904508",
+      "size": 12474
+    },
+    "results/experiments/stage3_v1--train--8ca5d1038ac0be0c0b35fb032215bc8d911b6a27f4ac5bf614fc41704d019158/runs/20261027T150243451976Z-transformer_train-d94bad1a/result.json": {
+      "sha256": "e64da1beefc8fd9ddff63ee13ef689809744c8caa771991d3dc050cd955ed20d",
+      "size": 12499
+    },
+    "results/experiments/stage3_v1--train--6dbcb3d72cb5448b2248a0bac282d4858755143c2380735d61f50d7d338d7dd1/runs/20261027T153301687735Z-transformer_train-392e756f/result.json": {
+      "sha256": "1301ba4ca1a1c6736a86cf01c35ffdbd16802a3303e365361d7f5d9e21e14b0d",
+      "size": 12434
+    },
+    "results/experiments/stage3_v1--train--799636b96660f1324f83160f75226a3538fe709300d67daf0d7c31147bf0cb8d/runs/20261027T165207805265Z-transformer_train-4522c136/result.json": {
+      "sha256": "db8a4cd04bc225920c35a87817a96ef1d18d82d4a6afd251166d2bcd7275e771",
+      "size": 10920
+    },
+    "results/experiments/stage3_v1--train--d5c9cd216592875b32997108866158f59e79cab6006a7bc90bf5ffc730fb0f9a/runs/20261027T170036114870Z-transformer_train-e2f1e6dc/result.json": {
+      "sha256": "6c76206da575e0d16b7e59d6a8f9d824ec7d7a7f66330a49f3b42fd6f8f0097f",
+      "size": 11145
+    },
+    "results/experiments/stage3_v1--train--60c45339ba4bd3642950777fc10b7f06a9d0b127ae41d1aca8a03222788024cd/runs/20261027T171058082474Z-transformer_train-65361323/result.json": {
+      "sha256": "93679d2da8170b9d1da31fdd13620acc602dd9ce350bc5f7b1b8983acd802b5b",
+      "size": 11120
+    }
+  },
+  "generator": {
+    "path": "scripts/prepare_transformer_comparison_slide.py",
+    "sha256": "707643f5642ef9e2d2d3f02586d9e9a1a61044c9ea3384c3fdc057771de976bf",
+    "size": 7703
+  }
+}

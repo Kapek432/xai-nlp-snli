@@ -1,7 +1,7 @@
 {
   "scope": "meeting3 deck and report preparation from existing results",
   "complete": true,
-  "slide_count": 40,
+  "slide_count": 41,
   "slide_ids": [
     "title",
     "agenda",
@@ -17,6 +17,7 @@
     "bilstm-pl",
     "paired",
     "transformers",
+    "transformer-comparison",
     "methods",
     "ig-check",
     "ig-completeness",
@@ -89,7 +90,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "40-page deck reviewed previously; all revised chart slides 23, 24, 33, 34 rendered and inspected with readable plots, conclusions and captions",
+    "deck": "all 41 pages via rendered contact sheets; detailed new comparison slide 15; existing local presentation edits retained",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -109,20 +110,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "05cea068f23c01c2f4ee13f269ce49b1be7466ec807ea6a20237b33855d30981",
-      "size": 7709
+      "sha256": "b5657dada4f11d0c6db05bb885679f330c7d50267233c68879464e8fa6eb2236",
+      "size": 8400
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "e2733df00b37c7c7427e03780bdd2169dd2e53408d361da70cd1a67153330e10",
-      "size": 4889
+      "sha256": "f56b769ed4b84d6eea5455f7ebcde425dc409a11526e39732b2905e2401663cf",
+      "size": 5121
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "f09dae385d97a90815a3f8d143f83ec57a1289ae0b2b1680b4b1fe4fdda95185",
-      "size": 48353
+      "sha256": "01652b03f4d1e5779ebad81c68985b890f491c116094e0f451ab48e148a9bb4f",
+      "size": 50891
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "7b8b4b95f028773e3b56e85ba22c2b15a1e39d58370cbb51d193995c978eb641",
-      "size": 10287
+      "sha256": "9dc3a78e6196907b1a16a7e580071aad42ef492d3a7bb73bdabc067f90dee774",
+      "size": 10922
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -159,6 +160,14 @@
     "report/prezentacje/spotkanie3/figures/slides/sst2_mask.png": {
       "sha256": "2fbf47a576af7d63e03e4dab7bb38b609128290230617c5b2fc1b7a0fa2a47c0",
       "size": 175942
+    },
+    "report/prezentacje/spotkanie3/figures/slides/transformer_vs_best_nontransformer.pdf": {
+      "sha256": "cdadd0b51de72f26f1eeca5c8fb034d71dcd44c253db8b69bc2fe835e7bb9374",
+      "size": 27388
+    },
+    "report/prezentacje/spotkanie3/figures/slides/transformer_vs_best_nontransformer.png": {
+      "sha256": "6117037cb7b3f39d7387b89936acef81f96e4aba08fbc741d5636fca5d54d9fa",
+      "size": 76054
     },
     "report/prezentacje/spotkanie3/generated/application_status.json": {
       "sha256": "8f22b3ba0dc0bbc95fc1a08fe5a6db1f9ba67afb94c763c472dd636d2e7ca997",
@@ -200,17 +209,21 @@
       "sha256": "7139e85aab17a178836652ba90ee9bfb9fc9afa185847f1e0e44c005c242ed38",
       "size": 25809
     },
+    "report/prezentacje/spotkanie3/generated/transformer_vs_best_nontransformer.json": {
+      "sha256": "eaebbcd157bfd1a3cd4bbaad0aa4fa66ddd61a7e36ade6e4bd7a0f585efc3cb5",
+      "size": 11856
+    },
     "report/prezentacje/spotkanie3/generated/transformers.tex": {
       "sha256": "efd5ec58b9445dbdeb3836b7170b2a27da898685b918304c865e8fa90f49ddee",
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "4c54e3500a3ceaf79ea238fb567b6ea50901310aaf723f3e22a19613ab812187",
-      "size": 288258
+      "sha256": "7567bdcbb7a718046f95f7723511235df1927b27e0b462161e322d6adc07acb4",
+      "size": 314604
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "ff49c2399717ad174300dfd0cb3bbc9540a3a6c5cbbbca928ca32683e7ae0713",
-      "size": 26132
+      "sha256": "0944a7844d4d39837667d4c0360c2ab02dcd89b8f68758da61381fabb334222f",
+      "size": 26188
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -239,46 +252,50 @@
     "scripts/prepare_meeting3_materials.py": {
       "sha256": "11daf692219ea54247e55e352b68426e8eab9a2d22fae0dd2a287d9666de6a82",
       "size": 15790
+    },
+    "scripts/prepare_transformer_comparison_slide.py": {
+      "sha256": "707643f5642ef9e2d2d3f02586d9e9a1a61044c9ea3384c3fdc057771de976bf",
+      "size": 7703
     }
   },
   "placeholder_slides": [
     {
-      "number": 25,
+      "number": 26,
       "id": "polemo2-transformer-delete",
       "title": "PolEmo2 / HerBERT: usuwanie słów"
     },
     {
-      "number": 26,
+      "number": 27,
       "id": "polemo2-transformer-mask",
       "title": "PolEmo2 / HerBERT: maskowanie słów"
     },
     {
-      "number": 27,
+      "number": 28,
       "id": "snli-transformer-delete",
       "title": "SNLI / DistilBERT: usuwanie słów"
     },
     {
-      "number": 28,
+      "number": 29,
       "id": "snli-transformer-mask",
       "title": "SNLI / DistilBERT: maskowanie słów"
     },
     {
-      "number": 29,
+      "number": 30,
       "id": "cdsc-transformer-delete",
       "title": "CDSC-E / HerBERT: usuwanie słów"
     },
     {
-      "number": 30,
+      "number": 31,
       "id": "cdsc-transformer-mask",
       "title": "CDSC-E / HerBERT: maskowanie słów"
     },
     {
-      "number": 31,
+      "number": 32,
       "id": "transformer-enpl",
       "title": "Transformery EN/PL: porównanie wierności"
     },
     {
-      "number": 32,
+      "number": 33,
       "id": "transformer-perturbations",
       "title": "Transformery: czy perturbacja zmienia ocenę metod?"
     }
@@ -387,7 +404,7 @@
     "explanation_in_notes": true
   },
   "speaker_notes_contract_expansion": {
-    "slide": 15,
+    "slide": 16,
     "scope": [
       "method intuition",
       "same checkpoint and inputs",
@@ -397,13 +414,14 @@
       "different attribution scales",
       "class-independent rollout versus fixed-target evaluation"
     ],
-    "notes_titles_match_all_36_slides": true,
     "pdf_changed": false,
     "source_files_checked": [
       "explain/perturbation_context.py",
       "explain/grad_x_input.py",
       "explain/attention.py"
-    ]
+    ],
+    "notes_titles_match_all_slides": true,
+    "slide_count": 41
   },
   "pl_results_main_conclusion": {
     "scope": "CDSC-E B-minus-A, mean paired training seeds",
@@ -418,7 +436,7 @@
     "source": "results/bilstm_training_comparison.json"
   },
   "gauss_explanation": {
-    "slide": 18,
+    "slide": 19,
     "source": "explain/gauss_diagnostic.py",
     "source_sha256": "964f22642fc4af428289b24457e5c3787b7af6c233458fbbd60bf00d07a5a67e",
     "rule": "Gauss-Legendre, mapped to [0,1]",
@@ -448,22 +466,22 @@
   "IG_teaching_sequence": {
     "slides": [
       {
-        "number": 16,
+        "number": 17,
         "id": "ig-check",
         "title": "IG: od punktu odniesienia do wkładu słowa"
       },
       {
-        "number": 17,
+        "number": 18,
         "id": "ig-completeness",
         "title": "Kontrola 1: czy suma wkładów się zgadza?"
       },
       {
-        "number": 18,
+        "number": 19,
         "id": "ig-captum",
         "title": "Kontrola 2: czy nasze IG zgadza się z Captum?"
       },
       {
-        "number": 19,
+        "number": 20,
         "id": "ig-convergence",
         "title": "Kontrola 3: czy wynik stabilizuje się?"
       }
@@ -491,7 +509,7 @@
     }
   },
   "application_slide": {
-    "number": 38,
+    "number": 39,
     "status_snapshot": {
       "sha256": "8f22b3ba0dc0bbc95fc1a08fe5a6db1f9ba67afb94c763c472dd636d2e7ca997",
       "size": 6136
@@ -504,10 +522,10 @@
   },
   "plot_commentary": {
     "slides": [
-      23,
       24,
-      33,
-      34
+      25,
+      34,
+      35
     ],
     "anchor_k_percent": 20,
     "snapshot": {
@@ -518,5 +536,29 @@
     "population_inference_for_B": false,
     "new_model_calls": false,
     "pending_placeholders_have_no_empirical_conclusions": true
-  }
+  },
+  "transformer_nontransformer_comparison": {
+    "slide": 15,
+    "snapshot": {
+      "sha256": "eaebbcd157bfd1a3cd4bbaad0aa4fa66ddd61a7e36ade6e4bd7a0f585efc3cb5",
+      "size": 11856
+    },
+    "metric": "test macro-F1",
+    "criterion": "descriptive maximum of reported non-transformer scores; not new model selection",
+    "legacy_baselines_checked": true,
+    "mean_and_sample_sd_training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "delta_pp": [
+      5.89,
+      8.98,
+      9.8,
+      6.22
+    ],
+    "new_model_calls": false,
+    "generator": "scripts/prepare_transformer_comparison_slide.py"
+  },
+  "existing_local_presentation_wording_edits_preserved": true
 }

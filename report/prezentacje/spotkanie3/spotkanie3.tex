@@ -52,7 +52,7 @@ Porównać metody XAI na ustalonych modelach i tych samych wejściach.
 \smallnote{Dzisiaj: wyniki modeli, kontrole RQ2 oraz częściowe dane do RQ1 i RQ4.}
 \end{frame}
 % slide: status
-\begin{frame}{Zakres spotkania 3}
+\begin{frame}{Zakres dzisiejszego spotkania}
 \begin{columns}[T]
 \begin{column}{.49\textwidth}
 \begin{exampleblock}{Modele i kontrola obliczeń}
@@ -93,7 +93,6 @@ CDSC-E & NLI PL & 3 & 1000 \\
 \begin{block}{Na czym liczymy accuracy i macro-F1?}
 Każdy model oceniamy na całym teście swojego zbioru: 872, 9824, 722 albo 1000 przykładów. Tabela dotyczy jakości predykcji, nie wielkości próby XAI.
 \end{block}
-\smallnote{Trzy seedy oznaczają trzy modele oceniane na tych samych przykładach testowych. SST-2: oficjalna walidacja GLUE jako test.}
 \end{frame}
 
 % slide: xai-samples
@@ -104,7 +103,7 @@ Metody szybsze policzono na 872 wejściach testowych, kosztowniejsze na 250. Na 
 \begin{block}{BiLSTM B: 12 różnych par zdań z walidacji}
 6 par SNLI + 6 par CDSC-E ocenianych przez różne modele. 5 wariantów $\times$ 3 seedy $\times$ 6 par $=90$ ocen. Po kontroli IG: 81 zaakceptowanych ocen, czyli \textbf{od 3 do 6 wspólnych par na model}.
 \end{block}
-\smallnote{Mała diagnostyka B nie zastępuje testu jakości modeli. Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E. Liczebności XAI pozostałych Transformerów uzupełnimy na ich slajdach po imporcie wyników.}
+\smallnote{Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E. Liczebności XAI pozostałych Transformerów uzupełnimy na ich slajdach po imporcie wyników.}
 \end{frame}
 
 \section{Modele i wyniki predykcji}
@@ -123,7 +122,6 @@ Metody szybsze policzono na 872 wejściach testowych, kosztowniejsze na 250. Na 
 \item $|u-v|$: wielkość różnic między odpowiadającymi cechami.
 \item $u\odot v$: iloczyny cech, czyli gotowe interakcje dla liniowej głowicy.
 \end{itemize}
-\smallnote{Porównanie A/B obejmuje cały wariant modelu, także inną głowicę; nie izoluje jednej operacji.}
 \end{frame}
 % slide: bilstm-counts
 \begin{frame}{Skąd 15 wariantów BiLSTM?}
@@ -143,7 +141,7 @@ Razem & & & $3+6+2+4=15$ \\
 \begin{block}{Co nazywamy wariantem?}
 Zbiór danych + sposób kodowania wejścia + inicjalizacja embeddingów. GloVe wykorzystujemy tylko dla EN, więc liczby dla EN i PL są różne.
 \end{block}
-\smallnote{Każdy wariant trenujemy końcowo dla seedów 42, 43, 44: $15\times3=45$ treningów. Seed oznacza powtórzenie wariantu, a nie nową architekturę.}
+\smallnote{Każdy wariant trenujemy końcowo dla seedów 42, 43, 44: $15\times3=45$ treningów.}
 \end{frame}
 % slide: transformer-counts
 \begin{frame}{Skąd 12 treningów Transformerów?}
@@ -163,7 +161,6 @@ Razem & 4 zbiory & & $4\times3=12$ \\
 \begin{block}{Dlaczego trzy treningi na zbiór?}
 Wybrane ustawienia powtarzamy z seedami 42, 43, 44. Seed steruje losowością, m.in. inicjalizacji i tasowania danych; powtórzenia pokazują zmienność wyniku treningu.
 \end{block}
-\smallnote{Dla każdego zbioru dostrajamy osobny model. Dwie nazwy modeli bazowych nie oznaczają tylko dwóch dostrojonych klasyfikatorów.}
 \end{frame}
 % slide: protocol
 \begin{frame}{Strojenie a treningi końcowe}
@@ -205,7 +202,7 @@ Macro-F1 rośnie o \textbf{26,33 p.p. dla fastText} i \textbf{25,61 p.p. dla scr
 \begin{block}{Obserwacja w zbadanych konfiguracjach}
 Wszystkie pięć średnich różnic macro-F1 jest dodatnich. Wielkość przewagi zależy od zbioru i embeddingów.
 \end{block}
-\smallnote{Różnice sparowane po seedach treningu; średnia $\pm$ SD w p.p. To opis wyników, bez testu istotności.}
+\smallnote{Różnice sparowane po seedach treningu; średnia $\pm$ SD w p.p.}
 \end{frame}
 % slide: transformers
 \begin{frame}{Transformery: wyniki testowe EN/PL}
@@ -215,6 +212,16 @@ Wszystkie pięć średnich różnic macro-F1 jest dodatnich. Wielkość przewagi
 W tych eksperymentach Transformery mają wyższe średnie macro-F1 od wszystkich wariantów BiLSTM w odpowiednich zadaniach. Nie rozstrzyga to wierności ich wyjaśnień.
 \end{exampleblock}
 \smallnote{Średnia $\pm$ SD z 3 treningów. DistilBERT: Sanh i in. (2019); HerBERT: Mroczkowski i in. (2021).}
+\end{frame}
+
+% slide: transformer-comparison
+\begin{frame}{Transformer a najlepszy model bez Transformera}
+\centering
+\includegraphics[width=.98\linewidth]{transformer_vs_best_nontransformer.pdf}
+\begin{exampleblock}{Wniosek: przewaga w każdym z czterech zbiorów}
+\footnotesize Średnie macro-F1 Transformera jest wyższe o 5,89-9,80 p.p. Największą różnicę obserwujemy w PolEmo2, najmniejszą w SST-2.
+\end{exampleblock}
+\smallnote{Bez Transformera: najwyższe odnotowane macro-F1 w badanych wariantach; jest to opis wyników testowych. Słupki: średnie z 3 treningów, kreski: $\pm$ SD.}
 \end{frame}
 
 \section{Metody XAI i kontrola poprawności}
