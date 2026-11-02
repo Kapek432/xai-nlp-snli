@@ -1,0 +1,232 @@
+{
+  "scope": "current in-process HTTP inventory plus source-matched prior integration evidence; no new inference",
+  "transformers": [
+    {
+      "id": "distilbert_sst2",
+      "dataset_id": "sst2",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "distilbert_sst2_seed43",
+      "dataset_id": "sst2",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "distilbert_sst2_seed44",
+      "dataset_id": "sst2",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "distilbert_snli",
+      "dataset_id": "snli",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "distilbert_snli_seed43",
+      "dataset_id": "snli",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "distilbert_snli_seed44",
+      "dataset_id": "snli",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "herbert_polemo2",
+      "dataset_id": "polemo2",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "herbert_polemo2_seed43",
+      "dataset_id": "polemo2",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "herbert_polemo2_seed44",
+      "dataset_id": "polemo2",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "herbert_cdsc_e",
+      "dataset_id": "cdsc_e",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "herbert_cdsc_e_seed43",
+      "dataset_id": "cdsc_e",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "herbert_cdsc_e_seed44",
+      "dataset_id": "cdsc_e",
+      "available": true,
+      "status": "live"
+    }
+  ],
+  "features": {
+    "explorer": "live",
+    "results": "live",
+    "progress": "live",
+    "pair_vs_hyponly": "live",
+    "model_tfidf": "live",
+    "model_bilstm": "live",
+    "model_distilbert_sst2": "live",
+    "model_distilbert": "live",
+    "datasets_en_pl": "live",
+    "model_herbert": "live",
+    "pretrained_embeddings": "locked",
+    "biencoder": "locked",
+    "method_linear_weights": "live",
+    "method_ig": "live",
+    "method_lime": "live",
+    "method_shap": "live",
+    "method_attention_rollout": "live",
+    "method_occlusion": "live",
+    "method_grad_x_input": "live",
+    "method_random": "live",
+    "method_comparison": "live",
+    "faithfulness_preview": "live",
+    "faithfulness": "locked",
+    "artifacts": "locked",
+    "esnli_agreement": "locked",
+    "ablations": "locked"
+  },
+  "methods": [
+    {
+      "id": "linear_weights",
+      "title": "Wagi LR (współczynnik x TF-IDF)",
+      "description": "Dokładne atrybucje modelu liniowego.",
+      "feature": "method_linear_weights",
+      "stage": 2,
+      "status": "live",
+      "families": [
+        "tfidf"
+      ]
+    },
+    {
+      "id": "ig",
+      "title": "Integrated Gradients",
+      "description": "Całkowanie gradientów po embeddingach (własna implementacja + Captum).",
+      "feature": "method_ig",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "bilstm",
+        "distilbert",
+        "herbert"
+      ]
+    },
+    {
+      "id": "lime",
+      "title": "LIME",
+      "description": "Lokalny model zastępczy na perturbacjach słów.",
+      "feature": "method_lime",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "tfidf",
+        "bilstm",
+        "distilbert",
+        "herbert"
+      ]
+    },
+    {
+      "id": "shap",
+      "title": "SHAP",
+      "description": "Wartości Shapleya dla słów (aproksymacja).",
+      "feature": "method_shap",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "tfidf",
+        "bilstm",
+        "distilbert",
+        "herbert"
+      ]
+    },
+    {
+      "id": "attention_rollout",
+      "title": "Attention rollout",
+      "description": "Przepływ uwagi przez warstwy transformera.",
+      "feature": "method_attention_rollout",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "distilbert",
+        "herbert"
+      ]
+    },
+    {
+      "id": "occlusion",
+      "title": "Occlusion",
+      "description": "Spadek predykcji po zasłonięciu słowa.",
+      "feature": "method_occlusion",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "tfidf",
+        "bilstm",
+        "distilbert",
+        "herbert"
+      ]
+    },
+    {
+      "id": "grad_x_input",
+      "title": "Gradient x wejście",
+      "description": "Iloczyn embeddingu i gradientu.",
+      "feature": "method_grad_x_input",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "bilstm",
+        "distilbert",
+        "herbert"
+      ]
+    },
+    {
+      "id": "random",
+      "title": "Losowe ważności",
+      "description": "Dolna granica w metrykach wierności.",
+      "feature": "method_random",
+      "stage": 3,
+      "status": "live",
+      "families": [
+        "tfidf",
+        "bilstm",
+        "distilbert",
+        "herbert"
+      ]
+    }
+  ],
+  "comparison_implementation_matches_verified_sources": {
+    "api/comparison.py": true,
+    "api/explainers.py": true,
+    "api/main.py": true,
+    "api/schemas.py": true,
+    "configs/config.yaml": true,
+    "web/src/pages/MethodComparisonPage.tsx": true,
+    "web/src/components/ComparisonResults.tsx": true,
+    "web/src/lib/comparison.ts": true
+  },
+  "sources": {
+    "configs/config.yaml": "91fe0d6975d5baa8bfea2e0cc0bf267ad0c0e90dc2c21b6dd74e03e95f84d551",
+    "api/main.py": "d59a178afe94b279c99c846c3a678df509dcefce0d9e8af68a6e6366e5954e31",
+    "api/comparison.py": "ebd4ea62d942405911c72eb6fd0edede8f5366e25a9a329165324efdc3402773",
+    "api/explainers.py": "6ff7a6f184aa01763816d82ad76a19171bf91e49651bda1fa1a43f80ee55d033",
+    "web/src/pages/MethodComparisonPage.tsx": "383273436d0f030038a919eccf7a5be7b4e818598a4e2412f48a4bcb0cb427f7",
+    "web/src/components/ComparisonResults.tsx": "8db6a60a0cbbef4872edc2c1cc3f63541207165c03dcce3967f78062799cea37",
+    "results/method_comparison_verification.json": "c335e45c89b3cff085cc703ea19f8be006834c9f2218971b2c28adc4e5de035c",
+    "results/en_pl_api_ui_verification.json": "e65088ec35454feb924e6ad84dc8dfcdfd296fafca93c2c23c7d58a7f15853da"
+  }
+}

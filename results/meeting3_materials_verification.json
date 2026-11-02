@@ -1,7 +1,7 @@
 {
   "scope": "meeting3 deck and report preparation from existing results",
   "complete": true,
-  "slide_count": 39,
+  "slide_count": 40,
   "slide_ids": [
     "title",
     "agenda",
@@ -40,6 +40,7 @@
     "sensitivity",
     "example-en",
     "example-pl",
+    "application",
     "limits",
     "conclusions"
   ],
@@ -88,7 +89,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "39-page deck reviewed previously; revised slide 22 rendered and inspected after removing pilot block",
+    "deck": "all 40 pages via rendered contact sheets; detailed agenda 2 and new application slide 38",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -108,20 +109,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "7acc46e43f97c3e0a87c60dcc61cbf081dd3e52d73bb9ad536941a377a657aef",
-      "size": 6406
+      "sha256": "b5cae5cf891f7240a53093271a46e032a05f719ebc64446feaf342ff46ea5616",
+      "size": 7058
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "b315f3f2f91ab56eeb90e7ecb6ea7872bb700cb2f5f0ffe9046ade21a0798908",
-      "size": 4554
+      "sha256": "2540a68ccfb6a47abaa2f614b9409d7e3104b1128464bdc5170f96b4d4bdf2ea",
+      "size": 4643
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "c165b139ba207285bf656e6fd96eefad17de8207ad0ee111aeccda1f8016d340",
-      "size": 38852
+      "sha256": "5e0cb8d4d9d4964313456898637191922ae811f575b815c2b6e8465015e7c6c2",
+      "size": 41745
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "5c4c79cc366bb10f97051b5306ea2b425ce67b87fa35a333fb6d753a18f51df1",
-      "size": 8527
+      "sha256": "65105ee1ee84a9420837da1e95ec216137b6072c8605eee7af6e902495dbef32",
+      "size": 9593
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -158,6 +159,10 @@
     "report/prezentacje/spotkanie3/figures/slides/sst2_mask.png": {
       "sha256": "2fbf47a576af7d63e03e4dab7bb38b609128290230617c5b2fc1b7a0fa2a47c0",
       "size": 175942
+    },
+    "report/prezentacje/spotkanie3/generated/application_status.json": {
+      "sha256": "8f22b3ba0dc0bbc95fc1a08fe5a6db1f9ba67afb94c763c472dd636d2e7ca997",
+      "size": 6136
     },
     "report/prezentacje/spotkanie3/generated/bilstm_en.tex": {
       "sha256": "4b1514836bfac4e457a537e25f83d082c5e5d3faa1ff37c437c5c6d7ef625a4e",
@@ -196,12 +201,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "0816013048a7abc07944f1bcdd2867b4b4321032ef9d1aa9116ac88293c873b7",
-      "size": 277484
+      "sha256": "b5c3a879351d2c9e13d8167d0b661383fee62548e8b9fbf9a6d1c2365829d1c9",
+      "size": 280513
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "36ec57ebb4c1d844f30cbff36465f303872eb07e77e8095f2d5721a02a4ecf53",
-      "size": 24273
+      "sha256": "b50c8197482c8446e87a87707a4702c9451d893990791bf3025a2bff207ae62f",
+      "size": 25095
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -408,6 +413,34 @@
     },
     "source": "results/bilstm_training_comparison.json"
   },
+  "gauss_explanation": {
+    "slide": 18,
+    "source": "explain/gauss_diagnostic.py",
+    "source_sha256": "964f22642fc4af428289b24457e5c3787b7af6c233458fbbd60bf00d07a5a67e",
+    "rule": "Gauss-Legendre, mapped to [0,1]",
+    "fixed_nodes": 256,
+    "nonuniform_nodes_verified": true,
+    "positive_weights_sum_to_one_verified": true,
+    "distinguishes_quadrature_weights_from_model_parameters": true
+  },
+  "pilot_explanation": {
+    "slide": null,
+    "scope": "validation technical cost pilot; excluded from test XAI comparison",
+    "methods": 7,
+    "unique_inputs": 10,
+    "explanations": 70,
+    "training_seed": 42,
+    "stochastic_method_seed": 101,
+    "selection": "equally spaced ranks of input length on validation",
+    "source_files": {
+      "eval/cost_pilot.py": "81b7807cde499dd4d2bb810943a447ffad298ff75d801f74d9cb30a5eb469e4d",
+      "eval/xai_colab.py": "f66c5e9b891ea09b2b26b53d617fd89c2030f9382ecca71855364f5f19312c10",
+      "results/sst2_xai_import_verification.json": "bbe964f052fee5a8233d9d1591c768eeda59db013c302e281068e4389efdb119"
+    },
+    "notes_only": true,
+    "displayed_in_main_presentation": false
+  },
+  "pilot_absent_from_pdf_text": true,
   "IG_teaching_sequence": {
     "slides": [
       {
@@ -453,32 +486,16 @@
       "size": 2038
     }
   },
-  "pilot_explanation": {
-    "slide": null,
-    "scope": "validation technical cost pilot; excluded from test XAI comparison",
-    "methods": 7,
-    "unique_inputs": 10,
-    "explanations": 70,
-    "training_seed": 42,
-    "stochastic_method_seed": 101,
-    "selection": "equally spaced ranks of input length on validation",
-    "source_files": {
-      "eval/cost_pilot.py": "81b7807cde499dd4d2bb810943a447ffad298ff75d801f74d9cb30a5eb469e4d",
-      "eval/xai_colab.py": "f66c5e9b891ea09b2b26b53d617fd89c2030f9382ecca71855364f5f19312c10",
-      "results/sst2_xai_import_verification.json": "bbe964f052fee5a8233d9d1591c768eeda59db013c302e281068e4389efdb119"
+  "application_slide": {
+    "number": 38,
+    "status_snapshot": {
+      "sha256": "8f22b3ba0dc0bbc95fc1a08fe5a6db1f9ba67afb94c763c472dd636d2e7ca997",
+      "size": 6136
     },
-    "notes_only": true,
-    "displayed_in_main_presentation": false
-  },
-  "gauss_explanation": {
-    "slide": 18,
-    "source": "explain/gauss_diagnostic.py",
-    "source_sha256": "964f22642fc4af428289b24457e5c3787b7af6c233458fbbd60bf00d07a5a67e",
-    "rule": "Gauss-Legendre, mapped to [0,1]",
-    "fixed_nodes": 256,
-    "nonuniform_nodes_verified": true,
-    "positive_weights_sum_to_one_verified": true,
-    "distinguishes_quadrature_weights_from_model_parameters": true
-  },
-  "pilot_absent_from_pdf_text": true
+    "inventory": "current in-process HTTP TestClient, no new model inference",
+    "transformer_checkpoints_available": 12,
+    "comparison_sources_match_prior_real_integration": true,
+    "research_results_not_implied_by_UI": true,
+    "demo_is_single_example_not_full_test_evaluation": true
+  }
 }

@@ -1,6 +1,6 @@
 # Spotkanie 3 - plan mówienia
 
-Notatki odpowiadają 39 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
+Notatki odpowiadają 40 slajdom prezentacji AGH 16:9. Osiem slajdów to jawne placeholdery na XAI PolEmo2, SNLI i CDSC-E oraz wspólne porównania. Docelowo uzupełniamy je przed wystąpieniem; obecna wersja nie deklaruje dostępności brakujących wyników.
 
 ## Przed prezentacją
 
@@ -18,9 +18,9 @@ Przypominamy temat projektu i autorów. W poprzedniej prezentacji przedstawiali�
 
 ## 2. Plan prezentacji
 
-**Główna myśl:** Pięć części wystąpienia.
+**Główna myśl:** Sześć części wystąpienia.
 
-Najpierw krótko przypominamy cel i stan prac. Następnie omawiamy jakość modeli, wspólny protokół metod XAI, kontrolę numeryczną IG i wyniki porównania. Na końcu wskazujemy ograniczenia i zadania do domknięcia.
+Najpierw krótko przypominamy cel i stan prac. Następnie omawiamy jakość modeli, wspólny protokół metod XAI, kontrolę numeryczną IG i wyniki porównania. Następnie pokazujemy aktualizację aplikacji. Na końcu wskazujemy ograniczenia i zadania do domknięcia.
 
 **Uwaga do interpretacji:** Nie powtarzamy całego przeglądu literatury z poprzedniego spotkania.
 
@@ -386,7 +386,23 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
 
-## 38. Ograniczenia interpretacji
+## 38. Aplikacja: co nowego jest dostępne?
+
+**Główna myśl:** W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
+
+Na poprzednim spotkaniu aplikacja udostępniała modele bazowe EN/PL, predykcję i wyjaśnienia TF-IDF oraz widoki planowanych etapów. Teraz eksplorator udostępnia również wszystkie 12 własnych, dostrojonych Transformerów: DistilBERT dla SST-2 i SNLI oraz HerBERT dla PolEmo2 i CDSC-E, każdy z seedami 42, 43 i 44. Użytkownik wybiera język, zbiór i model, po czym wpisuje własny tekst albo osobno przesłankę i hipotezę.
+
+Dla Transformerów działają IG, gradient × wejście, okluzja, losowe ważności, LIME, SHAP i attention rollout. To rzeczywiste obliczenia lokalnego modelu. Kolory rozróżniają atrybucje ze znakiem, rozkład uwagi i losowy punkt odniesienia; nie przedstawiamy ich jako jednakowej skali. Aplikacja pokazuje również ograniczenie długości wejścia i pochodzenie modelu. Wagi muszą być dostępne lokalnie, a LIME i SHAP mogą wymagać dłuższego oczekiwania.
+
+Nowa strona „Porównanie metod” oblicza wybrane wyjaśnienia dla tego samego checkpointu, czyli konkretnego zapisu wag modelu, tego samego wejścia i tej samej pierwotnie przewidzianej klasy. Pokazuje oddzielne heatmapy; w NLI zachowuje osobne segmenty P/H. Zmiana danych usuwa stary wynik, aby nie porównywać przypadkiem odpowiedzi z innego kontekstu. Dodatkowo można obliczyć comp./suff. dla jednego przykładu przez usuwanie słów, przy progach 1, 5, 10, 20 i 50%. Te liczby nie są średnimi dla całego zbioru ani przedziałami ufności.
+
+Ustawienia interaktywne są jawne: IG 50 kroków, LIME 500 perturbacji, SHAP budżet 2049 ocen i seed metod losowych 101. To konfiguracja do pojedynczego zapytania, odrębna od adaptacyjnej diagnostyki Gaussa dla BiLSTM B opisanej wcześniej. Dostępność aplikacji nie oznacza uruchamiania pełnej kampanii badawczej przy każdym kliknięciu.
+
+**Jeśli pokazujemy krótkie demo:** Wybieramy własny model SST-2 lub CDSC-E, wpisujemy krótkie wejście, zaznaczamy kilka szybszych metod i uruchamiamy porównanie. Wskazujemy wspólną predykcję, różnice w heatmapach i tabelę comp./suff. dla tego konkretnego przykładu. Pełne badanie testowe omawiają wcześniejsze slajdy, nie ten interaktywny przykład.
+
+**Uwaga do zakresu:** Pełny dashboard wierności, artefakty NLI, zgodność z e-SNLI i ablacje nadal są zablokowane. Interaktywny podgląd comp./suff. działa na stronie porównania metod; nie oznacza odblokowania całego dashboardu. Warianty B i pretrained embeddingi BiLSTM są zbadane poza aplikacją, ale ich funkcje w interfejsie nadal mają blokady. Nie deklarujemy dostępności 45 nowych BiLSTM w eksploratorze. Dostępność aplikacji nie oznacza też zakończenia trzech oczekujących kampanii XAI GPU.
+
+## 39. Ograniczenia interpretacji
 
 **Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
@@ -394,7 +410,7 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 39. Wnioski i następny krok
+## 40. Wnioski i następny krok
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 

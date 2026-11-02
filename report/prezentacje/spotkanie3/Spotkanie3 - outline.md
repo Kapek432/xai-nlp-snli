@@ -1,11 +1,11 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 39 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Kontrolę IG rozbito na cztery slajdy: intuicję, zupełność, zgodność z Captum i zbieżność. Osiem jawnych placeholderów rezerwuje miejsce na wyniki XAI i zestawienia.
+Prezentacja: 40 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Obejmuje aktualizację aplikacji, wyjaśnioną kontrolę IG i osiem jawnych placeholderów na wyniki XAI oraz porównania.
 
 ## Kolejność slajdów
 
 1. **Tytuł** - Przejście od fundamentu do pomiarów.
-2. **Plan prezentacji** - Pięć części wystąpienia.
+2. **Plan prezentacji** - Sześć części wystąpienia.
 3. **Od jakości predykcji do wierności wyjaśnień** - Pytania badawcze pozostają te same.
 4. **Zakres spotkania 3** - Zakres prezentacji obejmuje modele, kontrole i XAI wszystkich czterech zbiorów.
 5. **Jakość predykcji: pełne zbiory testowe** - Jakość predykcji liczymy na pełnym teście, a nie na próbie do wyjaśnień.
@@ -41,5 +41,6 @@ Prezentacja: 39 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 35. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
 36. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
 37. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
-38. **Ograniczenia interpretacji** - Omawiamy ograniczenia badania, a nie status pobierania wyników.
-39. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
+38. **Aplikacja: co nowego jest dostępne?** - W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
+39. **Ograniczenia interpretacji** - Omawiamy ograniczenia badania, a nie status pobierania wyników.
+40. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.

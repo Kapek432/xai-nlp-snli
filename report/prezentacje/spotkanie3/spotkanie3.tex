@@ -498,6 +498,21 @@ Dla comp. dodatnia różnica sprzyja IG; dla suff. ujemna. Nawet znak różnicy 
 \smallnote{CDSC-E, walidacja; B/fastText, seed 42; LIME/SHAP 101. Cel to predykcja modelu, nie etykieta wzorcowa. Kolory nie pozwalają porównywać surowych wielkości między metodami.}
 \end{frame}
 
+\section{Aplikacja}
+% slide: application
+\begin{frame}{Aplikacja: co nowego jest dostępne?}
+\begin{exampleblock}{Nowe: własne Transformery i porównanie metod XAI}
+Eksplorator i porównanie metod korzystają z własnych wytrenowanych modeli oraz rzeczywistych implementacji XAI.
+\end{exampleblock}
+\begin{itemize}
+\item \textbf{12 własnych Transformerów EN/PL:} 4 zbiory, po 3 seedy.
+\item \textbf{Eksplorator:} predykcja i 7 metod XAI dla tekstu lub pary zdań.
+\item \textbf{Porównanie metod:} heatmapy dla tego samego modelu, wejścia i klasy docelowej.
+\item \textbf{Comp./suff. pojedynczego przykładu:} ocena przez usuwanie słów.
+\end{itemize}
+\smallnote{Interaktywne demo nie zastępuje oceny na zbiorze testowym. Pełne widoki wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane.}
+\end{frame}
+
 \section{Ograniczenia i dalsze prace}
 % slide: limits
 \begin{frame}{Ograniczenia interpretacji}
