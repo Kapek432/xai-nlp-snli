@@ -1,7 +1,7 @@
 {
   "scope": "meeting3 deck and report preparation from existing results",
   "complete": true,
-  "slide_count": 33,
+  "slide_count": 35,
   "slide_ids": [
     "title",
     "agenda",
@@ -9,6 +9,8 @@
     "status",
     "data",
     "architecture",
+    "bilstm-counts",
+    "transformer-counts",
     "protocol",
     "bilstm-en",
     "bilstm-pl",
@@ -82,7 +84,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 33 pages via rendered contact sheets; detailed placeholder page 19 and final page 33",
+    "deck": "all 35 pages via rendered contact sheets; detailed pages 4, 7, 8 and 9 for training counts",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -102,20 +104,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "678d1d62bdd0c505d41a89e084791ccbe0b0286a8520a4a0da41ab819ef4d05d",
-      "size": 4567
+      "sha256": "f1112524adf175ad70d82bf03abe6204f83b54e4872fde9bdad6be7dcb63ba4c",
+      "size": 5198
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "717cf63e90dafefbaec83be8f337db8d010bcd7bc1354426f93c7bc3e7ec73aa",
-      "size": 3478
+      "sha256": "69decd05517801e7b797968dfa7edfd15498994c70661c51b9cbc9531a4fbc5a",
+      "size": 3773
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "86ba13210249194f23cd041e0bc8475d51a29d52b609c2d6d1044f6816070788",
-      "size": 19651
+      "sha256": "3e5b1a34bf31dc664bea9e31774656ca1c77dd443381a6a95174f6dfa37fb650",
+      "size": 23018
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "79bdf4856fb23ad6280f0beda69ca63c4d6c657554b71af91f596a202d6fa019",
-      "size": 6439
+      "sha256": "178696e282c003cb73363256ba37d9e9a1bee2abdd70b6be27d303478d36b66f",
+      "size": 7264
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -190,12 +192,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "7a67a5a73b9ebe9aa2fc43d11ca0aa541fe5e8866a508edc0e02cb72f9892bd3",
-      "size": 251814
+      "sha256": "a56de67214a3f7782643923be6c8dff0114c7701b37061e9091fb4efd4f84293",
+      "size": 259033
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "50dac090d501be84b65240277a4ca9a5ac3f08b595ba78664f87f3060533280b",
-      "size": 18808
+      "sha256": "a3b8c5756a60c87eef15a6e1197a19ef20425e113b46e7d4796e1fa5d0f916ed",
+      "size": 20690
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -228,42 +230,42 @@
   },
   "placeholder_slides": [
     {
-      "number": 19,
+      "number": 21,
       "id": "polemo2-transformer-delete",
       "title": "PolEmo2 / HerBERT: usuwanie słów"
     },
     {
-      "number": 20,
+      "number": 22,
       "id": "polemo2-transformer-mask",
       "title": "PolEmo2 / HerBERT: maskowanie słów"
     },
     {
-      "number": 21,
+      "number": 23,
       "id": "snli-transformer-delete",
       "title": "SNLI / DistilBERT: usuwanie słów"
     },
     {
-      "number": 22,
+      "number": 24,
       "id": "snli-transformer-mask",
       "title": "SNLI / DistilBERT: maskowanie słów"
     },
     {
-      "number": 23,
+      "number": 25,
       "id": "cdsc-transformer-delete",
       "title": "CDSC-E / HerBERT: usuwanie słów"
     },
     {
-      "number": 24,
+      "number": 26,
       "id": "cdsc-transformer-mask",
       "title": "CDSC-E / HerBERT: maskowanie słów"
     },
     {
-      "number": 25,
+      "number": 27,
       "id": "transformer-enpl",
       "title": "Transformery EN/PL: porównanie wierności"
     },
     {
-      "number": 26,
+      "number": 28,
       "id": "transformer-perturbations",
       "title": "Transformery: czy perturbacja zmienia ocenę metod?"
     }
@@ -272,5 +274,70 @@
   "ready_for_final_presentation": false,
   "remaining_editorial_work": "replace the eight marked placeholder slides, update their speaking notes and final synthesis with verified results",
   "scientific_status_unchanged": true,
-  "plot_language": "pl; established metric and method names retained"
+  "plot_language": "pl; established metric and method names retained",
+  "training_count_explanation": {
+    "bilstm_variants_by_dataset": {
+      "sst2": 3,
+      "snli": 6,
+      "polemo2": 2,
+      "cdsc_e": 4
+    },
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "bilstm_final": 45,
+    "transformer_final": 12,
+    "bilstm_tuning_grid": {
+      "hidden_size": [
+        128,
+        256
+      ],
+      "lr": [
+        0.001,
+        0.0005
+      ],
+      "dropout": [
+        0.2,
+        0.5
+      ],
+      "batch_size": [
+        32,
+        64
+      ]
+    },
+    "bilstm_recorded_tuning_grids_checked": 15,
+    "transformer_tuning_axes": [
+      "learning_rate (2)",
+      "weight_decay (2)",
+      "max_length (2)"
+    ],
+    "bilstm_tuning": 240,
+    "transformer_tuning": 32,
+    "final_models_total": 57,
+    "tuning_trials_total": 272,
+    "all_training_runs": 329,
+    "configs": {
+      "configs/bilstm_variants.yaml": {
+        "sha256": "5cab796123ceceae92988a75066cbb3cfc0c76370f99399fa6d56739804384c6",
+        "size": 782
+      },
+      "configs/config.yaml": {
+        "sha256": "91fe0d6975d5baa8bfea2e0cc0bf267ad0c0e90dc2c21b6dd74e03e95f84d551",
+        "size": 22056
+      }
+    },
+    "count_sources": {
+      "results/bilstm_training_import_verification.json": {
+        "sha256": "9906dc83924e175ec948bf31d2caddeb25be71d2dcdc6460ff8ba086ff565303",
+        "size": 3355
+      },
+      "results/transformer_training_archives_verification.json": {
+        "sha256": "3a40392f3a8767672f421d247e18ee47788a48975cc10a69ff4b20b7455814bc",
+        "size": 94511
+      }
+    },
+    "raw_bilstm_tuning_counts_and_axes": "passed; all 240 recorded trials inspected"
+  }
 }

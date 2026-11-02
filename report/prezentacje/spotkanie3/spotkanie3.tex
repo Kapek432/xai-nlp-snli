@@ -57,8 +57,8 @@ Porównać metody XAI na ustalonych modelach i tych samych wejściach.
 \begin{column}{.49\textwidth}
 \begin{exampleblock}{Modele i kontrola obliczeń}
 \begin{itemize}
-\item BiLSTM: 15 wariantów, 45 treningów końcowych.
-\item Transformery: 12 treningów końcowych.
+\item BiLSTM: $15$ wariantów $\times\,3$ seedy $=45$ treningów końcowych.
+\item Transformery: $4$ zbiory $\times\,3$ seedy $=12$ treningów końcowych.
 \item Diagnostyka numeryczna IG.
 \item Porównanie metod dla BiLSTM B.
 \end{itemize}
@@ -113,24 +113,63 @@ Jakość modeli: test. XAI SST-2: wspólne 250 wejść testowych. Diagnostyka Bi
 \end{itemize}
 \smallnote{Porównanie A/B obejmuje cały wariant modelu, także inną głowicę; nie izoluje jednej operacji.}
 \end{frame}
+% slide: bilstm-counts
+\begin{frame}{Skąd 15 wariantów BiLSTM?}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Zbiór & Kodowanie & Embeddingi & Warianty \\
+\midrule
+SST-2 & jeden tekst & scratch, GloVe, fastText & $1\times3=3$ \\
+SNLI & A oraz B & scratch, GloVe, fastText & $2\times3=6$ \\
+PolEmo2 & jeden tekst & scratch, fastText & $1\times2=2$ \\
+CDSC-E & A oraz B & scratch, fastText & $2\times2=4$ \\
+\midrule
+Razem & & & $3+6+2+4=15$ \\
+\bottomrule
+\end{tabular}
+\begin{block}{Co nazywamy wariantem?}
+Zbiór danych + sposób kodowania wejścia + inicjalizacja embeddingów. GloVe wykorzystujemy tylko dla EN, więc liczby dla EN i PL są różne.
+\end{block}
+\smallnote{Każdy wariant trenujemy końcowo dla seedów 42, 43, 44: $15\times3=45$ treningów. Seed oznacza powtórzenie wariantu, a nie nową architekturę.}
+\end{frame}
+% slide: transformer-counts
+\begin{frame}{Skąd 12 treningów Transformerów?}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Zbiór & Zadanie & Model & Treningi końcowe \\
+\midrule
+SST-2 & sentyment EN & DistilBERT & 3 \\
+SNLI & NLI EN & DistilBERT & 3 \\
+PolEmo2 & sentyment PL & HerBERT & 3 \\
+CDSC-E & NLI PL & HerBERT & 3 \\
+\midrule
+Razem & 4 zbiory & & $4\times3=12$ \\
+\bottomrule
+\end{tabular}
+\begin{block}{Dlaczego trzy treningi na zbiór?}
+Wybrane ustawienia powtarzamy z seedami 42, 43, 44. Seed steruje losowością, m.in. inicjalizacji i tasowania danych; powtórzenia pokazują zmienność wyniku treningu.
+\end{block}
+\smallnote{Dla każdego zbioru dostrajamy osobny model. Dwie nazwy modeli bazowych nie oznaczają tylko dwóch dostrojonych klasyfikatorów.}
+\end{frame}
 % slide: protocol
-\begin{frame}{Dobór modeli i powtórzenia}
-\centering
+\begin{frame}{Strojenie a treningi końcowe}
+\centering\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Rodzina & Konfiguracje & Próby strojenia & Treningi końcowe \\
+Rodzina & Warianty & Próby strojenia & Treningi końcowe \\
 \midrule
 BiLSTM & 15 & $15\times16=240$ & $15\times3=45$ \\
 Transformery & 4 & $4\times8=32$ & $4\times3=12$ \\
 \bottomrule
 \end{tabular}
 \begin{itemize}
-\item Wybór na walidacji: accuracy dla EN, macro-F1 dla PL.
-\item Końcowe seedy treningu: 42, 43, 44.
-\item Tabele: średnia $\pm$ odchylenie standardowe z 3 treningów.
-\item Wagi i wyniki powiązane z konfiguracją oraz sumami kontrolnymi.
+\item \textbf{Strojenie:} wybieramy ustawienia na walidacji. BiLSTM: $2^4=16$ kombinacji; Transformery: $2^3=8$.
+\item \textbf{Trening końcowy:} wybrane ustawienia powtarzamy dla 3 seedów i oceniamy na teście. Razem $45+12=57$ modeli końcowych.
+\item Wyniki: średnia $\pm$ SD z 3 treningów, bez wybierania najlepszego seeda na teście.
 \end{itemize}
-\smallnote{Odchylenie standardowe między treningami nie jest przedziałem ufności po przykładach.}
+\smallnote{BiLSTM: 2 rozmiary warstwy ukrytej, 2 tempa uczenia, 2 wartości dropout, 2 wielkości batcha. Transformery: 2 tempa uczenia, 2 weight decay, 2 limity długości wejścia.}
 \end{frame}
 % slide: bilstm-en
 \begin{frame}{BiLSTM: wyniki testowe EN}
