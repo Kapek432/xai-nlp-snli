@@ -1,0 +1,138 @@
+{
+  "scope": "descriptive reading at k=20; training seed 42, stochastic method seed 101",
+  "new_model_calls": false,
+  "sources": {
+    "results/statistics/sst2-common250--954175276fd61a9129673a2357361e47110ee81b8e69c45714607419a32ca9e0/statistics.json": "d908ba9c9f3e985fe37c9f3ee44ac2883936613a3ffc362a2fdf0508908f4f95",
+    "results/figures/bilstm-methods-9554969945a38ad4/plot_data.json": "b22a09d591f050b8c9c2e9d84acd636297558f09a0b892d9786ab1dafa272d58"
+  },
+  "sst2": {
+    "delete": {
+      "attention_rollout": {
+        "comprehensiveness": 22.57,
+        "sufficiency": 17.78
+      },
+      "grad_x_input": {
+        "comprehensiveness": 16.22,
+        "sufficiency": 27.88
+      },
+      "ig": {
+        "comprehensiveness": 51.4,
+        "sufficiency": 1.97
+      },
+      "lime": {
+        "comprehensiveness": 63.68,
+        "sufficiency": 0.78
+      },
+      "occlusion": {
+        "comprehensiveness": 53.51,
+        "sufficiency": 1.23
+      },
+      "random": {
+        "comprehensiveness": 12.75,
+        "sufficiency": 32.66
+      },
+      "shap": {
+        "comprehensiveness": 63.27,
+        "sufficiency": 0.94
+      }
+    },
+    "mask": {
+      "attention_rollout": {
+        "comprehensiveness": 19.61,
+        "sufficiency": 15.95
+      },
+      "grad_x_input": {
+        "comprehensiveness": 13.09,
+        "sufficiency": 28.02
+      },
+      "ig": {
+        "comprehensiveness": 49.53,
+        "sufficiency": -0.25
+      },
+      "lime": {
+        "comprehensiveness": 56.44,
+        "sufficiency": -0.3
+      },
+      "occlusion": {
+        "comprehensiveness": 47.48,
+        "sufficiency": 0.65
+      },
+      "random": {
+        "comprehensiveness": 11.33,
+        "sufficiency": 32.75
+      },
+      "shap": {
+        "comprehensiveness": 55.85,
+        "sufficiency": -0.8
+      }
+    }
+  },
+  "bilstm_B": {
+    "cdsc_e": {
+      "n": 6,
+      "values": {
+        "ig": {
+          "comprehensiveness": 59.72,
+          "sufficiency": 10.57
+        },
+        "random_101": {
+          "comprehensiveness": 26.11,
+          "sufficiency": 27.46
+        },
+        "occlusion_delete": {
+          "comprehensiveness": 72.46,
+          "sufficiency": 11.1
+        },
+        "occlusion_mask": {
+          "comprehensiveness": 56.82,
+          "sufficiency": 10.32
+        },
+        "grad_x_input": {
+          "comprehensiveness": 60.87,
+          "sufficiency": 10.27
+        },
+        "lime_101": {
+          "comprehensiveness": 76.33,
+          "sufficiency": 6.29
+        },
+        "shap_101": {
+          "comprehensiveness": 64.99,
+          "sufficiency": -2.45
+        }
+      }
+    },
+    "snli": {
+      "n": 6,
+      "values": {
+        "ig": {
+          "comprehensiveness": 46.73,
+          "sufficiency": 17.81
+        },
+        "random_101": {
+          "comprehensiveness": 11.32,
+          "sufficiency": 29.21
+        },
+        "occlusion_delete": {
+          "comprehensiveness": 59.85,
+          "sufficiency": -14.97
+        },
+        "occlusion_mask": {
+          "comprehensiveness": 45.49,
+          "sufficiency": -5.19
+        },
+        "grad_x_input": {
+          "comprehensiveness": 40.81,
+          "sufficiency": 10.04
+        },
+        "lime_101": {
+          "comprehensiveness": 60.94,
+          "sufficiency": -17.7
+        },
+        "shap_101": {
+          "comprehensiveness": 59.87,
+          "sufficiency": -21.07
+        }
+      }
+    }
+  }
+}

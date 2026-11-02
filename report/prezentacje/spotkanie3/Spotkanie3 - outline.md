@@ -26,8 +26,8 @@ Prezentacja: 40 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 20. **BiLSTM B: dostępność zaakceptowanych IG** - Braki IG są częścią wyniku.
 21. **Jak mierzymy wierność wyjaśnień?** - Dwie metryki odpowiadają na różne pytania.
 22. **SST-2: pełny odbiór XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
-23. **SST-2 / DistilBERT: usuwanie słów** - SST-2: ocena przez delete.
-24. **SST-2 / DistilBERT: maskowanie słów** - SST-2: ta sama ocena z maskowaniem.
+23. **SST-2 / DistilBERT: usuwanie słów** - W tym ustawieniu LIME i SHAP wyraźnie przewyższają losowy ranking w obu metrykach.
+24. **SST-2 / DistilBERT: maskowanie słów** - Ten sam ranking otrzymuje inne wartości wierności po zmianie usuwania na maskowanie.
 25. **PolEmo2 / HerBERT: usuwanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
 26. **PolEmo2 / HerBERT: maskowanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
 27. **SNLI / DistilBERT: usuwanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
@@ -36,8 +36,8 @@ Prezentacja: 40 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 30. **CDSC-E / HerBERT: maskowanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
 31. **Transformery EN/PL: porównanie wierności** - [PLACEHOLDER] Które obserwacje powtarzają się w EN/PL?
 32. **Transformery: czy perturbacja zmienia ocenę metod?** - [PLACEHOLDER] Jak zmiana perturbacji wpływa na porównanie metod?
-33. **SNLI / BiLSTM B: porównanie na walidacji** - SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
-34. **CDSC-E / BiLSTM B: porównanie na walidacji** - CDSC-E: ta sama procedura, inne dane.
+33. **SNLI / BiLSTM B: porównanie na walidacji** - Na tej próbie przy 20% IG przewyższa random, ale LIME, SHAP i okluzja/usuwanie mają korzystniejsze średnie od IG.
+34. **CDSC-E / BiLSTM B: porównanie na walidacji** - Na CDSC-E największy spadek po usunięciu i najmniejszy po pozostawieniu słów osiągają przy 20% różne metody.
 35. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
 36. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
 37. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.

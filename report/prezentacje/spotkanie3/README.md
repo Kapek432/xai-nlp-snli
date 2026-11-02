@@ -58,6 +58,10 @@ tectonic --keep-logs main.tex
 
 Generator sprawdza zgodność 45 końcowych wyników BiLSTM z podsumowaniem, metryk Transformerów z importowanymi historiami, fingerprintów źródeł SST-2 i BiLSTM B oraz surowych rekordów porównania metod. Nie wywołuje modeli ani nie wymaga GPU. Odebrane wielkie artefakty pozostają w ignorowanych katalogach `results/large/`, `results/experiments/` i `results/statistics/`; tabele, wykresy i PDF są dołączone do materiałów, więc samo wyświetlenie prezentacji ich nie wymaga.
 
+## Opisy wykresów i wnioski
+
+Slajdy 23-24 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`. Placeholdery nie otrzymały fikcyjnych wyników; rozszerzono instrukcje ich przyszłego opisu.
+
 ## Aktualizacja aplikacji
 
 Slajd 38 pokazuje nowe funkcje względem spotkania 2: 12 własnych Transformerów EN/PL, siedem metod XAI, porównanie heatmap i comp./suff. pojedynczego przykładu. Pełne dashboardy wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane; również warianty B i pretrained BiLSTM nie zostały przedstawione jako dostępne w interfejsie. Bieżący rejestr i flagi sprawdzono przez HTTP TestClient bez wczytywania modeli do nowej inferencji. Hashe implementacji porównania odpowiadają wcześniej zweryfikowanej integracji z rzeczywistymi modelami. Źródła i bieżący stan: `generated/application_status.json`.

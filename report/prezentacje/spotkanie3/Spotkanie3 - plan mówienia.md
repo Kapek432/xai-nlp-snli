@@ -268,25 +268,37 @@ Właściwa ocena obejmuje 39 zadań, czyli kombinacje metod i seedów. Metody sz
 
 ## 23. SST-2 / DistilBERT: usuwanie słów
 
-**Główna myśl:** SST-2: ocena przez delete.
+**Główna myśl:** W tym ustawieniu LIME i SHAP wyraźnie przewyższają losowy ranking w obu metrykach.
 
-Najpierw czytamy osie i kierunki obu metryk. Przy 20% słów comp. LIME wynosi 63,68 p.p., SHAP 63,27, IG 51,40, a random 12,75. Suff. dla LIME i SHAP jest bliska 1 p.p. W tym ustawieniu wybrane przez nie fragmenty silnie wpływają na pierwotną klasę, a jednocześnie pozwalają ją podtrzymać. To odczyt dla konkretnego modelu, próby i progu.
+**Jak czytać wykres:** Każda linia oznacza jedną metodę. Na osi X jest odsetek słów wybranych według jej rankingu: 1, 5, 10, 20 albo 50%. Na osi Y jest średnia różnica prawdopodobieństwa pierwotnej klasy w punktach procentowych, a nie accuracy ani macro-F1. Lewy panel pokazuje spadek po usunięciu wybranych słów: większy comp. jest pożądany. Prawy pokazuje spadek po pozostawieniu tylko tych słów: mniejsza suff. jest pożądana. Porównujemy metody przy tym samym k, a nie np. jedną przy 5%, a inną przy 50%.
 
-**Uwaga do interpretacji:** Różnica LIME-SHAP jest mała; nie ogłaszamy zwycięzcy na podstawie samego położenia średnich lub nakładania pasm.
+Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu tekstów. W bootstrapie 1000 razy losujemy ze zwracaniem z tej samej próby i przeliczamy średnią. Nie trenujemy przy tym nowych modeli. Przedział dotyczy osobnego punktu krzywej, a nie jednoczesnej gwarancji dla całej linii.
+
+**Co widać:** Przy 20% comp. LIME wynosi 63,68 p.p., SHAP 63,27, okluzji 53,51, IG 51,40, a random 12,75. Suff. LIME i SHAP wynosi odpowiednio 0,78 i 0,94 p.p., IG 1,97, a random 32,66. To korzystniejszy układ dla LIME i SHAP: usunięcie wskazanych przez nie słów mocno obniża prawdopodobieństwo, a pozostawienie tylko ich odtwarza je z małym średnim spadkiem. Zestawienie z random pokazuje, że nie chodzi wyłącznie o efekt usunięcia dowolnego fragmentu tekstu.
+
+**Wniosek:** Dla pokazanego checkpointu i wspólnych 250 tekstów LIME oraz SHAP dają przy 20% korzystniejsze średnie obu metryk niż ranking losowy. Mała różnica LIME-SHAP nie uzasadnia ogłoszenia jednej z nich ogólnie najlepszą. Sam wzrost comp. przy usuwaniu coraz większej liczby słów również nie dowodzi poprawy jakości metody: zmienia się siła interwencji.
+
+**Uwaga do interpretacji:** Pasma to punktowe, warunkowe 95-procentowe przedziały bootstrap po tekstach. Nie obejmują zmienności między treningami i nie są testem całych krzywych. 20% jest wspólnym progiem ilustracyjnym, nie dobranym na teście optimum.
 
 ## 24. SST-2 / DistilBERT: maskowanie słów
 
-**Główna myśl:** SST-2: ta sama ocena z maskowaniem.
+**Główna myśl:** Ten sam ranking otrzymuje inne wartości wierności po zmianie usuwania na maskowanie.
 
-Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturbacji. Przy 20% comp. LIME wynosi 56,44 p.p., SHAP 55,85, IG 49,53. Dla niektórych metod suff. jest lekko ujemna, czyli po pozostawieniu wybranych słów model może być nawet bardziej pewny pierwotnej klasy niż na pełnym tekście.
+**Jak czytać wykres:** Osie i kierunki są takie same jak poprzednio. Zachowujemy te same 250 tekstów, checkpoint i wyjaśnienia. Zmieniamy wyłącznie interwencję w ocenie: zamiast wycinać wybrane słowa, zastępujemy je znacznikiem modelu. Maskowanie zachowuje pozycje, ale tworzy inne wejście niż fizyczne usunięcie treści.
 
-**Uwaga do interpretacji:** Ujemna sufficiency jest dopuszczalną różnicą prawdopodobieństw; nie jest ujemną pewnością modelu.
+**Co widać:** Przy 20% comp. LIME spada z 63,68 do 56,44 p.p., a SHAP z 63,27 do 55,85. IG zmienia się z 51,40 do 49,53, a okluzja z 53,51 do 47,48. Dla IG i okluzji zmienia się nawet kolejność średnich comp. w tym progu. Nadal widzimy korzystniejsze średnie LIME i SHAP niż random, ale wielkości efektów są inne.
+
+**Jak rozumieć ujemną sufficiency:** Przy 20% średnia suff. wynosi -0,30 p.p. dla LIME, -0,80 dla SHAP i -0,25 dla IG. To nie ujemne prawdopodobieństwo. Oznacza, że po pozostawieniu wybranych słów i zamaskowaniu reszty prawdopodobieństwo pierwotnej klasy jest średnio nieco wyższe niż na pełnym wejściu. Sama mała ujemna średnia nie jest dowodem przewagi statystycznej ani naturalności perturbowanego tekstu.
+
+**Wniosek:** Wynik comp./suff. należy raportować razem ze sposobem perturbacji. Nie traktujemy delete i mask jako dwóch zamiennych etykiet tego samego pomiaru; badamy reakcję modelu na dwie różne interwencje.
+
+**Uwaga do interpretacji:** Również tutaj pasma są punktowe i warunkowe względem modelu oraz seeda metody. Nie wyprowadzamy uniwersalnego rankingu z jednego progu i checkpointu.
 
 ## 25. PolEmo2 / HerBERT: usuwanie słów
 
 **Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -294,7 +306,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -302,7 +314,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Główna myśl:** SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -310,7 +322,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Główna myśl:** SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -318,7 +330,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -326,7 +338,7 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 **Główna myśl:** CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Dodać dwa zdania odczytu krzywych, oparte na rzeczywistych wartościach.
+**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -348,19 +360,31 @@ Wejścia, atrybucje i seedy pozostają takie same, zmienia się sposób perturba
 
 ## 33. SNLI / BiLSTM B: porównanie na walidacji
 
-**Główna myśl:** SNLI B to kontrola diagnostyczna, nie benchmark populacyjny.
+**Główna myśl:** Na tej próbie przy 20% IG przewyższa random, ale LIME, SHAP i okluzja/usuwanie mają korzystniejsze średnie od IG.
 
-Pokazujemy B/fastText z seedem 42 i sześć wspólnych zaakceptowanych wejść. Przy 20% delete różnica comp. IG minus random wynosi około +35,41 p.p., ale IG minus occlusion/delete około -13,12 p.p. To pokazuje użyteczność obu punktów odniesienia: losowego i perturbacyjnego.
+**Jak czytać wykres:** To BiLSTM B/fastText z seedem 42 i tylko sześć zaakceptowanych par walidacyjnych. Lewy panel premiuje większy spadek po usunięciu słów, prawy mniejszy spadek po pozostawieniu tylko nich. Wszystkie linie korzystają z tych samych par; nie porównujemy różnych zestawów przykładów. Nie ma tu populacyjnych przedziałów ufności.
 
-**Uwaga do interpretacji:** Bez przedziałów populacyjnych, bez porównywania wielkości efektu z testowym SST-2 jako równoważnych oszacowań.
+Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne kombinacje słów. Dla krótkich par różne progi procentowe mogą wybrać tę samą liczbę słów, więc płaski odcinek nie musi oznaczać błędu.
+
+**Co widać:** Przy 20% comp. wynosi 46,73 p.p. dla IG i 11,32 dla random. Suff. IG wynosi 17,81 p.p., a random 29,21. IG ma więc korzystniejsze średnie obu miar niż losowe wskazania. LIME, SHAP i okluzja/usuwanie osiągają jednak comp. około 60 p.p. oraz ujemną suff. (odpowiednio -17,70, -21,07 i -14,97 p.p.). W tym progu pozostawione przez nie fragmenty zwiększają średnie prawdopodobieństwo pierwotnej klasy względem pełnego wejścia.
+
+**Wniosek:** Numerycznie zaakceptowane IG nie jest automatycznie najwierniejszą metodą. Na tych sześciu parach inne rankingi dają korzystniejsze średnie obu metryk przy 20%. To konkretny wynik diagnostyczny, nie ogólna ocena całego SNLI.
+
+**Ważne rozróżnienie legendy:** Okluzja/usuwanie i okluzja/maskowanie oznaczają dwie metody tworzenia rankingu. Na tym wykresie obie oceniamy przez usuwanie słów. Tryb budowy wyjaśnienia i interwencja ewaluacyjna są oddzielnymi ustawieniami.
+
+**Uwaga do interpretacji:** Mała celowo dobrana próba, jeden checkpoint i seed metod 101 ograniczają zakres wniosku. Ujemna suff. nie oznacza ujemnej pewności ani dowodu semantycznie poprawnego rozumowania.
 
 ## 34. CDSC-E / BiLSTM B: porównanie na walidacji
 
-**Główna myśl:** CDSC-E: ta sama procedura, inne dane.
+**Główna myśl:** Na CDSC-E największy spadek po usunięciu i najmniejszy po pozostawieniu słów osiągają przy 20% różne metody.
 
-W polskim NLI wykorzystujemy tę samą rodzinę modelu i ustawienia ilustracji, ponownie na sześciu wejściach. Przy 20% delete różnica comp. IG minus random wynosi około +33,60 p.p., a IG minus occlusion/delete -12,75 p.p. Podobieństwo wybranej obserwacji nie jest dowodem pełnej zgodności EN/PL.
+**Jak czytać wykres:** Używamy B/fastText z seedem 42, usuwania słów oraz sześciu wspólnych zaakceptowanych par walidacyjnych. Procedura jest taka sama jak w SNLI, ale dane i wyuczony model są inne. Oś Y opisuje różnicę prawdopodobieństwa w p.p., a nie jakość klasyfikacji z wcześniejszych tabel.
 
-**Uwaga do interpretacji:** Inny zbiór i inny checkpoint pozostają czynnikami zakłócającymi interpretację językową.
+**Co widać:** Przy 20% najwyższe comp. ma LIME: 76,33 p.p.; dalej okluzja/usuwanie 72,46, SHAP 64,99 i IG 59,72. Najniższą suff. ma natomiast SHAP: -2,45 p.p., podczas gdy LIME ma 6,29, a IG 10,57. Random daje comp. 26,11 i suff. 27,46. IG przewyższa więc losowy ranking w obu średnich, ale nie prowadzi w żadnej z nich w tym progu.
+
+**Wniosek:** Nie ma tu jednej metody, która przy 20% prowadzi w obu metrykach. LIME wskazuje fragmenty powodujące największy średni spadek po usunięciu, a fragmenty SHAP najlepiej podtrzymują prawdopodobieństwo po pozostawieniu. Ocena zależy od tego, który aspekt wierności porównujemy. Nie łączymy obu miar w arbitralny wynik zbiorczy.
+
+**Uwaga do interpretacji:** Obserwacja dotyczy sześciu par, nie reprezentatywnego testu CDSC-E. Nie wnioskujemy o samym efekcie języka z różnic względem SNLI. Dwa warianty okluzji w legendzie opisują sposób tworzenia rankingu; ewaluacja całego wykresu pozostaje delete.
 
 ## 35. Wynik zależy od sposobu perturbacji
 

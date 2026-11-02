@@ -25,7 +25,7 @@
 \institute[AGH]{Akademia Górniczo-Hutnicza im.\ Stanisława Staszica w Krakowie}
 \date[]{Spotkanie 3 $\cdot$ Etap 3 - metody XAI i wyniki}
 \newcommand{\smallnote}[1]{\par\medskip{\scriptsize #1\par}}
-\newcommand{\slideplot}[1]{\centering\includegraphics[width=.98\linewidth]{#1}}
+\newcommand{\slideplot}[1]{\centering\includegraphics[width=.89\linewidth]{#1}}
 
 \begin{document}
 % slide: title
@@ -317,12 +317,18 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 % slide: sst-delete
 \begin{frame}{SST-2 / DistilBERT: usuwanie słów}
 \slideplot{sst2_delete.pdf}
-\smallnote{Wspólne $n=250$; trening 42, metody losowe 101. Comp.: wyżej; suff.: niżej. Pasma nie są jednoczesnymi przedziałami dla całych krzywych.}
+\begin{exampleblock}{Wniosek na tej próbie przy 20\% słów}
+\footnotesize Wybrane przez LIME i SHAP słowa mocno wpływają na wynik: comp. ok. 63-64 p.p., suff. ok. 1 p.p. W obu miarach wypadają korzystniej niż ranking losowy.
+\end{exampleblock}
+\smallnote{Każda linia to metoda; X: odsetek wybranych słów. Wspólne $n=250$, trening 42, metody losowe 101. Pasma: punktowe, warunkowe przedziały 95\%.}
 \end{frame}
 % slide: sst-mask
 \begin{frame}{SST-2 / DistilBERT: maskowanie słów}
 \slideplot{sst2_mask.pdf}
-\smallnote{To samo $n=250$, te same wyjaśnienia i seedy co poprzednio. Zmieniamy interwencję ewaluacyjną; delete i mask nie są zamienne.}
+\begin{exampleblock}{Wniosek: ocena zależy od sposobu perturbacji}
+\footnotesize Przy 20\% słów comp. LIME zmienia się z 63,68 p.p. (usuwanie) na 56,44 p.p. (maskowanie). Wynik wierności należy więc podawać razem z użytą interwencją.
+\end{exampleblock}
+\smallnote{Te same 250 wejść i rankingi co poprzednio; trening 42, metody losowe 101. Lewy panel: comp. (więcej = lepiej), prawy: suff. (mniej = lepiej).}
 \end{frame}
 % slide: polemo2-transformer-delete
 % placeholder: polemo2-transformer-delete
@@ -469,12 +475,18 @@ Osobno dla każdego zbioru, modelu i progu ważnych słów.
 % slide: snli-b
 \begin{frame}{SNLI / BiLSTM B: porównanie na walidacji}
 \slideplot{snli_b_delete.pdf}
-\smallnote{B/fastText, trening 42, metody losowe 101; wspólne $n=6$. Delete. Celowo dobrana próba diagnostyczna; bez populacyjnych przedziałów ufności.}
+\begin{exampleblock}{Wniosek na 6 parach przy 20\% słów}
+\footnotesize LIME, SHAP i okluzja/usuwanie mają większe comp. i mniejsze suff. niż IG. Comp. wynosi dla nich ok. 60 p.p., a dla IG 46,73 p.p.
+\end{exampleblock}
+\smallnote{B/fastText, trening 42, metody losowe 101; usuwanie, wspólne $n=6$ z walidacji. To opis próby diagnostycznej, bez populacyjnego rankingu metod.}
 \end{frame}
 % slide: cdsc-b
 \begin{frame}{CDSC-E / BiLSTM B: porównanie na walidacji}
 \slideplot{cdsc_e_b_delete.pdf}
-\smallnote{B/fastText, trening 42, metody losowe 101; wspólne $n=6$. Delete. Ta sama procedura co dla SNLI, ale inny zbiór i model.}
+\begin{exampleblock}{Wniosek na 6 parach: różne metryki, różni liderzy}
+\footnotesize Przy 20\% słów najwyższe comp. ma LIME (76,33 p.p.), a najniższe suff. SHAP ($-2{,}45$ p.p.). Wybór metody zależy tu od ocenianego kryterium.
+\end{exampleblock}
+\smallnote{B/fastText, trening 42, metody losowe 101; usuwanie, wspólne $n=6$ z walidacji. Przewagi na tej małej próbie nie są dowodem efektu języka.}
 \end{frame}
 % slide: sensitivity
 \begin{frame}{Wynik zależy od sposobu perturbacji}

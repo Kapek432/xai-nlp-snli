@@ -89,7 +89,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 40 pages via rendered contact sheets; detailed agenda 2 and new application slide 38",
+    "deck": "40-page deck reviewed previously; all revised chart slides 23, 24, 33, 34 rendered and inspected with readable plots, conclusions and captions",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -109,20 +109,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "b5cae5cf891f7240a53093271a46e032a05f719ebc64446feaf342ff46ea5616",
-      "size": 7058
+      "sha256": "05cea068f23c01c2f4ee13f269ce49b1be7466ec807ea6a20237b33855d30981",
+      "size": 7709
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "2540a68ccfb6a47abaa2f614b9409d7e3104b1128464bdc5170f96b4d4bdf2ea",
-      "size": 4643
+      "sha256": "e2733df00b37c7c7427e03780bdd2169dd2e53408d361da70cd1a67153330e10",
+      "size": 4889
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "5e0cb8d4d9d4964313456898637191922ae811f575b815c2b6e8465015e7c6c2",
-      "size": 41745
+      "sha256": "f09dae385d97a90815a3f8d143f83ec57a1289ae0b2b1680b4b1fe4fdda95185",
+      "size": 48353
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "65105ee1ee84a9420837da1e95ec216137b6072c8605eee7af6e902495dbef32",
-      "size": 9593
+      "sha256": "7b8b4b95f028773e3b56e85ba22c2b15a1e39d58370cbb51d193995c978eb641",
+      "size": 10287
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -184,6 +184,10 @@
       "sha256": "0deb2820de418db6984458056855ce5af801392fa089455157aead4d64ab9149",
       "size": 306
     },
+    "report/prezentacje/spotkanie3/generated/plot_commentary.json": {
+      "sha256": "b0af749d308fbc33e1348ce1815c2fcec67a8afac9185f0e3944f7df5ff325c3",
+      "size": 3427
+    },
     "report/prezentacje/spotkanie3/generated/sensitivity.tex": {
       "sha256": "21f75098c7823ba9f768ac7feec05d8ca29964144af1422976264c5520b3eed5",
       "size": 280
@@ -201,12 +205,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "b5c3a879351d2c9e13d8167d0b661383fee62548e8b9fbf9a6d1c2365829d1c9",
-      "size": 280513
+      "sha256": "4c54e3500a3ceaf79ea238fb567b6ea50901310aaf723f3e22a19613ab812187",
+      "size": 288258
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "b50c8197482c8446e87a87707a4702c9451d893990791bf3025a2bff207ae62f",
-      "size": 25095
+      "sha256": "ff49c2399717ad174300dfd0cb3bbc9540a3a6c5cbbbca928ca32683e7ae0713",
+      "size": 26132
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -497,5 +501,22 @@
     "comparison_sources_match_prior_real_integration": true,
     "research_results_not_implied_by_UI": true,
     "demo_is_single_example_not_full_test_evaluation": true
+  },
+  "plot_commentary": {
+    "slides": [
+      23,
+      24,
+      33,
+      34
+    ],
+    "anchor_k_percent": 20,
+    "snapshot": {
+      "sha256": "b0af749d308fbc33e1348ce1815c2fcec67a8afac9185f0e3944f7df5ff325c3",
+      "size": 3427
+    },
+    "statements_checked_against_saved_means": true,
+    "population_inference_for_B": false,
+    "new_model_calls": false,
+    "pending_placeholders_have_no_empirical_conclusions": true
   }
 }
