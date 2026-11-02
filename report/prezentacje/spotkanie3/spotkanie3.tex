@@ -1,0 +1,299 @@
+% Spotkanie 3. Natywny szablon i proporcje poprzedniej prezentacji.
+% Kompilacja: tectonic --keep-logs spotkanie3.tex
+\documentclass[aspectratio=169, polish]{beamer}
+\makeatletter
+\providecommand*{\input@path}{}
+\g@addto@macro\input@path{{../../Beamer_theme_AGH__3_/}}
+\makeatother
+\usetheme[nosidebar, margins=1.2em]{AGH}
+\mode<all>{
+  \usepackage{babel}
+  \usepackage{polski}
+  \usepackage{booktabs}
+  \usepackage{tabularx}
+  \usepackage{graphicx}
+  \usepackage{tikz}
+  \usepackage{amsmath}
+}
+\mode<beamer>{\hypersetup{pdfpagemode=FullScreen}}
+\graphicspath{{figures/slides/}}
+\titlegraphic{}
+\logo{}
+\setbeamertemplate{navigation symbols}{}
+\author[Kacper Lipiec \& Bartosz Lech]{Kacper Lipiec \& Bartosz Lech}
+\title[XAI NLP / Etap~3]{Wyjaśnialność sieci neuronowych w NLP:\\porównanie metod XAI i artefaktów NLI w EN/PL}
+\institute[AGH]{Akademia Górniczo-Hutnicza im.\ Stanisława Staszica w Krakowie}
+\date[]{Spotkanie 3 $\cdot$ Etap 3 - metody XAI i wyniki}
+\newcommand{\smallnote}[1]{\par\medskip{\scriptsize #1\par}}
+\newcommand{\slideplot}[1]{\centering\includegraphics[width=.98\linewidth]{#1}}
+
+\begin{document}
+% slide: title
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+% slide: agenda
+\begin{frame}{Plan prezentacji}
+\tableofcontents
+\end{frame}
+
+\section{Cel i stan prac}
+% slide: research
+\begin{frame}{Od jakości predykcji do wierności wyjaśnień}
+\begin{block}{Cel etapu}
+Porównać metody XAI na ustalonych modelach i tych samych wejściach.
+\end{block}
+\begin{description}
+\item[RQ1] Jak zmienia się wierność: metoda, model i perturbacja?
+\item[RQ2] Czy atrybucje są obliczane poprawnie?
+\item[RQ3] Czy udział hipotezy wskazuje na ignorowanie przesłanki?
+\item[RQ4] Czy obserwacje powtarzają się w zadaniach PL?
+\end{description}
+\smallnote{Dzisiaj: wyniki modeli, kontrole RQ2 oraz częściowe dane do RQ1 i RQ4.}
+\end{frame}
+% slide: status
+\begin{frame}{Co jest już gotowe?}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\begin{exampleblock}{Zakończone}
+\begin{itemize}
+\item BiLSTM: 15 wariantów, 45 treningów końcowych.
+\item Transformery: 12 treningów końcowych.
+\item SST-2: pełne 39 zadań XAI.
+\item BiLSTM B: diagnostyka IG i porównanie metod.
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{alertblock}{Do domknięcia}
+\begin{itemize}
+\item XAI Transformerów: PolEmo2, SNLI, CDSC-E.
+\item Pełne porównanie EN/PL.
+\item Testy użycia przesłanki i zgodność z e-SNLI.
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\smallnote{Trening modelu i ocena jego wyjaśnień to oddzielne etapy.}
+\end{frame}
+% slide: data
+\begin{frame}{Dane i zakres wnioskowania}
+\centering
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Zbiór & Zadanie & Klasy & Test $n$ \\
+\midrule
+SST-2 & sentyment EN & 2 & 872 \\
+SNLI & NLI EN & 3 & 9824 \\
+PolEmo2-IN & sentyment PL & 4 & 722 \\
+CDSC-E & NLI PL & 3 & 1000 \\
+\bottomrule
+\end{tabular}
+\begin{block}{Trzy różne poziomy oceny}
+Jakość modeli: test. XAI SST-2: wspólne 250 wejść testowych. Diagnostyka BiLSTM B: celowo dobrane wejścia walidacyjne, po 6 na model.
+\end{block}
+\smallnote{SST-2: oficjalna walidacja GLUE jako test. Próba B nie reprezentuje populacji testowej.}
+\end{frame}
+
+\section{Modele i wyniki predykcji}
+% slide: architecture
+\begin{frame}{BiLSTM: reprezentacja tekstu i pary NLI}
+\begin{itemize}
+\item Sentyment: jeden tekst, pooling stanów BiLSTM, klasyfikator.
+\item NLI A: przesłanka i hipoteza jako wspólny ciąg z separatorem.
+\item NLI B: osobne kodowanie zdań współdzielonym BiLSTM.
+\end{itemize}
+\begin{block}{Wariant B: cechy interakcji zdań}
+\[u=\operatorname{enc}(P),\quad v=\operatorname{enc}(H),\qquad z=[u;v;|u-v|;u\odot v].\]
+\end{block}
+\begin{itemize}
+\item Embeddingi 300D: scratch, GloVe (EN), fastText (EN/PL).
+\item Osobny dobór hiperparametrów przy takim samym budżecie.
+\end{itemize}
+\smallnote{Porównanie A/B obejmuje cały wariant modelu, także inną głowicę; nie izoluje jednej operacji.}
+\end{frame}
+% slide: protocol
+\begin{frame}{Dobór modeli i powtórzenia}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rodzina & Konfiguracje & Próby strojenia & Treningi końcowe \\
+\midrule
+BiLSTM & 15 & $15\times16=240$ & $15\times3=45$ \\
+Transformery & 4 & $4\times8=32$ & $4\times3=12$ \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+\item Wybór na walidacji: accuracy dla EN, macro-F1 dla PL.
+\item Końcowe seedy treningu: 42, 43, 44.
+\item Tabele: średnia $\pm$ odchylenie standardowe z 3 treningów.
+\item Wagi i wyniki powiązane z konfiguracją oraz sumami kontrolnymi.
+\end{itemize}
+\smallnote{Odchylenie standardowe między treningami nie jest przedziałem ufności po przykładach.}
+\end{frame}
+% slide: bilstm-en
+\begin{frame}{BiLSTM: wyniki testowe EN}
+\centering\footnotesize
+\input{generated/bilstm_en.tex}
+\smallnote{Średnia $\pm$ SD z seedów 42/43/44. Parametry obejmują embeddingi; wybrane rozmiary modeli mogą się różnić. SST-2: $n=872$, SNLI: $n=9824$.}
+\end{frame}
+% slide: bilstm-pl
+\begin{frame}{BiLSTM: wyniki testowe PL}
+\centering\footnotesize
+\input{generated/bilstm_pl.tex}
+\begin{exampleblock}{Nie ma jednej najlepszej inicjalizacji}
+Na CDSC-E wariant B/scratch osiąga macro-F1 84,46\%, a B/fastText 79,17\%. Na PolEmo2 przewagę ma fastText.
+\end{exampleblock}
+\smallnote{Średnia $\pm$ SD z 3 treningów. PolEmo2: $n=722$, CDSC-E: $n=1000$.}
+\end{frame}
+% slide: paired
+\begin{frame}{NLI: różnica B minus A}
+\centering\small
+\input{generated/paired.tex}
+\begin{block}{Obserwacja w zbadanych konfiguracjach}
+Wszystkie pięć średnich różnic macro-F1 jest dodatnich. Wielkość przewagi zależy od zbioru i embeddingów.
+\end{block}
+\smallnote{Różnice sparowane po seedach treningu; średnia $\pm$ SD w p.p. To opis wyników, bez testu istotności.}
+\end{frame}
+% slide: transformers
+\begin{frame}{Transformery: wyniki testowe EN/PL}
+\centering\footnotesize
+\input{generated/transformers.tex}
+\begin{exampleblock}{Jakość modelu jest punktem wyjścia}
+W tych eksperymentach Transformery mają wyższe średnie macro-F1 od wszystkich wariantów BiLSTM w odpowiednich zadaniach. Nie rozstrzyga to wierności ich wyjaśnień.
+\end{exampleblock}
+\smallnote{Średnia $\pm$ SD z 3 treningów. DistilBERT: Sanh i in. (2019); HerBERT: Mroczkowski i in. (2021).}
+\end{frame}
+
+\section{Metody XAI i kontrola poprawności}
+% slide: methods
+\begin{frame}{Wspólny kontrakt porównania metod}
+\begin{itemize}
+\item IG, gradient $\times$ wejście, occlusion, LIME, SHAP, losowe ważności.
+\item Dodatkowo attention rollout dla Transformerów.
+\item Jeden cel: klasa przewidziana dla oryginalnego wejścia.
+\item Wspólne widoczne słowa i ich pozycje; w NLI oba zdania.
+\item Metody losowe: seedy 101/102/103, oddzielnie od seedów treningu.
+\end{itemize}
+\begin{block}{Zgodna jednostka nie oznacza zgodnej skali}
+IG i gradient: atrybucje w skali logitu. Metody perturbacyjne: zmiany prawdopodobieństwa. Wierność mierzymy wspólną interwencją na wejściu.
+\end{block}
+\smallnote{SHAP: PermutationExplainer; rollout opisuje przepływ uwagi, bez gwarancji przyczynowej wierności.}
+\end{frame}
+% slide: ig-check
+\begin{frame}{IG: co sprawdzamy przed interpretacją?}
+\begin{block}{Zupełność dla ustalonego logitu $F_c$}
+\[\varepsilon=\left|\sum_i a_i-\big(F_c(x)-F_c(x')\big)\right|.\]
+Punkt odniesienia: embeddingi PAD dla treści; struktura pary pozostaje ustalona.
+\end{block}
+\begin{itemize}
+\item Własne IG vs Captum: ten sam schemat Gaussa, 256 punktów.
+\item Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$.
+\item Osobno: adaptacyjne 256/512/1024/2048/4096 punktów.
+\item Akceptacja: błąd zupełności $\leq0{,}01$ logitu i stabilizacja $\leq0{,}001$.
+\end{itemize}
+\smallnote{Sundararajan i in. (2017). Zgodność implementacji nie dowodzi jakości rankingu słów; kontrola Captum dotyczy 256 punktów.}
+\end{frame}
+% slide: coverage
+\begin{frame}{BiLSTM B: dostępność zaakceptowanych IG}
+\centering\small
+\input{generated/coverage.tex}
+\begin{alertblock}{81 z 90 wejść, nie 90 z 90}
+5 przypadków nie spełniło kryteriów numerycznych, 4 przekroczyły limit czasu. Nie zastępujemy braków zerami.
+\end{alertblock}
+\smallnote{Po 6 wejść walidacyjnych na model. Porównania wszystkich metod ograniczamy do wspólnych, zaakceptowanych wejść danego modelu.}
+\end{frame}
+% slide: metrics
+\begin{frame}{Jak mierzymy wierność wyjaśnień?}
+Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie przewidzianą klasę.
+\begin{block}{Comprehensiveness: usuwamy ważne słowa}
+\[\operatorname{comp}(k)=p_c(x)-p_c(x\setminus R_k)\qquad\uparrow\]
+\end{block}
+\begin{block}{Sufficiency: zostawiamy ważne słowa}
+\[\operatorname{suff}(k)=p_c(x)-p_c(R_k)\qquad\downarrow\]
+\end{block}
+\smallnote{DeYoung i in. (2020). $k\in\{1,5,10,20,50\}$. Dwie interwencje: delete i mask. Zachowujemy także ujemne różnice. Maska: znacznik modelu, w BiLSTM \texttt{<unk>}.}
+\end{frame}
+
+\section{Wyniki porównania wyjaśnień}
+% slide: sst-scope
+\begin{frame}{SST-2: pełny odbiór XAI, wspólna próba}
+\begin{itemize}
+\item 39 zakończonych zadań badawczych; pilot analizowany oddzielnie.
+\item Metody szybsze: 18 zadań po 872 wejścia.
+\item Metody kosztowniejsze: 21 zadań po 250 wejść.
+\item Krzywe porównawcze: te same 250 wejść dla wszystkich metod.
+\end{itemize}
+\begin{block}{Jak czytać kolejne wykresy?}
+Jeden model (seed 42), metody losowe (seed 101). Punkty: średnie; pasma: punktowe 95\% przedziały bootstrap, 1000 losowań.
+\end{block}
+\smallnote{Przedziały warunkowe względem modelu i seeda metody. Nie opisują zmienności między treningami. Pełne zestawienie zachowuje wszystkie seedy.}
+\end{frame}
+% slide: sst-delete
+\begin{frame}{SST-2 / DistilBERT: usuwanie słów}
+\slideplot{sst2_delete.pdf}
+\smallnote{Wspólne $n=250$; trening 42, metody losowe 101. Comp.: wyżej; suff.: niżej. Pasma nie są jednoczesnymi przedziałami dla całych krzywych.}
+\end{frame}
+% slide: sst-mask
+\begin{frame}{SST-2 / DistilBERT: maskowanie słów}
+\slideplot{sst2_mask.pdf}
+\smallnote{To samo $n=250$, te same wyjaśnienia i seedy co poprzednio. Zmieniamy interwencję ewaluacyjną; delete i mask nie są zamienne.}
+\end{frame}
+% slide: snli-b
+\begin{frame}{SNLI / BiLSTM B: porównanie na walidacji}
+\slideplot{snli_b_delete.pdf}
+\smallnote{B/fastText, trening 42, metody losowe 101; wspólne $n=6$. Delete. Celowo dobrana próba diagnostyczna; bez populacyjnych przedziałów ufności.}
+\end{frame}
+% slide: cdsc-b
+\begin{frame}{CDSC-E / BiLSTM B: porównanie na walidacji}
+\slideplot{cdsc_e_b_delete.pdf}
+\smallnote{B/fastText, trening 42, metody losowe 101; wspólne $n=6$. Delete. Ta sama procedura co dla SNLI, ale inny zbiór i model.}
+\end{frame}
+% slide: sensitivity
+\begin{frame}{Wynik zależy od sposobu perturbacji}
+\centering\small
+\input{generated/sensitivity.tex}
+\begin{block}{Różnica IG minus occlusion/delete przy $k=20\%$}
+Dla comp. dodatnia różnica sprzyja IG; dla suff. ujemna. Nawet znak różnicy comp. zmienia się w CDSC-E po przejściu z delete na mask.
+\end{block}
+\smallnote{B/fastText, trening 42, po 6 tych samych wejść na zbiór. Occlusion/delete oznacza metodę budowy wyjaśnienia; kolumna perturbacja oznacza sposób jego oceny. To ilustracja, nie ranking populacyjny.}
+\end{frame}
+% slide: example-en
+\begin{frame}{Przykład EN: te same słowa, różne atrybucje}
+\centering
+\input{generated/snli_example.tex}
+\smallnote{SNLI, walidacja; B/fastText, seed 42; LIME/SHAP 101. P: przesłanka, H: hipoteza. Czerwony: wkład dodatni, niebieski: ujemny. Natężenie osobno dla każdej metody.}
+\end{frame}
+% slide: example-pl
+\begin{frame}{Przykład PL: wyjaśnienie pary zdań}
+\centering
+\input{generated/cdsc_e_example.tex}
+\smallnote{CDSC-E, walidacja; B/fastText, seed 42; LIME/SHAP 101. Cel to predykcja modelu, nie etykieta wzorcowa. Kolory nie pozwalają porównywać surowych wielkości między metodami.}
+\end{frame}
+
+\section{Ograniczenia i dalsze prace}
+% slide: limits
+\begin{frame}{Co pozostaje otwarte?}
+\begin{alertblock}{Pełne porównanie XAI Transformerów EN/PL}
+Czekamy na pełne wyniki i weryfikację archiwów: PolEmo2, SNLI, CDSC-E. Zakończenie treningów nie zamyka tego zadania.
+\end{alertblock}
+\begin{itemize}
+\item BiLSTM B: mała próba walidacyjna i 9 niedostępnych IG.
+\item EN/PL różnią się też domeną, danymi i modelami pretrenowanymi.
+\item Udział hipotezy nie wystarcza do dowodu ignorowania przesłanki.
+\item Nadal potrzebne interwencje NLI, e-SNLI i pełne ablacje.
+\end{itemize}
+\end{frame}
+% slide: conclusions
+\begin{frame}{Wnioski i następny krok}
+\begin{exampleblock}{Co już wiemy?}
+B przewyższa A w zbadanych konfiguracjach NLI. Transformery podnoszą jakość predykcji. Poprawność IG wymaga kontroli numerycznej, a porównanie metod zależy od interwencji.
+\end{exampleblock}
+\begin{enumerate}
+\item Odebrać i zweryfikować trzy pozostałe zestawy XAI.
+\item Zestawić metody na wspólnych wejściach, z rozdzieleniem seedów.
+\item Domknąć diagnostykę przesłanki i analizę zaznaczeń e-SNLI.
+\end{enumerate}
+\centering\medskip\textbf{Pytania i dyskusja}
+\end{frame}
+\end{document}
