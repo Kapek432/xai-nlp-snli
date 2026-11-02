@@ -260,15 +260,11 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Główna myśl:** Liczba ocen nie jest liczbą unikalnych tekstów.
 
-**Czym jest pilot, czyli pilotaż?** To małe uruchomienie próbne przed właściwą oceną XAI. Zamiast od razu liczyć wyjaśnienia dla całej próby, najpierw uruchamiamy siedem metod na tych samych dziesięciu przykładach ze zbioru walidacyjnego. Przykłady dobrano według długości, aby sprawdzić krótkie i dłuższe wejścia; nie jest to losowa ani reprezentatywna próba testowa.
-
-Celem pilotażu jest sprawdzenie, czy metody działają w danym środowisku GPU, oraz pomiar czasu i zużycia pamięci. Wyjaśniamy już wytrenowany model, nie trenujemy nowej sieci. Dla SST-2 pilotaż obejmował checkpoint z seedem treningu 42, a dla metod losowych seed 101. Siedem metod razy dziesięć wejść daje 70 wyjaśnień, ale nadal tylko 10 różnych tekstów. To siedem osobnych przebiegów pilotażowych.
-
-Dlaczego „oddzielnie”? Pilotaż służy organizacji i kontroli obliczeń na walidacji. Nie dokładamy jego dziesięciu tekstów do testu, nie wliczamy siedmiu przebiegów do 39 zadań właściwej oceny i nie łączymy wyników pilotażu z krzywymi wierności na wspólnych 250 tekstach testowych. Sam mały pilotaż nie wystarcza też do ustalenia rankingu metod ani dokładnego przewidzenia czasu całej kampanii.
-
-Dopiero właściwa ocena obejmuje 39 zadań, czyli kombinacje metod i seedów. Metody szybsze mają pełne 872 wejścia testowe, a kosztowniejsze 250. Dla uczciwego zestawienia sprowadzamy wszystkie do identycznych 250 tekstów. Na slajdach pokazujemy model 42 i metodę losową 101; pełne artefakty zachowują wszystkie seedy. Punkty na wykresach to średnie, a pasma to punktowe 95-procentowe przedziały bootstrap z 1000 losowań.
+Właściwa ocena obejmuje 39 zadań, czyli kombinacje metod i seedów. Metody szybsze mają pełne 872 wejścia testowe, a kosztowniejsze 250. Dla uczciwego zestawienia sprowadzamy wszystkie do identycznych 250 tekstów. Na slajdach pokazujemy model 42 i metodę losową 101; pełne artefakty zachowują wszystkie seedy. Punkty na wykresach to średnie, a pasma to punktowe 95-procentowe przedziały bootstrap z 1000 losowań.
 
 **Uwaga do interpretacji:** Pasma są punktowymi przedziałami bootstrap po wejściach, warunkowymi względem checkpointu i seeda metody; nie służą do twierdzenia o ogólnej istotności całych krzywych.
+
+**Tylko na ewentualne pytanie o przygotowanie obliczeń:** Przed oceną wykonano pilotaż techniczny: siedem metod na tych samych dziesięciu przykładach walidacyjnych o różnych długościach. Sprawdzono działanie, czas i pamięć GPU. Te przebiegi nie należą do 39 zadań badawczych ani do wykresów testowych. Nie omawiamy tego w głównej narracji.
 
 ## 23. SST-2 / DistilBERT: usuwanie słów
 
