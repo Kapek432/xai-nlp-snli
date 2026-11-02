@@ -54,7 +54,17 @@ Jakość klasyfikacji mierzymy na testach. SST-2 ma 872 przykłady, bo rolę tes
 
 **Główna myśl:** Co faktycznie zmienia wariant B?
 
-W A para jest jednym ciągiem. W B ten sam enkoder osobno reprezentuje przesłankę i hipotezę. Głowica dostaje oba wektory, ich bezwzględną różnicę i iloczyn elementowy. Porównujemy scratch, GloVe i fastText. Hiperparametry wybieramy osobno w takim samym budżecie, więc obserwowana różnica dotyczy wariantu modelu, a nie jednej izolowanej operacji.
+W A para jest jednym ciągiem i BiLSTM buduje wspólną reprezentację. W B ten sam enkoder osobno tworzy wektor przesłanki u i wektor hipotezy v. Głowica to końcowy klasyfikator, który przelicza otrzymane cechy na wyniki trzech klas NLI. Dostaje cztery bloki cech, bo ma oceniać relację między zdaniami, a nie wyłącznie treść każdego z nich.
+
+- **u oraz v:** zachowują informacje o obu zdaniach. Ich kolejność pozwala rozróżnić przesłankę i hipotezę, co jest ważne, bo wynikanie nie jest relacją symetryczną.
+- **|u - v|:** dla każdego wymiaru mówi, jak duża jest różnica między odpowiadającymi cechami obu zdań. Wartość bezwzględna zachowuje wielkość różnicy, a usuwa jej znak. Ten blok jest symetryczny, ale całe wejście głowicy nadal zachowuje role zdań dzięki osobnym u i v.
+- **u ⊙ v:** mnoży odpowiadające cechy obu wektorów. Daje bezpośrednie interakcje między reprezentacjami: wartość iloczynu zależy od obu zdań jednocześnie. Nie jest to mnożenie słów ani dopasowanie słowo do słowa.
+
+Dlaczego liczymy te dodatkowe bloki przed głowicą? W naszej implementacji głowica jest warstwą liniową. Gdyby dostała tylko sklejenie [u; v], wynik każdej klasy byłby sumą ważonych cech przesłanki i hipotezy. Nie miałaby jawnych iloczynów cech ani ich bezwzględnych różnic. Dodanie tych bloków udostępnia jej nieliniowe cechy porównania, mimo że sama końcowa warstwa pozostaje liniowa. Enkoder i wagi głowicy uczą się, które cechy są użyteczne do rozróżniania klas.
+
+To wybór konstrukcji modelu, nie matematyczny wymóg dla każdego NLI. Wymiary u i v są wyuczonymi cechami, a nie gotowymi nazwanymi pojęciami. Mała różnica lub duży iloczyn same w sobie nie oznaczają wynikania ani sprzeczności. Sprawdzamy przydatność całego wariantu empirycznie.
+
+Porównujemy inicjalizacje scratch, GloVe i fastText. Hiperparametry A i B wybieramy osobno w takim samym budżecie. Obserwowana różnica wyników dotyczy więc całego wariantu modelu, a nie dowodzi samodzielnej korzyści z jednego bloku cech.
 
 **Uwaga do interpretacji:** Nie nazywamy B dowodem poprawnego rozumowania; lepszy wynik klasyfikacji nie wyklucza artefaktów.
 

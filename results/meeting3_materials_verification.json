@@ -84,7 +84,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "all 35 pages via rendered contact sheets; detailed pages 4, 7, 8 and 9 for training counts",
+    "deck": "35 pages reviewed previously; revised architecture slide 6 rendered and inspected after adding feature rationale",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -112,12 +112,12 @@
       "size": 3773
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "3e5b1a34bf31dc664bea9e31774656ca1c77dd443381a6a95174f6dfa37fb650",
-      "size": 23018
+      "sha256": "11242a2014a8d61191c2ffe70a1e294fba34b75cf7b8b631d5fd3b02c85961bb",
+      "size": 24748
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "178696e282c003cb73363256ba37d9e9a1bee2abdd70b6be27d303478d36b66f",
-      "size": 7264
+      "sha256": "4c8f5c4702f21864736c2f395d5d41028adec2e412ffda6bd07b2db6247ff90e",
+      "size": 7543
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -192,12 +192,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "a56de67214a3f7782643923be6c8dff0114c7701b37061e9091fb4efd4f84293",
-      "size": 259033
+      "sha256": "80f1d893c344e054f92c6523581843729917c919d4f643264492480165521218",
+      "size": 259117
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "a3b8c5756a60c87eef15a6e1197a19ef20425e113b46e7d4796e1fa5d0f916ed",
-      "size": 20690
+      "sha256": "2da6139bd0acf93cc9e37c924917e49281879577a927f8edb4f249b942805ffe",
+      "size": 20770
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -339,5 +339,23 @@
       }
     },
     "raw_bilstm_tuning_counts_and_axes": "passed; all 240 recorded trials inspected"
+  },
+  "architecture_head_explanation": {
+    "source": "neural/bilstm.py",
+    "sha256": "1d3651512ce0931c18443a2f716f7811b8e4ff42224b43d87eb07da406eb2d99",
+    "head": "nn.Linear",
+    "input_blocks": [
+      "u",
+      "v",
+      "abs(u-v)",
+      "u*v"
+    ],
+    "notes_explain": [
+      "ordered sentence roles",
+      "absolute feature differences",
+      "elementwise interactions",
+      "linear classifier limitation",
+      "no direct entailment guarantee"
+    ]
   }
 }

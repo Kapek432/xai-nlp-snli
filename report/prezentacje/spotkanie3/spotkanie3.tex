@@ -108,8 +108,9 @@ Jakość modeli: test. XAI SST-2: wspólne 250 wejść testowych. Diagnostyka Bi
 \[u=\operatorname{enc}(P),\quad v=\operatorname{enc}(H),\qquad z=[u;v;|u-v|;u\odot v].\]
 \end{block}
 \begin{itemize}
-\item Embeddingi 300D: scratch, GloVe (EN), fastText (EN/PL).
-\item Osobny dobór hiperparametrów przy takim samym budżecie.
+\item $u,v$: treść obu zdań i rozróżnienie ich ról.
+\item $|u-v|$: wielkość różnic między odpowiadającymi cechami.
+\item $u\odot v$: iloczyny cech, czyli gotowe interakcje dla liniowej głowicy.
 \end{itemize}
 \smallnote{Porównanie A/B obejmuje cały wariant modelu, także inną głowicę; nie izoluje jednej operacji.}
 \end{frame}
