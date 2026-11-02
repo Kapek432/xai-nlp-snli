@@ -84,18 +84,19 @@
       "heatmap colors and word alignment",
       "footers",
       "no clipped content"
-    ]
+    ],
+    "language_correction": "all four regenerated plots; compiled slide 17 and report page 15 checked after Polish labels; both occlusion variants distinguished"
   },
   "ruff": "passed",
   "diff_check": "passed",
   "artifacts": {
     "report/main.pdf": {
-      "sha256": "3a3a748ddcbfb4a4e9b8ab63bb28e658f383c5a9abe7725511ea0cf04824fa14",
-      "size": 192316
+      "sha256": "5194ffa188eb7a643977206e40e2f85ea9cdd05dac8293587dc36e81a6f09be1",
+      "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "3739d3ddc263efadfa06c8ad09866c538eb14ac7d1e45916ef1bce3b94769185",
-      "size": 3320
+      "sha256": "d63060d8ca4763e211c11cfd8f8feab99efe667e580919794a7cb98073edbe95",
+      "size": 3556
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
       "sha256": "4e3da1049cd8dc6e954de221320c91d5e993ac755ee306f0020ff7f71f5238fa",
@@ -114,36 +115,36 @@
       "size": 3940
     },
     "report/prezentacje/spotkanie3/figures/slides/cdsc_e_b_delete.pdf": {
-      "sha256": "7e842dff3e8a48de2fb3d4709d45f425620f2c7b30a36c7993332bbdd67f5b94",
-      "size": 25129
+      "sha256": "f13bbcf18c09a1b4bc2152ad5f5da219914e719f10673d5192b6b58692c4f865",
+      "size": 27297
     },
     "report/prezentacje/spotkanie3/figures/slides/cdsc_e_b_delete.png": {
-      "sha256": "bd4b9a503087e18dbb1333ede1dd54c5e25644b9c93361b6e300876456216771",
-      "size": 118024
+      "sha256": "548f756b27df1001faef72389ad10c10e494b7bf8bfcd5b6ba9dc5119d1aaacc",
+      "size": 136332
     },
     "report/prezentacje/spotkanie3/figures/slides/snli_b_delete.pdf": {
-      "sha256": "3106b1af99bfba0c0a21ca3a478a8af977781142357cd26165b370eb647f41f6",
-      "size": 25014
+      "sha256": "a2a8409dcc67e68bf21d48ed58b9c320c725e6084a77d764296028c8001526a9",
+      "size": 27212
     },
     "report/prezentacje/spotkanie3/figures/slides/snli_b_delete.png": {
-      "sha256": "ed1e5454093321765678e5918e81b2d28075507cab1ef0e1999e71c6d941fb6c",
-      "size": 118411
+      "sha256": "625c5360f869f026f9f908dc2b2e3033f72093e7fa8bde42c344143250be1857",
+      "size": 137502
     },
     "report/prezentacje/spotkanie3/figures/slides/sst2_delete.pdf": {
-      "sha256": "5edd70f2edd448e266abda87cb8da4e428cb3d2a3fc502a814e0227120b577e3",
-      "size": 26606
+      "sha256": "cb601673a702f9985cc9549399ccb5da99dcd4d2144c0ad0ef30dcb4394cc35b",
+      "size": 28668
     },
     "report/prezentacje/spotkanie3/figures/slides/sst2_delete.png": {
-      "sha256": "f48eca9e1d9ae0e4d4a54134e2d5a284370e1c4f0adae3567984f553b598e205",
-      "size": 174425
+      "sha256": "d427af8c5a24683f3dc075f55ec0a47d034f2a1f6e9874e46767421da01c2016",
+      "size": 182251
     },
     "report/prezentacje/spotkanie3/figures/slides/sst2_mask.pdf": {
-      "sha256": "3fd8fa039b0027effc975cad951af673c1fbad45421ece9c5465c98268607ef2",
-      "size": 26586
+      "sha256": "a41878285a51fe707b8d680e13a83e0cac4439c44675f90ae2d6128a6feed5cd",
+      "size": 28652
     },
     "report/prezentacje/spotkanie3/figures/slides/sst2_mask.png": {
-      "sha256": "a9339a331fa9a44c36e827f4511357841bbefc77ad582497e67ae2d3aff5f68b",
-      "size": 166574
+      "sha256": "2fbf47a576af7d63e03e4dab7bb38b609128290230617c5b2fc1b7a0fa2a47c0",
+      "size": 175942
     },
     "report/prezentacje/spotkanie3/generated/bilstm_en.tex": {
       "sha256": "4b1514836bfac4e457a537e25f83d082c5e5d3faa1ff37c437c5c6d7ef625a4e",
@@ -154,8 +155,8 @@
       "size": 555
     },
     "report/prezentacje/spotkanie3/generated/cdsc_e_example.tex": {
-      "sha256": "d3c39991b3ee13526624135bacfd4505b0404266bc4c3159f09cdc3cd8df0d40",
-      "size": 1487
+      "sha256": "e608c38a8dc23812885dc264740c74661cf588ff96b463f0184c58ef22651cb8",
+      "size": 1485
     },
     "report/prezentacje/spotkanie3/generated/coverage.tex": {
       "sha256": "5f97fcb934995538013a639f851f4c54b78519624743ac3fdf5a5c5044e55209",
@@ -170,8 +171,8 @@
       "size": 280
     },
     "report/prezentacje/spotkanie3/generated/snli_example.tex": {
-      "sha256": "46df50247c3b82cb56d86ebaeeca5934f875fce49356087d844834a717a6ddfc",
-      "size": 903
+      "sha256": "32bc9ff6da353f3c98add8c00ea88ca839417ffbb9d154f67e71f79fbd4f2c56",
+      "size": 901
     },
     "report/prezentacje/spotkanie3/generated/source_manifest.json": {
       "sha256": "7139e85aab17a178836652ba90ee9bfb9fc9afa185847f1e0e44c005c242ed38",
@@ -182,8 +183,8 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "19d67f85b96ac96a141fbda62c3825725b4d323623e7fd3d40c857c162ddb276",
-      "size": 219668
+      "sha256": "a34ddda1f1c591ba8fafff02c58b1e2152f9ad3ce07f522e88a1bd76e0783836",
+      "size": 227978
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
       "sha256": "d78b3b7cf383ffd303a4a8a226384509841d7a7825cd8ec1f75716c4871d77f7",
@@ -214,8 +215,9 @@
       "size": 9001
     },
     "scripts/prepare_meeting3_materials.py": {
-      "sha256": "652be854bb1e5a13833d7ad9338cdbdda0b09e0918324ee5108b31a72f9265c2",
-      "size": 15593
+      "sha256": "11daf692219ea54247e55e352b68426e8eab9a2d22fae0dd2a287d9666de6a82",
+      "size": 15790
     }
-  }
+  },
+  "plot_language": "pl; established metric and method names retained"
 }

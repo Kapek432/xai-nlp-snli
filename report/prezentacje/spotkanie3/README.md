@@ -10,6 +10,8 @@ Prezentacja postępu badań: 25 slajdów w natywnym formacie LaTeX Beamer/PDF. Z
 - `generated/` - wspólne tabele prezentacji i raportu, mapy atrybucji oraz manifest źródeł.
 - `figures/slides/` - cztery szerokie wykresy do slajdów (PDF i PNG).
 
+Opisy osi, objaśnienia tytułów i opisowe etykiety legend wykresów są po polsku, zgodnie z poprzednią prezentacją. Zachowano nazwy metod i standardowe terminy metryk; warianty okluzji mają osobne etykiety usuwania i maskowania.
+
 ## Status eksperymentów
 
 Wszystkie 45 końcowych treningów BiLSTM i 12 Transformerów są zakończone. Pełna ocena XAI Transformerów jest dostępna dla SST-2. PolEmo2, SNLI i CDSC-E nadal wymagają kompletnych wyników XAI, ich weryfikacji i importu. Materiały nie traktują częściowych backupów jako wyników końcowych i nie uruchamiają nowych eksperymentów.

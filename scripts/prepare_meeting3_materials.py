@@ -24,22 +24,22 @@ SOURCES = {}
 NAMES = {"sst2": "SST-2", "snli": "SNLI", "polemo2": "PolEmo2-IN", "cdsc_e": "CDSC-E"}
 LABELS = {
     "ig": "IG",
-    "grad_x_input": "Gradient x input",
-    "occlusion": "Occlusion",
-    "occlusion_delete": "Occlusion/delete",
-    "occlusion_mask": "Occlusion/mask",
-    "random": "Random",
+    "grad_x_input": "Gradient × wejście",
+    "occlusion": "Okluzja",
+    "occlusion_delete": "Okluzja/usuwanie",
+    "occlusion_mask": "Okluzja/maskowanie",
+    "random": "Losowe",
     "lime": "LIME",
     "shap": "SHAP",
     "attention_rollout": "Attention rollout",
 }
 COLORS = {
     "IG": "#00804a",
-    "Gradient x input": "#787878",
-    "Occlusion": "#c0392b",
-    "Occlusion/delete": "#c0392b",
-    "Occlusion/mask": "#9b59b6",
-    "Random": "#b08800",
+    "Gradient × wejście": "#787878",
+    "Okluzja": "#c0392b",
+    "Okluzja/usuwanie": "#c0392b",
+    "Okluzja/maskowanie": "#9b59b6",
+    "Losowe": "#b08800",
     "LIME": "#0072b2",
     "SHAP": "#d55e00",
     "Attention rollout": "#7c3a91",
@@ -93,7 +93,10 @@ def plots(curves, name, intervals=False):
     for ax, metric, title in zip(
         axes,
         ("comprehensiveness", "sufficiency"),
-        ("Comprehensiveness (higher)", "Sufficiency (lower)"),
+        (
+            "Spadek po zabraniu ważnych słów\n(comprehensiveness; więcej = lepiej)",
+            "Spadek po zostawieniu ważnych słów\n(sufficiency; mniej = lepiej)",
+        ),
     ):
         for label, points in curves:
             cells = sorted(
@@ -115,9 +118,9 @@ def plots(curves, name, intervals=False):
         ax.grid(alpha=0.16)
         ax.set_title(title)
         ax.set_xticks([1, 5, 10, 20, 50], ["1", "5", "10", "20", "50"])
-        ax.set_xlabel("Top words (%)")
+        ax.set_xlabel("Najważniejsze słowa (%)")
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_ylabel("Probability difference (pp)")
+    axes[0].set_ylabel("Różnica prawdopodobieństwa (p.p.)")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(
         handles,
@@ -128,7 +131,7 @@ def plots(curves, name, intervals=False):
         fontsize=9,
         bbox_to_anchor=(0.5, -0.015),
     )
-    fig.subplots_adjust(left=0.075, right=0.99, top=0.9, bottom=0.29, wspace=0.15)
+    fig.subplots_adjust(left=0.075, right=0.99, top=0.83, bottom=0.29, wspace=0.15)
     for ext in ("pdf", "png"):
         fig.savefig(DEST / f"figures/slides/{name}.{ext}", dpi=180)
     plt.close(fig)
@@ -286,7 +289,7 @@ def main():
         assert g["n_common"] == 6
         curves = [
             (
-                LABELS[c["condition"]["method"]],
+                LABELS.get(c["condition"]["id"], LABELS[c["condition"]["method"]]),
                 c["points"],
             )
             for c in g["curves"]
@@ -363,7 +366,7 @@ def main():
                     )
                 method = {
                     "ig": "IG",
-                    "occlusion_delete": "Occlusion",
+                    "occlusion_delete": "Okluzja",
                     "lime_101": "LIME",
                     "shap_101": "SHAP",
                 }[cid]
