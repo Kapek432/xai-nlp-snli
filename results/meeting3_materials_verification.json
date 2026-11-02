@@ -88,7 +88,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "39 pages reviewed previously; revised Captum/Gauss slide 18 rendered and inspected",
+    "deck": "39 pages reviewed previously; revised SST-2 pilot explanation slide 22 rendered and inspected",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -116,8 +116,8 @@
       "size": 4554
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "8c75657d2e7eea9a8eefae51f92dea601ac3fcb854f6f87fd76329832afe7bf1",
-      "size": 38351
+      "sha256": "d4a90d48d3ea5dba527063b28b417df60e43868556308a141bb4b4fe2e65f455",
+      "size": 39735
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
       "sha256": "5c4c79cc366bb10f97051b5306ea2b425ce67b87fa35a333fb6d753a18f51df1",
@@ -196,12 +196,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "1c773f9c9009084b1746cd9d0e4b90be815ec3b72cc43a5d5854fb23e4bf2bef",
-      "size": 279128
+      "sha256": "f0988151842abc852487621c5a4a7b9cf8f76e1eec08cdf6a051158bcdfba2ad",
+      "size": 279255
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "ccb7481e077b6394f56cb6b156b43d046ff8eea203de5d78e2479f1d06838d25",
-      "size": 24421
+      "sha256": "6d448c2c217586416622c7421bfdcd52fe0d21222c2d51b9306fc257dc706677",
+      "size": 24560
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -451,6 +451,21 @@
     "stopping_gate": {
       "sha256": "0df326f15c11d3961c90a6a8ca35928b86b748a24163d031c2798a430ec3bc25",
       "size": 2038
+    }
+  },
+  "pilot_explanation": {
+    "slide": 22,
+    "scope": "validation technical cost pilot; excluded from test XAI comparison",
+    "methods": 7,
+    "unique_inputs": 10,
+    "explanations": 70,
+    "training_seed": 42,
+    "stochastic_method_seed": 101,
+    "selection": "equally spaced ranks of input length on validation",
+    "source_files": {
+      "eval/cost_pilot.py": "81b7807cde499dd4d2bb810943a447ffad298ff75d801f74d9cb30a5eb469e4d",
+      "eval/xai_colab.py": "f66c5e9b891ea09b2b26b53d617fd89c2030f9382ecca71855364f5f19312c10",
+      "results/sst2_xai_import_verification.json": "bbe964f052fee5a8233d9d1591c768eeda59db013c302e281068e4389efdb119"
     }
   },
   "gauss_explanation": {

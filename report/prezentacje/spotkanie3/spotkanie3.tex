@@ -307,15 +307,15 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 % slide: sst-scope
 \begin{frame}{SST-2: pełny odbiór XAI, wspólna próba}
 \begin{itemize}
-\item 39 zakończonych zadań badawczych; pilot analizowany oddzielnie.
+\item 39 zakończonych zadań właściwej oceny XAI.
 \item Metody szybsze: 18 zadań po 872 wejścia.
 \item Metody kosztowniejsze: 21 zadań po 250 wejść.
 \item Krzywe porównawcze: te same 250 wejść dla wszystkich metod.
 \end{itemize}
-\begin{block}{Jak czytać kolejne wykresy?}
-Jeden model (seed 42), metody losowe (seed 101). Punkty: średnie; pasma: punktowe 95\% przedziały bootstrap, 1000 losowań.
+\begin{block}{Pilotaż: mała próba techniczna przed pełną oceną}
+7 metod na tych samych 10 przykładach walidacyjnych o różnych długościach. Sprawdzamy działanie, czas i zużycie pamięci GPU. Tych 7 przebiegów nie wliczamy do 39 zadań ani do krzywych testowych.
 \end{block}
-\smallnote{Przedziały warunkowe względem modelu i seeda metody. Nie opisują zmienności między treningami. Pełne zestawienie zachowuje wszystkie seedy.}
+\smallnote{Wykresy: model 42, metody losowe 101; średnie i punktowe 95\% przedziały bootstrap (1000 losowań). Przedziały są warunkowe względem modelu i seeda metody; nie obejmują zmienności treningów.}
 \end{frame}
 % slide: sst-delete
 \begin{frame}{SST-2 / DistilBERT: usuwanie słów}
