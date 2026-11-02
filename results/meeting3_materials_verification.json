@@ -113,8 +113,8 @@
       "size": 4046
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "20bcf12e4427d0acc58786022fe2cb29c948e6a32cdfe5f67bf624b5e55e0413",
-      "size": 27805
+      "sha256": "244e8e40e46c5349e6721c8125a784f2507b252a958f6348f5ad8f2d4497fdd0",
+      "size": 30967
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
       "sha256": "b4c8c17cf148e650e6c43e1ed069ed1b6207c1f4e698ef275faaaac719e632b9",
@@ -385,5 +385,24 @@
       "scratch": 13.63
     },
     "source": "results/bilstm_training_comparison.json"
+  },
+  "speaker_notes_contract_expansion": {
+    "slide": 15,
+    "scope": [
+      "method intuition",
+      "same checkpoint and inputs",
+      "fixed original predicted target",
+      "shared word occurrences and NLI segments",
+      "training versus method seeds",
+      "different attribution scales",
+      "class-independent rollout versus fixed-target evaluation"
+    ],
+    "notes_titles_match_all_36_slides": true,
+    "pdf_changed": false,
+    "source_files_checked": [
+      "explain/perturbation_context.py",
+      "explain/grad_x_input.py",
+      "explain/attention.py"
+    ]
   }
 }

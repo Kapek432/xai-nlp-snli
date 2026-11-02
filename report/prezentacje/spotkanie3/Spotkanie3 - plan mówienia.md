@@ -150,11 +150,29 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 ## 15. Wspólny kontrakt porównania metod
 
-**Główna myśl:** Porównanie wymaga stałego celu i wspólnych słów.
+**Główna myśl:** Metody mogą liczyć ważność inaczej, ale muszą być oceniane przy tym samym modelu, celu i zestawie słów.
 
-Wyjaśniamy klasę przewidzianą na oryginalnym wejściu i zachowujemy ją podczas perturbacji. Uzgadniamy pozycje słów, aby każda metoda wybierała z tej samej przestrzeni cech. W NLI obejmuje to oba zdania. SHAP działa w zaimplementowanym wariancie PermutationExplainer, a nie wcześniej planowanym Partition.
+„Wspólny kontrakt” oznacza zestaw reguł uczciwego porównania. W obrębie jednego porównania używamy tego samego wytrenowanego modelu i tych samych przykładów. Zmieniamy metodę wyjaśniania, zamiast jednocześnie zmieniać dane, checkpoint lub klasę docelową.
 
-**Uwaga do interpretacji:** Nie porównujemy bezpośrednio surowych wielkości atrybucji logitowych i probabilistycznych. Attention rollout nie jest gwarantowanym wyjaśnieniem przyczynowym.
+**Co porównujemy?** Każda metoda tworzy ranking ważności słów, ale dochodzi do niego w inny sposób:
+
+- **IG:** sumuje gradienty wzdłuż drogi od reprezentacji odniesienia do badanego wejścia.
+- **Gradient × wejście:** wykorzystuje gradient w punkcie badanego wejścia i mnoży go przez jego reprezentację; nie całkuje po ścieżce jak IG.
+- **Okluzja:** usuwa albo maskuje pojedyncze słowo i sprawdza zmianę wyniku klasy docelowej.
+- **LIME:** tworzy perturbacje tekstu i dopasowuje lokalny model przybliżający odpowiedzi klasyfikatora.
+- **SHAP:** szacuje wkład słowa na podstawie zmian predykcji przy różnych zestawach dostępnych słów. W naszym kodzie korzystamy z PermutationExplainer, nie z wcześniej planowanego Partition.
+- **Losowe ważności:** tworzą punkt odniesienia. Sprawdzamy, czy badana metoda wybiera fragmenty lepiej niż losowy ranking.
+- **Attention rollout:** łączy informacje z macierzy uwagi kolejnych warstw Transformera. Sam ranking nie zależy od wybranej klasy; tę samą klasę co dla innych metod zachowujemy dopiero w ocenie perturbacyjnej.
+
+**Stała klasa docelowa.** Wyjaśniamy decyzję modelu na oryginalnym tekście, nie etykietę wzorcową. Jeżeli model przewidział sentyment pozytywny, podczas usuwania słów nadal śledzimy prawdopodobieństwo klasy pozytywnej. Nawet jeśli po perturbacji wygra klasa negatywna, nie przełączamy celu. Inaczej porównywalibyśmy różne decyzje przed zmianą i po niej. Dzięki temu możemy wyjaśniać również błędne predykcje.
+
+**Wspólne słowa i pozycje.** Transformery mogą dzielić słowo na podsłowa, dlatego przenosimy ich atrybucje do wspólnych jednostek w tekście źródłowym. Rozróżniamy konkretne wystąpienia: to samo słowo dwa razy w tekście to dwie pozycje. Ocena dotyczy treści widocznej dla modelu po ograniczeniu długości wejścia. W NLI uwzględniamy zarówno przesłankę, jak i hipotezę, zachowując informację, z którego zdania pochodzi słowo. Wszystkie metody wybierają więc z tego samego zestawu pozycji.
+
+**Dwa rodzaje seedów.** Seedy 42/43/44 dotyczą treningu i dają różne wyuczone wagi. Seedy 101/102/103 dotyczą losowości metody wyjaśniania, np. próbkowania perturbacji LIME, permutacji SHAP lub losowego rankingu. Pozwala to oddzielić zmienność modelu od zmienności wyjaśniacza dla ustalonego modelu. Metod deterministycznych nie powtarzamy trzy razy przy identycznych warunkach.
+
+**Dlaczego nie porównujemy surowych liczb atrybucji?** W pokazanej konfiguracji IG i gradient × wejście odnoszą się do logitu, czyli wyniku przed przeliczeniem na prawdopodobieństwo. Metody perturbacyjne pracują na prawdopodobieństwie, a rollout ma własną skalę uwagi. Wartość 0,2 z jednej metody nie oznacza tego samego co 0,2 z innej. Porównujemy więc zachowanie modelu po zabraniu lub pozostawieniu wskazanych słów, przy tym samym odsetku słów i sposobie perturbacji. Do tego służą comp. i suff. wyjaśniane na slajdzie „Jak mierzymy wierność wyjaśnień?”.
+
+**Uwaga do interpretacji:** Wspólny protokół umożliwia porównanie metod, ale nie gwarantuje, że ich rankingi są wierne. Szczególnie attention rollout nie jest sam w sobie wyjaśnieniem przyczynowym konkretnej klasy. Kontrolę poprawności obliczeń i pomiar wierności omawiamy oddzielnie.
 
 ## 16. IG: co sprawdzamy przed interpretacją?
 
