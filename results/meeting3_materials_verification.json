@@ -90,7 +90,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "recompiled 41 pages; slides 34 and 41 rendered and inspected after explanatory annotations; prior full contact-sheet verification retained for unchanged graphics",
+    "deck": "recompiled 41 pages; slide 34 rendered and inspected after the local wording edit; prior visual checks retained for unchanged graphics",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -218,12 +218,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "899921c855e3650fff1bc0a512aecc56f55be4dabba06a7ddc049efcda455770",
-      "size": 315460
+      "sha256": "447a38d7a6e91707ac944372d969ca8878b6f00a59da1a134a15a1b75e8d0644",
+      "size": 315406
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "9e18ba10131f8a67a8330733b9f7c3246a0f0095cc1b167f46b1fef4466af428",
-      "size": 25884
+      "sha256": "c338279125f417935036a1c8cb1f21c6638624514893a70f71d7b12c7c6f1baa",
+      "size": 25843
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
