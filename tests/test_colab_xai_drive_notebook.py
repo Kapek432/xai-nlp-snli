@@ -23,6 +23,8 @@ def test_drive_notebook_parses_and_checkpoints_each_completed_job():
     assert "--max-new-jobs', '1'" in runner
     assert "scripts/package_colab_xai.py', '--restore'" in runner
     assert "snapshot(project, dataset, complete=state['complete'])" in runner
+    assert "run_phase_with_live_progress(command, project=project, dataset=dataset)" in runner
+    assert "completed}/{expected} przykładów" in runner
     assert (
         "if initial['runtime'] is not None and initial['runtime'] != current_runtime(project):"
         in runner
