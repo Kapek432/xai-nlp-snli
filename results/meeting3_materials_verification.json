@@ -59,8 +59,8 @@
   },
   "source_manifest": {
     "path": "report/prezentacje/spotkanie3/generated/source_manifest.json",
-    "sha256": "7139e85aab17a178836652ba90ee9bfb9fc9afa185847f1e0e44c005c242ed38",
-    "size": 25809
+    "sha256": "b05a4c24a086483007ed9c28fa349bb999cfbe0d1d0dc297f69a6411cc0be588",
+    "size": 26290
   },
   "saved_input_fingerprints_rechecked": 68,
   "bilstm_final_metrics_recomputed_and_equal": 45,
@@ -75,7 +75,6 @@
   "b_IG_planned": 90,
   "new_model_calls": false,
   "pending_transformer_xai": [
-    "polemo2",
     "snli",
     "cdsc_e"
   ],
@@ -90,7 +89,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "recompiled 41 pages; slide 34 rendered and inspected after the local wording edit; prior visual checks retained for unchanged graphics",
+    "deck": "41 pages compiled; updated slides 26 and 27 rendered and inspected; earlier checks retained for unchanged slides",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -110,20 +109,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "b5657dada4f11d0c6db05bb885679f330c7d50267233c68879464e8fa6eb2236",
-      "size": 8400
+      "sha256": "9ed51186e176f927886fd5f45e4d5f94398479d4f13794167d2c336a70dfccb7",
+      "size": 8745
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "40aec5e76381e97daf6c8b651568e67a99f6bd6b558a23560af57c31905d559e",
-      "size": 5113
+      "sha256": "e8749c22a6e0a2c07de31337bae4d2e973659308129c1adb8f0e4ccd149d9c15",
+      "size": 5131
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "49af39649f94993ae22a1b545efdcfbae2e22047540c5b7c1ecbb6c43c6c8cfa",
-      "size": 52022
+      "sha256": "fa601fa1f30cbb97661939807a798de6c537ed8cda6a1488a4b889cff666c390",
+      "size": 53161
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "9dc3a78e6196907b1a16a7e580071aad42ef492d3a7bb73bdabc067f90dee774",
-      "size": 10922
+      "sha256": "875b11e4e83a36e5b8f2c320e598c417d41a83562afebeca588e5d738577a7fb",
+      "size": 10912
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -206,8 +205,8 @@
       "size": 901
     },
     "report/prezentacje/spotkanie3/generated/source_manifest.json": {
-      "sha256": "7139e85aab17a178836652ba90ee9bfb9fc9afa185847f1e0e44c005c242ed38",
-      "size": 25809
+      "sha256": "b05a4c24a086483007ed9c28fa349bb999cfbe0d1d0dc297f69a6411cc0be588",
+      "size": 26290
     },
     "report/prezentacje/spotkanie3/generated/transformer_vs_best_nontransformer.json": {
       "sha256": "eaebbcd157bfd1a3cd4bbaad0aa4fa66ddd61a7e36ade6e4bd7a0f585efc3cb5",
@@ -218,12 +217,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "447a38d7a6e91707ac944372d969ca8878b6f00a59da1a134a15a1b75e8d0644",
-      "size": 315406
+      "sha256": "27cb3e881d652379b3b5637c7bc2d440b0f9390dfad557156bd7985bea4c4581",
+      "size": 367496
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "c338279125f417935036a1c8cb1f21c6638624514893a70f71d7b12c7c6f1baa",
-      "size": 25843
+      "sha256": "22fe578f42c49f2082e44a6780c9fba531c1a568448d8d9da4cebcf528fda89f",
+      "size": 25666
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -256,19 +255,25 @@
     "scripts/prepare_transformer_comparison_slide.py": {
       "sha256": "707643f5642ef9e2d2d3f02586d9e9a1a61044c9ea3384c3fdc057771de976bf",
       "size": 7703
+    },
+    "report/prezentacje/spotkanie3/figures/slides/polemo2_delete.pdf": {
+      "sha256": "3e5dcf45040653e7432a2be1df17ca27c81a27eb2ffd11210656ada9cdbdf208",
+      "size": 28738
+    },
+    "report/prezentacje/spotkanie3/figures/slides/polemo2_mask.pdf": {
+      "sha256": "95f370cc3bb2b52b31ae00ea2e25615e5b5600ca0109bb394f496dc7e8b3a0c1",
+      "size": 28694
+    },
+    "report/prezentacje/spotkanie3/figures/slides/polemo2_delete.png": {
+      "sha256": "949020fe9eda2d6e56d1479100408aca76ec3f04f8dfe77b65c6df3b7e440554",
+      "size": 215743
+    },
+    "report/prezentacje/spotkanie3/figures/slides/polemo2_mask.png": {
+      "sha256": "017e03c439352e4bb663f5886b9b936eec196b9beaef29845e704efa28807d25",
+      "size": 232549
     }
   },
   "placeholder_slides": [
-    {
-      "number": 26,
-      "id": "polemo2-transformer-delete",
-      "title": "PolEmo2 / HerBERT: usuwanie słów"
-    },
-    {
-      "number": 27,
-      "id": "polemo2-transformer-mask",
-      "title": "PolEmo2 / HerBERT: maskowanie słów"
-    },
     {
       "number": 28,
       "id": "snli-transformer-delete",
@@ -300,10 +305,10 @@
       "title": "Transformery: czy perturbacja zmienia ocenę metod?"
     }
   ],
-  "placeholder_count": 8,
+  "placeholder_count": 6,
   "ready_for_final_presentation": false,
-  "remaining_editorial_work": "replace the eight marked placeholder slides, update their speaking notes and final synthesis with verified results",
-  "scientific_status_unchanged": true,
+  "remaining_editorial_work": "replace six placeholders using complete SNLI/CDSC-E results and update synthesis",
+  "scientific_status_unchanged": false,
   "plot_language": "pl; established metric and method names retained",
   "training_count_explanation": {
     "bilstm_variants_by_dataset": {
@@ -560,5 +565,18 @@
     "new_model_calls": false,
     "generator": "scripts/prepare_transformer_comparison_slide.py"
   },
-  "existing_local_presentation_wording_edits_preserved": true
+  "existing_local_presentation_wording_edits_preserved": true,
+  "polemo2_xai": {
+    "research_jobs": 39,
+    "common_n": 250,
+    "slides": [
+      26,
+      27
+    ],
+    "new_model_calls": false,
+    "analysis": {
+      "sha256": "a709534f7b328958705f125542d23180360e77074d87b9c2bc5a89a3459af322",
+      "size": 1046902
+    }
+  }
 }

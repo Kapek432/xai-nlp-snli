@@ -1,6 +1,6 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 41 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Porównanie Transformerów z najwyższym wynikiem bez Transformera ma osobny wykres. Osiem jawnych placeholderów rezerwuje miejsce na wyniki XAI i zestawienia.
+Prezentacja: 41 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Porównanie Transformerów z najwyższym wynikiem bez Transformera ma osobny wykres. Sześć jawnych placeholderów rezerwuje miejsce na pozostałe wyniki XAI i zestawienia.
 
 ## Kolejność slajdów
 
@@ -29,8 +29,8 @@ Prezentacja: 41 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 23. **SST-2: pełne XAI, wspólna próba** - Liczba ocen nie jest liczbą unikalnych tekstów.
 24. **SST-2 / DistilBERT: usuwanie słów** - W tym ustawieniu LIME i SHAP wyraźnie przewyższają losowy ranking w obu metrykach.
 25. **SST-2 / DistilBERT: maskowanie słów** - Ten sam ranking otrzymuje inne wartości wierności po zmianie usuwania na maskowanie.
-26. **PolEmo2 / HerBERT: usuwanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
-27. **PolEmo2 / HerBERT: maskowanie słów** - [PLACEHOLDER] PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
+26. **PolEmo2 / HerBERT: usuwanie słów** - Przy 20% LIME ma najwyższe comp., a SHAP najniższe suff. na pokazanym checkpointcie.
+27. **PolEmo2 / HerBERT: maskowanie słów** - Przy 20% okluzja wyprzedza LIME w comp. po zmianie interwencji na maskowanie.
 28. **SNLI / DistilBERT: usuwanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, usuwanie słów.
 29. **SNLI / DistilBERT: maskowanie słów** - [PLACEHOLDER] SNLI: wierność wyjaśnień Transformerów, maskowanie słów.
 30. **CDSC-E / HerBERT: usuwanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.

@@ -312,17 +312,25 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 ## 26. PolEmo2 / HerBERT: usuwanie słów
 
-**Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, usuwanie słów.
+**Główna myśl:** Przy usuwaniu 20% słów LIME ma najwyższe comp., a SHAP najniższe suff. na pokazanym checkpointcie.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
+**Jak czytać wykres:** Porównujemy siedem metod na tych samych 250 tekstach testowych PolEmo2-IN. W pełnych wynikach jest 39 zadań dla modeli 42/43/44 i losowych metod 101/102/103. Na slajdzie pokazujemy model 42 oraz seed metody 101. Lewy panel to spadek prawdopodobieństwa pierwotnej klasy po usunięciu wybranych słów, więc więcej oznacza silniejszą reakcję. Prawy panel to spadek po pozostawieniu tylko wybranych słów, więc mniej oznacza lepsze zachowanie wyniku klasy. Pasma przedstawiają punktowe CI 95% z 1000 losowań tekstów, warunkowe względem checkpointu i seeda metody.
+
+**Odczyt przy 20%:** Comp. LIME wynosi 51,61 p.p., SHAP 45,94, okluzji 45,48, IG 37,96 i random 8,32. Dla suff. kolejność jest inna: SHAP 2,42 p.p., LIME 7,11, IG 7,63, okluzja 13,57 i random 35,77. LIME oraz SHAP mają korzystniejsze średnie obu miar niż random. Gradient × wejście ma comp. 8,09 p.p., a attention rollout 9,00, czyli średnie bliskie random w tym progu.
+
+**Wniosek:** Ranking zależy od pytania: LIME wskazuje słowa, których usunięcie najmocniej obniża wynik, a fragmenty wybrane przez SHAP najlepiej zachowują go po odrzuceniu reszty. Dotyczy to tego modelu i progu. Nakładanie się przedziałów i wielokrotne porównania ograniczają wnioski o drobnych różnicach.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
 ## 27. PolEmo2 / HerBERT: maskowanie słów
 
-**Główna myśl:** PolEmo2: wierność wyjaśnień Transformerów, maskowanie słów.
+**Główna myśl:** Maskowanie zmienia wartości i kolejność metod nawet przy tych samych tekstach oraz rankingach słów.
 
-**PLACEHOLDER - do uzupełnienia:** Wstawić parę wykresów comp./suff. z kompletnych, zweryfikowanych wyników. Korzystać z tych samych wejść dla wszystkich porównywanych metod. Podać liczebność wspólnej próby, checkpoint, seed treningu i seedy metod oraz opisać zakres przedziałów. Objaśnić osie i kierunki obu metryk. Dodać odczyt w jednym wspólnym progu (np. 20%): porównać metody z random i między sobą, podać rzeczywiste wartości w p.p., a następnie zapisać jeden wniosek ograniczony do danego checkpointu i próby. W maskowaniu odnieść wynik do delete na tych samych wejściach; nie kopiować wniosku z innego zbioru.
+**Jak czytać wykres:** Zachowujemy te same 250 tekstów, model 42 i seedy metod 101. Zmieniamy interwencję ewaluacyjną: wybrane słowa lub ich dopełnienie zastępujemy maską modelu zamiast fizycznie usuwać. Rankingi LIME, SHAP i okluzji nadal pochodzą z wyjaśnień budowanych przez usuwanie. Maskowanie jest tu sposobem pomiaru comp./suff., a nie ponownym obliczeniem wyjaśnień.
+
+**Odczyt przy 20%:** Comp. okluzji wynosi 42,67 p.p., LIME 41,44, SHAP 39,99, IG 35,32 i random 5,58. LIME spada z 51,61 do 41,44 p.p., a okluzja z 45,48 do 42,67, więc kolejność tych dwóch średnich odwraca się. Suff. SHAP rośnie z 2,42 do 10,29 p.p., IG z 7,63 do 10,91, a LIME z 7,11 do 18,34. IG wyprzedza teraz LIME w suff. Random ma 53,89 p.p.
+
+**Wniosek:** Wartości wierności i kolejność średnich zależą od perturbacji. Nie ma jednej metody prowadzącej w obu metrykach i obu interwencjach przy tym progu. Pasma są punktowe i warunkowe, więc niewielka różnica SHAP-IG nie wystarcza do wniosku o ogólnej przewadze.
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
@@ -458,6 +466,6 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 
-W NLI wariant A podaje całą parę zdań do jednego BiLSTM, a B osobno koduje przesłankę i hipotezę, po czym porównuje ich wektory w głowicy. Dlatego zdanie o przewadze B oznacza przewagę tego drugiego sposobu reprezentacji pary w zbadanych konfiguracjach, nie uniwersalną przewagę każdej architektury oznaczonej literą B. Zachowujemy też wnioski o Transformerach, kontroli IG i wrażliwości na perturbację. Po uzupełnieniu ośmiu placeholderów dodajemy tu krótką syntezę XAI czterech zbiorów, opartą na ich porównaniu. Dalsze prace dotyczą użycia przesłanki, e-SNLI, ablacji i odpowiedzi na pytania badawcze w raporcie.
+W NLI wariant A podaje całą parę zdań do jednego BiLSTM, a B osobno koduje przesłankę i hipotezę, po czym porównuje ich wektory w głowicy. Dlatego zdanie o przewadze B oznacza przewagę tego drugiego sposobu reprezentacji pary w zbadanych konfiguracjach, nie uniwersalną przewagę każdej architektury oznaczonej literą B. Zachowujemy też wnioski o Transformerach, kontroli IG i wrażliwości na perturbację. SST-2 i PolEmo2 pokazują zależność oceny od interwencji. Po uzupełnieniu sześciu pozostałych placeholderów dodajemy tu syntezę XAI czterech zbiorów. Dalsze prace dotyczą użycia przesłanki, e-SNLI, ablacji i odpowiedzi na pytania badawcze w raporcie.
 
 **Uwaga do interpretacji:** Nie przygotowujemy końcowego rankingu metod przed analizą nowych wyników.

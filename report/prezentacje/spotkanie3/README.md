@@ -26,13 +26,13 @@ Slajdy 17-20 tworzą osobną sekwencję: punkt odniesienia i intuicja IG, zupeł
 
 ## Status eksperymentów
 
-Wszystkie 45 końcowych treningów BiLSTM i 12 Transformerów są zakończone. Pełna ocena XAI Transformerów jest dostępna dla SST-2. PolEmo2, SNLI i CDSC-E nadal wymagają kompletnych wyników XAI, ich weryfikacji i importu. Materiały nie traktują częściowych backupów jako wyników końcowych i nie uruchamiają nowych eksperymentów.
+Wszystkie 45 końcowych treningów BiLSTM i 12 Transformerów są zakończone. Pełna ocena XAI Transformerów jest dostępna dla SST-2 i PolEmo2. Wyniki PolEmo2 mają osobny dowód importu `results/polemo2_xai_import_verification.json` oraz analizę `results/polemo2_xai_analysis.json`. SNLI i CDSC-E nadal wymagają kompletnych wyników XAI, ich weryfikacji i importu. Materiały nie traktują częściowych backupów jako wyników końcowych i nie uruchamiają nowych eksperymentów.
 
 BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele daje 90 przypadków model-wejście, z których 81 spełniło kryteria IG. Nie jest to reprezentatywny test jakości XAI. Slajdy 34-38 są ilustracją na jednym seedzie treningu i jawnie wskazanej próbie. SST-2: slajdy 24-25 korzystają z tych samych 250 wejść, a pasma są warunkowymi, punktowymi przedziałami bootstrap. Pozostałe seedy pozostają dostępne w pełnych źródłach.
 
 ## Miejsca na wyniki przed wystąpieniem
 
-Slajdy 26-31 zawierają po dwa placeholdery na PolEmo2/HerBERT, SNLI/DistilBERT i CDSC-E/HerBERT: usuwanie oraz maskowanie słów. Slajdy 32-33 to wspólne porównanie wierności EN/PL i wrażliwość na perturbację. Każdy placeholder jest oznaczony na slajdzie, w outline i notatkach oraz komentarzem `% placeholder:` w źródle TeX. Nie zawiera fikcyjnych liczb ani wykresów. Slajd 4 opisuje docelowy zakres wystąpienia, a końcowe dalsze prace dotyczą analizy badawczej zamiast odbioru archiwów.
+Slajdy 26-27 przedstawiają zweryfikowane wyniki PolEmo2/HerBERT na wspólnych 250 wejściach, dla treningu 42 i metod losowych 101. Pełna analiza zachowuje wszystkie 39 warunków i oddziela seedy. Slajdy 28-31 nadal zawierają po dwa placeholdery na SNLI/DistilBERT i CDSC-E/HerBERT: usuwanie oraz maskowanie słów. Slajdy 32-33 to wspólne porównanie wierności EN/PL i wrażliwość na perturbację. Każdy pozostały placeholder jest oznaczony na slajdzie, w outline i notatkach oraz komentarzem `% placeholder:` w źródle TeX. Slajd 4 opisuje docelowy zakres wystąpienia.
 
 Po odbiorze danych: zweryfikować kompletność i pochodzenie wyników, zestawić metody na wspólnych wejściach, wstawić wykresy z polskimi opisami, podać próby i seedy, uzupełnić interpretacje oraz końcową syntezę na slajdzie 41. Dopiero wtedy usunąć widoczne oznaczenia placeholderów i notatkę roboczą na slajdzie 4. Aktualny raport oraz manifest źródeł zachowują rzeczywisty status eksperymentów; samo dodanie placeholderów go nie zmienia.
 
@@ -56,7 +56,7 @@ Raport kompilujemy osobno, z katalogu `report`:
 tectonic --keep-logs main.tex
 ```
 
-Generator sprawdza zgodność 45 końcowych wyników BiLSTM z podsumowaniem, metryk Transformerów z importowanymi historiami, fingerprintów źródeł SST-2 i BiLSTM B oraz surowych rekordów porównania metod. Nie wywołuje modeli ani nie wymaga GPU. Odebrane wielkie artefakty pozostają w ignorowanych katalogach `results/large/`, `results/experiments/` i `results/statistics/`; tabele, wykresy i PDF są dołączone do materiałów, więc samo wyświetlenie prezentacji ich nie wymaga.
+Generator sprawdza zgodność 45 końcowych wyników BiLSTM z podsumowaniem, metryk Transformerów z importowanymi historiami, fingerprintów źródeł SST-2 i BiLSTM B oraz surowych rekordów porównania metod. Wykresy PolEmo2 odtwarza osobne polecenie `.venv/bin/python scripts/analyze_polemo2_xai.py /sciezka/polemo2_xai_outputs.zip`. Nie wywołuje modeli ani nie wymaga GPU. Odebrane wielkie artefakty pozostają w ignorowanych katalogach `results/large/`, `results/experiments/` i `results/statistics/`; tabele, wykresy i PDF są dołączone do materiałów, więc samo wyświetlenie prezentacji ich nie wymaga.
 
 ## Transformer a najlepszy model bez Transformera
 

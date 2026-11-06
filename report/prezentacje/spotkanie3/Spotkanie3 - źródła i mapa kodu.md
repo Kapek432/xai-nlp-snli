@@ -36,7 +36,7 @@ Dowody odbioru i statystyk: `results/sst2_xai_import_verification.json`, `result
 
 ## Slajdy 26-33: placeholdery na nowe wyniki Transformerów
 
-Slajdy 26-27: PolEmo2/HerBERT, 28-29: SNLI/DistilBERT, 30-31: CDSC-E/HerBERT. Dla każdego zbioru rezerwujemy osobno usuwanie i maskowanie słów. Slajd 32 zestawia wierność w czterech zbiorach, a 33 kontrasty perturbacji. W obecnej wersji są to wyłącznie miejsca na treść, bez wyników liczbowych, wykresów ani empirycznych wniosków. Przed uzupełnieniem sprawdzamy odbiór całej kampanii, wspólne identyfikatory wejść, checkpointy, seedy i zakres niepewności; dokumentujemy nowe źródła w manifeście. Nie przenosimy wartości ani wniosków ze SST-2 do pozostałych zbiorów. Notatki są instrukcją uzupełnienia, nie gotowym opisem nieotrzymanych wyników.
+Slajdy 26-27: PolEmo2/HerBERT. Źródła: `results/polemo2_xai_import_verification.json` oraz `results/polemo2_xai_analysis.json`. Import kontroluje archiwum, 39 publikacji badawczych, 7 pilotażowych oraz zgodność z zamrożonym manifestem wejścia. Analiza `scripts/analyze_polemo2_xai.py` korzysta z `eval/xai_figure_data.py` i bootstrapu po wspólnych 250 ID. Wykresy pokazują model 42 i seed metod 101, pełna analiza przechowuje seedy oddzielnie. Usuwanie i maskowanie mają te same wejścia i rankingi. Slajdy 28-31 pozostają miejscami na wyniki SNLI i CDSC-E, a 32-33 na syntezę czterech zbiorów. Nie przenosimy wartości ani wniosków między zbiorami.
 
 ## Slajdy 34-36: BiLSTM B
 

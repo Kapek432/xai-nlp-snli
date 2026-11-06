@@ -336,40 +336,20 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \smallnote{Te same 250 wejść i rankingi co poprzednio; trening 42, metody losowe 101. Lewy panel: comp. (więcej = lepiej), prawy: suff. (mniej = lepiej).}
 \end{frame}
 % slide: polemo2-transformer-delete
-% placeholder: polemo2-transformer-delete
 \begin{frame}{PolEmo2 / HerBERT: usuwanie słów}
-\begin{block}{Placeholder: wykres porównania metod XAI}
-\centering
-\medskip
-Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
-\par\medskip
-\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Zestawić metody na tych samych wejściach.
-\item Wskazać wielkość próby, seed treningu i seedy metod.
-\item Uzupełnić odczyt krzywych oraz zakres niepewności.
-\end{itemize}
-\smallnote{PolEmo2 / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\centering\includegraphics[width=.88\linewidth]{polemo2_delete.pdf}
+\begin{exampleblock}{Przy 20\% słów: różne metryki, różni liderzy}
+\footnotesize Największe comp. ma LIME (51,61 p.p.), a najmniejsze suff. SHAP (2,42 p.p.). Random: comp. 8,32 p.p. i suff. 35,77 p.p. Wybór metody zależy od kryterium.
+\end{exampleblock}
+\smallnote{Wspólne 250 tekstów testowych. Trening 42, metody losowe 101. Punktowe, warunkowe CI 95\%: bootstrap po tekstach (1000 losowań). Pełna analiza: 39 zadań.}
 \end{frame}
 % slide: polemo2-transformer-mask
-% placeholder: polemo2-transformer-mask
 \begin{frame}{PolEmo2 / HerBERT: maskowanie słów}
-\begin{block}{Placeholder: wykres porównania metod XAI}
-\centering
-\medskip
-Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
-\par\medskip
-\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Zestawić metody na tych samych wejściach.
-\item Wskazać wielkość próby, seed treningu i seedy metod.
-\item Uzupełnić odczyt krzywych oraz zakres niepewności.
-\end{itemize}
-\smallnote{PolEmo2 / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\centering\includegraphics[width=.88\linewidth]{polemo2_mask.pdf}
+\begin{exampleblock}{Zmiana perturbacji zmienia porównanie}
+\footnotesize Przy 20\% najwyższe comp. ma okluzja (42,67 p.p.), przed LIME (41,44 p.p.). Suff. SHAP rośnie z 2,42 do 10,29 p.p. Ocena zależy od interwencji.
+\end{exampleblock}
+\smallnote{Te same 250 tekstów i rankingi co poprzednio. Trening 42, metody losowe 101. Comp.: więcej = lepiej, suff.: mniej = lepiej. CI warunkowe, bez zmienności treningów.}
 \end{frame}
 % slide: snli-transformer-delete
 % placeholder: snli-transformer-delete

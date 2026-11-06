@@ -273,6 +273,18 @@
     "results/bilstm_method_comparison_completion.json": {
       "sha256": "414621ecdd4b285d24ca3a9305eb6ffe230959550842d01221100e6bc34ca176",
       "size": 1159
+    },
+    "results/polemo2_xai_analysis.json": {
+      "sha256": "a709534f7b328958705f125542d23180360e77074d87b9c2bc5a89a3459af322",
+      "size": 1046902
+    },
+    "results/polemo2_xai_import_verification.json": {
+      "sha256": "e75bab82b7deb325236b59429b3eadca7d0dcea8df2e17aa7164f41e05a79f40",
+      "size": 1404
+    },
+    "scripts/analyze_polemo2_xai.py": {
+      "sha256": "49f0ba16469ec7cad002977e79ffe5cdd923d3988a25c880045d9e6499c693b8",
+      "size": 3393
     }
   },
   "bilstm_variants": 15,
@@ -405,8 +417,8 @@
     }
   },
   "pending_transformer_xai": [
-    "polemo2",
     "snli",
     "cdsc_e"
-  ]
+  ],
+  "polemo2_xai_jobs": 39
 }
