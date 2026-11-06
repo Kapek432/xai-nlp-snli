@@ -25,6 +25,7 @@ def test_drive_notebook_parses_and_checkpoints_each_completed_job():
     assert "snapshot(project, dataset, complete=state['complete'])" in runner
     assert "run_phase_with_live_progress(command, project=project, dataset=dataset)" in runner
     assert "completed}/{expected} przykładów" in runner
+    assert "if state['complete']:\n            return state" in runner
     assert "/ 'checks').mkdir(parents=True, exist_ok=True)" in runner
     assert "Ostatni log: {latest}" in runner
     assert (
