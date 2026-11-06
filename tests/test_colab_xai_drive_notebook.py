@@ -29,6 +29,6 @@ def test_drive_notebook_parses_and_checkpoints_each_completed_job():
     assert "/ 'checks').mkdir(parents=True, exist_ok=True)" in runner
     assert "Ostatni log: {latest}" in runner
     assert (
-        "if initial['runtime'] is not None and initial['runtime'] != current_runtime(project):"
+        "if initial['runtime'] is not None and initial['runtime'] != actual:"
         in runner
     )
