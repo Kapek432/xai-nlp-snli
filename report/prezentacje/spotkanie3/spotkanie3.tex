@@ -309,16 +309,6 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \end{frame}
 
 \section{Wyniki porównania wyjaśnień}
-% slide: sst-scope
-\begin{frame}{SST-2: pełne XAI, wspólna próba}
-\begin{itemize}
-\item 39 zakończonych zadań właściwej oceny XAI.
-\item Metody szybsze: 18 zadań po 872 wejścia.
-\item Metody kosztowniejsze: 21 zadań po 250 wejść.
-\item Krzywe porównawcze: te same 250 wejść dla wszystkich metod.
-\end{itemize}
-\smallnote{Wykresy: model 42, metody losowe 101; średnie i punktowe 95\% przedziały bootstrap (1000 losowań). Przedziały są warunkowe względem modelu i seeda metody; nie obejmują zmienności treningów.}
-\end{frame}
 % slide: sst-delete
 \begin{frame}{SST-2 / DistilBERT: usuwanie słów}
 \slideplot{sst2_delete.pdf}
@@ -352,40 +342,20 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \smallnote{Te same 250 tekstów i rankingi co poprzednio. Trening 42, metody losowe 101. Comp.: więcej = lepiej, suff.: mniej = lepiej. CI warunkowe, bez zmienności treningów.}
 \end{frame}
 % slide: snli-transformer-delete
-% placeholder: snli-transformer-delete
 \begin{frame}{SNLI / DistilBERT: usuwanie słów}
-\begin{block}{Placeholder: wykres porównania metod XAI}
-\centering
-\medskip
-Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
-\par\medskip
-\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Zestawić metody na tych samych wejściach.
-\item Wskazać wielkość próby, seed treningu i seedy metod.
-\item Uzupełnić odczyt krzywych oraz zakres niepewności.
-\end{itemize}
-\smallnote{SNLI / DistilBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\centering\includegraphics[width=.87\linewidth]{snli_delete.pdf}
+\begin{exampleblock}{LIME i SHAP prowadzą w różnych metrykach}
+\footnotesize Przy 20\% słów LIME ma najwyższe comp. (92,03 p.p.), a SHAP najniższe suff. (7,75 p.p.). Losowy ranking osiąga odpowiednio 21,44 i 55,00 p.p.
+\end{exampleblock}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
 \end{frame}
 % slide: snli-transformer-mask
-% placeholder: snli-transformer-mask
 \begin{frame}{SNLI / DistilBERT: maskowanie słów}
-\begin{block}{Placeholder: wykres porównania metod XAI}
-\centering
-\medskip
-Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
-\par\medskip
-\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Zestawić metody na tych samych wejściach.
-\item Wskazać wielkość próby, seed treningu i seedy metod.
-\item Uzupełnić odczyt krzywych oraz zakres niepewności.
-\end{itemize}
-\smallnote{SNLI / DistilBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\centering\includegraphics[width=.87\linewidth]{snli_mask.pdf}
+\begin{exampleblock}{Maskowanie zbliża suff. LIME i SHAP}
+\footnotesize Przy 20\% słów comp. LIME spada z 92,03 do 87,52 p.p. Suff. LIME spada z 15,87 do 7,43 p.p. i jest bliskie SHAP (7,53 p.p.).
+\end{exampleblock}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
 \end{frame}
 % slide: cdsc-transformer-delete
 % placeholder: cdsc-transformer-delete

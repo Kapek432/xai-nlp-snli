@@ -1,11 +1,11 @@
 # Spotkanie 3 - materiały
 
-Prezentacja postępu badań: 41 slajdów w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
+Prezentacja postępu badań: 40 slajdów w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
 
 - `spotkanie3.pdf` - wersja do wyświetlenia.
 - `spotkanie3.tex` - edytowalne źródło prezentacji.
 - `Spotkanie3 - outline.md` - kolejność i główna myśl każdego slajdu.
-- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 41 slajdów, interpretacje liczb i granice wniosków.
+- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 40 slajdów, interpretacje liczb i granice wniosków.
 - `Spotkanie3 - źródła i mapa kodu.md` - powiązanie slajdów z wynikami i implementacją.
 - `generated/` - wspólne tabele prezentacji i raportu, mapy atrybucji oraz manifest źródeł.
 - `figures/slides/` - wykresy porównawcze do slajdów (PDF i PNG).
@@ -26,15 +26,15 @@ Slajdy 17-20 tworzą osobną sekwencję: punkt odniesienia i intuicja IG, zupeł
 
 ## Status eksperymentów
 
-Wszystkie 45 końcowych treningów BiLSTM i 12 Transformerów są zakończone. Pełna ocena XAI Transformerów jest dostępna dla SST-2 i PolEmo2. Wyniki PolEmo2 mają osobny dowód importu `results/polemo2_xai_import_verification.json` oraz analizę `results/polemo2_xai_analysis.json`. SNLI i CDSC-E nadal wymagają kompletnych wyników XAI, ich weryfikacji i importu. Materiały nie traktują częściowych backupów jako wyników końcowych i nie uruchamiają nowych eksperymentów.
+Wszystkie 45 końcowych treningów BiLSTM i 12 Transformerów są zakończone. Pełna ocena XAI Transformerów jest dostępna dla SST-2, PolEmo2 i SNLI. Wyniki SNLI mają dowód importu `results/snli_xai_import_verification.json` oraz analizę `results/snli_xai_analysis.json`. Do pełnego zestawienia czterech zbiorów brakuje CDSC-E.
 
-BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele daje 90 przypadków model-wejście, z których 81 spełniło kryteria IG. Nie jest to reprezentatywny test jakości XAI. Slajdy 34-38 są ilustracją na jednym seedzie treningu i jawnie wskazanej próbie. SST-2: slajdy 24-25 korzystają z tych samych 250 wejść, a pasma są warunkowymi, punktowymi przedziałami bootstrap. Pozostałe seedy pozostają dostępne w pełnych źródłach.
+BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele daje 90 przypadków model-wejście, z których 81 spełniło kryteria IG. Nie jest to reprezentatywny test jakości XAI. Slajdy 33-37 są ilustracją na jednym seedzie treningu i jawnie wskazanej próbie. SST-2: slajdy 23-24 korzystają z tych samych 250 wejść, a pasma są warunkowymi, punktowymi przedziałami bootstrap. Pozostałe seedy pozostają dostępne w pełnych źródłach.
 
 ## Miejsca na wyniki przed wystąpieniem
 
-Slajdy 26-27 przedstawiają zweryfikowane wyniki PolEmo2/HerBERT na wspólnych 250 wejściach, dla treningu 42 i metod losowych 101. Pełna analiza zachowuje wszystkie 39 warunków i oddziela seedy. Slajdy 28-31 nadal zawierają po dwa placeholdery na SNLI/DistilBERT i CDSC-E/HerBERT: usuwanie oraz maskowanie słów. Slajdy 32-33 to wspólne porównanie wierności EN/PL i wrażliwość na perturbację. Każdy pozostały placeholder jest oznaczony na slajdzie, w outline i notatkach oraz komentarzem `% placeholder:` w źródle TeX. Slajd 4 opisuje docelowy zakres wystąpienia.
+Slajdy 25-26 przedstawiają PolEmo2/HerBERT, a 27-28 SNLI/DistilBERT. Dla każdego zbioru wykresy pokazują usuwanie i maskowanie na wspólnych 250 wejściach, dla treningu 42 i seeda metod losowych 101. Pełna analiza każdego zbioru zachowuje 39 warunków z osobnymi seedami. Slajdy 29-30 czekają na CDSC-E, a 31-32 na wspólne porównanie wierności i perturbacji.
 
-Po odbiorze danych: zweryfikować kompletność i pochodzenie wyników, zestawić metody na wspólnych wejściach, wstawić wykresy z polskimi opisami, podać próby i seedy, uzupełnić interpretacje oraz końcową syntezę na slajdzie 41. Dopiero wtedy usunąć widoczne oznaczenia placeholderów i notatkę roboczą na slajdzie 4. Aktualny raport oraz manifest źródeł zachowują rzeczywisty status eksperymentów; samo dodanie placeholderów go nie zmienia.
+Po odbiorze danych: zweryfikować kompletność i pochodzenie wyników, zestawić metody na wspólnych wejściach, wstawić wykresy z polskimi opisami, podać próby i seedy, uzupełnić interpretacje oraz końcową syntezę na slajdzie 40. Dopiero wtedy usunąć widoczne oznaczenia placeholderów i notatkę roboczą na slajdzie 4. Aktualny raport oraz manifest źródeł zachowują rzeczywisty status eksperymentów; samo dodanie placeholderów go nie zmienia.
 
 ## Odtworzenie
 
@@ -56,7 +56,7 @@ Raport kompilujemy osobno, z katalogu `report`:
 tectonic --keep-logs main.tex
 ```
 
-Generator sprawdza zgodność 45 końcowych wyników BiLSTM z podsumowaniem, metryk Transformerów z importowanymi historiami, fingerprintów źródeł SST-2 i BiLSTM B oraz surowych rekordów porównania metod. Wykresy PolEmo2 odtwarza osobne polecenie `.venv/bin/python scripts/analyze_polemo2_xai.py /sciezka/polemo2_xai_outputs.zip`. Nie wywołuje modeli ani nie wymaga GPU. Odebrane wielkie artefakty pozostają w ignorowanych katalogach `results/large/`, `results/experiments/` i `results/statistics/`; tabele, wykresy i PDF są dołączone do materiałów, więc samo wyświetlenie prezentacji ich nie wymaga.
+Generator sprawdza zgodność 45 końcowych wyników BiLSTM z podsumowaniem, metryk Transformerów z importowanymi historiami, fingerprintów źródeł SST-2 i BiLSTM B oraz surowych rekordów porównania metod. Wykresy SNLI odtwarza `.venv/bin/python scripts/analyze_polemo2_xai.py /sciezka/snli_xai_outputs.zip --dataset snli`. To polecenie korzysta z gotowych wyników i działa na CPU. Duże artefakty pozostają w ignorowanych katalogach `results/large/`, `results/experiments/` i `results/statistics/`.
 
 ## Transformer a najlepszy model bez Transformera
 
@@ -64,11 +64,11 @@ Slajd 15 porównuje średnie testowe macro-F1 Transformera i najwyższy raportow
 
 ## Opisy wykresów i wnioski
 
-Slajdy 24-25 i 34-35 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`. Placeholdery nie otrzymały fikcyjnych wyników; rozszerzono instrukcje ich przyszłego opisu.
+Slajdy 23-24 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`. Placeholdery nie otrzymały fikcyjnych wyników; rozszerzono instrukcje ich przyszłego opisu.
 
 ## Aktualizacja aplikacji
 
-Slajd 39 pokazuje nowe funkcje względem spotkania 2: 12 własnych Transformerów EN/PL, siedem metod XAI, porównanie heatmap i comp./suff. pojedynczego przykładu. Pełne dashboardy wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane; również warianty B i pretrained BiLSTM nie zostały przedstawione jako dostępne w interfejsie. Bieżący rejestr i flagi sprawdzono przez HTTP TestClient bez wczytywania modeli do nowej inferencji. Hashe implementacji porównania odpowiadają wcześniej zweryfikowanej integracji z rzeczywistymi modelami. Źródła i bieżący stan: `generated/application_status.json`.
+Slajd 38 pokazuje nowe funkcje względem spotkania 2: 12 własnych Transformerów EN/PL, siedem metod XAI, porównanie heatmap i comp./suff. pojedynczego przykładu. Pełne dashboardy wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane; również warianty B i pretrained BiLSTM nie zostały przedstawione jako dostępne w interfejsie. Bieżący rejestr i flagi sprawdzono przez HTTP TestClient bez wczytywania modeli do nowej inferencji. Hashe implementacji porównania odpowiadają wcześniej zweryfikowanej integracji z rzeczywistymi modelami. Źródła i bieżący stan: `generated/application_status.json`.
 
 ## Raport i weryfikacja
 

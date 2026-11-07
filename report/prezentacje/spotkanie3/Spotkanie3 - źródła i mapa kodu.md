@@ -30,30 +30,30 @@ Kontrola Captum przy 256 punktach: `results/bilstm_ig_gauss_B_validation_analysi
 
 Slajdy 17-20 rozdzielają intuicję IG, zupełność, porównanie implementacji i kontrolę zbieżności. Protokół i progi: `results/bilstm_ig_diagnostics_plan.json`; warunki ostatniej pary rozdzielczości: `explain/gauss_refinement_diagnostic.py`. Kryteria dotyczą ostatnich dwóch kolejnych poziomów, a dokładniejszy musi mieć co najmniej 1024 punkty. Przykład sumy wkładów 2,98 przy zmianie logitu 3 nie pochodzi z pomiarów. Slajd 21 pokazuje dostępność zaakceptowanych ocen model-wejście, a 22 metryki wierności.
 
-## Slajdy 23-25: SST-2 XAI
+## Slajdy 23-24: SST-2 XAI
 
 Dowody odbioru i statystyk: `results/sst2_xai_import_verification.json`, `results/sst2_xai_statistics_verification.json`, `results/sst2_xai_figures_verification.json`. Właściwe dane: wskazany w ostatnim pliku `statistics_path` z analizą `sst2-common250`. Generator kontroluje SHA-256 źródła. Na slajdach pokazano siedem metod dla treningu 42 i seeda metod losowych 101. Każda krzywa korzysta z tych samych 250 wejść, nie z mieszanki prób 872/250. Przedziały: percentylowy bootstrap 1000 losowań, 95%, punktowo i warunkowo względem checkpointu oraz seeda metody. Krzywe nie agregują zmienności treningów.
 
-## Slajdy 26-33: placeholdery na nowe wyniki Transformerów
+## Slajdy 25-32: PolEmo2, SNLI i pozostałe porównania Transformerów
 
-Slajdy 26-27: PolEmo2/HerBERT. Źródła: `results/polemo2_xai_import_verification.json` oraz `results/polemo2_xai_analysis.json`. Import kontroluje archiwum, 39 publikacji badawczych, 7 pilotażowych oraz zgodność z zamrożonym manifestem wejścia. Analiza `scripts/analyze_polemo2_xai.py` korzysta z `eval/xai_figure_data.py` i bootstrapu po wspólnych 250 ID. Wykresy pokazują model 42 i seed metod 101, pełna analiza przechowuje seedy oddzielnie. Usuwanie i maskowanie mają te same wejścia i rankingi. Slajdy 28-31 pozostają miejscami na wyniki SNLI i CDSC-E, a 32-33 na syntezę czterech zbiorów. Nie przenosimy wartości ani wniosków między zbiorami.
+Slajdy 25-26 pokazują PolEmo2/HerBERT, a 27-28 SNLI/DistilBERT. Źródła SNLI to `results/snli_xai_import_verification.json` oraz `results/snli_xai_analysis.json`. Odpowiednie źródła PolEmo2 mają prefiks `polemo2_xai_`. Analiza `scripts/analyze_polemo2_xai.py` weryfikuje publikacje względem manifestu wejścia i używa `eval/xai_figure_data.py` do bootstrapu na wspólnych 250 ID każdego zbioru. Wykresy pokazują model 42 i seed metod 101, a pełna analiza przechowuje seedy oddzielnie. Usuwanie i maskowanie mają te same wejścia i rankingi. Slajdy 29-30 rezerwują miejsce na CDSC-E, a 31-32 na syntezę czterech zbiorów.
 
-## Slajdy 34-36: BiLSTM B
+## Slajdy 33-35: BiLSTM B
 
 Źródła: `results/bilstm_method_comparison_completion.json`, `results/bilstm_method_comparison_analysis.json`, `results/bilstm_method_figures_verification.json`. Dane krzywych: `results/figures/bilstm-methods-9554969945a38ad4/plot_data.json`, sprawdzane po SHA-256. Slajdy wykorzystują B/fastText, seed treningu 42, sześć wspólnych zaakceptowanych wejść każdego zbioru. Metody losowe: seed 101. Tabela wrażliwości pokazuje różnicę IG minus occlusion/delete dla k=20% w p.p. prawdopodobieństwa. Nazwa metody occlusion/delete i perturbacja użyta do jej oceny są oddzielnymi ustawieniami. Brak populacyjnych CI i testów istotności dla celowo dobranej próby B.
 
-## Slajdy 37-38: rzeczywiste mapy atrybucji
+## Slajdy 36-37: rzeczywiste mapy atrybucji
 
 Wybrano najkrótsze wejście rangi 0 z kohorty diagnostycznej dla SNLI i CDSC-E, przed interpretacją wyniku. SNLI: pozycja źródłowa 5363, CDSC-E: 78, oba podział `val`. Model B/fastText, trening 42. IG, occlusion/delete, LIME 101 i SHAP 101 korzystają z tej samej pierwotnej klasy docelowej. SNLI: model przewiduje contradiction dla „Trucks racing” i „There are vehicles.”; CDSC-E: neutral dla pokazanej polskiej pary. To predykcje modelu, nie twierdzenia o etykietach wzorcowych. Znak i słowa pochodzą bezpośrednio z zapisanych atrybucji. Natężenie kolorów normalizowane jest przez maksymalny moduł wkładu osobno dla każdej metody, wyłącznie wizualnie. Pełne konteksty, identyfikatory wejść i zadań zawiera manifest źródeł. `eval/bilstm_figure_data.py:verified_comparison` weryfikuje wszystkie surowe rekordy bez wykonywania modeli.
 
-## Odczyt wykresów i wnioski na slajdach 24-25 oraz 34-35
+## Odczyt wykresów i wnioski na slajdach 23-24 oraz 33-34
 
 Kotwice liczbowe z k=20% zapisano w `generated/plot_commentary.json`, wraz z SHA-256 źródeł. SST-2 korzysta ze zweryfikowanego `statistics_path` analizy wspólnych 250 tekstów; BiLSTM B ze zweryfikowanego `plot_data.json`, grup B/fastText i seeda 42. Wykresy i wartości nie zostały przeliczone nowym modelem. Wnioski są opisowe, warunkowe względem checkpointu, seeda metody i próby. Nie wnioskujemy o istotności całych krzywych z nakładania pasm, nie przenosimy wniosków między datasetami i nie wyznaczamy populacyjnych CI z sześciu celowo dobranych par B. Przykładowy próg 20% nie jest optimum wybranym na teście.
 
-## Slajd 39: aktualizacja aplikacji
+## Slajd 38: aktualizacja aplikacji
 
 Zakres odniesienia to slajdy aplikacji z `spotkanie2.tex`. Bieżące API: `api/main.py`, `api/registry.py`, `api/explainers.py`, `api/comparison.py`; interfejs: `web/src/pages/ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `web/src/components/ComparisonResults.tsx`. Rejestr, metody i blokady sprawdzono przez rzeczywiste odpowiedzi HTTP TestClient dla konfiguracji repozytorium. Dostępnych jest 12 własnych Transformerów, po trzy na zbiór. Bieżące hashe kodu porównania są zgodne z raportem `results/method_comparison_verification.json`, który dokumentuje wcześniejszą integrację i kontrolę w przeglądarce. `results/en_pl_api_ui_verification.json` dokumentuje własne modele EN/PL. Przy przygotowaniu tego slajdu nie uruchamiano nowych pełnych inferencji ani GPU; nie deklarujemy nowej weryfikacji działającej przeglądarki. Zapis stanu i fingerprintów: `generated/application_status.json`. Podgląd comp./suff. działa dla pojedynczego przykładu przez delete; pełny widok wierności pozostaje zablokowany.
 
-## Slajdy 40-41: ograniczenia i dalsze prace
+## Slajdy 39-40: ograniczenia i dalsze prace
 
 Slajdy końcowe są przygotowane pod docelowe wystąpienie po uzupełnieniu wyników. Wersja robocza zachowuje jawne placeholdery; nie deklaruje ich wcześniejszego importu. Odbiór trzech kampanii nie jest przedstawiany jako przyszły temat spotkania. Małe porównanie B oraz gotowa aplikacja nie zastępują tych wyników. Nie wnioskujemy o samym efekcie języka, nie utożsamiamy udziału hipotezy z ignorowaniem przesłanki i nie traktujemy zgodności z Captum jako dowodu semantycznej poprawności wyjaśnienia. RQ3, e-SNLI i pełna macierz ablacji pozostają otwarte.

@@ -1,7 +1,7 @@
 {
   "scope": "meeting3 deck and report preparation from existing results",
   "complete": true,
-  "slide_count": 41,
+  "slide_count": 40,
   "slide_ids": [
     "title",
     "agenda",
@@ -25,7 +25,6 @@
     "ig-convergence",
     "coverage",
     "metrics",
-    "sst-scope",
     "sst-delete",
     "sst-mask",
     "polemo2-transformer-delete",
@@ -59,10 +58,10 @@
   },
   "source_manifest": {
     "path": "report/prezentacje/spotkanie3/generated/source_manifest.json",
-    "sha256": "b05a4c24a086483007ed9c28fa349bb999cfbe0d1d0dc297f69a6411cc0be588",
-    "size": 26290
+    "sha256": "fa1b249a8df5345c043d56b7bdbdb2349bd47e4b5f58e654d10ad9ee0fe4d8fe",
+    "size": 26615
   },
-  "saved_input_fingerprints_rechecked": 68,
+  "saved_input_fingerprints_rechecked": 73,
   "bilstm_final_metrics_recomputed_and_equal": 45,
   "transformer_archived_and_imported_metrics_equal": 12,
   "sst2_matched_n": 250,
@@ -75,7 +74,6 @@
   "b_IG_planned": 90,
   "new_model_calls": false,
   "pending_transformer_xai": [
-    "snli",
     "cdsc_e"
   ],
   "numerical_speaking_anchors": "passed",
@@ -89,7 +87,7 @@
   },
   "visual_inspection": {
     "status": "passed",
-    "deck": "41 pages compiled; updated slides 26 and 27 rendered and inspected; earlier checks retained for unchanged slides",
+    "deck": "40 pages compiled; SNLI slides 27 and 28 rendered and inspected",
     "report": "all 21 final pages via rendered contact sheets",
     "checked": [
       "reference theme match",
@@ -109,20 +107,20 @@
       "size": 196355
     },
     "report/prezentacje/spotkanie3/README.md": {
-      "sha256": "9ed51186e176f927886fd5f45e4d5f94398479d4f13794167d2c336a70dfccb7",
-      "size": 8745
+      "sha256": "93863fd9075d1bd799d42c52481fb5d5f7327bc5eb72e463c844d1382130690a",
+      "size": 8273
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - outline.md": {
-      "sha256": "e8749c22a6e0a2c07de31337bae4d2e973659308129c1adb8f0e4ccd149d9c15",
-      "size": 5131
+      "sha256": "711e8bfcacf6aabfd27187331676d030616b7b94bc18d4bc328cf88e5496c3f8",
+      "size": 5012
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "fa601fa1f30cbb97661939807a798de6c537ed8cda6a1488a4b889cff666c390",
-      "size": 53161
+      "sha256": "8da8f0a7a3d6aa7d834ee03d8368be9f4327e33f33dff7e799a24dd593925779",
+      "size": 51795
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
-      "sha256": "875b11e4e83a36e5b8f2c320e598c417d41a83562afebeca588e5d738577a7fb",
-      "size": 10912
+      "sha256": "2dabe367ed9e9ade43bf010291daa1926f551fa8877cd1f425a45d81e5ee488b",
+      "size": 10892
     },
     "report/prezentacje/spotkanie3/bilstm_b_wyniki.md": {
       "sha256": "978e6cbddf19be11eeec76cab1d6de35a01ecea2205d713f8196e1700cb27cc5",
@@ -205,8 +203,8 @@
       "size": 901
     },
     "report/prezentacje/spotkanie3/generated/source_manifest.json": {
-      "sha256": "b05a4c24a086483007ed9c28fa349bb999cfbe0d1d0dc297f69a6411cc0be588",
-      "size": 26290
+      "sha256": "fa1b249a8df5345c043d56b7bdbdb2349bd47e4b5f58e654d10ad9ee0fe4d8fe",
+      "size": 26615
     },
     "report/prezentacje/spotkanie3/generated/transformer_vs_best_nontransformer.json": {
       "sha256": "eaebbcd157bfd1a3cd4bbaad0aa4fa66ddd61a7e36ade6e4bd7a0f585efc3cb5",
@@ -217,12 +215,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "27cb3e881d652379b3b5637c7bc2d440b0f9390dfad557156bd7985bea4c4581",
-      "size": 367496
+      "sha256": "6b5692bcd7e1713aad7a542008e6463515b5c822563a67f4a09ccae18121e5aa",
+      "size": 418099
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "22fe578f42c49f2082e44a6780c9fba531c1a568448d8d9da4cebcf528fda89f",
-      "size": 25666
+      "sha256": "0588c0a38193c23f1996a9fca64de91a6ac33fc9d0c7f3383d6bebe3c9681bb8",
+      "size": 24809
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -271,43 +269,61 @@
     "report/prezentacje/spotkanie3/figures/slides/polemo2_mask.png": {
       "sha256": "017e03c439352e4bb663f5886b9b936eec196b9beaef29845e704efa28807d25",
       "size": 232549
+    },
+    "report/prezentacje/spotkanie3/figures/slides/snli_delete.pdf": {
+      "sha256": "1fdbd659623f0874768984a6a2dd7e4e54f0b1f46d683c143a3ba357deddc834",
+      "size": 28715
+    },
+    "report/prezentacje/spotkanie3/figures/slides/snli_mask.pdf": {
+      "sha256": "8b7a36172a8f15b8d1a17b90f0a4b5f08a340909b313310afe5f68e423507e1c",
+      "size": 28724
+    },
+    "report/prezentacje/spotkanie3/figures/slides/snli_delete.png": {
+      "sha256": "3939055cf558c01a8c0bb972ff8060fb6326d2bd9d983c3a2e8a44149edd818e",
+      "size": 194232
+    },
+    "report/prezentacje/spotkanie3/figures/slides/snli_mask.png": {
+      "sha256": "b6f00686d5212e632d43a161d950cd168fd7dd54da0244129e986ace509f1b76",
+      "size": 201505
+    },
+    "results/snli_xai_analysis.json": {
+      "sha256": "7ae1abfdddfd4215b87ec4044d7a0cc7cafae7ec4dfc3b63be9f7f28f796b233",
+      "size": 1049525
+    },
+    "results/snli_xai_import_verification.json": {
+      "sha256": "ad967fe6fd81a498a96fe7d620c9c6f295b03eb89633414aa300933cfdb41e0e",
+      "size": 1354
+    },
+    "scripts/analyze_polemo2_xai.py": {
+      "sha256": "e9de05bd8af17e2ef1992ac42bd0eea3d822d54406ab3958e620d35ade27c54e",
+      "size": 3770
     }
   },
   "placeholder_slides": [
     {
-      "number": 28,
-      "id": "snli-transformer-delete",
-      "title": "SNLI / DistilBERT: usuwanie słów"
-    },
-    {
       "number": 29,
-      "id": "snli-transformer-mask",
-      "title": "SNLI / DistilBERT: maskowanie słów"
-    },
-    {
-      "number": 30,
       "id": "cdsc-transformer-delete",
       "title": "CDSC-E / HerBERT: usuwanie słów"
     },
     {
-      "number": 31,
+      "number": 30,
       "id": "cdsc-transformer-mask",
       "title": "CDSC-E / HerBERT: maskowanie słów"
     },
     {
-      "number": 32,
+      "number": 31,
       "id": "transformer-enpl",
       "title": "Transformery EN/PL: porównanie wierności"
     },
     {
-      "number": 33,
+      "number": 32,
       "id": "transformer-perturbations",
       "title": "Transformery: czy perturbacja zmienia ocenę metod?"
     }
   ],
-  "placeholder_count": 6,
+  "placeholder_count": 4,
   "ready_for_final_presentation": false,
-  "remaining_editorial_work": "replace six placeholders using complete SNLI/CDSC-E results and update synthesis",
+  "remaining_editorial_work": "fill CDSC-E slides and synthesize four datasets",
   "scientific_status_unchanged": false,
   "plot_language": "pl; established metric and method names retained",
   "training_count_explanation": {
@@ -426,7 +442,7 @@
       "explain/attention.py"
     ],
     "notes_titles_match_all_slides": true,
-    "slide_count": 41
+    "slide_count": 40
   },
   "pl_results_main_conclusion": {
     "scope": "CDSC-E B-minus-A, mean paired training seeds",
@@ -514,7 +530,7 @@
     }
   },
   "application_slide": {
-    "number": 39,
+    "number": 38,
     "status_snapshot": {
       "sha256": "8f22b3ba0dc0bbc95fc1a08fe5a6db1f9ba67afb94c763c472dd636d2e7ca997",
       "size": 6136
@@ -527,10 +543,10 @@
   },
   "plot_commentary": {
     "slides": [
+      23,
       24,
-      25,
-      34,
-      35
+      33,
+      34
     ],
     "anchor_k_percent": 20,
     "snapshot": {
@@ -570,13 +586,26 @@
     "research_jobs": 39,
     "common_n": 250,
     "slides": [
-      26,
-      27
+      25,
+      26
     ],
     "new_model_calls": false,
     "analysis": {
       "sha256": "a709534f7b328958705f125542d23180360e77074d87b9c2bc5a89a3459af322",
       "size": 1046902
+    }
+  },
+  "snli_xai": {
+    "research_jobs": 39,
+    "common_n": 250,
+    "slides": [
+      27,
+      28
+    ],
+    "new_model_calls": false,
+    "analysis": {
+      "sha256": "7ae1abfdddfd4215b87ec4044d7a0cc7cafae7ec4dfc3b63be9f7f28f796b233",
+      "size": 1049525
     }
   }
 }

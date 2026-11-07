@@ -283,8 +283,16 @@
       "size": 1404
     },
     "scripts/analyze_polemo2_xai.py": {
-      "sha256": "49f0ba16469ec7cad002977e79ffe5cdd923d3988a25c880045d9e6499c693b8",
-      "size": 3393
+      "sha256": "e9de05bd8af17e2ef1992ac42bd0eea3d822d54406ab3958e620d35ade27c54e",
+      "size": 3770
+    },
+    "results/snli_xai_analysis.json": {
+      "sha256": "7ae1abfdddfd4215b87ec4044d7a0cc7cafae7ec4dfc3b63be9f7f28f796b233",
+      "size": 1049525
+    },
+    "results/snli_xai_import_verification.json": {
+      "sha256": "ad967fe6fd81a498a96fe7d620c9c6f295b03eb89633414aa300933cfdb41e0e",
+      "size": 1354
     }
   },
   "bilstm_variants": 15,
@@ -417,8 +425,8 @@
     }
   },
   "pending_transformer_xai": [
-    "snli",
     "cdsc_e"
   ],
-  "polemo2_xai_jobs": 39
+  "polemo2_xai_jobs": 39,
+  "snli_xai_jobs": 39
 }
