@@ -19,7 +19,7 @@ Prezentacja: 40 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech 
 13. **NLI: różnica B minus A** - Różnice liczymy po tych samych seedach.
 14. **Transformery: wyniki testowe EN/PL** - Wszystkie modele transformerowe są już wytrenowane.
 15. **Transformer a najlepszy model bez Transformera** - Transformery przewyższają najwyższy odnotowany wynik bez Transformera w każdym zbiorze pod względem średniego macro-F1.
-16. **Wspólny kontrakt porównania metod** - Metody mogą liczyć ważność inaczej, ale muszą być oceniane przy tym samym modelu, celu i zestawie słów.
+16. **Jak porównujemy metody XAI?** - Dla tego samego modelu i tekstu każda metoda tworzy ranking słów. Każdy ranking oceniamy przez zmianę prawdopodobieństwa tej samej klasy po zmianie tekstu.
 17. **IG: od punktu odniesienia do wkładu słowa** - IG przypisuje wkłady do zmiany wyniku względem wybranego odniesienia.
 18. **Kontrola 1: czy suma wkładów się zgadza?** - Suma atrybucji powinna odtwarzać różnicę logitu między wejściem a odniesieniem.
 19. **Kontrola 2: czy nasze IG zgadza się z Captum?** - Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.

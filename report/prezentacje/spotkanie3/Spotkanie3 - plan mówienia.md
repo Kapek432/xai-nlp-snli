@@ -160,11 +160,13 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Przejście:** Lepsza jakość predykcji nie mówi jeszcze, czy metoda XAI wiernie opisuje model. Dlatego przechodzimy do wspólnego protokołu porównania wyjaśnień.
 
-## 16. Wspólny kontrakt porównania metod
+## 16. Jak porównujemy metody XAI?
 
-**Główna myśl:** Metody mogą liczyć ważność inaczej, ale muszą być oceniane przy tym samym modelu, celu i zestawie słów.
+**Główna myśl:** Każda metoda wskazuje ważne słowa. Sprawdzamy jej ranking, mierząc reakcję tego samego modelu po zmianie tekstu.
 
-„Wspólny kontrakt” oznacza zestaw reguł uczciwego porównania. W obrębie jednego porównania używamy tego samego wytrenowanego modelu i tych samych przykładów. Zmieniamy metodę wyjaśniania, zamiast jednocześnie zmieniać dane, checkpoint lub klasę docelową.
+**Propozycja do powiedzenia:** Wyobraźmy sobie recenzję „Świetna obsługa i pyszne jedzenie”. Model przewiduje klasę pozytywną. Załóżmy, że IG najwyżej ocenia słowo „świetna”, a LIME słowo „pyszne”. W dwóch osobnych próbach usuwamy po jednym wskazanym słowie i sprawdzamy, o ile spada prawdopodobieństwo klasy pozytywnej. Możemy też zostawić po jednym wskazanym słowie i zobaczyć, ile z pierwotnego wyniku się utrzymuje. To przykładowy tekst i hipotetyczne rankingi.
+
+**Szczegóły do pytań**
 
 **Co porównujemy?** Każda metoda tworzy ranking ważności słów, ale dochodzi do niego w inny sposób:
 

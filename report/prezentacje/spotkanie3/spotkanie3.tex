@@ -225,18 +225,16 @@ W tych eksperymentach Transformery mają wyższe średnie macro-F1 od wszystkich
 
 \section{Metody XAI i kontrola poprawności}
 % slide: methods
-\begin{frame}{Wspólny kontrakt porównania metod}
-\begin{itemize}
-\item IG, gradient $\times$ wejście, occlusion, LIME, SHAP, losowe ważności.
-\item Dodatkowo attention rollout dla Transformerów.
-\item Jeden cel: klasa przewidziana dla oryginalnego wejścia.
-\item Wspólne widoczne słowa i ich pozycje; w NLI oba zdania.
-\item Metody losowe: seedy 101/102/103, oddzielnie od seedów treningu.
-\end{itemize}
-\begin{block}{Zgodna jednostka nie oznacza zgodnej skali}
-IG i gradient: atrybucje w skali logitu. Metody perturbacyjne: zmiany prawdopodobieństwa. Wierność mierzymy wspólną interwencją na wejściu.
+\begin{frame}{Jak porównujemy metody XAI?}
+\begin{block}{1. Ten sam model i tekst}
+Ustalamy klasę przewidzianą przez model dla oryginalnego tekstu.
 \end{block}
-\smallnote{SHAP: PermutationExplainer; rollout opisuje przepływ uwagi, bez gwarancji przyczynowej wierności.}
+\begin{block}{2. Każda metoda układa własny ranking słów}
+Na przykład IG i LIME mogą wskazać inne słowa jako najważniejsze.
+\end{block}
+\begin{block}{3. Każdy ranking sprawdzamy tak samo}
+Usuwamy albo zostawiamy ten sam odsetek najwyżej ocenionych słów. Mierzymy zmianę prawdopodobieństwa ustalonej klasy.
+\end{block}
 \end{frame}
 % slide: ig-check
 \begin{frame}{IG: od punktu odniesienia do wkładu słowa}
