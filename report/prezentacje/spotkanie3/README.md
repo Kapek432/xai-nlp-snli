@@ -26,15 +26,13 @@ Slajdy 17-20 tworzą osobną sekwencję: punkt odniesienia i intuicja IG, zupeł
 
 ## Status eksperymentów
 
-Wszystkie 45 końcowych treningów BiLSTM i 12 Transformerów są zakończone. Pełna ocena XAI Transformerów jest dostępna dla SST-2, PolEmo2 i SNLI. Wyniki SNLI mają dowód importu `results/snli_xai_import_verification.json` oraz analizę `results/snli_xai_analysis.json`. Do pełnego zestawienia czterech zbiorów brakuje CDSC-E.
+Pełna ocena XAI Transformerów jest dostępna dla SST-2, PolEmo2, SNLI i CDSC-E. Dowody importu oraz analizy są w `results/`.
 
 BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele daje 90 przypadków model-wejście, z których 81 spełniło kryteria IG. Nie jest to reprezentatywny test jakości XAI. Slajdy 33-37 są ilustracją na jednym seedzie treningu i jawnie wskazanej próbie. SST-2: slajdy 23-24 korzystają z tych samych 250 wejść, a pasma są warunkowymi, punktowymi przedziałami bootstrap. Pozostałe seedy pozostają dostępne w pełnych źródłach.
 
-## Miejsca na wyniki przed wystąpieniem
+## Wyniki Transformerów i synteza
 
-Slajdy 25-26 przedstawiają PolEmo2/HerBERT, a 27-28 SNLI/DistilBERT. Dla każdego zbioru wykresy pokazują usuwanie i maskowanie na wspólnych 250 wejściach, dla treningu 42 i seeda metod losowych 101. Pełna analiza każdego zbioru zachowuje 39 warunków z osobnymi seedami. Slajdy 29-30 czekają na CDSC-E, a 31-32 na wspólne porównanie wierności i perturbacji.
-
-Po odbiorze danych: zweryfikować kompletność i pochodzenie wyników, zestawić metody na wspólnych wejściach, wstawić wykresy z polskimi opisami, podać próby i seedy, uzupełnić interpretacje oraz końcową syntezę na slajdzie 40. Dopiero wtedy usunąć widoczne oznaczenia placeholderów i notatkę roboczą na slajdzie 4. Aktualny raport oraz manifest źródeł zachowują rzeczywisty status eksperymentów; samo dodanie placeholderów go nie zmienia.
+Slajdy 23-30 pokazują wyniki Transformerów. Slajdy 31-32 zestawiają liderów metryk przy usuwaniu oraz zmianę średnich LIME po maskowaniu. Pokazane ustawienie to 250 wspólnych wejść na zbiór, trening 42, seed metod losowych 101 i próg 20% dla tabel.
 
 ## Odtworzenie
 
@@ -64,7 +62,7 @@ Slajd 15 porównuje średnie testowe macro-F1 Transformera i najwyższy raportow
 
 ## Opisy wykresów i wnioski
 
-Slajdy 23-24 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`. Placeholdery nie otrzymały fikcyjnych wyników; rozszerzono instrukcje ich przyszłego opisu.
+Slajdy 23-24 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`.
 
 ## Aktualizacja aplikacji
 

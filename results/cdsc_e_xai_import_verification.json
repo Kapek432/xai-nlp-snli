@@ -1,0 +1,45 @@
+{
+  "archive": "cdsc_e_xai_outputs.zip",
+  "archive_fingerprint": {
+    "sha256": "7cb18ee48dae3b929c0f31e791d40343d993bdc617335a6c669aab7694bf7b60",
+    "size": 199273881
+  },
+  "restored_root": "results/large/cdsc_e_xai_verified/7cb18ee48dae3b929c0f31e791d40343d993bdc617335a6c669aab7694bf7b60",
+  "status": {
+    "runtime": {
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "python": "3.13.16",
+      "cuda_version": "13.0",
+      "float32_matmul_precision": "highest",
+      "tf32_matmul": false,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "transformers": "5.22.0",
+        "captum": "0.9.0",
+        "tokenizers": "0.23.3",
+        "lime": "0.2.0.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "shap": "0.54.1"
+      }
+    },
+    "cuda_check_passed": true,
+    "pilot_complete": true,
+    "completed_pilot_jobs": 7,
+    "completed_research_jobs": 39,
+    "expected_research_jobs": 39,
+    "complete": true
+  },
+  "common_n": 250,
+  "research_jobs": 39,
+  "analysis": "results/cdsc_e_xai_analysis.json",
+  "analysis_fingerprint": {
+    "sha256": "c16208f8a0f3e240d5d171eed0b2be158dab057e997a6671c1362577cec21755",
+    "size": 1046837
+  },
+  "new_model_calls": false,
+  "limitations": "Pointwise conditional bootstrap CI; seeds kept separate."
+}

@@ -75,7 +75,7 @@ Porównać metody XAI na ustalonych modelach i tych samych wejściach.
 \end{block}
 \end{column}
 \end{columns}
-\smallnote{Wersja robocza: slajdy oznaczone jako placeholder uzupełnimy wynikami przed wystąpieniem.}
+\smallnote{W ocenie XAI Transformerów ukończono 39 zadań badawczych na każdy zbiór.}
 \end{frame}
 % slide: data
 \begin{frame}{Jakość predykcji: pełne zbiory testowe}
@@ -97,13 +97,13 @@ Każdy model oceniamy na całym teście swojego zbioru: 872, 9824, 722 albo 1000
 
 % slide: xai-samples
 \begin{frame}{XAI: na ilu wejściach porównujemy wyjaśnienia?}
-\begin{block}{SST-2 / DistilBERT: wspólne porównanie na 250 tekstach}
-Metody szybsze policzono na 872 wejściach testowych, kosztowniejsze na 250. Na wykresach porównawczych \textbf{wszystkie metody korzystają z tych samych 250 wejść}.
+\begin{block}{Transformery: 250 wspólnych wejść testowych na zbiór}
+W każdym zbiorze wszystkie metody porównujemy na tych samych \textbf{250 wejściach}. Są to teksty w SST-2 i PolEmo2 oraz pary zdań w SNLI i CDSC-E.
 \end{block}
 \begin{block}{BiLSTM B: 12 różnych par zdań z walidacji}
 6 par SNLI + 6 par CDSC-E ocenianych przez różne modele. 5 wariantów $\times$ 3 seedy $\times$ 6 par $=90$ ocen. Po kontroli IG: 81 zaakceptowanych ocen, czyli \textbf{od 3 do 6 wspólnych par na model}.
 \end{block}
-\smallnote{Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E. Liczebności XAI pozostałych Transformerów uzupełnimy na ich slajdach po imporcie wyników.}
+\smallnote{Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E.}
 \end{frame}
 
 \section{Modele i wyniki predykcji}
@@ -358,74 +358,56 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
 \end{frame}
 % slide: cdsc-transformer-delete
-% placeholder: cdsc-transformer-delete
 \begin{frame}{CDSC-E / HerBERT: usuwanie słów}
-\begin{block}{Placeholder: wykres porównania metod XAI}
-\centering
-\medskip
-Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
-\par\medskip
-\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Zestawić metody na tych samych wejściach.
-\item Wskazać wielkość próby, seed treningu i seedy metod.
-\item Uzupełnić odczyt krzywych oraz zakres niepewności.
-\end{itemize}
-\smallnote{CDSC-E / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\centering\includegraphics[width=.87\linewidth]{cdsc_e_delete.pdf}
+\begin{exampleblock}{LIME prowadzi w comp., IG w suff.}
+\footnotesize Przy 20\% słów LIME ma najwyższe comp. (64,95 p.p.), a IG najniższe suff. (9,96 p.p.). Ranking losowy osiąga odpowiednio 12,46 i 30,62 p.p.
+\end{exampleblock}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
 \end{frame}
 % slide: cdsc-transformer-mask
-% placeholder: cdsc-transformer-mask
 \begin{frame}{CDSC-E / HerBERT: maskowanie słów}
-\begin{block}{Placeholder: wykres porównania metod XAI}
-\centering
-\medskip
-Comprehensiveness i sufficiency w funkcji odsetka ważnych słów.
-\par\medskip
-\textbf{Miejsce na wykresy po imporcie i weryfikacji wyników.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Zestawić metody na tych samych wejściach.
-\item Wskazać wielkość próby, seed treningu i seedy metod.
-\item Uzupełnić odczyt krzywych oraz zakres niepewności.
-\end{itemize}
-\smallnote{CDSC-E / HerBERT. Nie wpisujemy liczb ani wniosku przed sprawdzeniem źródeł.}
+\centering\includegraphics[width=.87\linewidth]{cdsc_e_mask.pdf}
+\begin{exampleblock}{Comp. LIME spada o 11,49 p.p.}
+\footnotesize Przy 20\% słów comp. LIME wynosi 53,46 p.p. IG nadal ma najniższe suff. (14,03 p.p.), choć przy usuwaniu wynosiło ono 9,96 p.p.
+\end{exampleblock}
+\smallnote{Te same 250 par i rankingi. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
 \end{frame}
 % slide: transformer-enpl
-% placeholder: transformer-enpl
 \begin{frame}{Transformery EN/PL: porównanie wierności}
-\begin{block}{Placeholder: wspólne zestawienie czterech zbiorów}
-\centering\medskip
-SST-2 / PolEmo2 oraz SNLI / CDSC-E.
-\par\medskip
-\textbf{Miejsce na zestawienie comp./suff. dla tych samych progów i perturbacji.}
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Pokazać, które obserwacje powtarzają się między zadaniami.
-\item Oddzielić seedy treningu od seedów metod.
-\item Uwzględnić różnice domen, klas i modeli pretrenowanych.
-\end{itemize}
-\smallnote{Do uzupełnienia po scaleniu wyników. Nie przypisujemy różnic między zbiorami wyłącznie językowi.}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Zbiór & Najwyższe comp. (p.p.) & Najniższe suff. (p.p.) \\
+\midrule
+SST-2 & LIME (63,68) & LIME (0,78) \\
+PolEmo2 & LIME (51,61) & SHAP (2,42) \\
+SNLI & LIME (92,03) & SHAP (7,75) \\
+CDSC-E & LIME (64,95) & IG (9,96) \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{LIME prowadzi w comp. przy usuwaniu 20\% słów}
+\footnotesize Metoda z najniższym suff. zależy od zbioru. Na CDSC-E jest to IG, na PolEmo2 i SNLI SHAP, a na SST-2 LIME.
+\end{exampleblock}
+\smallnote{250 wspólnych wejść osobno w każdym zbiorze. Trening 42, metody losowe 101. Zbiory różnią się także domeną, klasami i modelem.}
 \end{frame}
 % slide: transformer-perturbations
-% placeholder: transformer-perturbations
 \begin{frame}{Transformery: czy perturbacja zmienia ocenę metod?}
-\begin{block}{Placeholder: kontrasty usuwanie vs maskowanie}
-\centering\medskip
-\textbf{Miejsce na sparowane różnice na wspólnych wejściach.}
-\par\medskip
-Osobno dla każdego zbioru, modelu i progu ważnych słów.
-\par\medskip
-\end{block}
-\begin{itemize}
-\item Wskazać zmiany kierunku lub wielkości różnic między metodami.
-\item Rozdzielić comprehensiveness i sufficiency.
-\item Uzupełnić wniosek tylko w zakresie potwierdzonym danymi.
-\end{itemize}
-\smallnote{To podsumowanie czterech zbiorów; nie mieszamy różnych prób ani checkpointów w jeden kontrast.}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Zbiór & Zmiana comp. LIME (p.p.) & Zmiana suff. LIME (p.p.) \\
+\midrule
+SST-2 & -7,24 & -1,08 \\
+PolEmo2 & -10,17 & +11,23 \\
+SNLI & -4,51 & -8,44 \\
+CDSC-E & -11,49 & +5,58 \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{Comp. LIME maleje w każdym zbiorze}
+\footnotesize Przy maskowaniu suff. LIME jest niższe w SST-2 i SNLI, a wyższe w PolEmo2 i CDSC-E. Sposób perturbacji wpływa na ocenę obu metryk.
+\end{exampleblock}
+\smallnote{Zmiana = maskowanie minus usuwanie przy 20\% słów. Te same wejścia i rankingi w obrębie zbioru. Trening 42, seed LIME 101.}
 \end{frame}
 % slide: snli-b
 \begin{frame}{SNLI / BiLSTM B: porównanie na walidacji}
@@ -502,7 +484,7 @@ W NLI B - osobne kodowanie przesłanki i hipotezy - przewyższa A, gdzie para je
 \item Rozszerzyć analizę wrażliwości i zaplanowane ablacje.
 \item Uporządkować odpowiedzi na RQ1-RQ4 w raporcie.
 \end{enumerate}
-\smallnote{Do uzupełnienia przed wystąpieniem: końcowa synteza XAI czterech zbiorów ze slajdów porównawczych.}
+\smallnote{Przy usuwaniu 20\% słów LIME ma najwyższe comp. w czterech zbiorach na pokazanych checkpointach. Najniższe suff. zależy od zbioru.}
 \centering\medskip\textbf{Pytania i dyskusja}
 \end{frame}
 \end{document}

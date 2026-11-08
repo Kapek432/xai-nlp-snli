@@ -1,6 +1,6 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 40 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych. Porównanie Transformerów z najwyższym wynikiem bez Transformera ma osobny wykres. Cztery jawne placeholderów rezerwuje miejsce na pozostałe wyniki XAI i zestawienia.
+Prezentacja: 40 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zbiorów.
 
 ## Kolejność slajdów
 
@@ -32,10 +32,10 @@ Prezentacja: 40 slajdów, motyw AGH 16:9 jak poprzednio, bez dat kalendarzowych.
 26. **PolEmo2 / HerBERT: maskowanie słów** - Przy 20% okluzja wyprzedza LIME w comp. po zmianie interwencji na maskowanie.
 27. **SNLI / DistilBERT: usuwanie słów** - Przy 20% LIME ma najwyższe comp., a SHAP najniższe suff.
 28. **SNLI / DistilBERT: maskowanie słów** - Maskowanie zbliża średnie suff. LIME i SHAP na pokazanym checkpointcie.
-29. **CDSC-E / HerBERT: usuwanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, usuwanie słów.
-30. **CDSC-E / HerBERT: maskowanie słów** - [PLACEHOLDER] CDSC-E: wierność wyjaśnień Transformerów, maskowanie słów.
-31. **Transformery EN/PL: porównanie wierności** - [PLACEHOLDER] Które obserwacje powtarzają się w EN/PL?
-32. **Transformery: czy perturbacja zmienia ocenę metod?** - [PLACEHOLDER] Jak zmiana perturbacji wpływa na porównanie metod?
+29. **CDSC-E / HerBERT: usuwanie słów** - Przy 20% LIME ma najwyższe comp., a IG najniższe suff.
+30. **CDSC-E / HerBERT: maskowanie słów** - Comp. LIME spada, a IG utrzymuje najniższe suff.
+31. **Transformery EN/PL: porównanie wierności** - LIME prowadzi w comp. przy usuwaniu 20% słów na pokazanych checkpointach.
+32. **Transformery: czy perturbacja zmienia ocenę metod?** - Po maskowaniu comp. LIME spada w czterech zbiorach, a suff. zmienia się w obu kierunkach.
 33. **SNLI / BiLSTM B: porównanie na walidacji** - Na tej próbie przy 20% IG przewyższa random, ale LIME, SHAP i okluzja/usuwanie mają korzystniejsze średnie od IG.
 34. **CDSC-E / BiLSTM B: porównanie na walidacji** - Na CDSC-E największy spadek po usunięciu i najmniejszy po pozostawieniu słów osiągają przy 20% różne metody.
 35. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.

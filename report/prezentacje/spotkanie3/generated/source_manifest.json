@@ -293,6 +293,14 @@
     "results/snli_xai_import_verification.json": {
       "sha256": "ad967fe6fd81a498a96fe7d620c9c6f295b03eb89633414aa300933cfdb41e0e",
       "size": 1354
+    },
+    "results/cdsc_e_xai_analysis.json": {
+      "sha256": "c16208f8a0f3e240d5d171eed0b2be158dab057e997a6671c1362577cec21755",
+      "size": 1046837
+    },
+    "results/cdsc_e_xai_import_verification.json": {
+      "sha256": "33916a99c41a5a4756ceac56786b7fb42da36123bf7d5bae46e8e97c03d9844b",
+      "size": 1360
     }
   },
   "bilstm_variants": 15,
@@ -424,9 +432,8 @@
       "size": 1159
     }
   },
-  "pending_transformer_xai": [
-    "cdsc_e"
-  ],
+  "pending_transformer_xai": [],
   "polemo2_xai_jobs": 39,
-  "snli_xai_jobs": 39
+  "snli_xai_jobs": 39,
+  "cdsc_e_xai_jobs": 39
 }

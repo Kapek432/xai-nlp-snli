@@ -36,7 +36,7 @@ Dowody odbioru i statystyk: `results/sst2_xai_import_verification.json`, `result
 
 ## Slajdy 25-32: PolEmo2, SNLI i pozostałe porównania Transformerów
 
-Slajdy 25-26 pokazują PolEmo2/HerBERT, a 27-28 SNLI/DistilBERT. Źródła SNLI to `results/snli_xai_import_verification.json` oraz `results/snli_xai_analysis.json`. Odpowiednie źródła PolEmo2 mają prefiks `polemo2_xai_`. Analiza `scripts/analyze_polemo2_xai.py` weryfikuje publikacje względem manifestu wejścia i używa `eval/xai_figure_data.py` do bootstrapu na wspólnych 250 ID każdego zbioru. Wykresy pokazują model 42 i seed metod 101, a pełna analiza przechowuje seedy oddzielnie. Usuwanie i maskowanie mają te same wejścia i rankingi. Slajdy 29-30 rezerwują miejsce na CDSC-E, a 31-32 na syntezę czterech zbiorów.
+Slajdy 25-30 pokazują PolEmo2, SNLI i CDSC-E. Źródła CDSC-E to `results/cdsc_e_xai_analysis.json` i `results/cdsc_e_xai_import_verification.json`. Slajdy 31-32 zestawiają wartości z analiz wspólnych 250 wejść każdego zbioru przy progu 20%, treningu 42 i seedzie metod losowych 101.
 
 ## Slajdy 33-35: BiLSTM B
 
@@ -56,4 +56,4 @@ Zakres odniesienia to slajdy aplikacji z `spotkanie2.tex`. Bieżące API: `api/m
 
 ## Slajdy 39-40: ograniczenia i dalsze prace
 
-Slajdy końcowe są przygotowane pod docelowe wystąpienie po uzupełnieniu wyników. Wersja robocza zachowuje jawne placeholdery; nie deklaruje ich wcześniejszego importu. Odbiór trzech kampanii nie jest przedstawiany jako przyszły temat spotkania. Małe porównanie B oraz gotowa aplikacja nie zastępują tych wyników. Nie wnioskujemy o samym efekcie języka, nie utożsamiamy udziału hipotezy z ignorowaniem przesłanki i nie traktujemy zgodności z Captum jako dowodu semantycznej poprawności wyjaśnienia. RQ3, e-SNLI i pełna macierz ablacji pozostają otwarte.
+Dalsze analizy dotyczą użycia przesłanki, zgodności z e-SNLI i pełnej macierzy ablacji.
