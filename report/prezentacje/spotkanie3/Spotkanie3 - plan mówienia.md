@@ -1,6 +1,6 @@
 # Spotkanie 3 - plan mówienia
 
-Notatki odpowiadają 40 slajdom AGH 16:9 i obejmują wyniki XAI czterech zbiorów.
+Notatki odpowiadają 42 slajdom AGH 16:9 i obejmują wyniki XAI czterech zbiorów.
 
 ## Przed prezentacją
 
@@ -418,7 +418,31 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
 
-## 38. Aplikacja: co nowego jest dostępne?
+## 38. XAI Transformerów: jak wypada każda metoda?
+
+**Jak czytać tabelę.** Każdy zbiór daje dwa ustawienia oceny, usuwanie i maskowanie. To osiem ustawień, każde z własną średnią na tych samych 250 wejściach danego zbioru. We wszystkich bierzemy 20% najwyżej ocenionych słów. W comp. korzystniejszy jest większy spadek prawdopodobieństwa po usunięciu lub zamaskowaniu wskazanych słów. W suff. korzystniejszy jest mniejszy spadek, kiedy zachowujemy wskazane słowa. Pierwsze dwie kolumny liczą ustawienia, w których średnia metody jest korzystniejsza od losowego rankingu. Ostatnie dwie liczą najwyższe comp. i najniższe suff. wśród wszystkich porównywanych metod.
+
+**LIME i SHAP.** LIME prowadzi w comp. przy usuwaniu na wszystkich czterech zbiorach i przy maskowaniu na trzech. SHAP najczęściej prowadzi w suff. Ma najniższą średnią na PolEmo2 przy obu sposobach oceny, na SNLI przy usuwaniu oraz na SST-2 przy maskowaniu. LIME ma najniższe suff. na SST-2 przy usuwaniu i na SNLI przy maskowaniu. W tym ostatnim przypadku średnie LIME i SHAP są blisko siebie, 7,43 i 7,53 p.p.
+
+**IG i okluzja.** Obie metody wypadają lepiej od rankingu losowego w każdej metryce i każdym z ośmiu ustawień. IG ma najniższe suff. na CDSC-E przy usuwaniu i maskowaniu. Okluzja osiąga najwyższe comp. przy maskowaniu na PolEmo2, 42,67 p.p. wobec 41,44 p.p. dla LIME. Okluzja wybiera słowa na podstawie reakcji modelu na zakłócenie, a usuwanie i maskowanie w tabeli określają sposób późniejszej oceny rankingu.
+
+**Attention rollout i gradient × wejście.** Rollout ma korzystniejsze średnie od losowych w sześciu ustawieniach dla każdej metryki. W obu ustawieniach CDSC-E jego średnie są gorsze od losowych. Gradient × wejście wyprzedza losowy ranking w comp. tylko na SST-2, przy obu sposobach oceny. W suff. wypada lepiej w pięciu ustawieniach, więc słabsze wyniki w comp. nie przenoszą się automatycznie na drugą metrykę.
+
+**Granice wniosku.** To opis kolejności średnich przy treningu 42, seedzie metod losowych 101 i progu 20%. Jedno pierwsze miejsce może oznaczać różnicę 0,10 p.p. albo dużo większą. Licznik traktuje obie sytuacje tak samo. Zbiory mają osobne próby, a dwa sposoby oceny w danym zbiorze korzystają z tych samych przykładów. Tabela nie jest testem istotności ani wynikiem uśrednionym po seedach.
+
+## 39. XAI BiLSTM B: liderzy zmieniają się po maskowaniu
+
+**Jak czytać tabelę.** Każdy wiersz wskazuje najwyższe comp. i najniższe suff. wśród metod na sześciu wspólnych parach walidacyjnych danego zbioru. Używamy B/fastText, treningu 42, seeda metod losowych 101 i progu 20%. Ujemne suff. oznacza, że po pozostawieniu wskazanych słów średnie prawdopodobieństwo pierwotnej klasy rośnie.
+
+**SNLI.** LIME ma najwyższe comp. zarówno przy usuwaniu (60,94 p.p.), jak i przy maskowaniu (64,22 p.p.). W suff. lider zmienia się z SHAP przy usuwaniu na okluzję z maską przy maskowaniu. Przy maskowaniu różnica między okluzją z maską a SHAP wynosi ok. 0,67 p.p.
+
+**CDSC-E.** Przy usuwaniu LIME ma najwyższe comp. (76,33 p.p.), a SHAP najniższe suff. (-2,45 p.p.). Przy maskowaniu pierwsze miejsce w comp. przejmuje okluzja z maską (38,88 p.p.), a w suff. LIME (-5,57 p.p.), blisko SHAP (-5,46 p.p.). „Okluzja z maską” opisuje budowę rankingu. „Ocena przez maskowanie” oznacza, że do sprawdzenia dowolnego gotowego rankingu zastępujemy słowa maską.
+
+**Co z pozostałymi metodami?** Na pokazanych próbach BiLSTM B IG, gradient × wejście oraz oba warianty okluzji mają wyższe comp. i niższe suff. od rankingu losowego we wszystkich czterech ustawieniach. Tak samo wypadają LIME i SHAP. Przykładowo IG na CDSC-E przy usuwaniu osiąga 59,72 p.p. comp. i 10,57 p.p. suff. wobec 26,11 i 27,46 p.p. dla losowego rankingu. Attention rollout korzysta z warstw uwagi Transformera, dlatego nie występuje w tej tabeli.
+
+**Wniosek wspólny.** Przy usuwaniu w tym ustawieniu LIME osiąga najwyższe comp. we wszystkich czterech testach Transformerów i obu próbach BiLSTM B. Wynik odpowiada na pytanie o usunięcie słów. Gdy pytamy, czy wskazane słowa same wystarczą do podtrzymania wyniku, kolejność metod się zmienia. Porównanie obu metryk i obu sposobów zmiany tekstu daje pełniejszy obraz niż wskazanie jednego zwycięzcy. Wyniki BiLSTM B opisują małe, celowo dobrane próby walidacyjne, więc nie porównujemy ich bezpośrednio z wynikami testowymi Transformerów.
+
+## 40. Aplikacja: co nowego jest dostępne?
 
 **Główna myśl:** W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
 
@@ -434,7 +458,7 @@ Ustawienia interaktywne są jawne: IG 50 kroków, LIME 500 perturbacji, SHAP bud
 
 **Uwaga do zakresu:** Pełny dashboard wierności, artefakty NLI, zgodność z e-SNLI i ablacje nadal są zablokowane. Interaktywny podgląd comp./suff. działa na stronie porównania metod; nie oznacza odblokowania całego dashboardu. Warianty B i pretrained embeddingi BiLSTM są zbadane poza aplikacją, ale ich funkcje w interfejsie nadal mają blokady. Nie deklarujemy dostępności 45 nowych BiLSTM w eksploratorze.
 
-## 39. Ograniczenia interpretacji
+## 41. Ograniczenia interpretacji
 
 **Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
@@ -442,7 +466,7 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 40. Wnioski i następny krok
+## 42. Wnioski i następny krok
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 

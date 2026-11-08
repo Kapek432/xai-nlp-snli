@@ -451,6 +451,50 @@ Dla comp. dodatnia różnica sprzyja IG; dla suff. ujemna. Nawet znak różnicy 
 \smallnote{CDSC-E, walidacja; B/fastText, seed 42; LIME/SHAP 101. Cel to predykcja modelu, nie etykieta wzorcowa. Kolory nie pozwalają porównywać surowych wielkości między metodami.}
 \end{frame}
 
+% slide: xai-transformer-summary
+\begin{frame}{XAI Transformerów: jak wypada każda metoda?}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Lepsza od losowej} & \multicolumn{2}{c}{Pierwsze miejsce} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Metoda & Comp. $\uparrow$ & Suff. $\downarrow$ & Comp. $\uparrow$ & Suff. $\downarrow$ \\
+\midrule
+LIME & 8/8 & 8/8 & \textbf{7/8} & 2/8 \\
+SHAP & 8/8 & 8/8 & 0/8 & \textbf{4/8} \\
+IG & 8/8 & 8/8 & 0/8 & 2/8 \\
+Okluzja & 8/8 & 8/8 & 1/8 & 0/8 \\
+Attention rollout & 6/8 & 6/8 & 0/8 & 0/8 \\
+Gradient $\times$ wejście & 2/8 & 5/8 & 0/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{LIME najczęściej prowadzi w comp., SHAP w suff.}
+\footnotesize Jedyny wyjątek w comp. to maskowanie na PolEmo2. Okluzja osiąga tam 42,67 p.p., a LIME 41,44 p.p.
+\end{exampleblock}
+\smallnote{8 ustawień = 4 zbiory $\times$ usuwanie lub maskowanie. Po 250 wspólnych wejść testowych na zbiór, próg 20\%, trening 42, metody losowe 101. Liczymy pozycje według średnich.}
+\end{frame}
+
+% slide: xai-bilstm-summary
+\begin{frame}{XAI BiLSTM B: liderzy zmieniają się po maskowaniu}
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+Zbiór & Ocena przez & Najwyższe comp. & Najniższe suff. \\
+\midrule
+SNLI & usuwanie & LIME (60,94) & SHAP ($-21{,}07$) \\
+SNLI & maskowanie & LIME (64,22) & okluzja/maska ($-9{,}15$) \\
+CDSC-E & usuwanie & LIME (76,33) & SHAP ($-2{,}45$) \\
+CDSC-E & maskowanie & okluzja/maska (38,88) & LIME ($-5{,}57$) \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{Co powtarza się w obu rodzinach modeli?}
+\footnotesize Przy usuwaniu LIME ma najwyższe comp. na pokazanych próbach. Metoda z najniższym suff. zależy od ustawienia. Na CDSC-E maskowanie zmienia lidera comp. w BiLSTM B.
+\end{exampleblock}
+\smallnote{Wyniki w p.p. BiLSTM B/fastText, po 6 wspólnych par walidacyjnych, próg 20\%, trening 42, metody losowe 101. Okluzja/maska opisuje sposób tworzenia rankingu.}
+\end{frame}
+
 \section{Aplikacja}
 % slide: application
 \begin{frame}{Aplikacja: co nowego jest dostępne?}

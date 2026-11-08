@@ -1,6 +1,6 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 40 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zbiorów.
+Prezentacja: 42 slajdy w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zbiorów.
 
 ## Kolejność slajdów
 
@@ -41,6 +41,8 @@ Prezentacja: 40 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech 
 35. **Wynik zależy od sposobu perturbacji** - Sposób oceny może zmienić znak kontrastu.
 36. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
 37. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
-38. **Aplikacja: co nowego jest dostępne?** - W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
-39. **Ograniczenia interpretacji** - Omawiamy ograniczenia badania, a nie status pobierania wyników.
-40. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
+38. **XAI Transformerów: jak wypada każda metoda?** - LIME prowadzi w comp. w siedmiu z ośmiu ustawień, a w suff. najczęściej prowadzi SHAP.
+39. **XAI BiLSTM B: liderzy zmieniają się po maskowaniu** - LIME prowadzi w comp. przy usuwaniu na obu próbach. Po maskowaniu na CDSC-E prowadzi okluzja z maską.
+40. **Aplikacja: co nowego jest dostępne?** - W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
+41. **Ograniczenia interpretacji** - Omawiamy granice wniosków z użytych prób i ustawień.
+42. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.

@@ -1,11 +1,11 @@
 # Spotkanie 3 - materiały
 
-Prezentacja postępu badań: 40 slajdów w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
+Prezentacja postępu badań: 42 slajdy w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
 
 - `spotkanie3.pdf` - wersja do wyświetlenia.
 - `spotkanie3.tex` - edytowalne źródło prezentacji.
 - `Spotkanie3 - outline.md` - kolejność i główna myśl każdego slajdu.
-- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 40 slajdów, interpretacje liczb i granice wniosków.
+- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 42 slajdów, interpretacje liczb i granice wniosków.
 - `Spotkanie3 - źródła i mapa kodu.md` - powiązanie slajdów z wynikami i implementacją.
 - `generated/` - wspólne tabele prezentacji i raportu, mapy atrybucji oraz manifest źródeł.
 - `figures/slides/` - wykresy porównawcze do slajdów (PDF i PNG).
@@ -33,6 +33,8 @@ BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele 
 ## Wyniki Transformerów i synteza
 
 Slajdy 23-30 pokazują wyniki Transformerów. Slajdy 31-32 zestawiają liderów metryk przy usuwaniu oraz zmianę średnich LIME po maskowaniu. Pokazane ustawienie to 250 wspólnych wejść na zbiór, trening 42, seed metod losowych 101 i próg 20% dla tabel.
+
+Slajdy 38-39 podsumowują metody XAI po pokazaniu wyników i map atrybucji. Slajd 38 liczy wyniki lepsze od rankingu losowego oraz pierwsze miejsca w ośmiu ustawieniach testowych Transformerów. Slajd 39 pokazuje liderów na czterech ustawieniach diagnostycznych BiLSTM B/fastText, po sześć par walidacyjnych na zbiór. W obu tabelach próg to 20%, trening 42 i seed metod losowych 101.
 
 ## Odtworzenie
 
@@ -66,7 +68,7 @@ Slajdy 23-24 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określaj�
 
 ## Aktualizacja aplikacji
 
-Slajd 38 pokazuje nowe funkcje względem spotkania 2: 12 własnych Transformerów EN/PL, siedem metod XAI, porównanie heatmap i comp./suff. pojedynczego przykładu. Pełne dashboardy wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane; również warianty B i pretrained BiLSTM nie zostały przedstawione jako dostępne w interfejsie. Bieżący rejestr i flagi sprawdzono przez HTTP TestClient bez wczytywania modeli do nowej inferencji. Hashe implementacji porównania odpowiadają wcześniej zweryfikowanej integracji z rzeczywistymi modelami. Źródła i bieżący stan: `generated/application_status.json`.
+Slajd 40 pokazuje nowe funkcje względem spotkania 2: 12 własnych Transformerów EN/PL, siedem metod XAI, porównanie heatmap i comp./suff. pojedynczego przykładu. Pełne dashboardy wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane; również warianty B i pretrained BiLSTM nie zostały przedstawione jako dostępne w interfejsie. Bieżący rejestr i flagi sprawdzono przez HTTP TestClient bez wczytywania modeli do nowej inferencji. Hashe implementacji porównania odpowiadają wcześniej zweryfikowanej integracji z rzeczywistymi modelami. Źródła i bieżący stan: `generated/application_status.json`.
 
 ## Raport i weryfikacja
 

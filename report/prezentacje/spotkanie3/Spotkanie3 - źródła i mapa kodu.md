@@ -50,7 +50,11 @@ Wybrano najkrótsze wejście rangi 0 z kohorty diagnostycznej dla SNLI i CDSC-E,
 
 Kotwice liczbowe z k=20% zapisano w `generated/plot_commentary.json`, wraz z SHA-256 źródeł. SST-2 korzysta ze zweryfikowanego `statistics_path` analizy wspólnych 250 tekstów; BiLSTM B ze zweryfikowanego `plot_data.json`, grup B/fastText i seeda 42. Wykresy i wartości nie zostały przeliczone nowym modelem. Wnioski są opisowe, warunkowe względem checkpointu, seeda metody i próby. Nie wnioskujemy o istotności całych krzywych z nakładania pasm, nie przenosimy wniosków między datasetami i nie wyznaczamy populacyjnych CI z sześciu celowo dobranych par B. Przykładowy próg 20% nie jest optimum wybranym na teście.
 
-## Slajd 38: aktualizacja aplikacji
+## Slajdy 38-39: podsumowanie metod XAI
+
+Slajd 38 zlicza korzystniejsze średnie od rankingu losowego i najlepsze średnie osobno dla comp. i suff. w ośmiu ustawieniach (cztery zbiory, dwa sposoby oceny). SST-2 korzysta z analizy wspólnych 250 wejść wskazanej w `results/sst2_xai_figures_verification.json`. Pozostałe trzy zbiory korzystają z `results/polemo2_xai_analysis.json`, `results/snli_xai_analysis.json` i `results/cdsc_e_xai_analysis.json`. Slajd 39 bierze najlepsze średnie ze wspólnych prób B/fastText w `results/figures/bilstm-methods-9554969945a38ad4/plot_data.json`. Wybór według niezaokrąglonych średnich przy progu 20%, treningu 42 i seedzie metod losowych 101.
+
+## Slajd 40: aktualizacja aplikacji
 
 Zakres odniesienia to slajdy aplikacji z `spotkanie2.tex`. Bieżące API: `api/main.py`, `api/registry.py`, `api/explainers.py`, `api/comparison.py`; interfejs: `web/src/pages/ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `web/src/components/ComparisonResults.tsx`. Rejestr, metody i blokady sprawdzono przez rzeczywiste odpowiedzi HTTP TestClient dla konfiguracji repozytorium. Dostępnych jest 12 własnych Transformerów, po trzy na zbiór. Bieżące hashe kodu porównania są zgodne z raportem `results/method_comparison_verification.json`, który dokumentuje wcześniejszą integrację i kontrolę w przeglądarce. `results/en_pl_api_ui_verification.json` dokumentuje własne modele EN/PL. Przy przygotowaniu tego slajdu nie uruchamiano nowych pełnych inferencji ani GPU; nie deklarujemy nowej weryfikacji działającej przeglądarki. Zapis stanu i fingerprintów: `generated/application_status.json`. Podgląd comp./suff. działa dla pojedynczego przykładu przez delete; pełny widok wierności pozostaje zablokowany.
 
