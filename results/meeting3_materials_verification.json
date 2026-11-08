@@ -113,8 +113,8 @@
       "size": 4883
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - plan mówienia.md": {
-      "sha256": "5f163216d1674e8a5a294426f0f5755e0d9d5f26f0b12746db8661e789d465d1",
-      "size": 50254
+      "sha256": "fb12cafca0b4b50390cf7326a0dba522c84042e7dfd583c0e8095e198bbe8fbe",
+      "size": 50546
     },
     "report/prezentacje/spotkanie3/Spotkanie3 - źródła i mapa kodu.md": {
       "sha256": "c4901b062958340ba16429f6331df9147fde5e069fdbeadcca750309de6f9c52",
@@ -213,12 +213,12 @@
       "size": 390
     },
     "report/prezentacje/spotkanie3/spotkanie3.pdf": {
-      "sha256": "cbaab28e7b7e29bd69ed802f0842ec267c67c7c91c480ad2aed78ec622971b9c",
-      "size": 470966
+      "sha256": "2b0f1c264e9c725ffdb69b53c0259380d38de1a12c16a3e39f4220eb6254c4f0",
+      "size": 473947
     },
     "report/prezentacje/spotkanie3/spotkanie3.tex": {
-      "sha256": "d1698cebbceea14f9f438d79e1ea53fb973e3b0543a483a514e49a34ac4f4382",
-      "size": 24188
+      "sha256": "8a194e4a5ee238ddaf34893f089b79073f926e580e273451b85e663a727ba0a7",
+      "size": 24574
     },
     "report/sections/cel_zakres.tex": {
       "sha256": "da322f2788cda34419345a2042e4702bd22bebbc7f7ba2a5027de453274bb546",
@@ -638,6 +638,13 @@
     "title": "Jak porównujemy metody XAI?",
     "compiled_pages": 40,
     "only_page_with_changed_text": 16,
+    "visual_inspection": "passed",
+    "outline_and_notes_title_match": true
+  },
+  "ig_convergence_slide_clarity": {
+    "slide": 20,
+    "compiled_pages": 40,
+    "only_page_with_changed_text": 20,
     "visual_inspection": "passed",
     "outline_and_notes_title_match": true
   }

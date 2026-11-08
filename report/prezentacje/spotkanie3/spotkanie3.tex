@@ -275,15 +275,21 @@ Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$. Implementacje daj
 \end{frame}
 % slide: ig-convergence
 \begin{frame}{Kontrola 3: czy wynik stabilizuje się?}
-\begin{block}{Zwiększamy dokładność przybliżenia}
+\begin{block}{Liczymy IG ponownie z większą liczbą punktów Gaussa}
+Próbkujemy gradient w większej liczbie miejsc na tej samej drodze od odniesienia do wejścia.
+
 \centering
-$256\ \rightarrow\ 512\ \rightarrow\ 1024\ \rightarrow\ 2048\ \rightarrow\ 4096$ punktów.
+$256\ \rightarrow\ 512\ \rightarrow\ 1024\ \rightarrow\ 2048\ \rightarrow\ 4096$
 \end{block}
+\begin{block}{Porównujemy dwa ostatnie wyniki, najwcześniej 512 i 1024}
 \begin{itemize}
-\item \textbf{Zupełność:} błąd $\leq0{,}01$ logitu na dwóch ostatnich poziomach.
-\item \textbf{Stabilność:} największa zmiana wkładu słowa między tymi poziomami $\leq0{,}001$.
-\item Najwcześniejsza akceptacja: 1024 punkty; limit czasu: 180 sekund na przypadek.
+\item \textbf{Suma wkładów:} na obu poziomach różni się od zmiany logitu o co najwyżej $0{,}01$.
+\item \textbf{Wkład każdego słowa:} między poziomami zmienia się o co najwyżej $0{,}001$. Np. $0{,}1200 \to 0{,}1208$ daje zmianę $0{,}0008$.
 \end{itemize}
+\end{block}
+\begin{block}{Kiedy kończymy?}
+Gdy warunki są spełnione, bierzemy wynik z większej liczby punktów. W przeciwnym razie próbujemy kolejnego poziomu, do 4096 punktów i w limicie 180 sekund na przypadek.
+\end{block}
 \end{frame}
 % slide: coverage
 \begin{frame}{BiLSTM B: dostępność zaakceptowanych IG}

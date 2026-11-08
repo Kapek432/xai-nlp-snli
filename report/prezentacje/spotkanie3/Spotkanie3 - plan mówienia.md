@@ -246,6 +246,8 @@ Korzystamy z kolejnych rozdzielczości: 256, 512, 1024, 2048 i 4096 punktów Gau
 
 Pierwszy warunek to zupełność: bezwzględny błąd sumy wkładów względem zmiany logitu musi wynosić najwyżej 0,01 na obu ostatnich poziomach. Drugi to stabilność: porównujemy wkład każdego słowa między tymi poziomami i bierzemy największą bezwzględną różnicę. Musi być nie większa niż 0,001. Dzięki temu nie ograniczamy się do sprawdzenia samej sumy, w której błędy mogłyby się znosić.
 
+**Przykład ze slajdu:** Jeżeli wkład jednego słowa wynosi 0,1200 przy 512 punktach i 0,1208 przy 1024, zmiana wynosi 0,0008 i mieści się w progu 0,001. Para przechodzi sprawdzenie stabilności, gdy w progu mieści się zmiana każdego słowa. Liczby służą do objaśnienia rachunku.
+
 Przykładowo para 512/1024 może być pierwszą akceptowaną parą, bo protokół wymaga co najmniej 1024 punktów na dokładniejszym poziomie. Jeśli warunki nie przechodzą, próbujemy 2048, a potem 4096. Zatrzymujemy się przy pierwszej parze spełniającej kryteria i pozostałe kontrole. Cały przypadek ma limit 180 sekund; timeout oznacza brak dostępnego IG, a nie zerowe atrybucje.
 
 Pozostałe kontrole obejmują zgodność wyjściowego logitu przy zmianie precyzji obliczeń oraz sprawdzenie gradientu przez małe zaburzenie wejścia. Ich zadaniem jest wychwycenie dodatkowych problemów numerycznych. Progi i drabina są naszym ustalonym protokołem diagnostycznym dla BiLSTM B, nie uniwersalną receptą dla dowolnego modelu. Stabilność między dwoma przybliżeniami jest kontrolą empiryczną, nie ścisłym dowodem błędu całki.
