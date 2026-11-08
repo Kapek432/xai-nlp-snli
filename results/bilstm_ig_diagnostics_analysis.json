@@ -1,0 +1,4464 @@
+{
+  "campaign_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+  "complete": true,
+  "interpretation": "purposive validation cohort; no population coverage inference",
+  "snapshot": {
+    "campaign_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+    "coverage": {
+      "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+      "planned": 90,
+      "counts": {
+        "accepted": 81,
+        "numerical_failure": 5,
+        "timeout": 4,
+        "execution_error": 0,
+        "pending": 0
+      },
+      "accepted_fraction_of_planned": 0.9,
+      "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+    },
+    "all_cases_attempted": true,
+    "imported_cases": 5,
+    "measured_cases": 85,
+    "protocol_adopted": false,
+    "scientific_metrics_computed": false,
+    "by_variant_seed": [
+      {
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 5,
+          "numerical_failure": 1,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.8333333333333334,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 5,
+          "numerical_failure": 0,
+          "timeout": 1,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.8333333333333334,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 6,
+          "numerical_failure": 0,
+          "timeout": 0,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 1.0,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 3,
+          "numerical_failure": 2,
+          "timeout": 1,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.5,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 3,
+          "numerical_failure": 2,
+          "timeout": 1,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.5,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      },
+      {
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "protocol_id": "0f1b80c77a2689e94468b2bff74e1981683202318dcfeeb20d54999022ff1f84",
+        "planned": 6,
+        "counts": {
+          "accepted": 5,
+          "numerical_failure": 0,
+          "timeout": 1,
+          "execution_error": 0,
+          "pending": 0
+        },
+        "accepted_fraction_of_planned": 0.8333333333333334,
+        "metric_interpretation": "conditional_on_accepted_cases; no failure imputation"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "slot": 0,
+      "case_id": "9ae834e2927a76fab72afea0be39a275f1dc10b84d9c4e4ce7498e05457affbf",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T143722104880Z-bilstm_variant-714d5be7",
+        "checkpoint": {
+          "sha256": "3b60ed44ae9ee0ef7fe3765f2d7bf0a531a9442b6c99ddfcd1d0ce62e370ba29",
+          "size": 8627721
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "44d8d23ed586318131daa2c52fadf813126f08961686c3d8abac60450270193b",
+        "input_digest": "c3d2d7423252d58b855f0dcdd3c4ae41c8529062d85252ca5023a77da42af092",
+        "source_position": 78,
+        "raw_token_count": 12,
+        "retained_token_count": 12,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "imported",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 12,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 15.208886458072811,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "2f7c9fc0d8156e34a25c58f16403395ccf30856235c2564c921914c79ed95b49",
+        "size": 8157
+      }
+    },
+    {
+      "slot": 1,
+      "case_id": "532ddca6d510d1c02220f40f75bd4b2412bbb907243238281a0f52208954a7e3",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T143722104880Z-bilstm_variant-714d5be7",
+        "checkpoint": {
+          "sha256": "3b60ed44ae9ee0ef7fe3765f2d7bf0a531a9442b6c99ddfcd1d0ce62e370ba29",
+          "size": 8627721
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "64710f3b6ac2e869a7edcfab92acb263bb0e772ab0b02ebe78bc5a38a9c9958a",
+        "input_digest": "edf1010bf0224eaa47f026b7d1b3f3254c91ba4a2d496d4000954cba6e1d4cb5",
+        "source_position": 450,
+        "raw_token_count": 20,
+        "retained_token_count": 20,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "imported",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 20,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 21.039005083963275,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "900cc898b1e8a64df408b10c628048d2d9b9a22dd33963b93e2848c24198a3de",
+        "size": 9053
+      }
+    },
+    {
+      "slot": 2,
+      "case_id": "d08efd3bb5177d4e56b9c8553d605da08b3e562d0b4d4cbd17ff806981b0b296",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261031T213522876591Z-bilstm_variant-7f84fef3",
+        "checkpoint": {
+          "sha256": "d93118f233f3de96555f8f4bfe05839dd8a4d215953489e31eb8b646d5881906",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "imported",
+      "status": "numerical_failure",
+      "reasons": [
+        "max_resolution",
+        "token_stability_last_pair"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 75.46656400000211,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "9a5f2b027499dee3f58a34113cfe3420f8e6c15f6a2db0d82e1196ebb9edeecb",
+        "size": 11820
+      }
+    },
+    {
+      "slot": 3,
+      "case_id": "d7d16d4a88930973ac746c9490e294beaf1337c8cb833534da365818898769f8",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261031T212806159271Z-bilstm_variant-d944461c",
+        "checkpoint": {
+          "sha256": "8d830fb138ee9d9cf304fc7134caef10647eb5434081763bbe15ecbc52e8a1e2",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "imported",
+      "status": "timeout",
+      "reasons": [
+        "time_limit"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [],
+      "worker_seconds": 180.04485041706357,
+      "time_censored": true,
+      "case_fingerprint": {
+        "sha256": "f0fed91d91f958c0db9602de0599e7b134e9d2a7dd4f66cd61561dcab3fd6b15",
+        "size": 3388
+      }
+    },
+    {
+      "slot": 4,
+      "case_id": "0aac6f4cf15446dc6f0116e320c4abfe76f08256b664912ee96224a14c3e16d9",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261031T214248653163Z-bilstm_variant-e09ec85a",
+        "checkpoint": {
+          "sha256": "81f2da9edf6f143a40b1eefa11d83e23b3cb65c3b3776a0cbbf91c2ab588ba09",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "imported",
+      "status": "timeout",
+      "reasons": [
+        "time_limit"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [],
+      "worker_seconds": 180.03998183296062,
+      "time_censored": true,
+      "case_fingerprint": {
+        "sha256": "d17936d63d27caed1c56e5fc0c66502bea74833e55dc23642bd42e3a7746dd02",
+        "size": 3387
+      }
+    },
+    {
+      "slot": 5,
+      "case_id": "0365af8b5ac2614a2cead74558924da84422f6f0ca49e37ec03a4f7a1ae5f667",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T130645083445Z-bilstm_variant-04599407",
+        "checkpoint": {
+          "sha256": "51012bb9d1428d068de7c8961a651be9fa32d3bfbdac48ef1fb49b7d8c26759e",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 2,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 11.17583600000944,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "6e32862225ffd45051d8c7f06b3cc81d163692720b1615460761e2d424cfb97d",
+        "size": 7209
+      }
+    },
+    {
+      "slot": 6,
+      "case_id": "06bd47f601919489fb63d2b8d1882b1834814c2b59defdc838ae97ec121156bb",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261031T212806159271Z-bilstm_variant-d944461c",
+        "checkpoint": {
+          "sha256": "8d830fb138ee9d9cf304fc7134caef10647eb5434081763bbe15ecbc52e8a1e2",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 11.178074041963555,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "85fdcbd78384a57138b8afb561cc41150acc50fd18c733d67ca323d018e2bc46",
+        "size": 7204
+      }
+    },
+    {
+      "slot": 7,
+      "case_id": "1dcc1e1c6db21c5df986bda4edaa0e482da0804040e298108754e302404de8fa",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261031T214248653163Z-bilstm_variant-e09ec85a",
+        "checkpoint": {
+          "sha256": "81f2da9edf6f143a40b1eefa11d83e23b3cb65c3b3776a0cbbf91c2ab588ba09",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 12.77561400004197,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "337987afea0aa01580030cb223338038cd7bae850bc64c33bc6e81954e1a152c",
+        "size": 7196
+      }
+    },
+    {
+      "slot": 8,
+      "case_id": "28596c65e3bad9a556a3fafd66dac763b1dd6841647c6c3775df4ad728621b92",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T131443820270Z-bilstm_variant-209c458d",
+        "checkpoint": {
+          "sha256": "d02a9bcec74ed9102b1e677b8fee9117f96fb5a2a49415bad40d64e13573a79f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 11.178537250030786,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "73633e9288827924f60067fc74d76dee7c1b68e5b0d42c54973851c40d39e660",
+        "size": 7195
+      }
+    },
+    {
+      "slot": 9,
+      "case_id": "4ff7fbec26c2e445c62ecd800a7a2b3ed2c8336a42627279a8249054310cdf03",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "run_id": "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "checkpoint": {
+          "sha256": "9c9d663bcf6490ce9ac2d0ba5e45abe40cf15feb700b3eb9633fe28e07b5983d",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 11.310683500021696,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "f7fe30cc36057b3a58bf64684b545a08233ac62f97513f3e5256563ab8c6fc22",
+        "size": 7205
+      }
+    },
+    {
+      "slot": 10,
+      "case_id": "60ee6a59b5b2fb4395b8ac42dfc34efb9a3b77484e8f609e1918e89ba36ec5e4",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T132235349001Z-bilstm_variant-d95f8f05",
+        "checkpoint": {
+          "sha256": "1f486c614b40c45a1a1029891dd04d0e42f2be6ae86629c62e6e0b88653d0c40",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 11.90245595795568,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "a3613aaa68149503143ba45ff89b051faa7cb24d6d0e2d9bf443d31518045873",
+        "size": 7205
+      }
+    },
+    {
+      "slot": 11,
+      "case_id": "66e69f854f4b0cca17a87406a66e86cfb596ad3c74ebf384ee285ebe7692c475",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "run_id": "20261101T114315416551Z-bilstm_variant-14434ef2",
+        "checkpoint": {
+          "sha256": "7da9f69e2fcc491bad6770c91f1c1489bf71fbc896309ae5351a7f875bbbb70f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 12.776434167055413,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "465a74ac4d5881d250ee9fbc7e6da7f1b37e3036206a0f015a30d7bef7c909b0",
+        "size": 7195
+      }
+    },
+    {
+      "slot": 12,
+      "case_id": "8d85227827209a1e23dbe4903893cb6b5f88e041d50937bb82ffc1f910b26e6a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "run_id": "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "checkpoint": {
+          "sha256": "c6ac344a16addbac277c5fb2549e1ba44db49754b697ee3b4aa5d7704de454f5",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 10.137697250000201,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "a3fefa6d9543f48746226e5a5d6b9e442a1fcecd6a26e4b5d10b9afc5d082d0d",
+        "size": 7198
+      }
+    },
+    {
+      "slot": 13,
+      "case_id": "f38b0fa0c0729705d04b436b5cdda93f7d060bd7bca6df291b57a17a652b2bbb",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261031T213522876591Z-bilstm_variant-7f84fef3",
+        "checkpoint": {
+          "sha256": "d93118f233f3de96555f8f4bfe05839dd8a4d215953489e31eb8b646d5881906",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "16b543f919fadf82cc7973ac1985bfd294918b6e433fcd997b04deb4527ddebd",
+        "input_digest": "5a9be99f9ce8778271b37d3edadd1f8584be3c61345a4220d0b2132c88ce4f1e",
+        "source_position": 5363,
+        "raw_token_count": 7,
+        "retained_token_count": 7,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 7,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 11.528111374936998,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "5d445caa9b95ab3669751845959233c8aa3b2c120a02eba816d674d86b579519",
+        "size": 7207
+      }
+    },
+    {
+      "slot": 14,
+      "case_id": "28955cf667d4985ec4ca7e771c1471e5602407470f4248d0a178639911391d27",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T144051759091Z-bilstm_variant-3b6fc2c8",
+        "checkpoint": {
+          "sha256": "668343c98e56cd50cf6baa18ff49fa79ea1bd68fc669178de1ffe38bedd2a4b5",
+          "size": 8627849
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "44d8d23ed586318131daa2c52fadf813126f08961686c3d8abac60450270193b",
+        "input_digest": "c3d2d7423252d58b855f0dcdd3c4ae41c8529062d85252ca5023a77da42af092",
+        "source_position": 78,
+        "raw_token_count": 12,
+        "retained_token_count": 12,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 12,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 14.229297209065408,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ebce6bef5992640eb2a26f840aa32d9422bacdb3f7f943efff8ff0a686eb7563",
+        "size": 7790
+      }
+    },
+    {
+      "slot": 15,
+      "case_id": "334ce79ed46d05735f7111adb177134aebb5b5d9c9f46c674be6bb20d76a5058",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "checkpoint": {
+          "sha256": "7916161414cd5b110759200849bd4e738c78c6a6f1dac1514cf4fe5738da7c27",
+          "size": 8627081
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "44d8d23ed586318131daa2c52fadf813126f08961686c3d8abac60450270193b",
+        "input_digest": "c3d2d7423252d58b855f0dcdd3c4ae41c8529062d85252ca5023a77da42af092",
+        "source_position": 78,
+        "raw_token_count": 12,
+        "retained_token_count": 12,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 12,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 14.753760624909773,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "e8055fb50cfb259048f8e3499400da7910b0fcd5837e32d7a70336274ad9e4fc",
+        "size": 7789
+      }
+    },
+    {
+      "slot": 16,
+      "case_id": "61c00a5049010ff1868dec14a3c51c28e91dbd3ccabd93ec23c2711c1b727f26",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T143855202959Z-bilstm_variant-a7c192a0",
+        "checkpoint": {
+          "sha256": "610ee0403323e1235933ddbc37c3762b4f66801f515856a037adbe29d8b0acfd",
+          "size": 8627785
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "44d8d23ed586318131daa2c52fadf813126f08961686c3d8abac60450270193b",
+        "input_digest": "c3d2d7423252d58b855f0dcdd3c4ae41c8529062d85252ca5023a77da42af092",
+        "source_position": 78,
+        "raw_token_count": 12,
+        "retained_token_count": 12,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 12,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 13.613765750080347,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "5b30d740646fa37854753244c7a4bffabf765ec561fe62c9c966d2b19f8699cf",
+        "size": 7785
+      }
+    },
+    {
+      "slot": 17,
+      "case_id": "66658d5fcc356e43fcc8c52fcde587f37cef0b9c674b579f71b1236fd7a3fa9d",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261101T142142371777Z-bilstm_variant-691127fe",
+        "checkpoint": {
+          "sha256": "d71f6e767316e79f112752c116eee8b2955e557812ceb78046adc9c4dc1e43ae",
+          "size": 8627145
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "44d8d23ed586318131daa2c52fadf813126f08961686c3d8abac60450270193b",
+        "input_digest": "c3d2d7423252d58b855f0dcdd3c4ae41c8529062d85252ca5023a77da42af092",
+        "source_position": 78,
+        "raw_token_count": 12,
+        "retained_token_count": 12,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 12,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 23.63079708290752,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "8b8b4ce2ba7769825aee30656ad822a54f496c3ed3fad9748504a03fd819fcbe",
+        "size": 9272
+      }
+    },
+    {
+      "slot": 18,
+      "case_id": "af10c8a003123326d5f4ddb55f747ade5bb6995d0c7fa376b053cdb17c733ea8",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "checkpoint": {
+          "sha256": "9b4a26eaec11263368d2d0bd788b0ce67e8d33ca9f4f5157aedfe75ec3163b5a",
+          "size": 8627017
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "44d8d23ed586318131daa2c52fadf813126f08961686c3d8abac60450270193b",
+        "input_digest": "c3d2d7423252d58b855f0dcdd3c4ae41c8529062d85252ca5023a77da42af092",
+        "source_position": 78,
+        "raw_token_count": 12,
+        "retained_token_count": 12,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 12,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 13.656171125010587,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "5d8bdf8ceeb74e5b1ee38dff4801aa2fa3e250ab1d3769d8eba2adedc4da1b94",
+        "size": 7779
+      }
+    },
+    {
+      "slot": 19,
+      "case_id": "117403b8611ae671e09f93fb6005746d9c3a92f192bf0583b563fd9e503a3104",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T131443820270Z-bilstm_variant-209c458d",
+        "checkpoint": {
+          "sha256": "d02a9bcec74ed9102b1e677b8fee9117f96fb5a2a49415bad40d64e13573a79f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 16.448081417009234,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "b662524a5d12a06ebc141c78dd4b023d37759205ecc72fee9c15e491f89963f3",
+        "size": 8556
+      }
+    },
+    {
+      "slot": 20,
+      "case_id": "181270db985a9760d98c92e3252ab70aaa969a36bf79427cd91d776a98865d42",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261031T214248653163Z-bilstm_variant-e09ec85a",
+        "checkpoint": {
+          "sha256": "81f2da9edf6f143a40b1eefa11d83e23b3cb65c3b3776a0cbbf91c2ab588ba09",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 28.693152209045365,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "449a6910b888a26dbacb018a021d960234f29bfa126b24559fb9c936c7e8e62e",
+        "size": 10249
+      }
+    },
+    {
+      "slot": 21,
+      "case_id": "223d7fe8e9ea5bf93d2256e9b4ae9d5a869b50092edd90ed6012f60b810b5619",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "run_id": "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "checkpoint": {
+          "sha256": "c6ac344a16addbac277c5fb2549e1ba44db49754b697ee3b4aa5d7704de454f5",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 16.472554916981608,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "c78a7a0ef3645756bc5b8612ffb21f74eb0238b9f2ee6b2c5726093621d3160a",
+        "size": 8564
+      }
+    },
+    {
+      "slot": 22,
+      "case_id": "37a4a160a3f4946536204f5cab149f064c2431dfb7fac6c3758b2d7187ac2ecc",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T130645083445Z-bilstm_variant-04599407",
+        "checkpoint": {
+          "sha256": "51012bb9d1428d068de7c8961a651be9fa32d3bfbdac48ef1fb49b7d8c26759e",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 16.431112583028153,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "2fced53a16e4ff53b19ab56ca4145e64b3a6b16f8c32f578b4585c32bdfea7bc",
+        "size": 8566
+      }
+    },
+    {
+      "slot": 23,
+      "case_id": "8251718517fc2fc926ef8a8e4f2c2c53d40e4eba5dc52fd2dc50c1c0a4c464f9",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T132235349001Z-bilstm_variant-d95f8f05",
+        "checkpoint": {
+          "sha256": "1f486c614b40c45a1a1029891dd04d0e42f2be6ae86629c62e6e0b88653d0c40",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 16.256007375079207,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "b4e3e8b857d1d4e0023590edec2bf7944b68e3e1d5677c43d3978ac01dc63b19",
+        "size": 8564
+      }
+    },
+    {
+      "slot": 24,
+      "case_id": "94fbf0b77cb180668e3e888eff8a8d7089fc60ec57d9d1568fdf3543c5bfa71a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261031T212806159271Z-bilstm_variant-d944461c",
+        "checkpoint": {
+          "sha256": "8d830fb138ee9d9cf304fc7134caef10647eb5434081763bbe15ecbc52e8a1e2",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "numerical_failure",
+      "reasons": [
+        "max_resolution",
+        "token_stability_last_pair"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 62.76202187500894,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "d3b0533fc73ccfb6f8db8f45622415ae6b3260c49c2448e49c6fc248a033f379",
+        "size": 11509
+      }
+    },
+    {
+      "slot": 25,
+      "case_id": "9f6c8bcc835578d6f49b1a4f51a676668441e0a46a6dbce9d618e19f7cb843fe",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "run_id": "20261101T114315416551Z-bilstm_variant-14434ef2",
+        "checkpoint": {
+          "sha256": "7da9f69e2fcc491bad6770c91f1c1489bf71fbc896309ae5351a7f875bbbb70f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 16.514726000023074,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ee09a902f1a29920332c25b8023cc876c319c162d3424b9887440e589e53e20c",
+        "size": 8577
+      }
+    },
+    {
+      "slot": 26,
+      "case_id": "efa1581bac2a0330322d8f25e76381d78fe30a2337e7b0c4590e36e59750c637",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "run_id": "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "checkpoint": {
+          "sha256": "9c9d663bcf6490ce9ac2d0ba5e45abe40cf15feb700b3eb9633fe28e07b5983d",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+        "input_digest": "864f406ce454ddef52f0f66ca8b22d391289b49583236d7701eb0e3a0669ed60",
+        "source_position": 7281,
+        "raw_token_count": 18,
+        "retained_token_count": 18,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 18,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 15.913459000061266,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "bbe745863a6c9f5978b48509a341655be81c8bd01774609ff5cc2bbb011174a2",
+        "size": 8544
+      }
+    },
+    {
+      "slot": 27,
+      "case_id": "1f78a7d6d6ce953f6dcf2e47e589e9918d649196eb2625d4583a46b87808afcf",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "checkpoint": {
+          "sha256": "9b4a26eaec11263368d2d0bd788b0ce67e8d33ca9f4f5157aedfe75ec3163b5a",
+          "size": 8627017
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "64710f3b6ac2e869a7edcfab92acb263bb0e772ab0b02ebe78bc5a38a9c9958a",
+        "input_digest": "edf1010bf0224eaa47f026b7d1b3f3254c91ba4a2d496d4000954cba6e1d4cb5",
+        "source_position": 450,
+        "raw_token_count": 20,
+        "retained_token_count": 20,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 20,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 19.543314207927324,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "4c06250f659dfc030d3a5da64878a414eb3e86e63c20c24c9e91d644f4013abf",
+        "size": 8793
+      }
+    },
+    {
+      "slot": 28,
+      "case_id": "8ea0db28c33cfeebc356bfa5f189088a1c01e867f8cdd816a9e88458ac0b3fb5",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T143855202959Z-bilstm_variant-a7c192a0",
+        "checkpoint": {
+          "sha256": "610ee0403323e1235933ddbc37c3762b4f66801f515856a037adbe29d8b0acfd",
+          "size": 8627785
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "64710f3b6ac2e869a7edcfab92acb263bb0e772ab0b02ebe78bc5a38a9c9958a",
+        "input_digest": "edf1010bf0224eaa47f026b7d1b3f3254c91ba4a2d496d4000954cba6e1d4cb5",
+        "source_position": 450,
+        "raw_token_count": 20,
+        "retained_token_count": 20,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 20,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.696348791942,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "988d8748e221ba216201effc05f241a807fa6344d56a3179a372f3292360866d",
+        "size": 8761
+      }
+    },
+    {
+      "slot": 29,
+      "case_id": "9e681c8a3f6caa27cd5db0a412ddead1899a90cbbea6e2b45b2dfa8434db4d0f",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "checkpoint": {
+          "sha256": "7916161414cd5b110759200849bd4e738c78c6a6f1dac1514cf4fe5738da7c27",
+          "size": 8627081
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "64710f3b6ac2e869a7edcfab92acb263bb0e772ab0b02ebe78bc5a38a9c9958a",
+        "input_digest": "edf1010bf0224eaa47f026b7d1b3f3254c91ba4a2d496d4000954cba6e1d4cb5",
+        "source_position": 450,
+        "raw_token_count": 20,
+        "retained_token_count": 20,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 20,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 30.899284665938467,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "18e424563c3c7c65fa3bdbb8ad40b3aa36bfddd7db2156380dda5ba1527f8e17",
+        "size": 10521
+      }
+    },
+    {
+      "slot": 30,
+      "case_id": "b52d29ab7b3a4215729366b09592997f3ebd292e2223fb1a620160640818f08b",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261101T142142371777Z-bilstm_variant-691127fe",
+        "checkpoint": {
+          "sha256": "d71f6e767316e79f112752c116eee8b2955e557812ceb78046adc9c4dc1e43ae",
+          "size": 8627145
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "64710f3b6ac2e869a7edcfab92acb263bb0e772ab0b02ebe78bc5a38a9c9958a",
+        "input_digest": "edf1010bf0224eaa47f026b7d1b3f3254c91ba4a2d496d4000954cba6e1d4cb5",
+        "source_position": 450,
+        "raw_token_count": 20,
+        "retained_token_count": 20,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 20,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 31.2912337500602,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "cfa3bebdeb5a1f11e61e57998c043fbf96705d8d2767976c4c37468fb01bb47f",
+        "size": 10484
+      }
+    },
+    {
+      "slot": 31,
+      "case_id": "ba07e6993f3a86005f06797e27c34bb30cbb6f65e2c27ea8bd6f096177c368ae",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T144051759091Z-bilstm_variant-3b6fc2c8",
+        "checkpoint": {
+          "sha256": "668343c98e56cd50cf6baa18ff49fa79ea1bd68fc669178de1ffe38bedd2a4b5",
+          "size": 8627849
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "64710f3b6ac2e869a7edcfab92acb263bb0e772ab0b02ebe78bc5a38a9c9958a",
+        "input_digest": "edf1010bf0224eaa47f026b7d1b3f3254c91ba4a2d496d4000954cba6e1d4cb5",
+        "source_position": 450,
+        "raw_token_count": 20,
+        "retained_token_count": 20,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 20,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 33.42328874999657,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "b2ffc699fe44f581308b17b9e961bf7b0710e980728fa408917ddcd9827e223e",
+        "size": 10520
+      }
+    },
+    {
+      "slot": 32,
+      "case_id": "03fa859e6bafdee6366bd37ff8bfdc9a439e3f87d3d7c44b799986931a3994be",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261031T214248653163Z-bilstm_variant-e09ec85a",
+        "checkpoint": {
+          "sha256": "81f2da9edf6f143a40b1eefa11d83e23b3cb65c3b3776a0cbbf91c2ab588ba09",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.026804915978573,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "412268152fc28db7f06b0aedaf9a6256642def30404745db4b5505f283dbcae2",
+        "size": 8898
+      }
+    },
+    {
+      "slot": 33,
+      "case_id": "1116e8479c9568725ac634974f237d48670c3ae53875928536ce09209dcb487a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T131443820270Z-bilstm_variant-209c458d",
+        "checkpoint": {
+          "sha256": "d02a9bcec74ed9102b1e677b8fee9117f96fb5a2a49415bad40d64e13573a79f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 2,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 17.990750542026944,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "7c633bd50bbdc8444cb31d43652f12bb1332d7cbc24b271fc4ccc0dd15cac944",
+        "size": 8925
+      }
+    },
+    {
+      "slot": 34,
+      "case_id": "2fe8f5260f30d5d380c36dea949afaf19e52dfbfbc7e6d116fcf23ee372bc1ab",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261031T212806159271Z-bilstm_variant-d944461c",
+        "checkpoint": {
+          "sha256": "8d830fb138ee9d9cf304fc7134caef10647eb5434081763bbe15ecbc52e8a1e2",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 31.639152624993585,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "91941bab782e2d63519f1d3f43ab2a9ddde2e8770d6656d754f0a3863171abdc",
+        "size": 10645
+      }
+    },
+    {
+      "slot": 35,
+      "case_id": "a1675d77de2767bb96faa71bcac9d6e5a6a5f16ea5cbd67414d6b9737344aaf6",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "run_id": "20261101T114315416551Z-bilstm_variant-14434ef2",
+        "checkpoint": {
+          "sha256": "7da9f69e2fcc491bad6770c91f1c1489bf71fbc896309ae5351a7f875bbbb70f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 2,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.074627291993238,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "2c0867e9a14946db480d7a64aedcaf993c219471d6eb34484e1be08fd04c0030",
+        "size": 8891
+      }
+    },
+    {
+      "slot": 36,
+      "case_id": "ac9d1e5c3d6271c877b7dd116258a2734ed8d272c181b24da2ab9a2ff7dbaf39",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T130645083445Z-bilstm_variant-04599407",
+        "checkpoint": {
+          "sha256": "51012bb9d1428d068de7c8961a651be9fa32d3bfbdac48ef1fb49b7d8c26759e",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 2,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.013903791899793,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "9813b5e2375c23bccf273bdf1494123c932fa7643e8abdf9a44fcb11611c0573",
+        "size": 8895
+      }
+    },
+    {
+      "slot": 37,
+      "case_id": "bc1a4f01cf0bb411ce84fd3779a1454c2451e283ce1a1fb4477d44973dfcf99a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "run_id": "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "checkpoint": {
+          "sha256": "c6ac344a16addbac277c5fb2549e1ba44db49754b697ee3b4aa5d7704de454f5",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 2,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.183632374973968,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "4dc2816d40c1055e06ac4cb3ab84125e5e85d274815bc5491e18fb6a77f8e647",
+        "size": 8912
+      }
+    },
+    {
+      "slot": 38,
+      "case_id": "dbd7913715fc864ba726ba685424ea00e1a0a69167a88024feb445871455a39c",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T132235349001Z-bilstm_variant-d95f8f05",
+        "checkpoint": {
+          "sha256": "1f486c614b40c45a1a1029891dd04d0e42f2be6ae86629c62e6e0b88653d0c40",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.066858666948974,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "4abc7cc9cb64a858ce60a0b1b918d4da151777644e8acc52cdec606caa6e1bd5",
+        "size": 8904
+      }
+    },
+    {
+      "slot": 39,
+      "case_id": "df732d54d911f108519e59d2841153feccf99d1312e4f5e5d387433927d82067",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "run_id": "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "checkpoint": {
+          "sha256": "9c9d663bcf6490ce9ac2d0ba5e45abe40cf15feb700b3eb9633fe28e07b5983d",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 2,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 17.544216834008694,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "c901f71fd5eddb316353fdbed98ac8d2d45cae3aca50ad7890b3a8a6b37c4efb",
+        "size": 8888
+      }
+    },
+    {
+      "slot": 40,
+      "case_id": "e0cc82bab4e3fb83b5bfee8bc656a5e50868d605392b720cf4c8b0d5a01a6c11",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261031T213522876591Z-bilstm_variant-7f84fef3",
+        "checkpoint": {
+          "sha256": "d93118f233f3de96555f8f4bfe05839dd8a4d215953489e31eb8b646d5881906",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "ce1b42e509e98ecac0261e93a7b612ffa875006470965967ba4b74df8ed0e36d",
+        "input_digest": "7aa13d822eb8ff293d9f5d57c0ea11b96c82c8e79aabdd64b031b2cc3b62a63b",
+        "source_position": 5159,
+        "raw_token_count": 21,
+        "retained_token_count": 21,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 21,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 18.509151333011687,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ad970ae8766e85120e5964d1086094dda2ab48c50a9a755d10dfce9e3618aac1",
+        "size": 8881
+      }
+    },
+    {
+      "slot": 41,
+      "case_id": "6d08e5a3a564aaee2cffe0008b1c530a737375be6c133b0e39c9ad3692f72ad6",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261101T142142371777Z-bilstm_variant-691127fe",
+        "checkpoint": {
+          "sha256": "d71f6e767316e79f112752c116eee8b2955e557812ceb78046adc9c4dc1e43ae",
+          "size": 8627145
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "6f709fed8a7236be24519a0dc6493ec76ffd14ff99cb31ededb5e10248a98320",
+        "input_digest": "002467a714eabcd5b3cf1d2816a79e530a6488be10f721f9b5f028a5b5808835",
+        "source_position": 665,
+        "raw_token_count": 23,
+        "retained_token_count": 23,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 23,
+      "selected_steps": 4096,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 73.73995937500149,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "875f13d9f6ff8d555b3d2b37820e0acfca145cf817b1289834d0978648b3b70a",
+        "size": 12779
+      }
+    },
+    {
+      "slot": 42,
+      "case_id": "8ce669ddf28ca9def823098e542a4f819f1916fa702c65c93a2eeaa7a4d586bf",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "checkpoint": {
+          "sha256": "7916161414cd5b110759200849bd4e738c78c6a6f1dac1514cf4fe5738da7c27",
+          "size": 8627081
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "6f709fed8a7236be24519a0dc6493ec76ffd14ff99cb31ededb5e10248a98320",
+        "input_digest": "002467a714eabcd5b3cf1d2816a79e530a6488be10f721f9b5f028a5b5808835",
+        "source_position": 665,
+        "raw_token_count": 23,
+        "retained_token_count": 23,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 23,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 34.66553337499499,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "25a9a3e5fafe2ca25cf2005844849d1824d1b7eac5d424e63a0d52887fc72076",
+        "size": 10946
+      }
+    },
+    {
+      "slot": 43,
+      "case_id": "a1cec3ebd700e232346801176ae4fb5af62ac640116b9d61feab77d3c726c0c8",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T143722104880Z-bilstm_variant-714d5be7",
+        "checkpoint": {
+          "sha256": "3b60ed44ae9ee0ef7fe3765f2d7bf0a531a9442b6c99ddfcd1d0ce62e370ba29",
+          "size": 8627721
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "6f709fed8a7236be24519a0dc6493ec76ffd14ff99cb31ededb5e10248a98320",
+        "input_digest": "002467a714eabcd5b3cf1d2816a79e530a6488be10f721f9b5f028a5b5808835",
+        "source_position": 665,
+        "raw_token_count": 23,
+        "retained_token_count": 23,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 23,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 22.6666247920366,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "3dccc99cb0962681a1527334bac92d740e499249d5dfa66d84bfbdd59738f414",
+        "size": 9150
+      }
+    },
+    {
+      "slot": 44,
+      "case_id": "ac3fcb38742fcd0c68f0eb1b045b4ddfe8673ba3dcb28c95815a0457d31ab04d",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T143855202959Z-bilstm_variant-a7c192a0",
+        "checkpoint": {
+          "sha256": "610ee0403323e1235933ddbc37c3762b4f66801f515856a037adbe29d8b0acfd",
+          "size": 8627785
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "6f709fed8a7236be24519a0dc6493ec76ffd14ff99cb31ededb5e10248a98320",
+        "input_digest": "002467a714eabcd5b3cf1d2816a79e530a6488be10f721f9b5f028a5b5808835",
+        "source_position": 665,
+        "raw_token_count": 23,
+        "retained_token_count": 23,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 23,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 21.468419458018616,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "9a76aec706e5641e2fc27a534ed5d738ead6508ee482107dd6aa210ac3f64a0c",
+        "size": 9126
+      }
+    },
+    {
+      "slot": 45,
+      "case_id": "c1f2048aa420b46df1a8b1333da7ed5129f7f7fb5366c9a0ef5d432c9d76841c",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "checkpoint": {
+          "sha256": "9b4a26eaec11263368d2d0bd788b0ce67e8d33ca9f4f5157aedfe75ec3163b5a",
+          "size": 8627017
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "6f709fed8a7236be24519a0dc6493ec76ffd14ff99cb31ededb5e10248a98320",
+        "input_digest": "002467a714eabcd5b3cf1d2816a79e530a6488be10f721f9b5f028a5b5808835",
+        "source_position": 665,
+        "raw_token_count": 23,
+        "retained_token_count": 23,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 23,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 19.96495308401063,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "8dc46393240dce8fa6df62d74455ee0e69b78f4eae562c5c4679e1a09da0ece2",
+        "size": 9141
+      }
+    },
+    {
+      "slot": 46,
+      "case_id": "e0b8b09aad91eb0b6c3c3e967b6f66a7755e03af96e7519a1123a85750731215",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T144051759091Z-bilstm_variant-3b6fc2c8",
+        "checkpoint": {
+          "sha256": "668343c98e56cd50cf6baa18ff49fa79ea1bd68fc669178de1ffe38bedd2a4b5",
+          "size": 8627849
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "6f709fed8a7236be24519a0dc6493ec76ffd14ff99cb31ededb5e10248a98320",
+        "input_digest": "002467a714eabcd5b3cf1d2816a79e530a6488be10f721f9b5f028a5b5808835",
+        "source_position": 665,
+        "raw_token_count": 23,
+        "retained_token_count": 23,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 23,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 19.614649125025608,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "bfd195a138b7389fb296f97bb70890dbf1dec5e161c9864e563c26cf8e576825",
+        "size": 9119
+      }
+    },
+    {
+      "slot": 47,
+      "case_id": "2b1ecb8696638203b7f5494f25c35f5d347294f4f91f020d4b8ba7622604160e",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T130645083445Z-bilstm_variant-04599407",
+        "checkpoint": {
+          "sha256": "51012bb9d1428d068de7c8961a651be9fa32d3bfbdac48ef1fb49b7d8c26759e",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 21.03243229095824,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "02b77dd775daef056c15eebf588c679ef71164496d583604cc1e78cf9e409e73",
+        "size": 9426
+      }
+    },
+    {
+      "slot": 48,
+      "case_id": "44d83c7939a915808561cb8493ae42eec6060b951f2d4a3061d180e2241a7163",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "run_id": "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "checkpoint": {
+          "sha256": "9c9d663bcf6490ce9ac2d0ba5e45abe40cf15feb700b3eb9633fe28e07b5983d",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.161204291973263,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "08a09773e65e659e8de9b872ab17cce665ed2ac6b180853433d48579af8389f2",
+        "size": 9387
+      }
+    },
+    {
+      "slot": 49,
+      "case_id": "5b1f5b0e2673c7d39ed725f045d5af56276ccd4c31452f9cf2a8091bbaa6c551",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T131443820270Z-bilstm_variant-209c458d",
+        "checkpoint": {
+          "sha256": "d02a9bcec74ed9102b1e677b8fee9117f96fb5a2a49415bad40d64e13573a79f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.335108791012317,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "a4eb20493ea05f88b7b7f7fb7d839613b2cb7069cec4ae856ade5a75388625e5",
+        "size": 9420
+      }
+    },
+    {
+      "slot": 50,
+      "case_id": "82f3defde1e8b231732b23c5db3a4c01b9bd0fad890d8ecb4335d261575e0c2f",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "run_id": "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "checkpoint": {
+          "sha256": "c6ac344a16addbac277c5fb2549e1ba44db49754b697ee3b4aa5d7704de454f5",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.263050250010565,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "fa354424c30c64b8019abda13b5a52230360b2fdc58bf14d5b262c9a5d4ae24f",
+        "size": 9373
+      }
+    },
+    {
+      "slot": 51,
+      "case_id": "c1be8b0966494ecdfc83cd431b6c59cafde33fcbe90d9f702c68a4e61798db36",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T132235349001Z-bilstm_variant-d95f8f05",
+        "checkpoint": {
+          "sha256": "1f486c614b40c45a1a1029891dd04d0e42f2be6ae86629c62e6e0b88653d0c40",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.20817166706547,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "b1a7adb2b50011c1f41d47920ca3f102213fd2f1f44110264713cdd1258826fe",
+        "size": 9429
+      }
+    },
+    {
+      "slot": 52,
+      "case_id": "c72c8a06cdf8f4b8548a4ba204344a0663d37d809797e595260836751c9d6d9b",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "run_id": "20261101T114315416551Z-bilstm_variant-14434ef2",
+        "checkpoint": {
+          "sha256": "7da9f69e2fcc491bad6770c91f1c1489bf71fbc896309ae5351a7f875bbbb70f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.08736887492705,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "c58415122bedd4190dd958d568c6f75d67e798044ad01b5b85efbd3d10370e77",
+        "size": 9379
+      }
+    },
+    {
+      "slot": 53,
+      "case_id": "ddb0fd9a990b6ef3d03cb3ab2047b774a38f3c3b34c9fcef16d7c025b58f52aa",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261031T214248653163Z-bilstm_variant-e09ec85a",
+        "checkpoint": {
+          "sha256": "81f2da9edf6f143a40b1eefa11d83e23b3cb65c3b3776a0cbbf91c2ab588ba09",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.74207620904781,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ac513f1fa5eb40e660e9a10fe9b68b2ec041d4dc457d4dfbd02d36d041c7e28a",
+        "size": 9398
+      }
+    },
+    {
+      "slot": 54,
+      "case_id": "e49bdc3c6aa1d5fe573ffebef8a28a336309a780119c95f2220e22a8648529e1",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261031T213522876591Z-bilstm_variant-7f84fef3",
+        "checkpoint": {
+          "sha256": "d93118f233f3de96555f8f4bfe05839dd8a4d215953489e31eb8b646d5881906",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 37.36551812500693,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "786343dcc74f071d5fd92cb323e9715ccd0ba4ac26fc05bcc04b439cd8ca27e6",
+        "size": 11268
+      }
+    },
+    {
+      "slot": 55,
+      "case_id": "e78c13519f17308f5e1a3c370d26d04d97140c4a2fa459b09cdb77591bfddaa5",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261031T212806159271Z-bilstm_variant-d944461c",
+        "checkpoint": {
+          "sha256": "8d830fb138ee9d9cf304fc7134caef10647eb5434081763bbe15ecbc52e8a1e2",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "b56e51167e4db9f212a5ffd9cc96380fe691081c8629c11edc10a98cb156b91c",
+        "input_digest": "dd38e82b01b9f991c01d2e092c83af30aa8221e1c39f1248ac5fafa5980b60fd",
+        "source_position": 3346,
+        "raw_token_count": 25,
+        "retained_token_count": 25,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 25,
+      "selected_steps": 4096,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 79.96419824997429,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "a7879087bffe7b6f0f846c785a5bbb8cd29db08d2cb270506078e431920c3379",
+        "size": 13174
+      }
+    },
+    {
+      "slot": 56,
+      "case_id": "186612eea2b63f00251f5862ecb528e1e724ca5baec834eb253259f9fae8bf5b",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T143722104880Z-bilstm_variant-714d5be7",
+        "checkpoint": {
+          "sha256": "3b60ed44ae9ee0ef7fe3765f2d7bf0a531a9442b6c99ddfcd1d0ce62e370ba29",
+          "size": 8627721
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "16ac73909a099a9c93e5ca6e719491f6f68066a1830567a48740cb5e3c77dfce",
+        "input_digest": "bca3fef014a95f3826c5dc8e0338d46b173aac721da7c447ba4bf32a35fe3416",
+        "source_position": 470,
+        "raw_token_count": 26,
+        "retained_token_count": 26,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 26,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.812987082987092,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "645dc6ac3bb596a337bb140ead1e36c15df464588b2e6a03f5166201ca402167",
+        "size": 9495
+      }
+    },
+    {
+      "slot": 57,
+      "case_id": "1dc64339e04f30fe59e81da72bc6e2bc28a417027f4d3d056cbb3f61753f82db",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "checkpoint": {
+          "sha256": "9b4a26eaec11263368d2d0bd788b0ce67e8d33ca9f4f5157aedfe75ec3163b5a",
+          "size": 8627017
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "16ac73909a099a9c93e5ca6e719491f6f68066a1830567a48740cb5e3c77dfce",
+        "input_digest": "bca3fef014a95f3826c5dc8e0338d46b173aac721da7c447ba4bf32a35fe3416",
+        "source_position": 470,
+        "raw_token_count": 26,
+        "retained_token_count": 26,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 26,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.753760332940146,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "6b32971f625b7a5fd239c9f6028cfae277fe090f98abf83c46c5e3ccab1a36bc",
+        "size": 9520
+      }
+    },
+    {
+      "slot": 58,
+      "case_id": "20087d2309610a1253485c5ed40048a0418881b38bb5304ae8e7a580e6c58d82",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261101T142142371777Z-bilstm_variant-691127fe",
+        "checkpoint": {
+          "sha256": "d71f6e767316e79f112752c116eee8b2955e557812ceb78046adc9c4dc1e43ae",
+          "size": 8627145
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "16ac73909a099a9c93e5ca6e719491f6f68066a1830567a48740cb5e3c77dfce",
+        "input_digest": "bca3fef014a95f3826c5dc8e0338d46b173aac721da7c447ba4bf32a35fe3416",
+        "source_position": 470,
+        "raw_token_count": 26,
+        "retained_token_count": 26,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 26,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 37.20327087503392,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "328c591fd19deef6db93ac2f29ab7d6bfdabc2b27f7b39889d1abd1777dc1f1c",
+        "size": 11419
+      }
+    },
+    {
+      "slot": 59,
+      "case_id": "ad7b09827fcba929776014d631a2f57ee54bb74290fd2723a4c65c10b044efdb",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "checkpoint": {
+          "sha256": "7916161414cd5b110759200849bd4e738c78c6a6f1dac1514cf4fe5738da7c27",
+          "size": 8627081
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "16ac73909a099a9c93e5ca6e719491f6f68066a1830567a48740cb5e3c77dfce",
+        "input_digest": "bca3fef014a95f3826c5dc8e0338d46b173aac721da7c447ba4bf32a35fe3416",
+        "source_position": 470,
+        "raw_token_count": 26,
+        "retained_token_count": 26,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 26,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 37.15349508298095,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ced8e8ad1f9c65dc420d9f91be13b4a5757c5096a16b9672c2291b0fbea31de4",
+        "size": 11401
+      }
+    },
+    {
+      "slot": 60,
+      "case_id": "e9c8dd8881524fb7cd28742f89e764f667a0fe8c90873e78ef083867fdd98593",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T144051759091Z-bilstm_variant-3b6fc2c8",
+        "checkpoint": {
+          "sha256": "668343c98e56cd50cf6baa18ff49fa79ea1bd68fc669178de1ffe38bedd2a4b5",
+          "size": 8627849
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "16ac73909a099a9c93e5ca6e719491f6f68066a1830567a48740cb5e3c77dfce",
+        "input_digest": "bca3fef014a95f3826c5dc8e0338d46b173aac721da7c447ba4bf32a35fe3416",
+        "source_position": 470,
+        "raw_token_count": 26,
+        "retained_token_count": 26,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 26,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.88728166697547,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "f715b4b9ee85f8eb6f443312efdce5ff5cf252e250cfbc0df42424bf2a85add5",
+        "size": 9479
+      }
+    },
+    {
+      "slot": 61,
+      "case_id": "fb407dc1c1db1c17b4faf28518740b1788524723de94c307645a2f9a00ed071d",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T143855202959Z-bilstm_variant-a7c192a0",
+        "checkpoint": {
+          "sha256": "610ee0403323e1235933ddbc37c3762b4f66801f515856a037adbe29d8b0acfd",
+          "size": 8627785
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "16ac73909a099a9c93e5ca6e719491f6f68066a1830567a48740cb5e3c77dfce",
+        "input_digest": "bca3fef014a95f3826c5dc8e0338d46b173aac721da7c447ba4bf32a35fe3416",
+        "source_position": 470,
+        "raw_token_count": 26,
+        "retained_token_count": 26,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 26,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 20.845255749998614,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "86ab2d52b0979c6f60fd6282e90602bc95607f48a494cd2dc3251983628dc25d",
+        "size": 9520
+      }
+    },
+    {
+      "slot": 62,
+      "case_id": "0fc16e58ebcb28720cfdca72432ec26abf626821e66a1bbd2ed175bfed5873ed",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261101T142142371777Z-bilstm_variant-691127fe",
+        "checkpoint": {
+          "sha256": "d71f6e767316e79f112752c116eee8b2955e557812ceb78046adc9c4dc1e43ae",
+          "size": 8627145
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "7ea6cdadf4b76ccb52fd70de20855b0cdeb8751f909e0d96ff329bdc7f73a188",
+        "input_digest": "da589e7896c511158f210efd3636c945d382b28f4e93de56f0a86a18d6148180",
+        "source_position": 690,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 40.5877138330834,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "c7e244f0ea8e8805e329e30ae5acc4c18903a9324dca80a83975f17ce4adf7b0",
+        "size": 11989
+      }
+    },
+    {
+      "slot": 63,
+      "case_id": "46f3741093880bc1003278a38d39b24adfd908cd3b1b074b3c25e544c3198dd1",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261031T214248653163Z-bilstm_variant-e09ec85a",
+        "checkpoint": {
+          "sha256": "81f2da9edf6f143a40b1eefa11d83e23b3cb65c3b3776a0cbbf91c2ab588ba09",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 4096,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 89.70254399999976,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "59605ca1d0766359fdf4cf844bc95dc560a661a3cfca69ae76e435aa7ab808cf",
+        "size": 14256
+      }
+    },
+    {
+      "slot": 64,
+      "case_id": "4799586cb644ebe8bbe0313fba2f44af901d2bc3bb0c221726bfd7c10d29c450",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "checkpoint": {
+          "sha256": "7916161414cd5b110759200849bd4e738c78c6a6f1dac1514cf4fe5738da7c27",
+          "size": 8627081
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "7ea6cdadf4b76ccb52fd70de20855b0cdeb8751f909e0d96ff329bdc7f73a188",
+        "input_digest": "da589e7896c511158f210efd3636c945d382b28f4e93de56f0a86a18d6148180",
+        "source_position": 690,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 2048,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "worker_seconds": 40.8166439589113,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "e29a0415f27078dfa320371575de8d8dc9784f502ac8fc513f5cf759010d9d69",
+        "size": 11991
+      }
+    },
+    {
+      "slot": 65,
+      "case_id": "4e4c3e2afe43a413a29a0eb108d18dd49aa6e14aa3403ccc05d16ffacc006e74",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T132235349001Z-bilstm_variant-d95f8f05",
+        "checkpoint": {
+          "sha256": "1f486c614b40c45a1a1029891dd04d0e42f2be6ae86629c62e6e0b88653d0c40",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 23.339424792095087,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "6305dfb3b838b1917dbf863dcfdb9410b03729556d797f188ee8ad31abceaec0",
+        "size": 10064
+      }
+    },
+    {
+      "slot": 66,
+      "case_id": "5541cc10f7a345efde90a60c577811be8c4f2d215ddd5dec4488c9b4eb05bf67",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T130645083445Z-bilstm_variant-04599407",
+        "checkpoint": {
+          "sha256": "51012bb9d1428d068de7c8961a651be9fa32d3bfbdac48ef1fb49b7d8c26759e",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 23.236478666891344,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "16c2f6602769258c505a416b235db234999e61268c35bf7b78b7828ac1406607",
+        "size": 10046
+      }
+    },
+    {
+      "slot": 67,
+      "case_id": "5b75715a8011cb27cd928a5a3888853acecb3a036936cd12909eb270dde04cb5",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261031T213522876591Z-bilstm_variant-7f84fef3",
+        "checkpoint": {
+          "sha256": "d93118f233f3de96555f8f4bfe05839dd8a4d215953489e31eb8b646d5881906",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "numerical_failure",
+      "reasons": [
+        "max_resolution",
+        "token_stability_last_pair"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 87.84923787496518,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ead236e2d452d39959445d8cf1d67ed54d939eba6f0c0c064812b6335c3ea8eb",
+        "size": 13376
+      }
+    },
+    {
+      "slot": 68,
+      "case_id": "615d12ac9c382ca01e7e8f0025889f59418f9617134ba80fa48f1260f914526a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T131443820270Z-bilstm_variant-209c458d",
+        "checkpoint": {
+          "sha256": "d02a9bcec74ed9102b1e677b8fee9117f96fb5a2a49415bad40d64e13573a79f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 23.36009958293289,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "0daba12b59b6e28a1d9e5630fb6a2161986566b0da713feb0082621ebe86e870",
+        "size": 10060
+      }
+    },
+    {
+      "slot": 69,
+      "case_id": "7b32538ab16ecc4937a0b57dba80d1a66cce43eb06e7a1f3fbddf241e1c71246",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261031T212806159271Z-bilstm_variant-d944461c",
+        "checkpoint": {
+          "sha256": "8d830fb138ee9d9cf304fc7134caef10647eb5434081763bbe15ecbc52e8a1e2",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "numerical_failure",
+      "reasons": [
+        "max_resolution",
+        "token_stability_last_pair"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 86.97040887502953,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "e6e538eccd0b294805ded70f32682811d621c236d52ddb93edbbaaeb47d953b3",
+        "size": 13393
+      }
+    },
+    {
+      "slot": 70,
+      "case_id": "9ebccd0e6ab1a0ec2f68134b0c14cb23a8dd4251a43189994e04cb47c492b291",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "run_id": "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "checkpoint": {
+          "sha256": "c6ac344a16addbac277c5fb2549e1ba44db49754b697ee3b4aa5d7704de454f5",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 23.437784750014544,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "9d5d992049a8675fc993a14af8ebd1b21ae52847bbb65523020e6520d23fb28d",
+        "size": 10032
+      }
+    },
+    {
+      "slot": 71,
+      "case_id": "9f5a5f19bf4de0188914f957a756f9d8992cbadf6752816cf8547670bc18c554",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T144051759091Z-bilstm_variant-3b6fc2c8",
+        "checkpoint": {
+          "sha256": "668343c98e56cd50cf6baa18ff49fa79ea1bd68fc669178de1ffe38bedd2a4b5",
+          "size": 8627849
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "7ea6cdadf4b76ccb52fd70de20855b0cdeb8751f909e0d96ff329bdc7f73a188",
+        "input_digest": "da589e7896c511158f210efd3636c945d382b28f4e93de56f0a86a18d6148180",
+        "source_position": 690,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 22.49374554201495,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "bac31239c652d1d778d8ac79f762d1a77ae43bdc3a1ceb9e97f78ee12e5a2eab",
+        "size": 9941
+      }
+    },
+    {
+      "slot": 72,
+      "case_id": "b93c8fbb09ecdfb538f411667c470584e831c4a4d7cee35592f68a37733d802c",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T143855202959Z-bilstm_variant-a7c192a0",
+        "checkpoint": {
+          "sha256": "610ee0403323e1235933ddbc37c3762b4f66801f515856a037adbe29d8b0acfd",
+          "size": 8627785
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "7ea6cdadf4b76ccb52fd70de20855b0cdeb8751f909e0d96ff329bdc7f73a188",
+        "input_digest": "da589e7896c511158f210efd3636c945d382b28f4e93de56f0a86a18d6148180",
+        "source_position": 690,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 22.683366208104417,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "dd1378145302a58ec0aad47f5ea39441a0e4678135ee4604a1767b1f78c3eca5",
+        "size": 9960
+      }
+    },
+    {
+      "slot": 73,
+      "case_id": "c198571a0ab4e0b9b7cf1315c1eb329bbc3fc0877bd557ea440fde2c65e7d3f4",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "checkpoint": {
+          "sha256": "9b4a26eaec11263368d2d0bd788b0ce67e8d33ca9f4f5157aedfe75ec3163b5a",
+          "size": 8627017
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "7ea6cdadf4b76ccb52fd70de20855b0cdeb8751f909e0d96ff329bdc7f73a188",
+        "input_digest": "da589e7896c511158f210efd3636c945d382b28f4e93de56f0a86a18d6148180",
+        "source_position": 690,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 22.67496754194144,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "baab45025693f90e87578a2fecfbd6bc1d7217d3c2a18c63092d6fddd3e131ff",
+        "size": 9967
+      }
+    },
+    {
+      "slot": 74,
+      "case_id": "c5662172afaffca2ada90a1cb346a103aae005cf692596d07bcc94111b436966",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T143722104880Z-bilstm_variant-714d5be7",
+        "checkpoint": {
+          "sha256": "3b60ed44ae9ee0ef7fe3765f2d7bf0a531a9442b6c99ddfcd1d0ce62e370ba29",
+          "size": 8627721
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "7ea6cdadf4b76ccb52fd70de20855b0cdeb8751f909e0d96ff329bdc7f73a188",
+        "input_digest": "da589e7896c511158f210efd3636c945d382b28f4e93de56f0a86a18d6148180",
+        "source_position": 690,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 22.854937458992936,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "210f179f2349b36bedd56eb5e83510eb9d1358d62b8d9d7880f25451f570b578",
+        "size": 9968
+      }
+    },
+    {
+      "slot": 75,
+      "case_id": "d3a6a362d7980b52ab081a59452af569241d85b48025e2ffd8501a9e23091d76",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "run_id": "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "checkpoint": {
+          "sha256": "9c9d663bcf6490ce9ac2d0ba5e45abe40cf15feb700b3eb9633fe28e07b5983d",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 23.391993042081594,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "a46b78610774e0c5b1268b73ec7ed69b267ecc14eeb5b6f16a3729bf7a22885c",
+        "size": 10014
+      }
+    },
+    {
+      "slot": 76,
+      "case_id": "efdd01043a08bcf7d82176c607ed340601a97d981eb2a984ac1227cfbbe3771c",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "run_id": "20261101T114315416551Z-bilstm_variant-14434ef2",
+        "checkpoint": {
+          "sha256": "7da9f69e2fcc491bad6770c91f1c1489bf71fbc896309ae5351a7f875bbbb70f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "cc0590e7618a656fe92a6a4485b452780357e2608fbdb0a2eb4ceb934452491a",
+        "input_digest": "ef9351195236ef686fdc4fea57e2387c01703da44e9aba479dfff89c1714f1fa",
+        "source_position": 3395,
+        "raw_token_count": 30,
+        "retained_token_count": 30,
+        "target": 1,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 30,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 22.995453208102845,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "778cebbc408c9c88f5cbd3f15bd516b1f3143199eee06eece218c26a85bf8a1e",
+        "size": 10037
+      }
+    },
+    {
+      "slot": 77,
+      "case_id": "00f9ab0e8d02132b8f12db5a2528fb166e6c79bdc8fea2102767e56f4511eacd",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T144051759091Z-bilstm_variant-3b6fc2c8",
+        "checkpoint": {
+          "sha256": "668343c98e56cd50cf6baa18ff49fa79ea1bd68fc669178de1ffe38bedd2a4b5",
+          "size": 8627849
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "612b64dc7d7f09ce8a6685ee5856bbd48906a09da9f16254ec317e3474a19e75",
+        "input_digest": "01c3b71f94fef52617b04b9dd2d90616be4292117182c26a5891ddd4855e3d85",
+        "source_position": 148,
+        "raw_token_count": 62,
+        "retained_token_count": 62,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 62,
+      "selected_steps": 4096,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 156.0527007499477,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "ed3086e57af81caea0abf517eb9cd74a4db9c20360db70f71b1a5f1919e2233f",
+        "size": 19883
+      }
+    },
+    {
+      "slot": 78,
+      "case_id": "6956feba6cde90dd6354a192829e873e0a747ddf762cb2a9c5c2dc96e84c9c94",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T143855202959Z-bilstm_variant-a7c192a0",
+        "checkpoint": {
+          "sha256": "610ee0403323e1235933ddbc37c3762b4f66801f515856a037adbe29d8b0acfd",
+          "size": 8627785
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "612b64dc7d7f09ce8a6685ee5856bbd48906a09da9f16254ec317e3474a19e75",
+        "input_digest": "01c3b71f94fef52617b04b9dd2d90616be4292117182c26a5891ddd4855e3d85",
+        "source_position": 148,
+        "raw_token_count": 62,
+        "retained_token_count": 62,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 62,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 42.00426937500015,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "4888f3533864cd9288eb04008196e51ad91707d3a2c90a40badc4349e8282fb0",
+        "size": 13817
+      }
+    },
+    {
+      "slot": 79,
+      "case_id": "96c1b96f7bcaa59f08415da9ab658c75a9fc7ba053187238f1f7b719892ed912",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261101T142017462270Z-bilstm_variant-c5bc00ad",
+        "checkpoint": {
+          "sha256": "7916161414cd5b110759200849bd4e738c78c6a6f1dac1514cf4fe5738da7c27",
+          "size": 8627081
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "612b64dc7d7f09ce8a6685ee5856bbd48906a09da9f16254ec317e3474a19e75",
+        "input_digest": "01c3b71f94fef52617b04b9dd2d90616be4292117182c26a5891ddd4855e3d85",
+        "source_position": 148,
+        "raw_token_count": 62,
+        "retained_token_count": 62,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "numerical_failure",
+      "reasons": [
+        "max_resolution",
+        "token_stability_last_pair"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "worker_seconds": 156.2532506249845,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "95c8f5d0fee21b08e2273ada0d8083b28683ad590038d37e239f465000b59282",
+        "size": 18287
+      }
+    },
+    {
+      "slot": 80,
+      "case_id": "a16cd293206d2cba00cbfdd6faf7b2bec87ca3c92bae4222e4ed561cf7b4e254",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 42,
+        "run_id": "20261101T141914862460Z-bilstm_variant-dd275e0d",
+        "checkpoint": {
+          "sha256": "9b4a26eaec11263368d2d0bd788b0ce67e8d33ca9f4f5157aedfe75ec3163b5a",
+          "size": 8627017
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "612b64dc7d7f09ce8a6685ee5856bbd48906a09da9f16254ec317e3474a19e75",
+        "input_digest": "01c3b71f94fef52617b04b9dd2d90616be4292117182c26a5891ddd4855e3d85",
+        "source_position": 148,
+        "raw_token_count": 62,
+        "retained_token_count": 62,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 62,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 42.11599366599694,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "93770881f2643359f15596b57830edd8b1545dedc0b1d9b76f45280557ec82fd",
+        "size": 13932
+      }
+    },
+    {
+      "slot": 81,
+      "case_id": "a46c581c07581cc9255696d1d4163df7291964634970051e661c29d26a1dfe38",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T143722104880Z-bilstm_variant-714d5be7",
+        "checkpoint": {
+          "sha256": "3b60ed44ae9ee0ef7fe3765f2d7bf0a531a9442b6c99ddfcd1d0ce62e370ba29",
+          "size": 8627721
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "612b64dc7d7f09ce8a6685ee5856bbd48906a09da9f16254ec317e3474a19e75",
+        "input_digest": "01c3b71f94fef52617b04b9dd2d90616be4292117182c26a5891ddd4855e3d85",
+        "source_position": 148,
+        "raw_token_count": 62,
+        "retained_token_count": 62,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 62,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 42.19258162507322,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "63824fc96afe6f7cdfeac338ddd394844f5b2ddeaa0333fec222fdf617f0e92d",
+        "size": 13946
+      }
+    },
+    {
+      "slot": 82,
+      "case_id": "f27e69233cf6e6d3fa5054ebbca73c2378ad98ef22269f5043e52332694fcfcd",
+      "context": {
+        "dataset": "cdsc_e",
+        "variant": "cdsc_e--bilstm--b--scratch",
+        "seed": 44,
+        "run_id": "20261101T142142371777Z-bilstm_variant-691127fe",
+        "checkpoint": {
+          "sha256": "d71f6e767316e79f112752c116eee8b2955e557812ceb78046adc9c4dc1e43ae",
+          "size": 8627145
+        },
+        "cohort": {
+          "sha256": "434abaf64df4f523dccaf269705c31c9110f34e58180472dd4b07f77485ebc53",
+          "size": 55507
+        },
+        "example_id": "612b64dc7d7f09ce8a6685ee5856bbd48906a09da9f16254ec317e3474a19e75",
+        "input_digest": "01c3b71f94fef52617b04b9dd2d90616be4292117182c26a5891ddd4855e3d85",
+        "source_position": 148,
+        "raw_token_count": 62,
+        "retained_token_count": 62,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 62,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 48.6640160420211,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "94a7d1bfa9f9466cc281e93295176849a79bfa8fc421270697c36d761c76aa1e",
+        "size": 13815
+      }
+    },
+    {
+      "slot": 83,
+      "case_id": "4a9b28feaa9b7ff4a4877fc546362b8c62bba2f3abfd3e163eea06601891191a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 44,
+        "run_id": "20261101T114315416551Z-bilstm_variant-14434ef2",
+        "checkpoint": {
+          "sha256": "7da9f69e2fcc491bad6770c91f1c1489bf71fbc896309ae5351a7f875bbbb70f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 111,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 105.12749258300755,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "737d2ec80d2367b617c2f2a105271562187abf91bcd7c574d4d0c9535271dfa6",
+        "size": 19779
+      }
+    },
+    {
+      "slot": 84,
+      "case_id": "69b23c1d12b8936bacf15404ceda7cea362700df3d21f6726a7bae05ce553b8a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 43,
+        "run_id": "20261101T131443820270Z-bilstm_variant-209c458d",
+        "checkpoint": {
+          "sha256": "d02a9bcec74ed9102b1e677b8fee9117f96fb5a2a49415bad40d64e13573a79f",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 111,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 97.77224858303089,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "53d147a9313f150a6faef0d62a38b9e6544862c3e772f19cd87cb7e630daaadb",
+        "size": 19879
+      }
+    },
+    {
+      "slot": 85,
+      "case_id": "9e30b06da7afbb0d89b3f84ce92d0c8f1ffd6cff1ba59f15383276f136c9d80a",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 42,
+        "run_id": "20261101T130645083445Z-bilstm_variant-04599407",
+        "checkpoint": {
+          "sha256": "51012bb9d1428d068de7c8961a651be9fa32d3bfbdac48ef1fb49b7d8c26759e",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 111,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 93.75926216703374,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "b1397c85683a18f8ad7701a21d27b1084de127afe458ca59f242875b28e3ff99",
+        "size": 20127
+      }
+    },
+    {
+      "slot": 86,
+      "case_id": "b5e34487e6329fcc1600bc84ad3a9a3d1c29b428d3c43dd19cebec0ff799880b",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--scratch",
+        "seed": 43,
+        "run_id": "20261031T213522876591Z-bilstm_variant-7f84fef3",
+        "checkpoint": {
+          "sha256": "d93118f233f3de96555f8f4bfe05839dd8a4d215953489e31eb8b646d5881906",
+          "size": 17445513
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "timeout",
+      "reasons": [
+        "time_limit"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [],
+      "worker_seconds": 180.03834599989932,
+      "time_censored": true,
+      "case_fingerprint": {
+        "sha256": "00d29bc3de4a792da10128d6a67a47e64ee9eddc13d92b2fbf94f5ed955a7cbf",
+        "size": 3564
+      }
+    },
+    {
+      "slot": 87,
+      "case_id": "cc80e614413a287efa9ab25d12db561a59831a5421ac2fc76897708c09d3dcba",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 42,
+        "run_id": "20261101T113005662552Z-bilstm_variant-ec1461c7",
+        "checkpoint": {
+          "sha256": "c6ac344a16addbac277c5fb2549e1ba44db49754b697ee3b4aa5d7704de454f5",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 111,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 93.86312016600277,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "9a4f47ab614836f0a9d8bc9b3ebd219b8102f72bdba2dd0a0bcde64fa6ec2690",
+        "size": 19987
+      }
+    },
+    {
+      "slot": 88,
+      "case_id": "dd18f2bb6df26487d32f3167a75763c97417d23073c22d21023383a8d2c93ade",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--glove",
+        "seed": 43,
+        "run_id": "20261101T113644276017Z-bilstm_variant-3e4604ba",
+        "checkpoint": {
+          "sha256": "9c9d663bcf6490ce9ac2d0ba5e45abe40cf15feb700b3eb9633fe28e07b5983d",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "timeout",
+      "reasons": [
+        "time_limit"
+      ],
+      "accessible_score_count": null,
+      "selected_steps": null,
+      "completed_levels": [],
+      "worker_seconds": 180.02760004193988,
+      "time_censored": true,
+      "case_fingerprint": {
+        "sha256": "e6e996d028ee1aac12dcbe859c2f912f797092d2d0b5dca8dc0cf451e87bb4f1",
+        "size": 3563
+      }
+    },
+    {
+      "slot": 89,
+      "case_id": "fb1076ce4b3886a71e5e57d4bb906e395b647d1005aa8154fb51bf5af0a1daf5",
+      "context": {
+        "dataset": "snli",
+        "variant": "snli--bilstm--b--fasttext",
+        "seed": 44,
+        "run_id": "20261101T132235349001Z-bilstm_variant-d95f8f05",
+        "checkpoint": {
+          "sha256": "1f486c614b40c45a1a1029891dd04d0e42f2be6ae86629c62e6e0b88653d0c40",
+          "size": 17446153
+        },
+        "cohort": {
+          "sha256": "ef5aa18f312327081227f0e314556065ecab999a0779b1b59475a16fff428cd6",
+          "size": 386507
+        },
+        "example_id": "83cd3ebbdbd82e90c23742d5a0f731dfb3fd4e1551cb24650fd7eb5b2be96041",
+        "input_digest": "1561e1fd58bd2b8260a4a648d18e45e4b672d837db4a8e13368d159325a79d38",
+        "source_position": 5134,
+        "raw_token_count": 111,
+        "retained_token_count": 111,
+        "target": 0,
+        "source_split": "val",
+        "baseline": "pad",
+        "score": "logit",
+        "target_policy": "fixed_original_predicted_class",
+        "score_layout": "encoded_token_positions",
+        "metric_scope": "raw_token_numerical_diagnostics_only"
+      },
+      "origin": "measured",
+      "status": "accepted",
+      "reasons": [],
+      "accessible_score_count": 111,
+      "selected_steps": 1024,
+      "completed_levels": [
+        256,
+        512,
+        1024
+      ],
+      "worker_seconds": 94.51563129096758,
+      "time_censored": false,
+      "case_fingerprint": {
+        "sha256": "dbec28b2f627de180f45baa6fbab0137821b991c66efa18e0d69a1dcd27b4c2f",
+        "size": 20006
+      }
+    }
+  ],
+  "costs": {
+    "imported": {
+      "cases": 5,
+      "sum_worker_seconds": 471.7992877920624,
+      "median_worker_seconds": 75.46656400000211,
+      "timeout_cases": 2,
+      "interpretation": "observed worker times including load; timeout cost is censored"
+    },
+    "measured": {
+      "cases": 85,
+      "sum_worker_seconds": 3201.957550251973,
+      "median_worker_seconds": 21.468419458018616,
+      "timeout_cases": 2,
+      "interpretation": "observed worker times including load; timeout cost is censored"
+    }
+  },
+  "protocol_adopted": false,
+  "scientific_metrics_computed": false,
+  "inputs": {
+    "plan": {
+      "sha256": "b012d8004897619a3ac773857f983978e326e4c5f2cd404840c4beea75eb23e9",
+      "size": 114182
+    },
+    "captured_index": {
+      "sha256": "a5ec5826e3dfdbd685213a225f66eb9678edbc81683c160622eef87d62e5a126",
+      "size": 19670
+    },
+    "analysis_source": {
+      "sha256": "c33cabae2ee142c13510df62a4ac1ddd42a8691b69783590f8cf675118aefbaf",
+      "size": 6074
+    }
+  }
+}

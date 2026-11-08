@@ -1,0 +1,45 @@
+{
+  "method": "diagnostic_adaptive_simpson_float64_without_local_completeness",
+  "variant": "polemo2--bilstm--text--scratch",
+  "baseline": "pad",
+  "source": "observed stdout of initial diagnostic process; final third-row tight run interrupted after local control disproved estimator reliability",
+  "observations": [
+    {
+      "row": 0,
+      "tolerance": 0.0001,
+      "evaluations": 941,
+      "estimator_converged": true,
+      "convergence_delta": 2.6189535260456864e-06
+    },
+    {
+      "row": 0,
+      "tolerance": 1e-05,
+      "evaluations": 1665,
+      "estimator_converged": true,
+      "convergence_delta": -7.290998356168643e-07
+    },
+    {
+      "row": 1,
+      "tolerance": 0.0001,
+      "evaluations": 961,
+      "estimator_converged": true,
+      "convergence_delta": -1.4263629087629681e-05
+    },
+    {
+      "row": 1,
+      "tolerance": 1e-05,
+      "evaluations": 1717,
+      "estimator_converged": true,
+      "convergence_delta": 1.7982272293437518e-07
+    },
+    {
+      "row": 2,
+      "tolerance": 0.0001,
+      "evaluations": 3745,
+      "estimator_converged": true,
+      "convergence_delta": 0.43922395967202776
+    }
+  ],
+  "complete": false,
+  "conclusion": "Estimator-only convergence is insufficient; require local and global completeness checks."
+}

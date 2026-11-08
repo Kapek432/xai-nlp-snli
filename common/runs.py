@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+from common.experiments import ExperimentIdentity
+
 
 def _key(path: Path, root: Path) -> str:
     return (
@@ -136,6 +138,8 @@ class ExperimentRun:
         kind: str,
         config: dict[str, Any],
         inputs: list[Path],
+        *,
+        experiment: ExperimentIdentity | None = None,
     ) -> None:
         """Create a run directory and record its inputs, configuration and sources.
 
@@ -145,13 +149,21 @@ class ExperimentRun:
             kind: Run category included in its identifier.
             config: Configuration containing the experiment seed and settings.
             inputs: Files whose fingerprints define the run inputs.
+            experiment: Optional variant/seed/phase definition, independent of execution ID.
         """
+        if experiment is not None and config["seed"] != experiment.training_seed:
+            raise ValueError("Run seed must match the experiment training seed")
         self.root = project_root.resolve()
-        self.results_dir = results_dir
+        self.experiment = experiment
+        self.results_dir = (
+            results_dir / "experiments" / experiment.experiment_id
+            if experiment is not None
+            else results_dir
+        )
         self.kind = kind
         self.inputs = inputs
         self.run_id = f"{datetime.now(UTC):%Y%m%dT%H%M%S%fZ}-{kind}-{uuid4().hex[:8]}"
-        self.directory = results_dir / "runs" / self.run_id
+        self.directory = self.results_dir / "runs" / self.run_id
         self.directory.mkdir(parents=True)
         self._publication: dict[Path, Path] = {}
         versions = {"python": platform.python_version()}
@@ -196,6 +208,8 @@ class ExperimentRun:
             "inputs": fingerprint_files(inputs, self.root),
             "source_fingerprints": fingerprint_files(sources, self.root),
         }
+        if experiment is not None:
+            self.manifest["experiment"] = experiment.to_dict()
         for source in sources:
             destination = self.directory / "source" / source.relative_to(self.root)
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -225,6 +239,18 @@ class ExperimentRun:
                 raise ValueError("Published artifacts must belong to this run")
             if not source.is_file():
                 raise FileNotFoundError(source)
+        if self.experiment is not None:
+            namespaces = (
+                self.results_dir.resolve(),
+                self.experiment.artifact_directory(
+                    self.root / "models/experiments", self.run_id
+                ).resolve(),
+            )
+            if any(
+                not any(target.resolve().is_relative_to(base) for base in namespaces)
+                for target in artifacts.values()
+            ):
+                raise ValueError("Experiment publication must remain in its artifact namespace")
         self._publication.update(artifacts)
 
     def _publish(self) -> None:

@@ -1,0 +1,85 @@
+{
+  "scope": "bounded_colab_cli_XAI_local_backup_workflow_implementation_and_verification",
+  "source_commit": "fc76f8249a56c59bc4b552cbd903d94b7df103af",
+  "implementation": {
+    "scripts/colab_xai_backups.py": {
+      "sha256": "f5473e78576dbc30b4941a2c5a096fa6e20a3c2d18f7aa61976535b0da1e27ed",
+      "size": 6822
+    },
+    "scripts/colab_xai_remote.py": {
+      "sha256": "6e57974fa14c9fbec46637dab4fc589c8543a75873e6e95732644b31986375d1",
+      "size": 10463
+    },
+    "scripts/run_colab_xai_cli.py": {
+      "sha256": "8656544d9b31c15a44d768d1fee35c8a4990ebead97cf42938ffdba0cfdcccf7",
+      "size": 12602
+    },
+    "tests/test_colab_xai_cli.py": {
+      "sha256": "b66cc127fde70001f851b5aeefaeabc255239163941de91dfd7c61768ee073d3",
+      "size": 14324
+    }
+  },
+  "full_regression": {
+    "passed": 586,
+    "skipped_cuda": 8,
+    "exit_code": 0
+  },
+  "new_workflow_tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "ruff": "passed_changed_modules_and_tests",
+  "git_diff_check": "passed",
+  "review_findings_reproduced_and_fixed": [
+    "Stop orphan descendants after phase leader exits, before export.",
+    "Protect saved per-example progress when completed job counters are unchanged."
+  ],
+  "live_transport_report": "results/xai_cli_transport_verification.json",
+  "live_transport_report_sha256": "e94bbfcbbb2283ddf65d210e644f770fee5764438ae53b0830939c3a3b6dd14c",
+  "sst2_complete_snapshot": {
+    "directory": "results/large/xai_cli/sst2/352311f7470229a49516e4fe05dfa19d8179456d0674c0ded99786e104b38efc",
+    "name": "c6f58c8bbce639572c37c81796608c1aed66b4a11ba07546f4fdf460826559e2.zip",
+    "size": 166868707,
+    "sha256": "c6f58c8bbce639572c37c81796608c1aed66b4a11ba07546f4fdf460826559e2",
+    "complete": true,
+    "runtime": {
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "python": "3.13.16",
+      "cuda_version": "13.0",
+      "float32_matmul_precision": "highest",
+      "tf32_matmul": false,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "pandas": "2.2.3",
+        "transformers": "5.20.2",
+        "captum": "0.9.0",
+        "tokenizers": "0.23.3",
+        "lime": "0.2.0.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "shap": "0.54.1"
+      }
+    },
+    "completed_research_jobs": 39,
+    "completed_pilot_jobs": 7
+  },
+  "all_four_frozen_inputs_unchanged": true,
+  "plans_verified_for": [
+    "polemo2",
+    "snli",
+    "cdsc_e"
+  ],
+  "default_compute_slice_seconds": 1200,
+  "file_operation_timeout_seconds": 300,
+  "transfer_chunk_bytes": 33554432,
+  "no_GPU_allocated_or_executed_for_workflow_verification": true,
+  "limitations": [
+    "Live CPU roundtrip verified only for a 2 MiB file.",
+    "Two 32 MiB upload parts and 64 MiB remote assembly verified; large download blocked by runtime hostname DNS failure.",
+    "No complete input installation and timed CUDA XAI slice was executed on a live GPU by this new controller.",
+    "Recovery is limited to the last completed local snapshot; the local computer must remain awake and connected.",
+    "Colab resource/compute-unit limits still apply; controller does not create replacement GPU sessions or buy units."
+  ]
+}

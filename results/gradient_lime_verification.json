@@ -1,0 +1,219 @@
+{
+  "scope": "diagnostic_implementation_not_method_quality_evaluation",
+  "device": "cpu",
+  "unique_example_n": 8,
+  "jobs": [
+    {
+      "experiment_id": "stage3_v1--xai--8beb38603d2b344aa8c9e44d9114d4d849640bfefe59ae83b7dac587bc134b7d",
+      "run_id": "20261027T083320709347Z-explanation_evaluation-d4a5ee62",
+      "checkpoint_sha256": "1ee414056b853cda8be433404dbe770417e5050f74969ae513dbd6a825790e7a",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "training_seed": 42,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "cohort_n": 872,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "sst2",
+      "cache_reused": true,
+      "example_ids": [
+        "sst2:test:0:7986da7704789683",
+        "sst2:test:1:efb26083b94a65e4"
+      ],
+      "metric_record_n": 12
+    },
+    {
+      "experiment_id": "stage3_v1--xai--b1eaa9e34665d0fe646b91663dd09fa65733625dd342b4b19022aceb2bc18450",
+      "run_id": "20261027T083321969777Z-explanation_evaluation-26fcbeb2",
+      "checkpoint_sha256": "1ee414056b853cda8be433404dbe770417e5050f74969ae513dbd6a825790e7a",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 101,
+      "cohort_n": 872,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "sst2",
+      "cache_reused": true,
+      "example_ids": [
+        "sst2:test:0:7986da7704789683",
+        "sst2:test:1:efb26083b94a65e4"
+      ],
+      "metric_record_n": 12,
+      "num_samples": 32,
+      "ridge_alpha": 1.0,
+      "kernel_width": 25.0,
+      "fit_r2": [
+        0.5090637006173564,
+        0.40730637114141033
+      ],
+      "unique_model_queries": [
+        26,
+        14
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--be87f7a30db438f80d16ee400bfc61a3735053334321d13158cd7e1c65213450",
+      "run_id": "20261027T083323052159Z-explanation_evaluation-6ccedf7e",
+      "checkpoint_sha256": "3669d6d079c17753a09348517b2318f5dff4c5acf2d2bb873e4c3f54da38dee9",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "training_seed": 42,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "cohort_n": 1000,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "snli",
+      "cache_reused": true,
+      "example_ids": [
+        "snli:test:7312:7ec6feb61e2a6b3e",
+        "snli:test:86:866e9410e62574cf"
+      ],
+      "metric_record_n": 12
+    },
+    {
+      "experiment_id": "stage3_v1--xai--f6eb54a6d2574a80d0ad435fd3fa0320c9a2762628bef07db339db7aa9195628",
+      "run_id": "20261027T083324200229Z-explanation_evaluation-204cec96",
+      "checkpoint_sha256": "3669d6d079c17753a09348517b2318f5dff4c5acf2d2bb873e4c3f54da38dee9",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 101,
+      "cohort_n": 1000,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "snli",
+      "cache_reused": true,
+      "example_ids": [
+        "snli:test:7312:7ec6feb61e2a6b3e",
+        "snli:test:86:866e9410e62574cf"
+      ],
+      "metric_record_n": 12,
+      "num_samples": 32,
+      "ridge_alpha": 1.0,
+      "kernel_width": 25.0,
+      "fit_r2": [
+        0.9484181853194452,
+        0.9781700876981014
+      ],
+      "unique_model_queries": [
+        31,
+        31
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--dc17ec15e468b6d41ea28b2ea4f1cc4e34ed606e2701e7ff480251ce47554d06",
+      "run_id": "20261027T083325449728Z-explanation_evaluation-b46f9192",
+      "checkpoint_sha256": "2899fcd62e74a675d82235a3e1f3da3f210de898536e8674a2b91151d99ba328",
+      "training_run_id": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+      "training_seed": 42,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "cohort_n": 722,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "polemo2",
+      "cache_reused": true,
+      "example_ids": [
+        "polemo2:test:0",
+        "polemo2:test:1"
+      ],
+      "metric_record_n": 12
+    },
+    {
+      "experiment_id": "stage3_v1--xai--8cb1bbb44a1c37aa74ab7522aee4a2d19b1fe129c68b03d9a8e0998a62d794c6",
+      "run_id": "20261027T083326878124Z-explanation_evaluation-65614f11",
+      "checkpoint_sha256": "2899fcd62e74a675d82235a3e1f3da3f210de898536e8674a2b91151d99ba328",
+      "training_run_id": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 101,
+      "cohort_n": 722,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "polemo2",
+      "cache_reused": true,
+      "example_ids": [
+        "polemo2:test:0",
+        "polemo2:test:1"
+      ],
+      "metric_record_n": 12,
+      "num_samples": 32,
+      "ridge_alpha": 1.0,
+      "kernel_width": 25.0,
+      "fit_r2": [
+        0.9726301059478255,
+        0.9578875944346219
+      ],
+      "unique_model_queries": [
+        32,
+        32
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--bcf7eec6c1781c85fbdd99b8a4611d81c262540f150f3146d71407d8c1d8eaaa",
+      "run_id": "20261027T083328080972Z-explanation_evaluation-5036353a",
+      "checkpoint_sha256": "7d19ea6fbcc59db26afdd3580b6a8b84c0053a9d877018426a1e7f6c6d725cca",
+      "training_run_id": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18",
+      "training_seed": 42,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "cohort_n": 1000,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "cdsc_e",
+      "cache_reused": true,
+      "example_ids": [
+        "cdsc_e:test:0",
+        "cdsc_e:test:1"
+      ],
+      "metric_record_n": 12
+    },
+    {
+      "experiment_id": "stage3_v1--xai--79387e557eb39e9c1401e476b8dd267df3592b3e1aaff5fd0d5093f2a9a30c93",
+      "run_id": "20261027T083329325330Z-explanation_evaluation-0bfee51e",
+      "checkpoint_sha256": "7d19ea6fbcc59db26afdd3580b6a8b84c0053a9d877018426a1e7f6c6d725cca",
+      "training_run_id": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 101,
+      "cohort_n": 1000,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "cohort_complete": false,
+      "dataset_id": "cdsc_e",
+      "cache_reused": true,
+      "example_ids": [
+        "cdsc_e:test:0",
+        "cdsc_e:test:1"
+      ],
+      "metric_record_n": 12,
+      "num_samples": 32,
+      "ridge_alpha": 1.0,
+      "kernel_width": 25.0,
+      "fit_r2": [
+        0.9138585230080517,
+        0.8879799059737616
+      ],
+      "unique_model_queries": [
+        32,
+        27
+      ]
+    }
+  ],
+  "explanation_instance_n": 16,
+  "metric_record_n": 96,
+  "paired_comparison_n": 4,
+  "paired_interval_n": 48,
+  "analysis_id": "bootstrap--78d2126a3ee6809524ddfa52756e865ac00587eff36e83680c9d68e4f7e3542d",
+  "analysis_run_id": "20261027T083332892823Z-explanation_statistics-8bb1fc0f",
+  "analysis_path": "results/statistics/bootstrap--78d2126a3ee6809524ddfa52756e865ac00587eff36e83680c9d68e4f7e3542d/statistics.json",
+  "analysis_sha256": "5de4df9400d334dbd2972f023177ccc1cd8e16d2950b50a36377349035fe3ac4"
+}

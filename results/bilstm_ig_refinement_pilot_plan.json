@@ -1,0 +1,126 @@
+{
+  "pilot_id": "96544dc63d7a701d66b065dc8644ce2e1c6773086c272561b3d9d19fd8e27943",
+  "protocol_id": "bilstm_ig_refinement_pilot_v1",
+  "source_campaign_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+  "runtime": {
+    "python": "3.12.12",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "device": "cpu",
+    "torch_threads": 4,
+    "interop_threads": 1
+  },
+  "captum_version": "0.9.0",
+  "baseline": "pad",
+  "dtype": "float64",
+  "case_timeout_seconds": 180,
+  "levels": [
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "minimum_fine_steps": 1024,
+  "acceptance_window": "last two consecutive levels; early failures retained in history",
+  "stop_policy": "first qualifying pair and all controls pass; otherwise max resolution or timeout",
+  "criteria": {
+    "absolute_logit_completeness": 0.01,
+    "token_stability": 0.001,
+    "float32_float64_original_logit": 0.0001,
+    "finite_difference_relative": 0.001
+  },
+  "captum_parity": {
+    "atol": 1e-05,
+    "rtol": 0.0001
+  },
+  "captum_reference_steps": 256,
+  "converged_simpson_reference_token_tolerance": 0.001,
+  "fresh_measurements_only": true,
+  "protocol_adopted": false,
+  "selection_reasons": [
+    "positive_control",
+    "borderline_token_stability",
+    "fine_completeness_failure_short",
+    "largest_token_disagreement",
+    "fine_completeness_failure_long"
+  ],
+  "jobs": [
+    {
+      "job_id": "9ae834e2927a76fab72afea0be39a275f1dc10b84d9c4e4ce7498e05457affbf",
+      "model_index": 6,
+      "example_index": 0,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "532ddca6d510d1c02220f40f75bd4b2412bbb907243238281a0f52208954a7e3",
+      "model_index": 6,
+      "example_index": 1,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "d08efd3bb5177d4e56b9c8553d605da08b3e562d0b4d4cbd17ff806981b0b296",
+      "model_index": 34,
+      "example_index": 1,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "d7d16d4a88930973ac746c9490e294beaf1337c8cb833534da365818898769f8",
+      "model_index": 33,
+      "example_index": 5,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "0aac6f4cf15446dc6f0116e320c4abfe76f08256b664912ee96224a14c3e16d9",
+      "model_index": 35,
+      "example_index": 5,
+      "baseline": "pad"
+    }
+  ],
+  "source_slots": [
+    0,
+    4,
+    79,
+    77,
+    89
+  ],
+  "source_index_fingerprint": {
+    "sha256": "d1d767f9962e29d09218042c5068ed1220afe9d3459b503451c1efae64934ae8",
+    "size": 12204
+  },
+  "source_case_files": {
+    "case-0.json": {
+      "sha256": "e50886050e5286775c909a97b2adb1c2fada3b33fe83990a191b55d82901daff",
+      "size": 26885
+    },
+    "case-4.json": {
+      "sha256": "1f4ee6f311621c02fe266d3c206bc50aa54b347f322e7b6c4572f9b5e6b45e18",
+      "size": 27528
+    },
+    "case-79.json": {
+      "sha256": "14ce8048a59aeb21d27d763c462f3613672d5c1e81cde4926408fce986441893",
+      "size": 27401
+    },
+    "case-77.json": {
+      "sha256": "36cd6082ac099a9d41e4f69210c33bda21d4bfb67a751794bc12c1c9a964ff2f",
+      "size": 33271
+    },
+    "case-89.json": {
+      "sha256": "b15e052c97993f8bb54b171e5ae08e85ffc66b27f7a414da410deebc74f9cd8b",
+      "size": 33214
+    }
+  },
+  "source_files": {
+    "scripts/pilot_bilstm_ig_refinement.py": {
+      "sha256": "4389fcc0761312d846c5afe506fa7cd67a898ba17fcf8486c15b0e2bf8412bae",
+      "size": 14432
+    },
+    "explain/gauss_refinement_diagnostic.py": {
+      "sha256": "0df326f15c11d3961c90a6a8ca35928b86b748a24163d031c2798a430ec3bc25",
+      "size": 2038
+    }
+  },
+  "interpretation": "exploratory difficult-case pilot; not global validation or original-verdict regrading"
+}

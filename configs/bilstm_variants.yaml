@@ -1,0 +1,33 @@
+# Separate from legacy scratch publication and tuning; select NLI A/B via --architecture.
+seed: 42
+experiment_protocol:
+  id: stage3_v1
+  training_seeds: [42, 43, 44]
+paths:
+  data_processed: data/processed
+  results: results
+bilstm_variants:
+  selection_seed: 42
+  tuning_epochs: 4
+  tuning_patience: 2
+  final_epochs: 12
+  final_patience: 3
+  defaults:
+    embed_dim: 300
+    hidden_size: 128
+    num_layers: 1
+    dropout: 0.3
+    min_freq: 2
+    batch_size: 64
+    lr: 0.001
+  datasets:
+    sst2: {max_len: 64}
+    snli: {max_len: 128}
+    polemo2: {max_len: 256}
+    cdsc_e: {max_len: 128}
+  # 16 trials per applicable embedding/dataset, fixed 300d including scratch.
+  grid:
+    hidden_size: [128, 256]
+    lr: [0.001, 0.0005]
+    dropout: [0.2, 0.5]
+    batch_size: [32, 64]

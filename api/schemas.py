@@ -11,6 +11,7 @@ from common.tasks import Language, TaskType
 
 class DatasetOut(BaseModel):
     """Expose dataset identity, source and ordered class labels."""
+
     id: str
     title: str
     task_type: TaskType
@@ -22,6 +23,7 @@ class DatasetOut(BaseModel):
 
 class DatasetMetadata(BaseModel):
     """Identify the dataset, language and task associated with a result."""
+
     dataset_id: str
     task_type: TaskType
     language: Language
@@ -29,6 +31,7 @@ class DatasetMetadata(BaseModel):
 
 class FeatureOut(BaseModel):
     """Expose the availability and project stage of a feature."""
+
     id: str
     stage: int
     status: str
@@ -38,12 +41,14 @@ class FeatureOut(BaseModel):
 
 class CapabilitiesOut(BaseModel):
     """List project stages and their feature flags."""
+
     stages: list[dict[str, Any]]
     features: list[FeatureOut]
 
 
 class ModelOut(DatasetMetadata):
     """Expose a model specification and checkpoint availability."""
+
     id: str
     task: str
     family: str
@@ -58,6 +63,7 @@ class ModelOut(DatasetMetadata):
 
 class MethodOut(BaseModel):
     """Expose an explanation method and its supported model families."""
+
     id: str
     title: str
     description: str
@@ -69,6 +75,7 @@ class MethodOut(BaseModel):
 
 class PredictIn(BaseModel):
     """Specify a model and a sentence or premise/hypothesis pair."""
+
     model_id: str
     text: str | None = None
     premise: str | None = None
@@ -77,12 +84,21 @@ class PredictIn(BaseModel):
 
 class ExplainIn(PredictIn):
     """Request an explanation method and a bounded number of contributions."""
+
     method: str
     top_k: int = Field(default=12, ge=1, le=100)
 
 
+class CompareIn(PredictIn):
+    """Compare a bounded set of unique methods on one original prediction."""
+
+    methods: list[str] = Field(min_length=1, max_length=8)
+    include_faithfulness: bool = True
+
+
 class InputCoverageOut(BaseModel):
     """Report how many input tokens survive model truncation."""
+
     total_tokens: int
     retained_tokens: int
     truncated: bool
@@ -90,7 +106,9 @@ class InputCoverageOut(BaseModel):
 
 class PredictOut(DatasetMetadata):
     """Return class probabilities, the predicted label and input coverage."""
+
     model_id: str
+    run_id: str | None = None
     task: str
     labels: list[str]
     probabilities: list[float]
@@ -99,8 +117,17 @@ class PredictOut(DatasetMetadata):
     input_coverage: InputCoverageOut | None = None
 
 
+class WordCoverageOut(BaseModel):
+    """Report word-based coverage for models without a neural tokenizer."""
+
+    total_words: int
+    retained_words: int
+    truncated: bool
+
+
 class AttributionOut(BaseModel):
     """Represent a signed token or feature contribution in the HTTP API."""
+
     word: str
     importance: float
     segment: str | None
@@ -111,14 +138,53 @@ class AttributionOut(BaseModel):
 
 class ExplainOut(BaseModel):
     """Return the predicted label and its local attribution records."""
+
     model_id: str
+    run_id: str | None = None
     method: str
     predicted_label: str
+    target_index: int | None = None
+    parameters: dict[str, Any] = Field(default_factory=dict)
+    input_coverage: InputCoverageOut | WordCoverageOut | None = None
     attributions: list[AttributionOut]
+
+
+class FaithfulnessPointOut(BaseModel):
+    """Keep per-k single-example measurements and their exact removal protocol."""
+
+    k_percent: float
+    selected_n: int
+    visible_n: int
+    comprehensiveness: float
+    sufficiency: float
+    target_index: int
+    removal: str
+    ranking: str
+
+
+class ComparisonMethodOut(BaseModel):
+    """Report one method, including partial failures without fabricated results."""
+
+    method: str
+    explanation: ExplainOut | None = None
+    explanation_seconds: float = 0
+    error: str | None = None
+    faithfulness: list[FaithfulnessPointOut] = Field(default_factory=list)
+    faithfulness_error: str | None = None
+
+
+class CompareOut(BaseModel):
+    """Bind every compared method to the same input and model prediction."""
+
+    prediction: PredictOut
+    input: PredictIn
+    include_faithfulness: bool
+    methods: list[ComparisonMethodOut]
 
 
 class MetricRow(DatasetMetadata):
     """Represent one model/split result with optional run provenance."""
+
     run_id: str | None = None
     seed: int | None = None
     model: str
@@ -134,6 +200,7 @@ class MetricRow(DatasetMetadata):
 
 class FigureOut(BaseModel):
     """Describe a published figure and its dataset/language scope."""
+
     name: str
     title: str
     url: str

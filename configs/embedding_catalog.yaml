@@ -1,0 +1,26 @@
+# Planned sources only. Each local uncompressed file needs its own verified JSON manifest.
+status: prepared_local_compact_sources
+sources:
+  glove_en_300:
+    kind: glove
+    language: en
+    dimension: 300
+    version: glove.6B.300d
+    member: glove.6B.300d.txt
+    archive: https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip
+    archive_mirror: https://nlp.stanford.edu/data/wordvecs/glove.6B.zip
+    documentation: https://github.com/stanfordnlp/GloVe
+  fasttext_en_300:
+    kind: fasttext
+    language: en
+    dimension: 300
+    version: cc.en.300.vec
+    archive: https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.en.300.vec.gz
+    documentation: https://fasttext.cc/docs/en/crawl-vectors.html
+  fasttext_pl_300:
+    kind: fasttext
+    language: pl
+    dimension: 300
+    version: cc.pl.300.vec
+    archive: https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.pl.300.vec.gz
+    documentation: https://fasttext.cc/docs/en/crawl-vectors.html

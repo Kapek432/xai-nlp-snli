@@ -21,27 +21,34 @@ Protokół obejmuje dobór danych i modeli, ocenę jakości predykcji, porównan
 Porównanie obejmuje trzy poziomy złożoności:
 \begin{enumerate}[leftmargin=*]
   \item \textbf{TF-IDF z regresją logistyczną} --- model liniowy i punkt odniesienia o znanych wkładach cech. W NLI reprezentacje przesłanki i hipotezy rozróżniają, z którego zdania pochodzi cecha. Dodatkowy model otrzymuje wyłącznie hipotezę, co pozwala ocenić informację o etykiecie dostępną bez przesłanki \cite{poliak2018}.
-  \item \textbf{BiLSTM} --- model sekwencyjny z embeddingami uczonymi od zera. W przedstawionych wynikach pary NLI są kodowane jako jeden ciąg z rozróżnieniem granicy zdań (wariant~A). Planowane porównanie obejmuje osobne kodowanie przesłanki i hipotezy (wariant~B) oraz embeddingi GloVe dla EN i fastText dla EN/PL. Wpływ embeddingów badamy przy ustalonej architekturze, a warianty kodowania porównujemy przy tym samym rodzaju embeddingów i protokole oceny.
-  \item \textbf{Transformery} --- planowane dostrojenie DistilBERT dla EN \cite{sanh2019} i HerBERT dla PL \cite{mroczkowski2021herbert}, osobno dla sentymentu i NLI. Odmienne architektury i dane pretreningu ograniczają interpretację różnic między językami.
+  \item \textbf{BiLSTM} --- model sekwencyjny z embeddingami 300D: uczonymi od zera, inicjalizowanymi GloVe dla EN lub fastText dla EN/PL. Zrealizowano kodowanie pary jako jednego ciągu z separatorem (wariant~A) oraz osobne kodowanie zdań współdzielonym enkoderem (wariant~B). W wariancie~B klasyfikator otrzymuje $[u;v;|u-v|;u\odot v]$, gdzie $u$ i $v$ są reprezentacjami zdań. Wpływ embeddingów badamy przy ustalonej architekturze, a warianty kodowania porównujemy przy tym samym rodzaju embeddingów i protokole oceny.
+  \item \textbf{Transformery} --- dostrojone modele DistilBERT dla EN \cite{sanh2019} i HerBERT dla PL \cite{mroczkowski2021herbert}, osobno dla sentymentu i NLI. Odmienne architektury i dane pretreningu ograniczają interpretację różnic między językami.
 \end{enumerate}
 
 \paragraph{Dobór modeli i długości wejścia.} Ustawienia modeli EN wybierano na podstawie trafności walidacyjnej; w BiLSTM PL kryterium wyboru było macro-F1, uwzględniające nierówne liczebności klas. Trening BiLSTM przerywano, gdy jakość walidacyjna przestawała się poprawiać. Długość wejścia ustalano na danych treningowych i walidacyjnych. Teksty przekraczające limit tokenów są skracane na wejściu do modelu, ale pozostają w ocenie testowej. Wybór konfiguracji nie korzysta z wyników testu.
 
 \subsection{Metody wyjaśniania}
 
-Plan porównania obejmuje Integrated Gradients, LIME, SHAP w wariancie Partition oraz attention rollout dla transformerów; ich podstawy opisano w podrozdz.~\ref{sec:metody}. Punkty odniesienia stanowią losowe ważności, usuwanie pojedynczych słów, gradient $\times$ wejście i dokładne wkłady cech modelu liniowego $a_i=w_i x_i$, obliczane w skali logitu.
+Zaimplementowano Integrated Gradients, LIME, SHAP w wariancie PermutationExplainer oraz attention rollout dla transformerów; ich podstawy opisano w podrozdz.~\ref{sec:metody}. Punkty odniesienia stanowią losowe ważności, usuwanie pojedynczych słów, gradient $\times$ wejście i dokładne wkłady cech modelu liniowego $a_i=w_i x_i$, obliczane w skali logitu.
 
 W NLI perturbacje obejmują łącznie oba zdania, dzięki czemu otrzymujemy jedno wyjaśnienie pary i możemy mierzyć udział hipotezy. Wariant z perturbowaniem wyłącznie hipotezy stanowi ablację. Dla IG punktem odniesienia są embeddingi dopełnienia na pozycjach tokenów treści; tokeny specjalne pozostają bez zmian. Przed porównaniem metod ważności podsłów agregujemy do słów według wspólnej reguły.
 
 \subsection{Metryki oceny wyjaśnień}
 
-Wierność oceniamy miarami \emph{comprehen\-siveness} i \emph{suffi\-ciency} z ERASER \cite{deyoung2020}. Dla każdej miary uwzględniamy 1, 5, 10, 20 i 50\% najważniejszych tokenów. Stosujemy dwie strategie perturbacji: usunięcie tokenów i zastąpienie ich maską. Przedziały ufności wyznaczamy bootstrapem z 1000 powtórzeń na poziomie 95\%. Mierzymy także czas obliczenia wyjaśnienia. Zgodność z zaznaczeniami e-SNLI oceniamy przez precyzję, czułość i przecięcie względem sumy zbiorów (IoU), z uwzględnieniem klasy; jest to osobna ocena wiarygodności, która nie zastępuje wierności.
+Wierność oceniamy miarami \emph{comprehen\-siveness} i \emph{suffi\-ciency} z ERASER \cite{deyoung2020}. Dla każdej miary uwzględniamy 1, 5, 10, 20 i 50\% najważniejszych widocznych wystąpień słów. Cel pozostaje klasą przewidzianą na oryginalnym wejściu. Stosujemy usunięcie słów (delete) oraz zastąpienie ich znacznikiem modelu (mask; w BiLSTM \texttt{<unk>}). Nie obcinamy ujemnych różnic prawdopodobieństwa. W SST-2 porównujemy wszystkie metody na tych samych 250 wejściach testowych; punktowe przedziały 95\% otrzymujemy bootstrapem percentylowym z 1000 powtórzeń. Są one warunkowe względem checkpointu i seeda metody. Dla celowo dobranej próby diagnostycznej BiLSTM B nie wyznaczamy populacyjnych przedziałów ufności. Mierzymy także czas obliczenia wyjaśnienia. Zgodność z zaznaczeniami e-SNLI oceniamy przez precyzję, czułość i przecięcie względem sumy zbiorów (IoU), z uwzględnieniem klasy; jest to osobna ocena wiarygodności, która nie zastępuje wierności.
 
 \paragraph{Powtórzenia i analiza wrażliwości.} Pełny protokół przewiduje trzy niezależne treningi każdej konfiguracji oraz pełną ocenę XAI i ablacji dla każdego z nich. Dla metod losowych planujemy dodatkowo trzy powtórzenia na wytrenowany model; metod deterministycznych nie powtarzamy przy identycznych warunkach. Zmienność treningów i metod analizujemy oddzielnie. Ablacje obejmują agregację ważności (sumę, średnią i maksimum), punkt odniesienia IG, skalę wyjścia (logit lub prawdopodobieństwo) oraz liczbę kroków IG. Porównanie obejmie pełną siatkę zaplanowanych wariantów mających zastosowanie do danego modelu i metody, ustaloną na walidacji. Wyniki tych eksperymentów nie są jeszcze dostępne.
 
 \subsection{Testy poprawności implementacji}
 
-Dla RQ2 przewidujemy trzy kontrole: odtworzenie wkładów $w_i x_i$ w modelu liniowym na cechach bez normalizacji lub cechach binarnych, sprawdzenie zupełności IG w funkcji liczby kroków całkowania oraz porównanie własnej implementacji IG z Captum przy identycznych embeddingach i punkcie odniesienia. Kontrole te służą poprawności obliczeń, a nie ocenie jakości wyjaśnień.
+Dla RQ2 protokół obejmuje trzy kontrole: odtworzenie wkładów $w_i x_i$ w modelu liniowym na cechach bez normalizacji lub cechach binarnych, sprawdzenie zupełności IG w funkcji liczby kroków całkowania oraz porównanie własnej implementacji IG z Captum przy identycznych embeddingach i punkcie odniesienia. Kontrole te służą poprawności obliczeń, a nie ocenie jakości wyjaśnień.
+
+
+\paragraph{Zrealizowane powtórzenia i zakres diagnostyki.} Dla 15 wariantów BiLSTM wykonano po 16 prób doboru hiperparametrów i trzy treningi końcowe (seedy 42, 43, 44), łącznie 240 prób strojenia oraz 45 treningów końcowych. Dla czterech konfiguracji Transformerów wykonano po osiem prób strojenia i trzy treningi końcowe. Porównanie A/B ma wspólny budżet doboru, lecz niezależnie wybrane hiperparametry i różne głowice; nie izoluje wyłącznie sposobu połączenia zdań. Średnie jakości testowej podajemy z odchyleniem standardowym między trzema treningami, bez wyboru zwycięskiego seeda na teście.
+
+\paragraph{Diagnostyka numeryczna wariantu B.} Próba obejmuje pięć wariantów modeli NLI, trzy seedy treningu i po sześć celowo dobranych wejść walidacyjnych, łącznie 90 przypadków. IG obliczano w float64 dla ustalonego logitu i punktu odniesienia PAD, z zachowaniem struktury pary. Drabina Gaussa obejmuje 256, 512, 1024, 2048 i 4096 punktów. Akceptacja wymaga błędu zupełności nie większego niż 0,01 logitu oraz maksymalnej zmiany atrybucji słowa między kolejnymi rozdzielczościami nie większej niż 0,001; najwcześniejsza akceptacja następuje przy 1024 punktach. Obowiązuje limit 180 sekund na przypadek. Kontrola własnej implementacji względem Captum dotyczy osobnego, identycznego schematu Gaussa z 256 punktami. Nie oznacza ona sprawdzenia Captum na całej drabinie.
+
+\paragraph{Porównanie metod na próbie B.} Uwzględniono IG, gradient $\times$ wejście, occlusion/delete, occlusion/mask oraz random, LIME i SHAP z seedami 101, 102, 103; daje to 13 warunków na model i wejście. LIME wykorzystuje 500 próbek, a SHAP 2049 ewaluacji. Wierność mierzono natywnymi prawdopodobieństwami modelu FP32. Zestawienia z IG korzystają wyłącznie z tych samych zaakceptowanych wejść dla wszystkich metod danego modelu. Mała, celowo dobrana próba walidacyjna służy diagnostyce, a nie oszacowaniu średniej w populacji testowej.
 
 \subsection{Analiza artefaktów hipotezy}
 
@@ -59,7 +66,7 @@ Dla RQ3 analizujemy udział masy atrybucji przypisanej hipotezie $M_H$ oraz śre
 Obszar & Decyzja \\
 \midrule
 Zadania i języki & Sentyment i NLI w EN oraz PL \\
-Modele & TF-IDF z regresją logistyczną, BiLSTM; planowane DistilBERT i HerBERT \\
+Modele & TF-IDF z regresją logistyczną, BiLSTM, DistilBERT i HerBERT \\
 Kontrola NLI & Dodatkowy model otrzymujący wyłącznie hipotezę \\
 Kodowanie NLI & Wspólne i osobne kodowanie zdań w BiLSTM \\
 Embeddingi & Uczone od zera, GloVe dla EN, fastText dla EN/PL \\

@@ -1,0 +1,538 @@
+% Spotkanie 3. Natywny szablon i proporcje poprzedniej prezentacji.
+% Kompilacja: tectonic --keep-logs spotkanie3.tex
+\documentclass[aspectratio=169, polish]{beamer}
+\makeatletter
+\providecommand*{\input@path}{}
+\g@addto@macro\input@path{{../../Beamer_theme_AGH__3_/}}
+\makeatother
+\usetheme[nosidebar, margins=1.2em]{AGH}
+\mode<all>{
+  \usepackage{babel}
+  \usepackage{polski}
+  \usepackage{booktabs}
+  \usepackage{tabularx}
+  \usepackage{graphicx}
+  \usepackage{tikz}
+  \usepackage{amsmath}
+}
+\mode<beamer>{\hypersetup{pdfpagemode=FullScreen}}
+\graphicspath{{figures/slides/}}
+\titlegraphic{}
+\logo{}
+\setbeamertemplate{navigation symbols}{}
+\author[Kacper Lipiec \& Bartosz Lech]{Kacper Lipiec \& Bartosz Lech}
+\title[XAI NLP / Etap~3]{Wyjaśnialność sieci neuronowych w NLP:\\porównanie metod XAI i artefaktów NLI w EN/PL}
+\institute[AGH]{Akademia Górniczo-Hutnicza im.\ Stanisława Staszica w Krakowie}
+\date[]{Spotkanie 3 $\cdot$ Etap 3 - metody XAI i wyniki}
+\newcommand{\smallnote}[1]{\par\medskip{\scriptsize #1\par}}
+\newcommand{\slideplot}[1]{\centering\includegraphics[width=.89\linewidth]{#1}}
+
+\begin{document}
+% slide: title
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+% slide: agenda
+\begin{frame}{Plan prezentacji}
+\tableofcontents
+\end{frame}
+
+\section{Cel i stan prac}
+% slide: research
+\begin{frame}{Od jakości predykcji do wierności wyjaśnień}
+\begin{block}{Cel etapu}
+Porównać metody XAI na ustalonych modelach i tych samych wejściach.
+\end{block}
+\begin{description}
+\item[RQ1] Jak zmienia się wierność: metoda, model i perturbacja?
+\item[RQ2] Czy atrybucje są obliczane poprawnie?
+\item[RQ3] Czy udział hipotezy wskazuje na ignorowanie przesłanki?
+\item[RQ4] Czy obserwacje powtarzają się w zadaniach PL?
+\end{description}
+\smallnote{Dzisiaj: wyniki modeli, kontrole RQ2 oraz częściowe dane do RQ1 i RQ4.}
+\end{frame}
+% slide: status
+\begin{frame}{Zakres dzisiejszego spotkania}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\begin{exampleblock}{Modele i kontrola obliczeń}
+\begin{itemize}
+\item BiLSTM: $15$ wariantów $\times\,3$ seedy $=45$ treningów końcowych.
+\item Transformery: $4$ zbiory $\times\,3$ seedy $=12$ treningów końcowych.
+\item Diagnostyka numeryczna IG.
+\item Porównanie metod dla BiLSTM B.
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{block}{Ocena wyjaśnień EN/PL}
+\begin{itemize}
+\item SST-2 i PolEmo2: sentyment.
+\item SNLI i CDSC-E: NLI.
+\item Usuwanie i maskowanie słów.
+\item Wspólne zestawienie metod XAI.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\smallnote{W ocenie XAI Transformerów ukończono 39 zadań badawczych na każdy zbiór.}
+\end{frame}
+% slide: data
+\begin{frame}{Jakość predykcji: pełne zbiory testowe}
+\centering
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Zbiór & Zadanie & Klasy & Test $n$ \\
+\midrule
+SST-2 & sentyment EN & 2 & 872 \\
+SNLI & NLI EN & 3 & 9824 \\
+PolEmo2-IN & sentyment PL & 4 & 722 \\
+CDSC-E & NLI PL & 3 & 1000 \\
+\bottomrule
+\end{tabular}
+\begin{block}{Na czym liczymy accuracy i macro-F1?}
+Każdy model oceniamy na całym teście swojego zbioru: 872, 9824, 722 albo 1000 przykładów. Tabela dotyczy jakości predykcji, nie wielkości próby XAI.
+\end{block}
+\end{frame}
+
+% slide: xai-samples
+\begin{frame}{XAI: na ilu wejściach porównujemy wyjaśnienia?}
+\begin{block}{Transformery: 250 wspólnych wejść testowych na zbiór}
+W każdym zbiorze wszystkie metody porównujemy na tych samych \textbf{250 wejściach}. Są to teksty w SST-2 i PolEmo2 oraz pary zdań w SNLI i CDSC-E.
+\end{block}
+\begin{block}{BiLSTM B: 12 różnych par zdań z walidacji}
+6 par SNLI + 6 par CDSC-E ocenianych przez różne modele. 5 wariantów $\times$ 3 seedy $\times$ 6 par $=90$ ocen. Po kontroli IG: 81 zaakceptowanych ocen, czyli \textbf{od 3 do 6 wspólnych par na model}.
+\end{block}
+\smallnote{Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E.}
+\end{frame}
+
+\section{Modele i wyniki predykcji}
+% slide: architecture
+\begin{frame}{BiLSTM: reprezentacja tekstu i pary NLI}
+\begin{itemize}
+\item Sentyment: jeden tekst, pooling stanów BiLSTM, klasyfikator.
+\item NLI A: przesłanka i hipoteza jako wspólny ciąg z separatorem.
+\item NLI B: osobne kodowanie zdań współdzielonym BiLSTM.
+\end{itemize}
+\begin{block}{Wariant B: cechy interakcji zdań}
+\[u=\operatorname{enc}(P),\quad v=\operatorname{enc}(H),\qquad z=[u;v;|u-v|;u\odot v].\]
+\end{block}
+\begin{itemize}
+\item $u,v$: treść obu zdań i rozróżnienie ich ról.
+\item $|u-v|$: wielkość różnic między odpowiadającymi cechami.
+\item $u\odot v$: iloczyny cech, czyli gotowe interakcje dla liniowej głowicy.
+\end{itemize}
+\end{frame}
+% slide: bilstm-counts
+\begin{frame}{Skąd 15 wariantów BiLSTM?}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Zbiór & Kodowanie & Embeddingi & Warianty \\
+\midrule
+SST-2 & jeden tekst & scratch, GloVe, fastText & $1\times3=3$ \\
+SNLI & A oraz B & scratch, GloVe, fastText & $2\times3=6$ \\
+PolEmo2 & jeden tekst & scratch, fastText & $1\times2=2$ \\
+CDSC-E & A oraz B & scratch, fastText & $2\times2=4$ \\
+\midrule
+Razem & & & $3+6+2+4=15$ \\
+\bottomrule
+\end{tabular}
+\begin{block}{Co nazywamy wariantem?}
+Zbiór danych + sposób kodowania wejścia + inicjalizacja embeddingów. GloVe wykorzystujemy tylko dla EN, więc liczby dla EN i PL są różne.
+\end{block}
+\smallnote{Każdy wariant trenujemy końcowo dla seedów 42, 43, 44: $15\times3=45$ treningów.}
+\end{frame}
+% slide: transformer-counts
+\begin{frame}{Skąd 12 treningów Transformerów?}
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Zbiór & Zadanie & Model & Treningi końcowe \\
+\midrule
+SST-2 & sentyment EN & DistilBERT & 3 \\
+SNLI & NLI EN & DistilBERT & 3 \\
+PolEmo2 & sentyment PL & HerBERT & 3 \\
+CDSC-E & NLI PL & HerBERT & 3 \\
+\midrule
+Razem & 4 zbiory & & $4\times3=12$ \\
+\bottomrule
+\end{tabular}
+\begin{block}{Dlaczego trzy treningi na zbiór?}
+Wybrane ustawienia powtarzamy z seedami 42, 43, 44. Seed steruje losowością, m.in. inicjalizacji i tasowania danych; powtórzenia pokazują zmienność wyniku treningu.
+\end{block}
+\end{frame}
+% slide: protocol
+\begin{frame}{Strojenie a treningi końcowe}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rodzina & Warianty & Próby strojenia & Treningi końcowe \\
+\midrule
+BiLSTM & 15 & $15\times16=240$ & $15\times3=45$ \\
+Transformery & 4 & $4\times8=32$ & $4\times3=12$ \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+\item \textbf{Strojenie:} wybieramy ustawienia na walidacji. BiLSTM: $2^4=16$ kombinacji; Transformery: $2^3=8$.
+\item \textbf{Trening końcowy:} wybrane ustawienia powtarzamy dla 3 seedów i oceniamy na teście. Razem $45+12=57$ modeli końcowych.
+\item Wyniki: średnia $\pm$ SD z 3 treningów, bez wybierania najlepszego seeda na teście.
+\end{itemize}
+\smallnote{BiLSTM: 2 rozmiary warstwy ukrytej, 2 tempa uczenia, 2 wartości dropout, 2 wielkości batcha. Transformery: 2 tempa uczenia, 2 weight decay, 2 limity długości wejścia.}
+\end{frame}
+% slide: bilstm-en
+\begin{frame}{BiLSTM: wyniki testowe EN}
+\centering\footnotesize
+\input{generated/bilstm_en.tex}
+\smallnote{Średnia $\pm$ SD z seedów 42/43/44. Parametry obejmują embeddingi; wybrane rozmiary modeli mogą się różnić. SST-2: $n=872$, SNLI: $n=9824$.}
+\end{frame}
+% slide: bilstm-pl
+\begin{frame}{BiLSTM: wyniki testowe PL}
+\centering\footnotesize
+\input{generated/bilstm_pl.tex}
+\begin{exampleblock}{CDSC-E: wyraźna przewaga B nad A}
+Macro-F1 rośnie o \textbf{26,33 p.p. dla fastText} i \textbf{25,61 p.p. dla scratch}. Przewaga B występuje przy obu inicjalizacjach embeddingów.
+\end{exampleblock}
+\smallnote{Druga obserwacja: na CDSC-E B/scratch przewyższa B/fastText; na PolEmo2 fastText przewyższa scratch. Średnia $\pm$ SD z 3 treningów. PolEmo2: $n=722$, CDSC-E: $n=1000$.}
+\end{frame}
+% slide: paired
+\begin{frame}{NLI: różnica B minus A}
+\centering\small
+\input{generated/paired.tex}
+\begin{block}{Obserwacja w zbadanych konfiguracjach}
+Wszystkie pięć średnich różnic macro-F1 jest dodatnich. Wielkość przewagi zależy od zbioru i embeddingów.
+\end{block}
+\smallnote{Różnice sparowane po seedach treningu; średnia $\pm$ SD w p.p.}
+\end{frame}
+% slide: transformers
+\begin{frame}{Transformery: wyniki testowe EN/PL}
+\centering\footnotesize
+\input{generated/transformers.tex}
+\begin{exampleblock}{Jakość modelu jest punktem wyjścia}
+W tych eksperymentach Transformery mają wyższe średnie macro-F1 od wszystkich wariantów BiLSTM w odpowiednich zadaniach. Nie rozstrzyga to wierności ich wyjaśnień.
+\end{exampleblock}
+\smallnote{Średnia $\pm$ SD z 3 treningów. DistilBERT: Sanh i in. (2019); HerBERT: Mroczkowski i in. (2021).}
+\end{frame}
+
+% slide: transformer-comparison
+\begin{frame}{Transformer a najlepszy model bez Transformera}
+\centering
+\includegraphics[width=.98\linewidth]{transformer_vs_best_nontransformer.pdf}
+\begin{exampleblock}{Wniosek: przewaga w każdym z czterech zbiorów}
+\footnotesize Średnie macro-F1 Transformera jest wyższe o 5,89-9,80 p.p. Największą różnicę obserwujemy w PolEmo2, najmniejszą w SST-2.
+\end{exampleblock}
+\end{frame}
+
+\section{Metody XAI i kontrola poprawności}
+% slide: methods
+\begin{frame}{Jak porównujemy metody XAI?}
+\begin{block}{1. Ten sam model i tekst}
+Ustalamy klasę przewidzianą przez model dla oryginalnego tekstu.
+\end{block}
+\begin{block}{2. Każda metoda układa własny ranking słów}
+Na przykład IG i LIME mogą wskazać inne słowa jako najważniejsze.
+\end{block}
+\begin{block}{3. Każdy ranking sprawdzamy tak samo}
+Usuwamy albo zostawiamy ten sam odsetek najwyżej ocenionych słów. Mierzymy zmianę prawdopodobieństwa ustalonej klasy.
+\end{block}
+\end{frame}
+% slide: ig-check
+\begin{frame}{IG: od punktu odniesienia do wkładu słowa}
+\begin{enumerate}
+\item \textbf{Punkt odniesienia:} zastępujemy wektory słów treści embeddingami PAD. Zachowujemy długość i strukturę pary.
+\item \textbf{Droga do wejścia:} płynnie przechodzimy od tych wektorów do embeddingów rzeczywistych słów.
+\item \textbf{Atrybucje:} zbieramy gradienty na tej drodze i obliczamy wkłady przypisane słowom.
+\end{enumerate}
+\begin{block}{Co wyjaśniamy?}
+Zmianę logitu ustalonej klasy między punktem odniesienia a rzeczywistym wejściem. Logit to wynik modelu przed przeliczeniem na prawdopodobieństwo.
+\end{block}
+\smallnote{Obliczenia wykonujemy na wektorach, nie na zdaniach powstających przez dopisywanie słów. Punkt odniesienia jest wyborem metody, a nie neutralnym tekstem. Sundararajan i in. (2017).}
+\end{frame}
+% slide: ig-completeness
+\begin{frame}{Kontrola 1: czy suma wkładów się zgadza?}
+\begin{block}{Zupełność IG}
+\[\varepsilon=\left|\sum_i a_i-\big(F_c(x)-F_c(x')\big)\right|.\]
+\end{block}
+\begin{itemize}
+\item $F_c(x)-F_c(x')$: zmiana logitu klasy $c$ między wejściem a punktem odniesienia.
+\item $\sum_i a_i$: suma policzonych wkładów; $\varepsilon$: ich rozbieżność z tą zmianą.
+\end{itemize}
+\begin{exampleblock}{Przykład rachunkowy}
+Logit rośnie z 2 do 5, więc wkłady powinny sumować się do 3. Jeśli sumują się do 2,98, błąd zupełności wynosi 0,02.
+\end{exampleblock}
+\smallnote{Mały błąd sumy nie gwarantuje dobrego rankingu: błędy wkładów poszczególnych słów mogą się znosić. Dlatego potrzebne są dalsze kontrole.}
+\end{frame}
+% slide: ig-captum
+\begin{frame}{Kontrola 2: czy nasze IG zgadza się z Captum?}
+Porównujemy własne IG z implementacją w Captum dla tego samego modelu, wejścia, klasy docelowej i punktu odniesienia.
+\begin{block}{Czym jest kwadratura Gaussa-Legendre'a?}
+To sposób przybliżenia całki: liczymy gradienty w wybranych punktach drogi i sumujemy je z odpowiednimi wagami. Punkty i wagi wynikają z reguły matematycznej; nie są uczone przez sieć.
+\end{block}
+\begin{exampleblock}{Wynik przy tym samym schemacie z 256 punktami}
+Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$. Implementacje dają praktycznie zgodne wyniki w tym ustawieniu.
+\end{exampleblock}
+\smallnote{256 punktów to 256 miejsc obliczania gradientu między odniesieniem a wejściem, nie tekstów ani epok. Zgodność dwóch implementacji nie dowodzi jeszcze zbieżności przybliżenia.}
+\end{frame}
+% slide: ig-convergence
+\begin{frame}{Kontrola 3: czy wynik stabilizuje się?}
+\begin{block}{Liczymy IG ponownie z większą liczbą punktów Gaussa}
+Próbkujemy gradient w większej liczbie miejsc na tej samej drodze od odniesienia do wejścia.
+
+\centering
+$256\ \rightarrow\ 512\ \rightarrow\ 1024\ \rightarrow\ 2048\ \rightarrow\ 4096$
+\end{block}
+\begin{block}{Porównujemy dwa ostatnie wyniki, najwcześniej 512 i 1024}
+\begin{itemize}
+\item \textbf{Suma wkładów:} na obu poziomach różni się od zmiany logitu o co najwyżej $0{,}01$.
+\item \textbf{Wkład każdego słowa:} między poziomami zmienia się o co najwyżej $0{,}001$. Np. $0{,}1200 \to 0{,}1208$ daje zmianę $0{,}0008$.
+\end{itemize}
+\end{block}
+\begin{block}{Kiedy kończymy?}
+Gdy warunki są spełnione, bierzemy wynik z większej liczby punktów. W przeciwnym razie próbujemy kolejnego poziomu, do 4096 punktów i w limicie 180 sekund na przypadek.
+\end{block}
+\end{frame}
+% slide: coverage
+\begin{frame}{BiLSTM B: dostępność zaakceptowanych IG}
+\centering\small
+\input{generated/coverage.tex}
+\begin{alertblock}{81 z 90 przypadków model-wejście}
+5 przypadków nie spełniło kryteriów numerycznych, 4 przekroczyły limit czasu. Nie zastępujemy braków zerami.
+\end{alertblock}
+\smallnote{12 różnych par walidacyjnych ocenianych przez wiele modeli. Porównania metod ograniczamy do tych samych zaakceptowanych wejść danego modelu.}
+\end{frame}
+% slide: metrics
+\begin{frame}{Jak mierzymy wierność wyjaśnień?}
+Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie przewidzianą klasę.
+\begin{block}{Comprehensiveness: usuwamy ważne słowa}
+\[\operatorname{comp}(k)=p_c(x)-p_c(x\setminus R_k)\qquad\uparrow\]
+\end{block}
+\begin{block}{Sufficiency: zostawiamy ważne słowa}
+\[\operatorname{suff}(k)=p_c(x)-p_c(R_k)\qquad\downarrow\]
+\end{block}
+\smallnote{DeYoung i in. (2020). $k\in\{1,5,10,20,50\}$. Dwie interwencje: delete i mask. Maska: znacznik modelu, w BiLSTM \texttt{<unk>}.}
+\end{frame}
+
+\section{Wyniki porównania wyjaśnień}
+% slide: sst-delete
+\begin{frame}{SST-2 / DistilBERT: usuwanie słów}
+\slideplot{sst2_delete.pdf}
+\begin{exampleblock}{Wniosek na tej próbie przy 20\% słów}
+\footnotesize Wybrane przez LIME i SHAP słowa mocno wpływają na wynik: comp. ok. 63-64 p.p., suff. ok. 1 p.p. W obu miarach wypadają korzystniej niż ranking losowy.
+\end{exampleblock}
+\smallnote{Każda linia to metoda; X: odsetek wybranych słów. Wspólne $n=250$, trening 42, metody losowe 101. Pasma: punktowe, warunkowe przedziały 95\%.}
+\end{frame}
+% slide: sst-mask
+\begin{frame}{SST-2 / DistilBERT: maskowanie słów}
+\slideplot{sst2_mask.pdf}
+\begin{exampleblock}{Wniosek: ocena zależy od sposobu perturbacji}
+\footnotesize Przy 20\% słów comp. LIME zmienia się z 63,68 p.p. (usuwanie) na 56,44 p.p. (maskowanie). Wynik wierności należy więc podawać razem z użytą interwencją.
+\end{exampleblock}
+\smallnote{Te same 250 wejść i rankingi co poprzednio; trening 42, metody losowe 101. Lewy panel: comp. (więcej = lepiej), prawy: suff. (mniej = lepiej).}
+\end{frame}
+% slide: polemo2-transformer-delete
+\begin{frame}{PolEmo2 / HerBERT: usuwanie słów}
+\centering\includegraphics[width=.88\linewidth]{polemo2_delete.pdf}
+\begin{exampleblock}{Przy 20\% słów: różne metryki, różni liderzy}
+\footnotesize Największe comp. ma LIME (51,61 p.p.), a najmniejsze suff. SHAP (2,42 p.p.). Random: comp. 8,32 p.p. i suff. 35,77 p.p. Wybór metody zależy od kryterium.
+\end{exampleblock}
+\smallnote{Wspólne 250 tekstów testowych. Trening 42, metody losowe 101. Punktowe, warunkowe CI 95\%: bootstrap po tekstach (1000 losowań). Pełna analiza: 39 zadań.}
+\end{frame}
+% slide: polemo2-transformer-mask
+\begin{frame}{PolEmo2 / HerBERT: maskowanie słów}
+\centering\includegraphics[width=.88\linewidth]{polemo2_mask.pdf}
+\begin{exampleblock}{Zmiana perturbacji zmienia porównanie}
+\footnotesize Przy 20\% najwyższe comp. ma okluzja (42,67 p.p.), przed LIME (41,44 p.p.). Suff. SHAP rośnie z 2,42 do 10,29 p.p. Ocena zależy od interwencji.
+\end{exampleblock}
+\smallnote{Te same 250 tekstów i rankingi co poprzednio. Trening 42, metody losowe 101. Comp.: więcej = lepiej, suff.: mniej = lepiej. CI warunkowe, bez zmienności treningów.}
+\end{frame}
+% slide: snli-transformer-delete
+\begin{frame}{SNLI / DistilBERT: usuwanie słów}
+\centering\includegraphics[width=.87\linewidth]{snli_delete.pdf}
+\begin{exampleblock}{LIME i SHAP prowadzą w różnych metrykach}
+\footnotesize Przy 20\% słów LIME ma najwyższe comp. (92,03 p.p.), a SHAP najniższe suff. (7,75 p.p.). Losowy ranking osiąga odpowiednio 21,44 i 55,00 p.p.
+\end{exampleblock}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\end{frame}
+% slide: snli-transformer-mask
+\begin{frame}{SNLI / DistilBERT: maskowanie słów}
+\centering\includegraphics[width=.87\linewidth]{snli_mask.pdf}
+\begin{exampleblock}{Maskowanie zbliża suff. LIME i SHAP}
+\footnotesize Przy 20\% słów comp. LIME spada z 92,03 do 87,52 p.p. Suff. LIME spada z 15,87 do 7,43 p.p. i jest bliskie SHAP (7,53 p.p.).
+\end{exampleblock}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\end{frame}
+% slide: cdsc-transformer-delete
+\begin{frame}{CDSC-E / HerBERT: usuwanie słów}
+\centering\includegraphics[width=.87\linewidth]{cdsc_e_delete.pdf}
+\begin{exampleblock}{LIME prowadzi w comp., IG w suff.}
+\footnotesize Przy 20\% słów LIME ma najwyższe comp. (64,95 p.p.), a IG najniższe suff. (9,96 p.p.). Ranking losowy osiąga odpowiednio 12,46 i 30,62 p.p.
+\end{exampleblock}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\end{frame}
+% slide: cdsc-transformer-mask
+\begin{frame}{CDSC-E / HerBERT: maskowanie słów}
+\centering\includegraphics[width=.87\linewidth]{cdsc_e_mask.pdf}
+\begin{exampleblock}{Comp. LIME spada o 11,49 p.p.}
+\footnotesize Przy 20\% słów comp. LIME wynosi 53,46 p.p. IG nadal ma najniższe suff. (14,03 p.p.), choć przy usuwaniu wynosiło ono 9,96 p.p.
+\end{exampleblock}
+\smallnote{Te same 250 par i rankingi. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\end{frame}
+% slide: transformer-enpl
+\begin{frame}{Transformery EN/PL: porównanie wierności}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Zbiór & Najwyższe comp. (p.p.) & Najniższe suff. (p.p.) \\
+\midrule
+SST-2 & LIME (63,68) & LIME (0,78) \\
+PolEmo2 & LIME (51,61) & SHAP (2,42) \\
+SNLI & LIME (92,03) & SHAP (7,75) \\
+CDSC-E & LIME (64,95) & IG (9,96) \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{LIME prowadzi w comp. przy usuwaniu 20\% słów}
+\footnotesize Metoda z najniższym suff. zależy od zbioru. Na CDSC-E jest to IG, na PolEmo2 i SNLI SHAP, a na SST-2 LIME.
+\end{exampleblock}
+\smallnote{250 wspólnych wejść osobno w każdym zbiorze. Trening 42, metody losowe 101. Zbiory różnią się także domeną, klasami i modelem.}
+\end{frame}
+% slide: transformer-perturbations
+\begin{frame}{Transformery: czy perturbacja zmienia ocenę metod?}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Zbiór & Zmiana comp. LIME (p.p.) & Zmiana suff. LIME (p.p.) \\
+\midrule
+SST-2 & -7,24 & -1,08 \\
+PolEmo2 & -10,17 & +11,23 \\
+SNLI & -4,51 & -8,44 \\
+CDSC-E & -11,49 & +5,58 \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{Comp. LIME maleje w każdym zbiorze}
+\footnotesize Przy maskowaniu suff. LIME jest niższe w SST-2 i SNLI, a wyższe w PolEmo2 i CDSC-E. Sposób perturbacji wpływa na ocenę obu metryk.
+\end{exampleblock}
+\smallnote{Zmiana = maskowanie minus usuwanie przy 20\% słów. Te same wejścia i rankingi w obrębie zbioru. Trening 42, seed LIME 101.}
+\end{frame}
+% slide: snli-b
+\begin{frame}{SNLI / BiLSTM B: porównanie na walidacji}
+\centering\includegraphics[width=.81\linewidth]{snli_b_delete.pdf}
+\begin{exampleblock}{Wniosek na 6 parach przy 20\% słów}
+\footnotesize LIME, SHAP i okluzja/usuwanie mają większe comp. i mniejsze suff. niż IG. Comp. wynosi dla nich ok. 60 p.p., a dla IG 46,73 p.p. \textbf{Ujemna suff.} oznacza $p_c(R_k)>p_c(x)$: model jest pewniejszy po pozostawieniu wskazanych słów. Nie jest to ujemne prawdopodobieństwo.
+\end{exampleblock}
+\smallnote{B/fastText, trening 42, metody losowe 101; usuwanie, wspólne $n=6$ z walidacji. To opis próby diagnostycznej, bez populacyjnego rankingu metod.}
+\end{frame}
+% slide: cdsc-b
+\begin{frame}{CDSC-E / BiLSTM B: porównanie na walidacji}
+\slideplot{cdsc_e_b_delete.pdf}
+\begin{exampleblock}{Wniosek na 6 parach: różne metryki, różni liderzy}
+\footnotesize Przy 20\% słów najwyższe comp. ma LIME (76,33 p.p.), a najniższe suff. SHAP ($-2{,}45$ p.p.). Wybór metody zależy tu od ocenianego kryterium.
+\end{exampleblock}
+\smallnote{B/fastText, trening 42, metody losowe 101; usuwanie, wspólne $n=6$ z walidacji. Przewagi na tej małej próbie nie są dowodem efektu języka.}
+\end{frame}
+% slide: sensitivity
+\begin{frame}{Wynik zależy od sposobu perturbacji}
+\centering\small
+\input{generated/sensitivity.tex}
+\begin{block}{Różnica IG minus occlusion/delete przy $k=20\%$}
+Dla comp. dodatnia różnica sprzyja IG; dla suff. ujemna. Nawet znak różnicy comp. zmienia się w CDSC-E po przejściu z delete na mask.
+\end{block}
+\smallnote{B/fastText, trening 42, po 6 tych samych wejść na zbiór. Occlusion/delete oznacza metodę budowy wyjaśnienia; kolumna perturbacja oznacza sposób jego oceny. To ilustracja, nie ranking populacyjny.}
+\end{frame}
+% slide: example-en
+\begin{frame}{Przykład EN: te same słowa, różne atrybucje}
+\centering
+\input{generated/snli_example.tex}
+\smallnote{SNLI, walidacja; B/fastText, seed 42; LIME/SHAP 101. P: przesłanka, H: hipoteza. Czerwony: wkład dodatni, niebieski: ujemny. Natężenie osobno dla każdej metody.}
+\end{frame}
+% slide: example-pl
+\begin{frame}{Przykład PL: wyjaśnienie pary zdań}
+\centering
+\input{generated/cdsc_e_example.tex}
+\smallnote{CDSC-E, walidacja; B/fastText, seed 42; LIME/SHAP 101. Cel to predykcja modelu, nie etykieta wzorcowa. Kolory nie pozwalają porównywać surowych wielkości między metodami.}
+\end{frame}
+
+% slide: xai-transformer-summary
+\begin{frame}{XAI Transformerów: jak wypada każda metoda?}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Lepsza od losowej} & \multicolumn{2}{c}{Pierwsze miejsce} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Metoda & Comp. $\uparrow$ & Suff. $\downarrow$ & Comp. $\uparrow$ & Suff. $\downarrow$ \\
+\midrule
+LIME & 8/8 & 8/8 & \textbf{7/8} & 2/8 \\
+SHAP & 8/8 & 8/8 & 0/8 & \textbf{4/8} \\
+IG & 8/8 & 8/8 & 0/8 & 2/8 \\
+Okluzja & 8/8 & 8/8 & 1/8 & 0/8 \\
+Attention rollout & 6/8 & 6/8 & 0/8 & 0/8 \\
+Gradient $\times$ wejście & 2/8 & 5/8 & 0/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{LIME najczęściej prowadzi w comp., SHAP w suff.}
+\footnotesize Jedyny wyjątek w comp. to maskowanie na PolEmo2. Okluzja osiąga tam 42,67 p.p., a LIME 41,44 p.p.
+\end{exampleblock}
+\smallnote{8 ustawień = 4 zbiory $\times$ usuwanie lub maskowanie. Po 250 wspólnych wejść testowych na zbiór, próg 20\%, trening 42, metody losowe 101. Liczymy pozycje według średnich.}
+\end{frame}
+
+% slide: xai-bilstm-summary
+\begin{frame}{XAI BiLSTM B: liderzy zmieniają się po maskowaniu}
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+Zbiór & Ocena przez & Najwyższe comp. & Najniższe suff. \\
+\midrule
+SNLI & usuwanie & LIME (60,94) & SHAP ($-21{,}07$) \\
+SNLI & maskowanie & LIME (64,22) & okluzja/maska ($-9{,}15$) \\
+CDSC-E & usuwanie & LIME (76,33) & SHAP ($-2{,}45$) \\
+CDSC-E & maskowanie & okluzja/maska (38,88) & LIME ($-5{,}57$) \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{Co powtarza się w obu rodzinach modeli?}
+\footnotesize Przy usuwaniu LIME ma najwyższe comp. na pokazanych próbach. Metoda z najniższym suff. zależy od ustawienia. Na CDSC-E maskowanie zmienia lidera comp. w BiLSTM B.
+\end{exampleblock}
+\smallnote{Wyniki w p.p. BiLSTM B/fastText, po 6 wspólnych par walidacyjnych, próg 20\%, trening 42, metody losowe 101. Okluzja/maska opisuje sposób tworzenia rankingu.}
+\end{frame}
+
+\section{Aplikacja}
+% slide: application
+\begin{frame}{Aplikacja: co nowego jest dostępne?}
+\begin{exampleblock}{Nowe: własne Transformery i porównanie metod XAI}
+Eksplorator i porównanie metod korzystają z własnych wytrenowanych modeli oraz rzeczywistych implementacji XAI.
+\end{exampleblock}
+\begin{itemize}
+\item \textbf{12 własnych Transformerów EN/PL:} 4 zbiory, po 3 seedy.
+\item \textbf{Eksplorator:} predykcja i 7 metod XAI dla tekstu lub pary zdań.
+\item \textbf{Porównanie metod:} heatmapy dla tego samego modelu, wejścia i klasy docelowej.
+\item \textbf{Comp./suff. pojedynczego przykładu:} ocena przez usuwanie słów.
+\end{itemize}
+\end{frame}
+
+\section{Ograniczenia i dalsze prace}
+% slide: limits
+\begin{frame}{Ograniczenia interpretacji}
+\begin{itemize}
+\item BiLSTM B: mała próba walidacyjna i 9 niedostępnych IG.
+\item EN/PL różnią się też domeną, danymi i modelami pretrenowanymi.
+\item Przedziały po przykładach nie obejmują zmienności treningów.
+\item Udział hipotezy nie wystarcza do dowodu ignorowania przesłanki.
+\end{itemize}
+\begin{block}{Granice porównań}
+Wyniki testowe Transformerów i diagnostyka BiLSTM B mają różne próby i zakres wnioskowania. Zgodność z e-SNLI oraz interwencje NLI to oddzielne analizy.
+\end{block}
+\end{frame}
+% slide: conclusions
+\begin{frame}{Wnioski i następny krok}
+\begin{exampleblock}{Co już wiemy?}
+W NLI B - osobne kodowanie przesłanki i hipotezy - przewyższa A, gdzie para jest jednym ciągiem. Transformery podnoszą jakość predykcji. Poprawność IG wymaga kontroli numerycznej, a porównanie metod zależy od interwencji.
+\end{exampleblock}
+\begin{enumerate}
+\item Domknąć diagnostykę użycia przesłanki i analizę e-SNLI.
+\item Rozszerzyć analizę wrażliwości i zaplanowane ablacje.
+\item Uporządkować odpowiedzi na RQ1-RQ4 w raporcie.
+\end{enumerate}
+\smallnote{Przy usuwaniu 20\% słów LIME ma najwyższe comp. w czterech zbiorach na pokazanych checkpointach. Najniższe suff. zależy od zbioru.}
+\centering\medskip\textbf{Pytania i dyskusja}
+\end{frame}
+\end{document}

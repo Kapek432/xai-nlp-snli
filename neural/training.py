@@ -22,6 +22,7 @@ from neural.bilstm import (
     dataset_for_mode,
     input_mode_for,
 )
+from neural.embeddings import initialize_pretrained
 from neural.encoding import encode_pair
 from neural.tokenizer import tokenize
 from neural.vocab import Vocab
@@ -228,6 +229,8 @@ def train_bilstm(
         ValueError: If the selection metric, labels or positive hyperparameters are invalid.
     """
     spec = dataset_for_mode(mode, dataset_id)
+    if hparams.get("architecture", "a") == "b" and input_mode_for(mode) != "pair":
+        raise ValueError("Bi-encoder is only valid for pair inputs")
     selection_metric = hparams.get("selection_metric", "accuracy")
     if selection_metric not in {"accuracy", "f1_macro"}:
         raise ValueError("selection_metric must be accuracy or f1_macro")
@@ -275,7 +278,17 @@ def train_bilstm(
         dropout=dropout,
         n_classes=n_classes,
         pad_id=vocab.pad_id,
+        architecture=hparams.get("architecture", "a"),
+        sep_id=vocab.sep_id,
     ).to(device)
+
+    embedding_metadata: dict[str, Any] = {"kind": "scratch", "trainable": True}
+    embedding_config = hparams.get("pretrained_embedding")
+    if embedding_config is not None:
+        embedding_metadata = initialize_pretrained(
+            model.embedding.weight, vocab, embedding_config, language=spec.language
+        )
+        model.embedding.weight.requires_grad_(embedding_metadata["trainable"])
 
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = nn.CrossEntropyLoss()
@@ -343,6 +356,7 @@ def train_bilstm(
         dataset_id=spec.id,
         training_history=history,
         selection_metric=selection_metric,
+        embedding_metadata=embedding_metadata,
     )
 
     split_names = eval_splits if eval_splits is not None else list(splits.keys())

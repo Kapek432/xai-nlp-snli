@@ -1,0 +1,106 @@
+{
+  "scope": "diagnostic_resume_and_integrity_not_quality_evaluation",
+  "device": "cpu",
+  "jobs": [
+    {
+      "dataset_id": "sst2",
+      "experiment_id": "stage3_v1--xai--4a5c213942721318f4b7fda4adaeea94a3b866c4f129b1788148b124cf70f662",
+      "run_id": "20261027T002902455225Z-explanation_evaluation-05537c89",
+      "checkpoint_sha256": "1ee414056b853cda8be433404dbe770417e5050f74969ae513dbd6a825790e7a",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 101,
+      "cohort_id": "sst2/full/c28be681dd6aafa9fc9c105e7388a34cfa74ac1e314e4d00ee9c45d9791a07ff",
+      "cohort_n": 872,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "complete": true,
+      "cohort_complete": false,
+      "example_ids": [
+        "sst2:test:0:7986da7704789683",
+        "sst2:test:1:efb26083b94a65e4"
+      ],
+      "metric_record_n": 12,
+      "interruption_exercised": true,
+      "recomputed_after_interruption": 1,
+      "cache_reused_without_model_load": true,
+      "history_verified": true
+    },
+    {
+      "dataset_id": "snli",
+      "experiment_id": "stage3_v1--xai--7e876a48b40f1d62b741e904f14ac5b0616259c72e8bc6d974c6997f9a6f6f5b",
+      "run_id": "20261027T002903541750Z-explanation_evaluation-0828fc1c",
+      "checkpoint_sha256": "3669d6d079c17753a09348517b2318f5dff4c5acf2d2bb873e4c3f54da38dee9",
+      "training_run_id": "20261017T183108918622Z-bilstm_train-e87bd014",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 101,
+      "cohort_id": "snli/full/cd2bbda9a63d709be4f291d07cbd182239137c13ba5f93c3dc81b1ccd5db8f2c",
+      "cohort_n": 1000,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "complete": true,
+      "cohort_complete": false,
+      "example_ids": [
+        "snli:test:7312:7ec6feb61e2a6b3e",
+        "snli:test:86:866e9410e62574cf"
+      ],
+      "metric_record_n": 12,
+      "interruption_exercised": false,
+      "recomputed_after_interruption": null,
+      "cache_reused_without_model_load": true,
+      "history_verified": true
+    },
+    {
+      "dataset_id": "polemo2",
+      "experiment_id": "stage3_v1--xai--aaa60196f972d69fd07601c00f7f3cca0944176677691b4fd2527d0e9e8ac872",
+      "run_id": "20261027T002904740401Z-explanation_evaluation-1828a4be",
+      "checkpoint_sha256": "2899fcd62e74a675d82235a3e1f3da3f210de898536e8674a2b91151d99ba328",
+      "training_run_id": "20261018T230602337861Z-polemo2_bilstm_train-af0adc80",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 101,
+      "cohort_id": "polemo2/full/909865a95bc98f84b71582cdb941145741f6c39b0977a7c013de1e01241e021a",
+      "cohort_n": 722,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "complete": true,
+      "cohort_complete": false,
+      "example_ids": [
+        "polemo2:test:0",
+        "polemo2:test:1"
+      ],
+      "metric_record_n": 12,
+      "interruption_exercised": false,
+      "recomputed_after_interruption": null,
+      "cache_reused_without_model_load": true,
+      "history_verified": true
+    },
+    {
+      "dataset_id": "cdsc_e",
+      "experiment_id": "stage3_v1--xai--791f90cc67e8e6bcd4c0477ce7f1d5f432899e8ccac2a1a513abbdcd695934c1",
+      "run_id": "20261027T002905859775Z-explanation_evaluation-13a997a4",
+      "checkpoint_sha256": "7d19ea6fbcc59db26afdd3580b6a8b84c0053a9d877018426a1e7f6c6d725cca",
+      "training_run_id": "20261018T230705148547Z-cdsc_e_bilstm_train-bfdb9c18",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 101,
+      "cohort_id": "cdsc_e/full/6a8b53e1d5ebf71c850091469f9720497137aff697400122c59029c5e9d017a2",
+      "cohort_n": 1000,
+      "evaluated_n": 2,
+      "scope": "diagnostic",
+      "complete": true,
+      "cohort_complete": false,
+      "example_ids": [
+        "cdsc_e:test:0",
+        "cdsc_e:test:1"
+      ],
+      "metric_record_n": 12,
+      "interruption_exercised": false,
+      "recomputed_after_interruption": null,
+      "cache_reused_without_model_load": true,
+      "history_verified": true
+    }
+  ]
+}

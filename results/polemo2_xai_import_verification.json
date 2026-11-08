@@ -1,0 +1,45 @@
+{
+  "archive": "/Users/klipiec/Downloads/polemo2_xai_outputs.zip",
+  "archive_fingerprint": {
+    "sha256": "5a5ce5e08c13d82cfcff08568f65994601d385814d4949243c579017728613d6",
+    "size": 339838626
+  },
+  "restored_root": "results/large/polemo2_xai_verified/5a5ce5e08c13d82cfcff08568f65994601d385814d4949243c579017728613d6",
+  "status": {
+    "runtime": {
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "python": "3.13.16",
+      "cuda_version": "13.0",
+      "float32_matmul_precision": "highest",
+      "tf32_matmul": false,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "transformers": "5.22.0",
+        "captum": "0.9.0",
+        "tokenizers": "0.23.3",
+        "lime": "0.2.0.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "shap": "0.54.1"
+      }
+    },
+    "cuda_check_passed": true,
+    "pilot_complete": true,
+    "completed_pilot_jobs": 7,
+    "completed_research_jobs": 39,
+    "expected_research_jobs": 39,
+    "complete": true
+  },
+  "common_n": 250,
+  "research_jobs": 39,
+  "analysis": "results/polemo2_xai_analysis.json",
+  "analysis_fingerprint": {
+    "sha256": "a709534f7b328958705f125542d23180360e77074d87b9c2bc5a89a3459af322",
+    "size": 1046902
+  },
+  "new_model_calls": false,
+  "limitations": "Pointwise conditional bootstrap CI; training/method seeds kept separate."
+}

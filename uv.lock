@@ -4049,7 +4049,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.4" },
     { name = "shap", specifier = ">=0.45" },
     { name = "torch", specifier = ">=2.2" },
-    { name = "transformers", specifier = ">=4.40" },
+    { name = "transformers", specifier = ">=5.19" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
 ]
 

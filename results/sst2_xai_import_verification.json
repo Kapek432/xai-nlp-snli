@@ -1,0 +1,1204 @@
+{
+  "scope": "received_sst2_cuda_xai_complete_archive_and_all_publications_verified_and_imported",
+  "archive": "/Users/klipiec/Desktop/xai-evaluation/sst2_xai_outputs.zip",
+  "archive_fingerprint": {
+    "size": 166868707,
+    "sha256": "c6f58c8bbce639572c37c81796608c1aed66b4a11ba07546f4fdf460826559e2"
+  },
+  "input_archive": "results/large/sst2_xai_input.zip",
+  "input_id": "352311f7470229a49516e4fe05dfa19d8179456d0674c0ded99786e104b38efc",
+  "input_archive_fingerprint": {
+    "size": 749090824,
+    "sha256": "e83cc9b177f779495c231939c8fb5a006286bd045382cb76670fc2c677b85d37"
+  },
+  "output_manifest_sha256": "cff05fd3d6373240b07c4971f0f6750fe73d73346f46eb379cf71b044df102b0",
+  "verified_archive_files": 25715,
+  "no_archive_code_executed": true,
+  "local_cuda_executed": false,
+  "status": {
+    "runtime": {
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "python": "3.13.16",
+      "cuda_version": "13.0",
+      "float32_matmul_precision": "highest",
+      "tf32_matmul": false,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "pandas": "2.2.3",
+        "transformers": "5.20.2",
+        "captum": "0.9.0",
+        "tokenizers": "0.23.3",
+        "lime": "0.2.0.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "shap": "0.54.1"
+      }
+    },
+    "cuda_check_passed": true,
+    "pilot_complete": true,
+    "completed_pilot_jobs": 7,
+    "completed_research_jobs": 39,
+    "expected_research_jobs": 39,
+    "complete": true
+  },
+  "by_scope": {
+    "slow": {
+      "jobs": 21,
+      "explanations": 5250,
+      "faithfulness_records": 52500
+    },
+    "full": {
+      "jobs": 18,
+      "explanations": 15696,
+      "faithfulness_records": 156960
+    },
+    "diagnostic": {
+      "jobs": 7,
+      "explanations": 70,
+      "faithfulness_records": 700
+    }
+  },
+  "research_explanations": 20946,
+  "pilot_explanations": 70,
+  "faithfulness_records_including_pilot": 210160,
+  "cuda_pytest_cases_passed": 7,
+  "local_checkpoint_and_data_files_verified": 25,
+  "cuda_proof": {
+    "status": "passed",
+    "input_id": "352311f7470229a49516e4fe05dfa19d8179456d0674c0ded99786e104b38efc",
+    "dataset_id": "sst2",
+    "runtime": {
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "python": "3.13.16",
+      "cuda_version": "13.0",
+      "float32_matmul_precision": "highest",
+      "tf32_matmul": false,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "pandas": "2.2.3",
+        "transformers": "5.20.2",
+        "captum": "0.9.0",
+        "tokenizers": "0.23.3",
+        "lime": "0.2.0.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "shap": "0.54.1"
+      }
+    },
+    "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+    "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+    "checks": {
+      "cpu_cuda_probability": true,
+      "native_embedding_forward": true,
+      "gradient_finite": true,
+      "ig_own_captum": true,
+      "ig_cpu_cuda": true,
+      "rollout_finite": true
+    },
+    "examples": [
+      {
+        "target_index": 1,
+        "visible_words": 1,
+        "input_coverage": {
+          "total_tokens": 3,
+          "retained_tokens": 3,
+          "truncated": false
+        }
+      },
+      {
+        "target_index": 0,
+        "visible_words": 49,
+        "input_coverage": {
+          "total_tokens": 57,
+          "retained_tokens": 57,
+          "truncated": false
+        }
+      }
+    ],
+    "cpu_cuda_max_abs_probability_difference": 1.0710209608078003e-08,
+    "cuda_tests": {
+      "path": "results/xai_colab/sst2/352311f7470229a49516e4fe05dfa19d8179456d0674c0ded99786e104b38efc/cuda_tests.xml",
+      "sha256": "81b29f188302abb70cf49cfca6d629024164fc7be24e3a33ef899efb7b8c2200"
+    }
+  },
+  "provenance_directory": "results/xai_colab/sst2/352311f7470229a49516e4fe05dfa19d8179456d0674c0ded99786e104b38efc/provenance",
+  "verification_source": {
+    "size": 10286,
+    "sha256": "cb55a55d00fa223a5493d61c4a4789e800bc8e81e440d0935ef2a0626b76edf7"
+  },
+  "jobs": [
+    {
+      "experiment_id": "stage3_v1--xai--6d4b2e14f5beea9c137bdfc0db6b82bccafe39495b9746d37802f9181b7234fb",
+      "run_id": "20261028T093714074666Z-explanation_evaluation-d0a34321",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "attention_rollout",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 72.557096,
+      "invocations": [
+        {
+          "run_id": "20261028T093714074666Z-explanation_evaluation-d0a34321",
+          "status": "completed",
+          "wall_seconds": 72.557096
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--9d0c8b1d2999d97c9359b391c265a698db8dd130ecbd0c608949f3ab3e5781dd",
+      "run_id": "20261028T093543665624Z-explanation_evaluation-e995764a",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 66.537757,
+      "invocations": [
+        {
+          "run_id": "20261028T093543665624Z-explanation_evaluation-e995764a",
+          "status": "completed",
+          "wall_seconds": 66.537757
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--35e828ece640f0ac5977952e201607f7e6c542de47afca5ba10d47a1d4dec260",
+      "run_id": "20261028T094246420576Z-explanation_evaluation-478457bc",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "ig",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 469.976684,
+      "invocations": [
+        {
+          "run_id": "20261028T093852988206Z-explanation_evaluation-03bd1551",
+          "status": "failed",
+          "wall_seconds": 152.277717
+        },
+        {
+          "run_id": "20261028T094246420576Z-explanation_evaluation-478457bc",
+          "status": "completed",
+          "wall_seconds": 469.976684
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--1b892e83a747ccda2b9756b5a6c95200463d9d31be10ef4da8c872c261e057a4",
+      "run_id": "20261028T092315909582Z-explanation_evaluation-7aef1b16",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 101,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 192.824674,
+      "invocations": [
+        {
+          "run_id": "20261028T092315909582Z-explanation_evaluation-7aef1b16",
+          "status": "completed",
+          "wall_seconds": 192.824674
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--ea73991ebeff2a8a12692b182cd9cee8424e0f9a2ac119c0986b520c237bfbbf",
+      "run_id": "20261028T092650362124Z-explanation_evaluation-34c14b15",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 102,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 193.60226,
+      "invocations": [
+        {
+          "run_id": "20261028T092650362124Z-explanation_evaluation-34c14b15",
+          "status": "completed",
+          "wall_seconds": 193.60226
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--9add5c2adf8f923083549676a3e223a2624432b1d39aedbc6c86fc15932c33cc",
+      "run_id": "20261028T103407551274Z-explanation_evaluation-ebf6b479",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 103,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 200.105642,
+      "invocations": [
+        {
+          "run_id": "20261028T103407551274Z-explanation_evaluation-ebf6b479",
+          "status": "completed",
+          "wall_seconds": 200.105642
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--732834ebe0fa5c08c7c22cbbc6ef63f30504ba0ee48639870c28588b292b5954",
+      "run_id": "20261028T092225637985Z-explanation_evaluation-5ec30adf",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "occlusion",
+      "method_seed": null,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 29.461709,
+      "invocations": [
+        {
+          "run_id": "20261028T092225637985Z-explanation_evaluation-5ec30adf",
+          "status": "completed",
+          "wall_seconds": 29.461709
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--5cd5b2229ff7d0cd98b53d84744313d44eab182ad09dacf084ff187385a10b6b",
+      "run_id": "20261028T091756175703Z-explanation_evaluation-61dfe1da",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 101,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 64.278823,
+      "invocations": [
+        {
+          "run_id": "20261028T091756175703Z-explanation_evaluation-61dfe1da",
+          "status": "completed",
+          "wall_seconds": 64.278823
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--5b5d78a96a033d473903a573acff94b25405768cc082c2a0c8a3a94a9b40b9f6",
+      "run_id": "20261028T091916890099Z-explanation_evaluation-f55eeaa9",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 102,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 62.890937,
+      "invocations": [
+        {
+          "run_id": "20261028T091916890099Z-explanation_evaluation-f55eeaa9",
+          "status": "completed",
+          "wall_seconds": 62.890937
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--c82ce0cb09f586696ca21b0017afc859add9e12ade0ea6e793f5c3a4c242e38e",
+      "run_id": "20261028T092037994956Z-explanation_evaluation-3073a747",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 103,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 62.511194,
+      "invocations": [
+        {
+          "run_id": "20261028T092037994956Z-explanation_evaluation-3073a747",
+          "status": "completed",
+          "wall_seconds": 62.511194
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--4030f174c06820b4a116c92de3d8c8c39eabcf6b41292fae9c1b48d922e677a1",
+      "run_id": "20261028T103820169674Z-explanation_evaluation-7d19550f",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "shap",
+      "method_seed": 101,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 638.033248,
+      "invocations": [
+        {
+          "run_id": "20261028T103820169674Z-explanation_evaluation-7d19550f",
+          "status": "completed",
+          "wall_seconds": 638.033248
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--8ca97f01983046838f45ff4c8e5cc0ba641c8e1216a8f0014bee9307af3d451f",
+      "run_id": "20261028T104950967847Z-explanation_evaluation-e80a03c9",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "shap",
+      "method_seed": 102,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 626.7727,
+      "invocations": [
+        {
+          "run_id": "20261028T104950967847Z-explanation_evaluation-e80a03c9",
+          "status": "completed",
+          "wall_seconds": 626.7727
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--5dc59e46b82744faa30a3af76709ed1416bf19ddf9f488c3ec491f51aa21e818",
+      "run_id": "20261028T110111991536Z-explanation_evaluation-57c0029a",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "shap",
+      "method_seed": 103,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 652.451057,
+      "invocations": [
+        {
+          "run_id": "20261028T110111991536Z-explanation_evaluation-57c0029a",
+          "status": "completed",
+          "wall_seconds": 652.451057
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--f45ecf750ca5a80fc4e5ac9b001567f2cedf55c5476826b095f23727f24200be",
+      "run_id": "20261028T095741217606Z-explanation_evaluation-af1429a1",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "attention_rollout",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 75.300975,
+      "invocations": [
+        {
+          "run_id": "20261028T095741217606Z-explanation_evaluation-af1429a1",
+          "status": "completed",
+          "wall_seconds": 75.300975
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--a7c6065e1a84270a4e50a38a7d1599f86c355bea5eb689c73c57c011e855716e",
+      "run_id": "20261028T095553478557Z-explanation_evaluation-74b68b8b",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 70.684269,
+      "invocations": [
+        {
+          "run_id": "20261028T095553478557Z-explanation_evaluation-74b68b8b",
+          "status": "completed",
+          "wall_seconds": 70.684269
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--828a7464b8a40c0dea4feb1522948bc7369a3036dd5e012a5414dc228db642f9",
+      "run_id": "20261028T095935064516Z-explanation_evaluation-9e6972a0",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "ig",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 642.845567,
+      "invocations": [
+        {
+          "run_id": "20261028T095935064516Z-explanation_evaluation-9e6972a0",
+          "status": "completed",
+          "wall_seconds": 642.845567
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--3369f2c310ca7a6e722c2d6fccfce4f320cc596caaf4119540b2f3de9e655165",
+      "run_id": "20261028T111427388064Z-explanation_evaluation-26bece71",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "lime",
+      "method_seed": 101,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 203.788838,
+      "invocations": [
+        {
+          "run_id": "20261028T111427388064Z-explanation_evaluation-26bece71",
+          "status": "completed",
+          "wall_seconds": 203.788838
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--e5826d7e05f81bd770773996f2bbc234a4368be8759436ee3fa89ee90353d12f",
+      "run_id": "20261028T111847569880Z-explanation_evaluation-64d4cdb8",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "lime",
+      "method_seed": 102,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 197.702519,
+      "invocations": [
+        {
+          "run_id": "20261028T111847569880Z-explanation_evaluation-64d4cdb8",
+          "status": "completed",
+          "wall_seconds": 197.702519
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--d49be063e74a3c2010997e93d77ba0c390a2d765803a2c7976ce794e7c2cadfb",
+      "run_id": "20261028T112300923527Z-explanation_evaluation-78ad4818",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "lime",
+      "method_seed": 103,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 196.993111,
+      "invocations": [
+        {
+          "run_id": "20261028T112300923527Z-explanation_evaluation-78ad4818",
+          "status": "completed",
+          "wall_seconds": 196.993111
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--5b8ed1a12e30dd066f238d5585a81d01e7f66392b78db128a62723e9b8e0c8ca",
+      "run_id": "20261028T111300282988Z-explanation_evaluation-c4755970",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "occlusion",
+      "method_seed": null,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 31.207198,
+      "invocations": [
+        {
+          "run_id": "20261028T111300282988Z-explanation_evaluation-c4755970",
+          "status": "completed",
+          "wall_seconds": 31.207198
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--9630eb7dac6160a12ae8873ad415ec1c95b4ead9775dc941ec17d59241a23374",
+      "run_id": "20261028T095104697064Z-explanation_evaluation-f9148aa6",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "random",
+      "method_seed": 101,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 64.290532,
+      "invocations": [
+        {
+          "run_id": "20261028T095104697064Z-explanation_evaluation-f9148aa6",
+          "status": "completed",
+          "wall_seconds": 64.290532
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--810c06e601551cfc770b91e3f9614c9baaebfa43cc2ff0a41ee5bc55050783c3",
+      "run_id": "20261028T095239808439Z-explanation_evaluation-e72ada44",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "random",
+      "method_seed": 102,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 63.383519,
+      "invocations": [
+        {
+          "run_id": "20261028T095239808439Z-explanation_evaluation-e72ada44",
+          "status": "completed",
+          "wall_seconds": 63.383519
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--20cf09dd512e195eafe44e93cd4c8338fc59f5a2d30c481186a8d1bfa2248872",
+      "run_id": "20261028T095415663687Z-explanation_evaluation-b3e9c2b2",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "random",
+      "method_seed": 103,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 63.266729,
+      "invocations": [
+        {
+          "run_id": "20261028T095415663687Z-explanation_evaluation-b3e9c2b2",
+          "status": "completed",
+          "wall_seconds": 63.266729
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--36dc638ee888e3f29d918b79f8275545a70528fc7c2eb4c333bd74b88976839d",
+      "run_id": "20261028T112714097776Z-explanation_evaluation-1eca49e7",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "shap",
+      "method_seed": 101,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 634.002676,
+      "invocations": [
+        {
+          "run_id": "20261028T112714097776Z-explanation_evaluation-1eca49e7",
+          "status": "completed",
+          "wall_seconds": 634.002676
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--b691dfc09d0c050c6fa4561967c6b4d0faa313c91cf3fe00d41c3526704ffafa",
+      "run_id": "20261028T113846132503Z-explanation_evaluation-825b0995",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "shap",
+      "method_seed": 102,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 632.969912,
+      "invocations": [
+        {
+          "run_id": "20261028T113846132503Z-explanation_evaluation-825b0995",
+          "status": "completed",
+          "wall_seconds": 632.969912
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--236eda6ba21d58d33199bbee335a09d79d07f1183901c3bac8ff31103ac144e9",
+      "run_id": "20261028T115017165782Z-explanation_evaluation-10a4ac29",
+      "dataset_id": "sst2",
+      "training_seed": 43,
+      "method": "shap",
+      "method_seed": 103,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "a9dd2e97d0d876c0dc0c8366990913992ead5562ac1d4653fecd18c0e8911d59",
+      "training_run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+      "published_wall_seconds": 632.38318,
+      "invocations": [
+        {
+          "run_id": "20261028T115017165782Z-explanation_evaluation-10a4ac29",
+          "status": "completed",
+          "wall_seconds": 632.38318
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--ccdbf13a1369645a7cf18bb43083ca5d12f51c0f5d0e57f841bec3c1894f4759",
+      "run_id": "20261028T101823691396Z-explanation_evaluation-59ee00f6",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "attention_rollout",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 74.81436,
+      "invocations": [
+        {
+          "run_id": "20261028T101823691396Z-explanation_evaluation-59ee00f6",
+          "status": "completed",
+          "wall_seconds": 74.81436
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--71372b41ae1c0fd7afe855b8001e38a63c853ed6fff36815b0cb21bb01f007cd",
+      "run_id": "20261028T101623905057Z-explanation_evaluation-78461bbb",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 71.439107,
+      "invocations": [
+        {
+          "run_id": "20261028T101623905057Z-explanation_evaluation-78461bbb",
+          "status": "completed",
+          "wall_seconds": 71.439107
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--5f0b1212e2ed0de5fa23adeb71828028cc5cbdf5170417e0c35d96ab42c68a0f",
+      "run_id": "20261028T102028512704Z-explanation_evaluation-a2c451cc",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "ig",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 639.180728,
+      "invocations": [
+        {
+          "run_id": "20261028T102028512704Z-explanation_evaluation-a2c451cc",
+          "status": "completed",
+          "wall_seconds": 639.180728
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--1c7550db2cd198159830b74a1a19b6e2dbc455f1da6428bd0c2ade5cb128cd88",
+      "run_id": "20261028T120320322468Z-explanation_evaluation-0ac26d84",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "lime",
+      "method_seed": 101,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 200.495211,
+      "invocations": [
+        {
+          "run_id": "20261028T120320322468Z-explanation_evaluation-0ac26d84",
+          "status": "completed",
+          "wall_seconds": 200.495211
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--03b000ac3f8824e4917cd745a62e275fa0bcd0df1d5eaccf51ce97a24040b019",
+      "run_id": "20261028T120741292401Z-explanation_evaluation-9a488fde",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "lime",
+      "method_seed": 102,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 201.528062,
+      "invocations": [
+        {
+          "run_id": "20261028T120741292401Z-explanation_evaluation-9a488fde",
+          "status": "completed",
+          "wall_seconds": 201.528062
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--298e2f4085e73031307d687fe4cc6249742064464aaaa55369a4266f66009a38",
+      "run_id": "20261028T121205425416Z-explanation_evaluation-8e7c8c36",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "lime",
+      "method_seed": 103,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 206.218666,
+      "invocations": [
+        {
+          "run_id": "20261028T121205425416Z-explanation_evaluation-8e7c8c36",
+          "status": "completed",
+          "wall_seconds": 206.218666
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--8b5d2b7be92307da204aa45aa51154797be82f818aeff8e7ea09a7f070c0e81a",
+      "run_id": "20261028T120149071472Z-explanation_evaluation-56de5692",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "occlusion",
+      "method_seed": null,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 30.912958,
+      "invocations": [
+        {
+          "run_id": "20261028T120149071472Z-explanation_evaluation-56de5692",
+          "status": "completed",
+          "wall_seconds": 30.912958
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--513f81101550eb8bfd59b78c538778e7aa555cd67110d6f7ee1013eb31c1b5f7",
+      "run_id": "20261028T101057928464Z-explanation_evaluation-abfe8f11",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "random",
+      "method_seed": 101,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 64.724798,
+      "invocations": [
+        {
+          "run_id": "20261028T101057928464Z-explanation_evaluation-abfe8f11",
+          "status": "completed",
+          "wall_seconds": 64.724798
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--2818fff6b7de034501d0e8828e857ef9201f3b7b692fdd903a3a46ef8782a138",
+      "run_id": "20261028T101245036326Z-explanation_evaluation-e48945ae",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "random",
+      "method_seed": 102,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 63.342187,
+      "invocations": [
+        {
+          "run_id": "20261028T101245036326Z-explanation_evaluation-e48945ae",
+          "status": "completed",
+          "wall_seconds": 63.342187
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--a84470d06adeccd6529c52a98392914e84a9364b99ec622b3ccbf747bcc99a02",
+      "run_id": "20261028T101432523644Z-explanation_evaluation-bf2a3a35",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "random",
+      "method_seed": 103,
+      "split": "full",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 872,
+      "faithfulness_records": 8720,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 65.144418,
+      "invocations": [
+        {
+          "run_id": "20261028T101432523644Z-explanation_evaluation-bf2a3a35",
+          "status": "completed",
+          "wall_seconds": 65.144418
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--1d01b4c6da2639271c265683502faab8c26cc724c54f740a935292889d440c18",
+      "run_id": "20261028T121634586028Z-explanation_evaluation-33b69615",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "shap",
+      "method_seed": 101,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 644.491847,
+      "invocations": [
+        {
+          "run_id": "20261028T121634586028Z-explanation_evaluation-33b69615",
+          "status": "completed",
+          "wall_seconds": 644.491847
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--da82f7ced04ef9b845f10331a7f54036cda709579de7659834caa408b216f479",
+      "run_id": "20261028T122821755721Z-explanation_evaluation-63b7ae9e",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "shap",
+      "method_seed": 102,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 650.864217,
+      "invocations": [
+        {
+          "run_id": "20261028T122821755721Z-explanation_evaluation-63b7ae9e",
+          "status": "completed",
+          "wall_seconds": 650.864217
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--78e8fe1390480539dba620f0bc9b6506ca4c28b978321e1c0dd7322ea862da5a",
+      "run_id": "20261028T124016387630Z-explanation_evaluation-ee288acb",
+      "dataset_id": "sst2",
+      "training_seed": 44,
+      "method": "shap",
+      "method_seed": 103,
+      "split": "slow",
+      "cost_pilot": false,
+      "limit": null,
+      "evaluated_n": 250,
+      "faithfulness_records": 2500,
+      "checkpoint_sha256": "0ab7c48a374adfa17dd9d23c8ca1150b4373e8b6acece0ae39861182a8e6154c",
+      "training_run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+      "published_wall_seconds": 654.993929,
+      "invocations": [
+        {
+          "run_id": "20261028T124016387630Z-explanation_evaluation-ee288acb",
+          "status": "completed",
+          "wall_seconds": 654.993929
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--ffdadeba9f54c7ae1a0df98513a54822070e53c836e2c8416dca27540007e065",
+      "run_id": "20261028T091521038883Z-explanation_evaluation-2e9cb440",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "attention_rollout",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 5.975805,
+      "invocations": [
+        {
+          "run_id": "20261028T091521038883Z-explanation_evaluation-2e9cb440",
+          "status": "completed",
+          "wall_seconds": 5.975805
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--3111d4156ed828de18663b2270af2051a8afacc00517e173bfa4b81821a18d9a",
+      "run_id": "20261028T091500831511Z-explanation_evaluation-13acaea0",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "grad_x_input",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 5.982855,
+      "invocations": [
+        {
+          "run_id": "20261028T091500831511Z-explanation_evaluation-13acaea0",
+          "status": "completed",
+          "wall_seconds": 5.982855
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--f2a5621d3451d6ca23364c2469ede6a4a46802e80d1a721685876488149187fe",
+      "run_id": "20261028T091541640523Z-explanation_evaluation-feb4609d",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "ig",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 12.241725,
+      "invocations": [
+        {
+          "run_id": "20261028T091541640523Z-explanation_evaluation-feb4609d",
+          "status": "completed",
+          "wall_seconds": 12.241725
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--3d31e61a9632dcbc03f53bec18960b7c6877780924758708ad1b33e097907134",
+      "run_id": "20261028T091629278596Z-explanation_evaluation-df6b979c",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "lime",
+      "method_seed": 101,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 9.705737,
+      "invocations": [
+        {
+          "run_id": "20261028T091629278596Z-explanation_evaluation-df6b979c",
+          "status": "completed",
+          "wall_seconds": 9.705737
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--2f4a188f348b3cf0cd4bfa7b841bcbc75e3bfd9ce222715d014d024894cdbd8e",
+      "run_id": "20261028T091608635690Z-explanation_evaluation-87ee04bd",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "occlusion",
+      "method_seed": null,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 6.047233,
+      "invocations": [
+        {
+          "run_id": "20261028T091608635690Z-explanation_evaluation-87ee04bd",
+          "status": "completed",
+          "wall_seconds": 6.047233
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--da7ebdd241512a2b4488345db14e141cd5a17a51b7d1680461206d3ca094a05a",
+      "run_id": "20261028T091440716006Z-explanation_evaluation-77d09a83",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "random",
+      "method_seed": 101,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 5.852954,
+      "invocations": [
+        {
+          "run_id": "20261028T091440716006Z-explanation_evaluation-77d09a83",
+          "status": "completed",
+          "wall_seconds": 5.852954
+        }
+      ]
+    },
+    {
+      "experiment_id": "stage3_v1--xai--3ae001203ad9bf6b4fcd006bf09b63fd19300a688a52da36abfd5424495b1c6d",
+      "run_id": "20261028T091653970861Z-explanation_evaluation-122427f5",
+      "dataset_id": "sst2",
+      "training_seed": 42,
+      "method": "shap",
+      "method_seed": 101,
+      "split": "full",
+      "cost_pilot": true,
+      "limit": 10,
+      "evaluated_n": 10,
+      "faithfulness_records": 100,
+      "checkpoint_sha256": "bc6cbc119a77ddc6af216387fc55d6b3864553796916cb2d143b7cbf71871f9e",
+      "training_run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "published_wall_seconds": 19.503007,
+      "invocations": [
+        {
+          "run_id": "20261028T091653970861Z-explanation_evaluation-122427f5",
+          "status": "completed",
+          "wall_seconds": 19.503007
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Research and validation pilot are separate scopes; pilot is not test evidence.",
+    "Full and slow methods have different sample sizes; paired comparisons require explicit ID intersection.",
+    "Model and method seeds remain separate; they do not create independent text examples.",
+    "Stored invocation wall times include loading, verification and publication; resumed invocations are listed separately."
+  ]
+}

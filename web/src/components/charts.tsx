@@ -11,10 +11,9 @@ import {
 
 import type { Attribution, Prediction } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { attributionColor } from "@/lib/explanation-style"
 import { labelText } from "@/lib/datasets"
 
-const POSITIVE = "#16a34a"
-const NEGATIVE = "#dc2626"
 const PRIMARY = "var(--color-chart-2)"
 const MUTED = "var(--color-muted-foreground)"
 
@@ -53,7 +52,7 @@ export function ProbabilityBars({ prediction }: { prediction: Prediction }) {
   )
 }
 
-export function AttributionChart({ attributions }: { attributions: Attribution[] }) {
+export function AttributionChart({ attributions, method }: { attributions: Attribution[]; method?: string }) {
   const data = attributions.map((item) => ({
     name: (item.segment ? (SEGMENT_PREFIX[item.segment] ?? "") : "") + item.word,
     value: item.importance,
@@ -67,8 +66,8 @@ export function AttributionChart({ attributions }: { attributions: Attribution[]
         <YAxis type="category" dataKey="name" width={130} interval={0} tick={{ fontSize: 12 }} />
         <Tooltip formatter={(value) => Number(value).toFixed(3)} />
         <Bar isAnimationActive={false} dataKey="value" radius={3}>
-          {data.map((entry) => (
-            <Cell key={entry.name} fill={entry.value >= 0 ? POSITIVE : NEGATIVE} />
+          {data.map((entry, index) => (
+            <Cell key={`${entry.name}-${index}`} fill={attributionColor(entry.value, 1, method)} />
           ))}
         </Bar>
       </BarChart>

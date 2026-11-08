@@ -1,6 +1,6 @@
 \section{Wyniki}\label{sec:wyniki}
 
-Przedstawiamy jakość predykcji modeli liniowych i BiLSTM w czterech zbiorach danych. Trafność oznacza odsetek poprawnych predykcji, a macro-F1 jest średnią F1 obliczoną z jednakową wagą dla każdej klasy. Klasyfikator większościowy zawsze przewiduje klasę najczęstszą w zbiorze treningowym.
+Najpierw przedstawiamy wcześniejsze wyniki bazowe modeli liniowych i BiLSTM z pojedynczych treningów w czterech zbiorach danych. Wyniki rozszerzonego etapu z trzema seedami oraz ocena XAI znajdują się w podrozdz.\ref{sec:wyniki-stage3}. Trafność oznacza odsetek poprawnych predykcji, a macro-F1 jest średnią F1 obliczoną z jednakową wagą dla każdej klasy. Klasyfikator większościowy zawsze przewiduje klasę najczęstszą w zbiorze treningowym.
 
 \subsection{Jakość modeli dla języka angielskiego}
 
@@ -71,11 +71,59 @@ CDSC-E & Klasa większościowa & 0{,}744 & 0{,}284 & 1000 \\
 
 Na PolEmo model liniowy przewyższa BiLSTM, natomiast na CDSC-E BiLSTM uzyskuje wyższe macro-F1 przy zbliżonej trafności. Przewaga macro-F1 wynosi około 0{,}085, mimo spadku trafności o 0{,}3~p.p. Nierówny rozkład klas CDSC-E sprawia, że sama trafność może maskować trudności w rozpoznawaniu klas mniejszościowych. Podobne wyniki modelu pary i modelu samej hipotezy uzasadniają dalsze badanie zależności od przesłanki.
 
+\subsection{Rozszerzone modele: trzy treningi końcowe}\label{sec:wyniki-stage3}
+
+W tabelach~\ref{tab:stage3-en}--\ref{tab:stage3-transformers} przedstawiamy średnią i odchylenie standardowe z seedów 42, 43, 44. Wartości są procentami; odchylenie opisuje zmienność treningu, a nie niepewność po przykładach. Starsze wyniki bazowe powyżej pozostają odrębnym etapem eksperymentów. Tabele wygenerowano z zapisanych wyników końcowych, po sprawdzeniu ich zgodności z raportami importu.
+
+\begin{table}[H]
+\centering\small
+\caption{BiLSTM EN: końcowa ocena testowa, średnia $\pm$ SD. Parametry obejmują embeddingi.}\label{tab:stage3-en}
+\input{prezentacje/spotkanie3/generated/bilstm_en.tex}
+\end{table}
+\begin{table}[H]
+\centering\small
+\caption{BiLSTM PL: końcowa ocena testowa, średnia $\pm$ SD.}\label{tab:stage3-pl}
+\input{prezentacje/spotkanie3/generated/bilstm_pl.tex}
+\end{table}
+
+Dla wszystkich pięciu par konfiguracji NLI średnia różnica macro-F1 B minus A jest dodatnia: od 6,05 p.p. dla SNLI/fastText do 26,33 p.p. dla CDSC-E/fastText. Są to różnice wariantów po niezależnym doborze hiperparametrów przy wspólnym budżecie. Nie przypisujemy całej poprawy jednej operacji architektonicznej. Pretrenowane embeddingi nie wygrywają we wszystkich konfiguracjach: na CDSC-E B/scratch osiąga 84,46\% macro-F1, a B/fastText 79,17\%.
+
+\begin{table}[H]
+\centering\small
+\caption{Transformery: końcowa ocena testowa, średnia $\pm$ SD z trzech treningów.}\label{tab:stage3-transformers}
+\input{prezentacje/spotkanie3/generated/transformers.tex}
+\end{table}
+
+W każdym z czterech zadań Transformer uzyskuje wyższe średnie macro-F1 od wszystkich zbadanych wariantów BiLSTM. To wynik jakości predykcji, który nie rozstrzyga wierności wyjaśnień. Archiwa wszystkich 12 treningów końcowych zostały zweryfikowane i zaimportowane; nie oznacza to kompletności oceny XAI dla wszystkich zbiorów.
+
 \subsection{Poprawność implementacji metod}
-Wyniki testów poprawności metod atrybucji nie są jeszcze dostępne.
+
+W diagnostyce BiLSTM B zaakceptowano 81 z 90 przypadków IG. Pięć nie spełniło kryteriów numerycznych, cztery przekroczyły limit czasu; nie wystąpił błąd wykonania. W osobnej kontroli przy 256 punktach Gaussa maksymalna różnica surowych atrybucji własnego IG i Captum wyniosła $3{,}98\cdot10^{-9}$. Zgodność implementacji nie dowodzi ani zbieżności na dowolnej rozdzielczości, ani jakości rankingu słów. Nie imputujemy brakujących wyjaśnień; wyniki porównawcze warunkujemy na zaakceptowanych przypadkach.
 
 \subsection{Wierność wyjaśnień}
-Wyniki oceny wierności wyjaśnień nie są jeszcze dostępne.
+
+Dla SST-2 odebrano 39 zakończonych zadań XAI: 18 po 872 wejścia i 21 po 250 wejść, z zachowaniem trzech seedów treningu oraz trzech seedów metod losowych. Wspólna analiza wszystkich metod wykorzystuje te same 250 wejść. Łącznie 20\,946 ocen metoda--wejście nie oznacza tylu niezależnych tekstów; ten sam tekst oceniano wielokrotnie. Pilot jest oddzielny od części badawczej.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{prezentacje/spotkanie3/figures/slides/sst2_delete.pdf}
+\caption{SST-2: delete, checkpoint z seedem 42 i metody losowe z seedem 101, wspólne $n=250$. Punktowe warunkowe przedziały 95\% nie obejmują zmienności między treningami ani korekty wielokrotnych porównań.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{prezentacje/spotkanie3/figures/slides/sst2_mask.pdf}
+\caption{SST-2: mask, identyczne wejścia i seedy jak dla delete. Zmiana interwencji zmienia badane zachowanie modelu.}
+\end{figure}
+
+Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referencyjnych i 90 importów IG, z których 81 jest dostępnych. Do sparowanych porównań używamy wspólnych zaakceptowanych wejść, a nie różnych prób dla różnych metod. Tabela~\ref{tab:stage3-sensitivity} ilustruje wpływ perturbacji na różnicę IG minus occlusion/delete. W CDSC-E zmienia się znak różnicy comprehensiveness przy $k=20\%$. Nie oznacza to uniwersalnego rankingu metod ani efektu samego języka.
+
+\begin{table}[H]
+\centering\small
+\caption{IG minus occlusion/delete przy $k=20\%$, w p.p. prawdopodobieństwa. BiLSTM B/fastText, seed treningu 42, po sześć wspólnych wejść walidacyjnych na zbiór. Occlusion/delete oznacza metodę wyjaśnienia, a kolumna perturbacja sposób jego oceny.}\label{tab:stage3-sensitivity}
+\input{prezentacje/spotkanie3/generated/sensitivity.tex}
+\end{table}
+
+Pełne wyniki XAI Transformerów dla PolEmo2, SNLI i CDSC-E pozostają do odebrania i weryfikacji. Nie włączamy częściowych kopii zapasowych do końcowego porównania EN/PL.
 
 \subsection{Artefakty hipotezy w NLI}
 Wyniki analizy atrybucji i testów interwencyjnych dla NLI nie są jeszcze dostępne.

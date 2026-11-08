@@ -1,0 +1,32 @@
+{
+  "plan_id": "643621469f477adb9105c7e5c22becf6cb04b2a309e30cb443552ce0c624bb15",
+  "initial_saved_jobs": 96,
+  "planned_jobs": 1170,
+  "initial_ig_imports": 90,
+  "initial_reference_cases": 6,
+  "initial_ig_available": 81,
+  "initial_ig_unavailable": 9,
+  "remaining_reference_cases": 1074,
+  "resume_no_recomputation": true,
+  "initial_case_index_and_analysis_hashes_unchanged": true,
+  "plan_fingerprint": {
+    "sha256": "c6162c52ae100aeaf1a5f5549439f06f6691aa6baa7f007096949f3c5180cbc8",
+    "size": 302025
+  },
+  "initial_analysis_fingerprint": {
+    "sha256": "b2351f3fc0875908f66f0c259671bb3936d5ec7dcd1e0454579f5783f6a6b8e7",
+    "size": 2568632
+  },
+  "initial_index_fingerprint": {
+    "sha256": "889d264fa6af7de9b321d1199d3751092866b0ff309ce7495d7544683f91e236",
+    "size": 22056
+  },
+  "verification": {
+    "tests_passed": 157,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "new_IG_computations": false,
+    "test_dataset_used": false,
+    "production_protocol_adopted": false
+  }
+}

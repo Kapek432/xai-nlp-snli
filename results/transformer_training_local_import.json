@@ -1,0 +1,210 @@
+{
+  "scope": "all_four_complete_training_archives_imported_with_original_histories",
+  "verification_report": "results/transformer_training_archives_verification.json",
+  "verification_report_sha256": "3a40392f3a8767672f421d247e18ee47788a48975cc10a69ff4b20b7455814bc",
+  "all_archive_seeds_verified": [
+    42,
+    43,
+    44
+  ],
+  "all_weights_extracted": true,
+  "datasets": {
+    "cdsc_e": {
+      "local_seeds": [
+        42,
+        43,
+        44
+      ],
+      "remaining_seeds_in_archive": [],
+      "archive": "/Users/klipiec/Desktop/transformers-results/cdsc_e_training_outputs.zip",
+      "all_archive_files_imported": true,
+      "cuda_and_bundle_evidence_directory": "results/transformer_training/imported_archives/cdsc_e",
+      "mapped_imports": {
+        "results/transformer_training/imported_archives/cdsc_e/cuda_tests.log": "results/transformer_training/validation/cuda_tests.log",
+        "results/transformer_training/imported_archives/cdsc_e/cuda_tests.xml": "results/transformer_training/validation/cuda_tests.xml",
+        "results/transformer_training/imported_archives/cdsc_e/transformer_training_bundle_manifest.json": "transformer_training_bundle_manifest.json"
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "run_id": "20261027T165207805265Z-transformer_train-4522c136",
+          "checkpoint_path": "results/experiments/stage3_v1--train--799636b96660f1324f83160f75226a3538fe709300d67daf0d7c31147bf0cb8d/runs/20261027T165207805265Z-transformer_train-4522c136/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--799636b96660f1324f83160f75226a3538fe709300d67daf0d7c31147bf0cb8d/runs/20261027T165207805265Z-transformer_train-4522c136",
+          "weights": {
+            "size": 497804292,
+            "sha256": "4a888f475a704a1c6b3ad45facb0fc5d08c0306a5352b10defb980b7394e53a5"
+          }
+        },
+        {
+          "seed": 43,
+          "run_id": "20261027T170036114870Z-transformer_train-e2f1e6dc",
+          "checkpoint_path": "results/experiments/stage3_v1--train--d5c9cd216592875b32997108866158f59e79cab6006a7bc90bf5ffc730fb0f9a/runs/20261027T170036114870Z-transformer_train-e2f1e6dc/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--d5c9cd216592875b32997108866158f59e79cab6006a7bc90bf5ffc730fb0f9a/runs/20261027T170036114870Z-transformer_train-e2f1e6dc",
+          "weights": {
+            "size": 497804292,
+            "sha256": "d1c1b0df2882381891ba7a534772a6fccc4be6b2a6dbaf54c571aa793a54dae4"
+          }
+        },
+        {
+          "seed": 44,
+          "run_id": "20261027T171058082474Z-transformer_train-65361323",
+          "checkpoint_path": "results/experiments/stage3_v1--train--60c45339ba4bd3642950777fc10b7f06a9d0b127ae41d1aca8a03222788024cd/runs/20261027T171058082474Z-transformer_train-65361323/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--60c45339ba4bd3642950777fc10b7f06a9d0b127ae41d1aca8a03222788024cd/runs/20261027T171058082474Z-transformer_train-65361323",
+          "weights": {
+            "size": 497804292,
+            "sha256": "05b9632739477dd262bbe077fb22cbd988e7a6141637c31e803a7b6bcea49568"
+          }
+        }
+      ],
+      "canonical_session": "results/transformer_training/cdsc_e/session.json"
+    },
+    "polemo2": {
+      "local_seeds": [
+        42,
+        43,
+        44
+      ],
+      "remaining_seeds_in_archive": [],
+      "archive": "/Users/klipiec/Desktop/transformers-results/polemo2_training_outputs.zip",
+      "all_archive_files_imported": true,
+      "cuda_and_bundle_evidence_directory": "results/transformer_training/imported_archives/polemo2",
+      "mapped_imports": {
+        "results/transformer_training/imported_archives/polemo2/cuda_tests.log": "results/transformer_training/validation/cuda_tests.log",
+        "results/transformer_training/imported_archives/polemo2/cuda_tests.xml": "results/transformer_training/validation/cuda_tests.xml",
+        "results/transformer_training/imported_archives/polemo2/transformer_training_bundle_manifest.json": "transformer_training_bundle_manifest.json"
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "run_id": "20261027T143317745297Z-transformer_train-4e7e7a17",
+          "checkpoint_path": "results/experiments/stage3_v1--train--efe3f3a922be915afe1ea50d5728d15ed0cd17148f4436e08a5ce04fa74af7c0/runs/20261027T143317745297Z-transformer_train-4e7e7a17/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--efe3f3a922be915afe1ea50d5728d15ed0cd17148f4436e08a5ce04fa74af7c0/runs/20261027T143317745297Z-transformer_train-4e7e7a17",
+          "weights": {
+            "size": 497807368,
+            "sha256": "715341acfbba69e71e92bf2aa6d4c363537c374857fd9500972c9074b87bdfd8"
+          }
+        },
+        {
+          "seed": 43,
+          "run_id": "20261027T150243451976Z-transformer_train-d94bad1a",
+          "checkpoint_path": "results/experiments/stage3_v1--train--8ca5d1038ac0be0c0b35fb032215bc8d911b6a27f4ac5bf614fc41704d019158/runs/20261027T150243451976Z-transformer_train-d94bad1a/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--8ca5d1038ac0be0c0b35fb032215bc8d911b6a27f4ac5bf614fc41704d019158/runs/20261027T150243451976Z-transformer_train-d94bad1a",
+          "weights": {
+            "size": 497807368,
+            "sha256": "683dc88b6f941fd0904cc23e98c7ccb241924151936ca84288716ec76f612319"
+          }
+        },
+        {
+          "seed": 44,
+          "run_id": "20261027T153301687735Z-transformer_train-392e756f",
+          "checkpoint_path": "results/experiments/stage3_v1--train--6dbcb3d72cb5448b2248a0bac282d4858755143c2380735d61f50d7d338d7dd1/runs/20261027T153301687735Z-transformer_train-392e756f/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--6dbcb3d72cb5448b2248a0bac282d4858755143c2380735d61f50d7d338d7dd1/runs/20261027T153301687735Z-transformer_train-392e756f",
+          "weights": {
+            "size": 497807368,
+            "sha256": "9362497c1cdf096aa505c6e4834f9388ee1dd5e91f9ebb8d0c80c80670d1241e"
+          }
+        }
+      ],
+      "canonical_session": "results/transformer_training/polemo2/session.json"
+    },
+    "snli": {
+      "local_seeds": [
+        42,
+        43,
+        44
+      ],
+      "remaining_seeds_in_archive": [],
+      "archive": "/Users/klipiec/Desktop/transformers-results/snli_training_outputs.zip",
+      "all_archive_files_imported": true,
+      "cuda_and_bundle_evidence_directory": "results/transformer_training/imported_archives/snli",
+      "mapped_imports": {
+        "results/transformer_training/imported_archives/snli/cuda_tests.log": "results/transformer_training/validation/cuda_tests.log",
+        "results/transformer_training/imported_archives/snli/cuda_tests.xml": "results/transformer_training/validation/cuda_tests.xml",
+        "results/transformer_training/imported_archives/snli/transformer_training_bundle_manifest.json": "transformer_training_bundle_manifest.json"
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "run_id": "20261027T102635133371Z-transformer_train-68598ea3",
+          "checkpoint_path": "results/experiments/stage3_v1--train--6b7787c7bbb289c10cd51d0c1f7486570bdab116b1a2620066886a153a30ceb3/runs/20261027T102635133371Z-transformer_train-68598ea3/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--6b7787c7bbb289c10cd51d0c1f7486570bdab116b1a2620066886a153a30ceb3/runs/20261027T102635133371Z-transformer_train-68598ea3",
+          "weights": {
+            "size": 267835644,
+            "sha256": "e90574f0c82416e1cce3a44a675ce6f7775163979f955e3dd4df7a11b4c07a31"
+          }
+        },
+        {
+          "seed": 43,
+          "run_id": "20261027T105908445345Z-transformer_train-bcc8c94d",
+          "checkpoint_path": "results/experiments/stage3_v1--train--eb22622e91b4f37ff44ab1d79fd51fafc8d66104bb451b75fcc29c821b0a09bb/runs/20261027T105908445345Z-transformer_train-bcc8c94d/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--eb22622e91b4f37ff44ab1d79fd51fafc8d66104bb451b75fcc29c821b0a09bb/runs/20261027T105908445345Z-transformer_train-bcc8c94d",
+          "weights": {
+            "size": 267835644,
+            "sha256": "a39dcfbf82399a57cbce781824ebd23472247a40a23c50f509b312509071d872"
+          }
+        },
+        {
+          "seed": 44,
+          "run_id": "20261027T120250739382Z-transformer_train-694906d9",
+          "checkpoint_path": "results/experiments/stage3_v1--train--c385c4bd7175149de1821c6f7fda99177bbe644c0ca5d6449df9fe0ea42c3ec7/runs/20261027T120250739382Z-transformer_train-694906d9/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--c385c4bd7175149de1821c6f7fda99177bbe644c0ca5d6449df9fe0ea42c3ec7/runs/20261027T120250739382Z-transformer_train-694906d9",
+          "weights": {
+            "size": 267835644,
+            "sha256": "7ab9b184d32fd11b6abea66569689f2529549b834b6b5cd85a6697b58ab1198d"
+          }
+        }
+      ],
+      "canonical_session": "results/transformer_training/snli/session.json"
+    },
+    "sst2": {
+      "local_seeds": [
+        42,
+        43,
+        44
+      ],
+      "remaining_seeds_in_archive": [],
+      "archive": "/Users/klipiec/Desktop/transformers-results/sst2_training_outputs.zip",
+      "all_archive_files_imported": true,
+      "cuda_and_bundle_evidence_directory": "results/transformer_training/imported_archives/sst2",
+      "mapped_imports": {
+        "results/transformer_training/imported_archives/sst2/cuda_tests.log": "results/transformer_training/validation/cuda_tests.log",
+        "results/transformer_training/imported_archives/sst2/cuda_tests.xml": "results/transformer_training/validation/cuda_tests.xml",
+        "results/transformer_training/imported_archives/sst2/transformer_training_bundle_manifest.json": "transformer_training_bundle_manifest.json"
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "run_id": "20261027T021818393649Z-transformer_train-653583d2",
+          "checkpoint_path": "results/experiments/stage3_v1--train--cf8f8fada2478e0cb5a7a7b5cdd9cc8857bb920f1f020d70c70c42eff6ac6739/runs/20261027T021818393649Z-transformer_train-653583d2/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--cf8f8fada2478e0cb5a7a7b5cdd9cc8857bb920f1f020d70c70c42eff6ac6739/runs/20261027T021818393649Z-transformer_train-653583d2",
+          "weights": {
+            "size": 267832560,
+            "sha256": "7b2ff9eb12621db9e86ed95b15db9b798fd5fc094d9ea69a6b86a8e3f19a6d22"
+          }
+        },
+        {
+          "seed": 43,
+          "run_id": "20261027T024708835194Z-transformer_train-fa7e3c86",
+          "checkpoint_path": "results/experiments/stage3_v1--train--9e63a42312ea7199a9a899aabfa1df2a4dff61827f0e5dafc18ccca52c3d070a/runs/20261027T024708835194Z-transformer_train-fa7e3c86/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--9e63a42312ea7199a9a899aabfa1df2a4dff61827f0e5dafc18ccca52c3d070a/runs/20261027T024708835194Z-transformer_train-fa7e3c86",
+          "weights": {
+            "size": 267832560,
+            "sha256": "5911a711cc0a2088ffb404423d479b42c23fab36a89872b13ccd4111690878e7"
+          }
+        },
+        {
+          "seed": 44,
+          "run_id": "20261027T032212321624Z-transformer_train-c7c87ee8",
+          "checkpoint_path": "results/experiments/stage3_v1--train--51db75dd08f200f8141f2e53813d2031ae36bb2c9007d5bec1ace4c6bb351c43/runs/20261027T032212321624Z-transformer_train-c7c87ee8/checkpoint",
+          "history_directory": "results/experiments/stage3_v1--train--51db75dd08f200f8141f2e53813d2031ae36bb2c9007d5bec1ace4c6bb351c43/runs/20261027T032212321624Z-transformer_train-c7c87ee8",
+          "weights": {
+            "size": 267832560,
+            "sha256": "097b96fdf96bbf9a85fb727934d8c52ff9aeb66420f802935bcb234a5c4f0dcb"
+          }
+        }
+      ],
+      "canonical_session": "results/transformer_training/sst2/session.json"
+    }
+  },
+  "free_bytes_after_import": 127385600000
+}

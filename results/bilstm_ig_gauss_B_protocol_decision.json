@@ -1,0 +1,10 @@
+{
+  "decision": "reject_unconditional_fixed_Gauss_256_1024_for_B",
+  "production_default_changed": false,
+  "protocol_adopted": false,
+  "training_repeat_required": false,
+  "automatic_additional_measurements_started": false,
+  "allowed_interpretation": "diagnostic results with per-case gates and explicit coverage only",
+  "failed_case_reporting": "retain all 90 cases; unavailable quantitative explanations stay flagged",
+  "open_work": "P4 qualification for quantitative B IG remains open. Predefine and validate a bounded refinement protocol before unconditional adoption."
+}

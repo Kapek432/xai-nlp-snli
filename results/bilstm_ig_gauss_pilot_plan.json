@@ -1,0 +1,103 @@
+{
+  "pilot_id": "9eb6f46130ce051568b9cd5843385ff3601befbf739aa19ede5039ad01dba17a",
+  "protocol_id": "bilstm_ig_gauss_pilot_v1",
+  "source_plan_id": "e02eeb8228cfefb21d135ea67dc2f6e473612b6853f7ae89da550887026a6b85",
+  "reference_pilot_id": "556496a16bf48174443a23334aa39befa38b52f77e628dfb8e68afc712f446a2",
+  "runtime": {
+    "python": "3.12.12",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "device": "cpu",
+    "torch_threads": 4,
+    "interop_threads": 1
+  },
+  "captum_version": "0.9.0",
+  "rule": "gausslegendre",
+  "steps": [
+    256,
+    1024
+  ],
+  "captum_reference_steps": 256,
+  "baseline": "pad",
+  "dtype": "float64",
+  "case_timeout_seconds": 180,
+  "criteria": {
+    "absolute_logit_completeness": 0.01,
+    "token_stability": 0.001,
+    "float32_float64_original_logit": 0.0001,
+    "finite_difference_relative": 0.001
+  },
+  "captum_parity": {
+    "atol": 1e-05,
+    "rtol": 0.0001
+  },
+  "converged_simpson_reference_token_tolerance": 0.001,
+  "interpretation": "new fixed-rule diagnostic gates, not the original Simpson success definition",
+  "simpson_error_estimator_gate_applies": false,
+  "protocol_adopted": false,
+  "reference_documentation": "https://github.com/meta-pytorch/captum/blob/master/docs/extension/integrated_gradients.md",
+  "source_files": {
+    "scripts/pilot_bilstm_ig_gauss.py": {
+      "sha256": "503a8d0c16554e8e900e0227165d46a7b400024479d8b08b74337651fea3b887",
+      "size": 11945
+    },
+    "scripts/ig_pilot_controller.py": {
+      "sha256": "d353150e5468a234c7df2bdbc18a43db88038e28d9be08001ad64ea33c34f3ff",
+      "size": 4826
+    },
+    "explain/gauss_diagnostic.py": {
+      "sha256": "964f22642fc4af428289b24457e5c3787b7af6c233458fbbd60bf00d07a5a67e",
+      "size": 1479
+    }
+  },
+  "reference_index_fingerprint": {
+    "sha256": "d67e6948741fc47d48624571d2f75a23fe7dd40d017c4020324cfad9211b8e34",
+    "size": 770
+  },
+  "reference_case_files": {
+    "case-0.json": {
+      "sha256": "04df870e440123db9885641c5d51234fcaba8cca53eeb57df0f1e3667f87a748",
+      "size": 263031
+    },
+    "case-1.json": {
+      "sha256": "f33fea582e237441489dd65f36cc1a133ab81c7dae5610e99cba93ee962b0024",
+      "size": 225796
+    },
+    "case-2.json": {
+      "sha256": "a93caa3732e337cd1ef718a30409835ab6ac50b98bde0dec80c1671b3891b882",
+      "size": 400643
+    },
+    "case-3.json": {
+      "sha256": "53157224d097d66f9da18fd028066a0792ab34b61b5dd26884df3b1589ff7e21",
+      "size": 630
+    }
+  },
+  "jobs": [
+    {
+      "job_id": "9ae834e2927a76fab72afea0be39a275f1dc10b84d9c4e4ce7498e05457affbf",
+      "model_index": 6,
+      "example_index": 0,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "a46c581c07581cc9255696d1d4163df7291964634970051e661c29d26a1dfe38",
+      "model_index": 6,
+      "example_index": 5,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "8d85227827209a1e23dbe4903893cb6b5f88e041d50937bb82ffc1f910b26e6a",
+      "model_index": 30,
+      "example_index": 0,
+      "baseline": "pad"
+    },
+    {
+      "job_id": "cc80e614413a287efa9ab25d12db561a59831a5421ac2fc76897708c09d3dcba",
+      "model_index": 30,
+      "example_index": 5,
+      "baseline": "pad"
+    }
+  ]
+}

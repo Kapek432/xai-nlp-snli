@@ -9,6 +9,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 Segment = Literal["premise", "hypothesis", "text"]
+TextInput = str | tuple[str, str]
 TextBatch = list[str] | list[tuple[str, str]]
 
 

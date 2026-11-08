@@ -1,0 +1,98 @@
+{
+  "plan_id": "e02eeb8228cfefb21d135ea67dc2f6e473612b6853f7ae89da550887026a6b85",
+  "plan_fingerprint": {
+    "sha256": "13f04ba2d3530bf710cee2823f3e240f9ca34d6442868edadbf2f0bf2c7255c0",
+    "size": 144821
+  },
+  "scope": "preparation plus two actual CPU cases and status/reuse check; full validation not executed",
+  "planned_cases": 540,
+  "planned_quadratures": 1080,
+  "datasets": {
+    "sst2": {
+      "n": 6,
+      "raw_token_counts": [
+        1,
+        3,
+        5,
+        9,
+        16,
+        49
+      ]
+    },
+    "snli": {
+      "n": 6,
+      "raw_token_counts": [
+        7,
+        18,
+        21,
+        25,
+        30,
+        111
+      ]
+    },
+    "polemo2": {
+      "n": 6,
+      "raw_token_counts": [
+        40,
+        76,
+        106,
+        133,
+        168,
+        708
+      ]
+    },
+    "cdsc_e": {
+      "n": 6,
+      "raw_token_counts": [
+        12,
+        20,
+        23,
+        26,
+        30,
+        62
+      ]
+    }
+  },
+  "smoke_index": {
+    "plan_id": "e02eeb8228cfefb21d135ea67dc2f6e473612b6853f7ae89da550887026a6b85",
+    "runtime": {
+      "python": "3.12.12",
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "torch": "2.14.1",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "device": "cpu",
+      "torch_threads": 4,
+      "interop_threads": 1
+    },
+    "planned_cases": 540,
+    "attempted_cases": 2,
+    "numerically_passed_cases": 2,
+    "status_counts": {
+      "completed": 2
+    },
+    "remaining_cases": 538,
+    "all_cases_attempted": false,
+    "protocol_adopted": false
+  },
+  "case_fingerprints_unchanged_on_status": true,
+  "case_files": {
+    "case-87f58ba8da9efc9c5372078db03a90af3401fb9dd18a4eb97231a35fe597a844.json": {
+      "sha256": "1e4c26eb66c093acf1de3f9421dff85fcf3565622ca838f3fab0caaa38d60e62",
+      "size": 32093
+    },
+    "case-3f1811d3b3525bf548c77b652577492bf8ac7751e186524782ce0529ed76b3e9.json": {
+      "sha256": "d4cb4e22d90d6a39f2cd27955416bde597512d77d2cc7d14f38889a6656eb86b",
+      "size": 32501
+    }
+  },
+  "results_directory": "/Users/klipiec/Desktop/xai-nlp-snli/results/large/bilstm_ig_validation/e02eeb8228cfefb21d135ea67dc2f6e473612b6853f7ae89da550887026a6b85",
+  "verification": {
+    "tests_passed": 40,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "hard_subprocess_timeout_and_resume_test": "passed",
+    "full_validation_executed": false,
+    "protocol_adopted": false
+  }
+}

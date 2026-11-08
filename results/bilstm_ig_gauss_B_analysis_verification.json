@@ -1,0 +1,38 @@
+{
+  "campaign_id": "21a3d735e5e080860676bc3a0cc3ebaf9c361c8ef50de6b1382c8887825f80cf",
+  "complete": true,
+  "measurement_exit_code": 0,
+  "verified_case_files": 90,
+  "recomputed_verdicts": 90,
+  "imported_payloads_verified": 4,
+  "old_case_hashes_reverified": 540,
+  "old_verdicts": {
+    "passed": 339,
+    "failed": 201
+  },
+  "analysis_fingerprint": {
+    "sha256": "efa51618eaf7b42e32611026cec5be7ee66cb58e34e7e2444320bcbd3ae24f89",
+    "size": 125101
+  },
+  "analysis_source_matches": true,
+  "captum_absolute_bound_sufficient_all_90": true,
+  "figure_fingerprints": {
+    "results/figures/bilstm-ig-gauss-B/coverage_by_seed.png": {
+      "sha256": "9b0125cb48c9710f94420408653a1cab898cc5adb6da1e07afd25a4443795388",
+      "size": 90180
+    },
+    "results/figures/bilstm-ig-gauss-B/coverage_by_seed.pdf": {
+      "sha256": "8fbc88a0ac6181273054d1f0c92c0c58e3ce2b114e2f1287cb2d0cd9d7ead47d",
+      "size": 23090
+    }
+  },
+  "verification": {
+    "tests_passed": 61,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "png_visual_inspection": "passed",
+    "thresholds_changed": false,
+    "new_neural_measurements_executed": false,
+    "unconditional_protocol_adopted": false
+  }
+}

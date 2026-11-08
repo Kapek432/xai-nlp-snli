@@ -1,0 +1,90 @@
+{
+  "scope": "Local CPU single-input comparison smoke, not full research evaluation",
+  "cases": [
+    {
+      "request": {
+        "model_id": "distilbert_sst2",
+        "text": "A good movie.",
+        "methods": [
+          "ig",
+          "grad_x_input",
+          "occlusion",
+          "random",
+          "lime",
+          "shap",
+          "attention_rollout"
+        ]
+      },
+      "run_id": "20261027T021818393649Z-transformer_train-653583d2",
+      "predicted_label": "positive",
+      "method_count": 7,
+      "faithfulness_point_count": 35,
+      "verified_same_target_labels_run_and_offsets": true
+    },
+    {
+      "request": {
+        "model_id": "herbert_cdsc_e",
+        "premise": "Kot śpi.",
+        "hypothesis": "Kot.",
+        "methods": [
+          "ig",
+          "grad_x_input",
+          "attention_rollout"
+        ]
+      },
+      "run_id": "20261027T165207805265Z-transformer_train-4522c136",
+      "predicted_label": "entailment",
+      "method_count": 3,
+      "faithfulness_point_count": 15,
+      "verified_same_target_labels_run_and_offsets": true
+    },
+    {
+      "request": {
+        "model_id": "tfidf_sst2",
+        "text": "A good movie.",
+        "methods": [
+          "linear_weights",
+          "random"
+        ]
+      },
+      "run_id": "20261017T175206866494Z-baseline_train-ab9222db",
+      "predicted_label": "positive",
+      "method_count": 2,
+      "faithfulness_point_count": 5,
+      "verified_same_target_labels_run_and_offsets": true
+    }
+  ],
+  "source_sha256": {
+    "api/comparison.py": "ebd4ea62d942405911c72eb6fd0edede8f5366e25a9a329165324efdc3402773",
+    "api/explainers.py": "6ff7a6f184aa01763816d82ad76a19171bf91e49651bda1fa1a43f80ee55d033",
+    "api/main.py": "d59a178afe94b279c99c846c3a678df509dcefce0d9e8af68a6e6366e5954e31",
+    "api/schemas.py": "846fe891e218525a580807e0457af00c3e34f63a16cadc3666c211c2b027e1b8",
+    "configs/config.yaml": "91fe0d6975d5baa8bfea2e0cc0bf267ad0c0e90dc2c21b6dd74e03e95f84d551",
+    "web/src/pages/MethodComparisonPage.tsx": "383273436d0f030038a919eccf7a5be7b4e818598a4e2412f48a4bcb0cb427f7",
+    "web/src/components/ComparisonResults.tsx": "8db6a60a0cbbef4872edc2c1cc3f63541207165c03dcce3967f78062799cea37",
+    "web/src/lib/comparison.ts": "4c6d0662077a958e4e44df115aefac0fa59dae0999f6cb4c88e2a403a43da978"
+  },
+  "verification": {
+    "python_regression": {
+      "passed": 637,
+      "skipped_cuda": 8
+    },
+    "comparison_api_tests_passed": 11,
+    "frontend_tests_passed": 14,
+    "frontend_build": "passed",
+    "python_lint": "passed",
+    "frontend_lint": "no errors; three existing Fast Refresh warnings in button/tabs/badge",
+    "review": "shared target/scores verified; public linear method name regression reproduced and fixed",
+    "gpu_work": "none; frozen archives unchanged"
+  },
+  "browser_verified": [
+    "SST2: pending controls, real three-method heatmaps and comp/suff table",
+    "editing text removed old result",
+    "dataset switch cleared input and result",
+    "CDSC-E: same class with separate premise/hypothesis heatmaps and comp/suff"
+  ],
+  "screenshots": [
+    "results/large/method_comparison_sst2.jpg",
+    "results/large/method_comparison_cdsc_e.jpg"
+  ]
+}

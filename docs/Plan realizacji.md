@@ -7,11 +7,7 @@ data: 2026-10-13 ostatnia_aktualizacja: 2026-10-19 wersja_planu: 4.0
 
 # Plan realizacji projektu (wersja 4.0 — EN/PL)
 
-> Aktualizacja zakresu 2026-10-19: przyjęto rozszerzenie EN/PL. Nowy zakres,
-> terminy i pełny zakres eksperymentów opisuje [Plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
-> Poniższy dokument zachowuje dotychczasowy plan EN; w razie rozbieżności
-> dotyczących zakresu i terminów obowiązuje nowy plan. Status pierwszego etapu:
-> [Implementacja PL](Implementacja%20PL%20-%20etap%201.md).
+> Aktualizacja po spotkaniu 2: prezentacja zakończona. Bieżącą kolejkę prac, kryteria odbioru i materiały na następny etap opisuje [plan spotkania 3](Spotkanie3%20-%20plan%20implementacji%20i%20materialow.md). Pełny zakres EN/PL pozostaje zgodny z [planem rozszerzenia PL](Plan%20rozszerzenia%20PL.md). Poniższy dokument zachowuje historyczny plan EN; w razie rozbieżności obowiązują te dwa dokumenty.
 
 Plan ułożony wokół **sprintów ~1,5–2 tygodniowych** i czterech spotkań przedmiotu. Taski są w kolejce bez przypisań do osób — bierze kto ma czas. Środowisko: Colab (trening i ciężkie runy) + lokalnie (dev, testy, debug).
 
@@ -300,7 +296,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 - [x] Sprint 1a: dane + TF-IDF (+ hyp-only) + lit + decyzje (2026-10-13)
 - [x] Sprint 1b: **BiLSTM** A + scratch (SST-2 + SNLI) — Etap 2 przed #2
 - [x] Sprint 1c: aplikacja React + FastAPI z nakładkami etapów (zastępuje Streamlit)
-- [ ] Spotkanie 2: prezentacja (outline: `docs/Spotkanie2 - outline.md`)
+- [x] Spotkanie 2: prezentacja (materiały: `report/prezentacje/spotkanie2/`)
 - [ ] Sprint 2: DistilBERT (start Etapu 3)
 - [ ] Sprint 3 + spotkanie 3: XAI + wierność
 - [ ] Sprint 4: pełne eksperymenty + artefakty
@@ -346,4 +342,4 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 
 ## Następny krok
 
-**Następne:** S1c (aplikacja) + slajdy #2 z outline (slajd „Aplikacja: stan i mapa postępu”); po #2 -> S2 (DistilBERT + GloVe + bi-encoder B + DistilBERT w aplikacji).
+**Następne:** Etap 3 EN/PL: wspólne mapowanie słów i gradienty, DistilBERT/HerBERT, GloVe/fastText i bi-encoder B, metody XAI, testy poprawności oraz pierwsze comp/suff i porównania w aplikacji. Kolejność, kryteria odbioru i materiały: [plan spotkania 3](Spotkanie3%20-%20plan%20implementacji%20i%20materialow.md).
