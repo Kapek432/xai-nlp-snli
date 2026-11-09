@@ -147,12 +147,12 @@ function FigureGallery({ language, datasetId }: { language: Language; datasetId:
   return (
     <div className="space-y-4">
       {current.length > 0 && <FigureGrid figures={current} />}
-      {baseline.length > 0 && (current.length > 0
-        ? <details className="space-y-3">
-            <summary className="cursor-pointer text-sm font-medium">Rozkłady danych i wykresy modeli bazowych</summary>
-            <FigureGrid figures={baseline} />
-          </details>
-        : <FigureGrid figures={baseline} />)}
+      {baseline.length > 0 && (
+        <section className="space-y-3">
+          <h3 className="text-sm font-medium">Rozkłady danych i wykresy modeli bazowych</h3>
+          <FigureGrid figures={baseline} />
+        </section>
+      )}
     </div>
   )
 }
