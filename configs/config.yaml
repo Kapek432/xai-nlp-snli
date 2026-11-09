@@ -316,9 +316,9 @@ app:
       description: Zapisane wyniki comp/suff dla usuwania i maskowania na czterech zbiorach testowych.
     - id: artifacts
       stage: 4
-      status: locked
+      status: live
       title: Artefakty NLI — EN/PL
-      description: SNLI i CDSC-E — udział hipotezy M_H, podmiana przesłanki, przykłady łatwe i trudne.
+      description: Udział hipotezy, podmiana przesłanki i grupy pewności w SNLI i CDSC-E.
     - id: esnli_agreement
       stage: 5
       status: locked

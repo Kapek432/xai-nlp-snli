@@ -26,24 +26,6 @@ export const COMP_SUFF_EXAMPLE = [
   { method: "Losowe", comp: 0.09, suff: 0.33 },
 ]
 
-export const HYPOTHESIS_SHARE = [
-  { method: "IG", mh: 0.58, normalized: 0.64 },
-  { method: "LIME", mh: 0.61, normalized: 0.67 },
-  { method: "SHAP", mh: 0.6, normalized: 0.66 },
-  { method: "Rollout", mh: 0.47, normalized: 0.52 },
-]
-
-export const INTERVENTION_BY_LABEL = [
-  { label: "entailment", unchanged: 0.18, auroc: 0.71 },
-  { label: "neutral", unchanged: 0.46, auroc: 0.58 },
-  { label: "contradiction", unchanged: 0.62, auroc: 0.55 },
-]
-
-export const EASY_HARD = [
-  { group: "łatwe (hyp-only pewny)", accuracy: 0.91, mh: 0.66 },
-  { group: "trudne", accuracy: 0.72, mh: 0.49 },
-]
-
 export const ESNLI_AGREEMENT = [
   { method: "IG", precision: 0.48, recall: 0.52, f1: 0.5, iou: 0.34 },
   { method: "LIME", precision: 0.51, recall: 0.49, f1: 0.5, iou: 0.35 },

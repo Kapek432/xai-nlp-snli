@@ -43,4 +43,4 @@ uv run python -m scripts.summarize_premise_attributions --dataset snli
 uv run python -m scripts.summarize_premise_attributions --dataset cdsc_e
 ```
 
-Podsumowania i manifesty trafiają do `results/large/premise_attribution_groups/<dataset>/`. Następny krok to podpięcie zweryfikowanych podsumowań do widoku artefaktów w aplikacji.
+Podsumowania i manifesty trafiają do `results/large/premise_attribution_groups/<dataset>/`. Zakładka „Artefakty NLI” korzysta z eksportu tych podsumowań do statycznego pliku aplikacji. Eksport odtwarza polecenie `uv run python -m scripts.export_web_premise_artifacts`.
