@@ -28,7 +28,7 @@ porównanie metod XAI i artefaktów NLI w języku angielskim i polskim}
 \maketitle
 
 \begin{abstract}
-Porównujemy modele sentymentu i rozpoznawania wynikania tekstowego dla języka angielskiego i polskiego oraz oceniamy wierność ich lokalnych wyjaśnień. W czterech zadaniach Transformery osiągnęły wyższe średnie macro-F1 niż zbadane warianty BiLSTM. W ocenie wyjaśnień Transformerów na 250 wspólnych wejściach testowych na zbiór LIME osiągnął najwyższe comprehensiveness w siedmiu z ośmiu ustawień przy progu 20\% słów. Najniższe sufficiency zależało od zbioru i sposobu perturbacji. W osobnej diagnostyce BiLSTM badamy wariant B, w którym ten sam enkoder przetwarza osobno przesłankę i hipotezę. W tym wariancie metoda Integrated Gradients spełniła kryteria numeryczne w 81 z 90 przypadków model--wejście.
+Porównujemy modele sentymentu i rozpoznawania wynikania tekstowego dla języka angielskiego i polskiego oraz oceniamy wierność ich lokalnych wyjaśnień. W czterech zadaniach Transformery osiągnęły wyższe średnie macro-F1 niż zbadane warianty BiLSTM. W ocenie wyjaśnień Transformerów na 250 wspólnych wejściach testowych na zbiór przy progu 20\% słów LIME osiągnął najwyższe comprehensiveness w 65 z 72 kombinacji zbioru, perturbacji i seedów. Najniższe sufficiency zależało od zbioru i sposobu perturbacji. W osobnej diagnostyce BiLSTM badamy wariant B, w którym ten sam enkoder przetwarza osobno przesłankę i hipotezę. W tym wariancie metoda Integrated Gradients spełniła kryteria numeryczne w 81 z 90 przypadków model--wejście.
 \end{abstract}
 
 \input{sections/wstep}
@@ -41,5 +41,9 @@ Porównujemy modele sentymentu i rozpoznawania wynikania tekstowego dla języka 
 
 \bibliographystyle{plain}
 \bibliography{literatura}
+
+\clearpage
+\appendix
+\input{sections/dodatek_xai}
 
 \end{document}

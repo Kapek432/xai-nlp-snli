@@ -1,9 +1,20 @@
 \section{Wnioski}\label{sec:wnioski}
 
-\subsection{Częściowe odpowiedzi na pytania badawcze}
-Dla RQ1 na czterech zbiorach testowych Transformerów przy 20\% słów i treningu 42 LIME osiąga najwyższe comp. w siedmiu z ośmiu ustawień. W suff. najczęściej prowadzi SHAP, a na CDSC-E oba sposoby oceny wskazują IG. Porównanie diagnostyczne BiLSTM B również pokazuje zmianę kolejności metod po zmianie sposobu perturbacji. Dla RQ2 potwierdzono zgodność własnego IG i Captum przy ustalonym schemacie Gaussa. Adaptacyjna kontrola numeryczna ujawniła dziewięć niedostępnych przypadków z 90.
+\subsection{Odpowiedzi na pytania badawcze}
+\begin{description}
+  \item[RQ1.] Przy progu 20\% słów LIME ma najwyższe comp. w 65 z 72 kombinacji zbioru, perturbacji i seedów Transformerów. Lider suff. częściej zmienia się między ustawieniami. Diagnostyka BiLSTM B również pokazuje zmianę kolejności metod po zmianie sposobu perturbacji.
+  \item[RQ2.] Kontrola analityczna sprawdza własne IG na modelu o znanych wkładach cech. Dla BiLSTM B potwierdzono zgodność z Captum przy 256 punktach Gaussa. Osobna kontrola zupełności i stabilności wkładów zakończyła się akceptacją 81 z 90 przypadków model--wejście.
+  \item[RQ3.] Pytanie pozostaje otwarte do czasu porównania udziału hipotezy w atrybucjach z wynikami interwencji na przesłance.
+  \item[RQ4.] Zarówno w zadaniach EN, jak i PL LIME najczęściej uzyskuje najwyższe comp., a liderzy suff. zależą od zbioru i perturbacji. Porównanie ma charakter opisowy, ponieważ wraz z językiem zmieniają się domena, zestaw klas i model pretrenowany. Część dotycząca zależności od hipotezy pozostaje otwarta.
+\end{description}
 
-RQ3 pozostaje otwarte do czasu przeprowadzenia testów użycia przesłanki i zestawienia ich z atrybucjami. Dla części RQ4 dotyczącej wierności wyniki EN i PL pokazują tę samą przewagę LIME w comp. przy usuwaniu oraz zróżnicowanych liderów suff. Domena, zestaw klas i model pretrenowany zmieniają się razem ze zbiorem. Część RQ4 dotycząca zależności od hipotezy wymaga wyników testów interwencyjnych.
+\subsection{Stan hipotez roboczych}
+\begin{description}
+  \item[H1.] Otwarte. Potrzebne są systematyczne ablacje punktu odniesienia i agregacji atrybucji.
+  \item[H2.] Otwarte. Wyniki rollout względem losowego rankingu dotyczą wierności. Hipoteza wymaga bezpośredniego porównania z IG i surową uwagą.
+  \item[H3.] Zmiany kolejności metod między usuwaniem a maskowaniem wspierają część hipotezy dotyczącą zależności rankingu od perturbacji. Mechanizm związany z wejściami spoza rozkładu pozostaje do sprawdzenia.
+  \item[H4.] Otwarte. Potrzebne są pomiary udziału hipotezy i niezależne wyniki testu użycia przesłanki.
+\end{description}
 
 \subsection{Dalsze prace}
 Dalsze eksperymenty obejmują testy użycia przesłanki w NLI, analizę zgodności z zaznaczeniami e-SNLI oraz zaplanowane ablacje.
