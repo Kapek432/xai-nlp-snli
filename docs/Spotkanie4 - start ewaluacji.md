@@ -84,3 +84,17 @@ Wyniki i manifesty znajdują się w podkatalogach `seed43` i `seed44` odpowiedni
 Dla seedów 42, 43 i 44 średni spadek wyniósł odpowiednio 53,1, 50,4 i 54,5 p.p. w SNLI oraz 23,0, 22,4 i 22,0 p.p. w CDSC-E. We wszystkich trzech przebiegach najmniejszy spadek w SNLI dotyczył sprzeczności (od 9,7 do 15,0 p.p.), a w CDSC-E neutralności (od 2,4 do 4,1 p.p.). W CDSC-E kolejność wynikania i sprzeczności zmieniła się przy seedzie 44, a próbka sprzeczności liczyła 16 par.
 
 Korelacja Spearmana dla LIME w SNLI (seed metody 103) wyniosła kolejno -0,46, -0,42 i -0,35. Dla okluzji w CDSC-E wyniosła -0,57, -0,55 i -0,53. W każdym z sześciu przebiegów wszystkie 13 konfiguracji XAI miało po 250 dopasowanych par i zgodne klasy docelowe. Zakresy między seedami są opisowe i dotyczą tych samych par testowych.
+
+## Koszt metod a wierność Transformerów
+
+Tabela `results/xai_cost_vs_faithfulness.csv` łączy po siedem metod na czterech zbiorach. Każdy wiersz zawiera średni czas wyjaśnienia oraz osobno średni czas całej siatki comp./suff. na 10 celowo dobranych przykładach walidacyjnych o różnej długości na Tesli T4. Wierność przy 20% słów dla usuwania i maskowania pochodzi z 250 wspólnych przykładów testowych. Eksport sprawdza zgodność checkpointu i ustawień metody między pomiarem czasu a pomiarem wierności. Wykorzystuje seed treningu 42 i seed metody 101 dla LIME, SHAP i rankingu losowego.
+
+```bash
+uv run python -m scripts.export_xai_cost_vs_faithfulness
+```
+
+Dla SNLI średni czas wyjaśnienia na próbie walidacyjnej wyniósł 0,12 s dla okluzji, 0,91 s dla LIME i 3,34 s dla SHAP. Przy usuwaniu 20% słów LIME miało wyższą comprehensiveness (92,0 p.p.), a SHAP niższą sufficiency (7,8 p.p.). Na PolEmo2.0-IN średnie czasy LIME i SHAP wyniosły 4,98 s oraz 13,86 s. Czasy uwzględniają koszt pierwszego wywołania metody po rozgrzaniu predykcji. Próba długości i środowisko mogą się różnić między zbiorami, więc porównania kosztu interpretujemy w obrębie zbioru. Pomiary nie szacują średniego czasu na całej populacji testowej.
+
+## Pokrycie BiLSTM
+
+Mamy wyniki klasyfikacji dla 15 wariantów BiLSTM i trzech seedów, łącznie 45 checkpointów. Porównanie metod XAI na celowo dobranych parach walidacyjnych obejmuje pięć wariantów B dla SNLI i CDSC-E, po trzy seedy na wariant. Dla IG dostępnych było 81 z 90 par model-wejście. Do pełnej macierzy XAI BiLSTM brakuje ewaluacji na wspólnej próbie testowej. Pierwszy krok to ustalenie protokołu IG dla wariantu B na większej próbie oraz sprawdzenie kosztu metod na wariantach A i B.
