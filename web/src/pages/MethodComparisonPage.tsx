@@ -86,12 +86,14 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
           ]} onChange={value=>{setRemoval(value === 'mask' ? 'mask' : 'delete');run.reset()}} />)}
         <TextInputs task={dataset.id} value={input} onChange={value=>{setInput(value);run.reset()}}
           premiseHint={model.hypothesis_only ? 'Ten model widzi tylko hipotezę.' : undefined} />
-        <Button disabled={!selected.length || run.isPending} onClick={()=>run.mutate({input:{...input},methods:[...selected],includeFaithfulness,removal,key})}>
-          {run.isPending && <Loader2Icon className="animate-spin" />}Porównaj metody
-        </Button>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Button disabled={!selected.length || run.isPending} onClick={()=>run.mutate({input:{...input},methods:[...selected],includeFaithfulness,removal,key})}>
+            {run.isPending && <Loader2Icon className="animate-spin" />}Porównaj metody
+          </Button>
+          {run.isPending && <p role="status" className="text-sm">Obliczanie wybranych metod dla jednego przykładu. Wyniki pojawią się po zakończeniu porównania.</p>}
+        </div>
       </fieldset>
     </CardContent></Card>
-    {run.isPending && <p role="status">Obliczanie wybranych metod dla jednego przykładu. Wyniki pojawią się po zakończeniu porównania.</p>}
     {run.isError && <Alert variant="destructive"><AlertDescription>{run.error.message}</AlertDescription></Alert>}
     {run.isSuccess && run.variables?.key === key && !current && <Alert variant="destructive"><AlertDescription>Odpowiedź nie pasuje do wybranego modelu lub wejścia. Uruchom porównanie ponownie.</AlertDescription></Alert>}
     {current && run.data && <ComparisonResults result={run.data} methods={methods} hypothesisOnly={model.hypothesis_only} />}
