@@ -1,9 +1,10 @@
-"""Bootstrap NLI premise-intervention results and summarize hypothesis-only confidence groups."""
+"""Summarize NLI premise interventions by confidence and gold label."""
 
 from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,7 @@ from scipy.stats import rankdata, spearmanr
 
 from common.config import PROJECT_ROOT, load_config
 from common.runs import ExperimentRun
+from common.tasks import get_dataset
 from eval.bootstrap import bootstrap_mean
 from eval.xai_figure_data import fingerprint
 from scripts.analyze_premise_attributions import MODELS
@@ -44,8 +46,49 @@ def correlation_interval(frame: pd.DataFrame) -> dict | None:
     }
 
 
+def _mean_interval(values: list) -> dict | None:
+    if len(values) >= 2:
+        return bootstrap_mean(values, **BOOTSTRAP)
+    if values:
+        return {"estimate": float(values[0]), "lower": None, "upper": None, "n": 1}
+    return None
+
+
+def _summaries(subsets: Iterable[tuple[str, pd.DataFrame]]) -> dict:
+    group_summaries = []
+    conditions = []
+    for group_name, subset in subsets:
+        unique = subset.drop_duplicates("example_id")
+        group_summaries.append(
+            {
+                "group": group_name,
+                "n": len(unique),
+                "label_counts": {str(k): int(v) for k, v in unique.label.value_counts().items()},
+                "hypothesis_only_accuracy": _mean_interval(unique.correct.tolist()),
+                "transformer_accuracy": _mean_interval(
+                    (unique.swap_target == unique.label).tolist()
+                ),
+                "mean_signed_drop": _mean_interval(unique.delta_prem.tolist()),
+            }
+        )
+        for (method, seed), condition in subset.groupby(["method", "method_seed"], dropna=False):
+            usable = condition[condition.target_matches & condition.hypothesis_mass.notna()]
+            conditions.append(
+                {
+                    "group": group_name,
+                    "method": method,
+                    "method_seed": None if pd.isna(seed) else int(seed),
+                    "n": len(usable),
+                    "mean_hypothesis_mass": _mean_interval(usable.hypothesis_mass.tolist()),
+                    "spearman_signed_drop": correlation_interval(usable),
+                }
+            )
+
+    return {"groups": group_summaries, "conditions": conditions}
+
+
 def summarize(dataset: str) -> Path:
-    """Publish conditional intervals and group summaries from fingerprinted source runs."""
+    """Publish intervals for confidence groups and gold labels from verified runs."""
     config = load_config()
     root = PROJECT_ROOT
     results = Path(config["paths"]["results"]) / "large"
@@ -90,38 +133,11 @@ def summarize(dataset: str) -> Path:
     if rows.confidence_group.isna().any() or set(control.confidence_group) != {"lower", "higher"}:
         raise ValueError("Labels differ or confidence groups are empty")
 
-    group_summaries = []
-    conditions = []
-    for group_name, subset in [("all", rows), *rows.groupby("confidence_group")]:
-        unique = subset.drop_duplicates("example_id")
-        group_summaries.append(
-            {
-                "group": group_name,
-                "n": len(unique),
-                "label_counts": {str(k): int(v) for k, v in unique.label.value_counts().items()},
-                "hypothesis_only_accuracy": bootstrap_mean(unique.correct.tolist(), **BOOTSTRAP),
-                "transformer_accuracy": bootstrap_mean(
-                    (unique.swap_target == unique.label).tolist(), **BOOTSTRAP
-                ),
-                "mean_signed_drop": bootstrap_mean(unique.delta_prem.tolist(), **BOOTSTRAP),
-            }
-        )
-        for (method, seed), condition in subset.groupby(["method", "method_seed"], dropna=False):
-            usable = condition[condition.target_matches & condition.hypothesis_mass.notna()]
-            conditions.append(
-                {
-                    "group": group_name,
-                    "method": method,
-                    "method_seed": None if pd.isna(seed) else int(seed),
-                    "n": len(usable),
-                    "mean_hypothesis_mass": bootstrap_mean(
-                        usable.hypothesis_mass.tolist(), **BOOTSTRAP
-                    )
-                    if len(usable) >= 2
-                    else None,
-                    "spearman_signed_drop": correlation_interval(usable),
-                }
-            )
+    groups = _summaries([("all", rows), *rows.groupby("confidence_group")])
+    labels = get_dataset(dataset).label_names
+    if not set(rows.label).issubset(labels):
+        raise ValueError("Unexpected gold label in matched records")
+    by_label = _summaries((labels[label], subset) for label, subset in rows.groupby("label"))
 
     output = results / "premise_attribution_groups" / dataset
     settings = {"dataset": dataset, "bootstrap": BOOTSTRAP, "confidence_cutoff": cutoff}
@@ -132,20 +148,14 @@ def summarize(dataset: str) -> Path:
         {**config, "premise_attribution_groups": settings},
         [joined_manifest, joined_file, swap_manifest, swap_file],
     ) as run:
-        summary = run.directory / "summary.json"
-        summary.write_text(
-            json.dumps(
-                {
-                    **settings,
-                    "groups": group_summaries,
-                    "conditions": conditions,
-                },
-                indent=2,
-                allow_nan=False,
+        publications = {}
+        for name, summary in (("summary.json", groups), ("by_label.json", by_label)):
+            artifact = run.directory / name
+            artifact.write_text(
+                json.dumps({**settings, **summary}, indent=2, allow_nan=False) + "\n"
             )
-            + "\n"
-        )
-        run.publish({summary: output / summary.name})
+            publications[artifact] = output / name
+        run.publish(publications)
     return output / "summary.json"
 
 

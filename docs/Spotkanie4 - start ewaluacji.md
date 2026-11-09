@@ -44,3 +44,11 @@ uv run python -m scripts.summarize_premise_attributions --dataset cdsc_e
 ```
 
 Podsumowania i manifesty trafiają do `results/large/premise_attribution_groups/<dataset>/`. Zakładka „Artefakty NLI” korzysta z eksportu tych podsumowań do statycznego pliku aplikacji. Eksport odtwarza polecenie `uv run python -m scripts.export_web_premise_artifacts`.
+
+## Wyniki według etykiety
+
+To samo polecenie zapisuje osobny plik `results/large/premise_attribution_groups/<dataset>/by_label.json`. Dzielimy pary według rzeczywistej etykiety oryginalnej pary. Spadek nadal dotyczy prawdopodobieństwa klasy przewidzianej przez model dla tej pary. Bootstrap losuje pary w obrębie klasy i zachowuje osobne wyniki każdej metody oraz seedu.
+
+W SNLI średni spadek wynosi 76,8 p.p. dla wynikania (86 par, przedział 95% od 69,4 do 83,5), 66,4 p.p. dla neutralności (82 pary, od 58,0 do 73,5) i 15,0 p.p. dla sprzeczności (82 pary, od 8,9 do 21,8). W CDSC-E wynosi odpowiednio 76,2 p.p. (48 par, od 63,9 do 87,7), 4,1 p.p. (186 par, od 1,2 do 7,4) i 83,8 p.p. (16 par, od 63,6 do 98,2).
+
+Dla LIME w SNLI (seed 103) korelacje w obrębie klas wynoszą odpowiednio -0,32, -0,27 i -0,14. Dla okluzji w CDSC-E wynoszą -0,57, -0,30 i -0,24. W obu przykładach przedział dla sprzeczności obejmuje zero, a na CDSC-E jest szeroki (od -0,69 do 0,33). Zbiorcze korelacje mogą częściowo odzwierciedlać różnice między klasami. Wyniki opisują reakcję na pięć zapisanych podmian na parę dla checkpointu z seedem 42.
