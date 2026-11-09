@@ -43,6 +43,6 @@ Prezentacja: 42 slajdy w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zb
 37. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
 38. **XAI Transformerów: jak wypada każda metoda?** - LIME prowadzi w comp. w siedmiu z ośmiu ustawień, a w suff. najczęściej prowadzi SHAP.
 39. **XAI BiLSTM B: liderzy zmieniają się po maskowaniu** - LIME prowadzi w comp. przy usuwaniu na obu próbach. Po maskowaniu na CDSC-E prowadzi okluzja z maską.
-40. **Aplikacja: co nowego jest dostępne?** - W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
+40. **Aplikacja: co nowego jest dostępne?** - Modele EN/PL, porównanie metod i comp./suff. na żywo oraz zapisane krzywe wierności i wyniki modeli.
 41. **Ograniczenia interpretacji** - Omawiamy granice wniosków z użytych prób i ustawień.
 42. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.

@@ -498,14 +498,14 @@ CDSC-E & maskowanie & okluzja/maska (38,88) & LIME ($-5{,}57$) \\
 \section{Aplikacja}
 % slide: application
 \begin{frame}{Aplikacja: co nowego jest dostępne?}
-\begin{exampleblock}{Nowe: własne Transformery i porównanie metod XAI}
-Eksplorator i porównanie metod korzystają z własnych wytrenowanych modeli oraz rzeczywistych implementacji XAI.
+\begin{exampleblock}{Predykcje, wyjaśnienia i wyniki testowe w aplikacji}
+W Eksploratorze wyjaśniamy predykcję dla własnego tekstu. W zakładce „Wierność” oglądamy krzywe z zapisanej ewaluacji.
 \end{exampleblock}
 \begin{itemize}
-\item \textbf{12 własnych Transformerów EN/PL:} 4 zbiory, po 3 seedy.
-\item \textbf{Eksplorator:} predykcja i 7 metod XAI dla tekstu lub pary zdań.
-\item \textbf{Porównanie metod:} heatmapy dla tego samego modelu, wejścia i klasy docelowej.
-\item \textbf{Comp./suff. pojedynczego przykładu:} ocena przez usuwanie słów.
+\item \textbf{Modele:} 12 Transformerów EN/PL oraz BiLSTM A i B dla SNLI i CDSC-E (fastText, seed 42).
+\item \textbf{Porównanie metod:} heatmapy dla tego samego wejścia, modelu i klasy. Comp./suff. liczymy przez usuwanie lub maskowanie słów.
+\item \textbf{Wierność:} krzywe comp./suff. dla Transformerów na czterech zbiorach testowych.
+\item \textbf{Wyniki modeli:} metryki 57 treningów końcowych i nowe wykresy, w tym porównanie BiLSTM A i B.
 \end{itemize}
 \end{frame}
 

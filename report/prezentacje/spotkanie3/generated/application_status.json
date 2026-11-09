@@ -1,5 +1,5 @@
 {
-  "scope": "current in-process HTTP inventory plus source-matched prior integration evidence; no new inference",
+  "scope": "Current in-process HTTP inventory and static source checks without new inference. Comparison evidence is historical.",
   "transformers": [
     {
       "id": "distilbert_sst2",
@@ -85,8 +85,8 @@
     "model_distilbert": "live",
     "datasets_en_pl": "live",
     "model_herbert": "live",
-    "pretrained_embeddings": "locked",
-    "biencoder": "locked",
+    "pretrained_embeddings": "live",
+    "biencoder": "live",
     "method_linear_weights": "live",
     "method_ig": "live",
     "method_lime": "live",
@@ -97,7 +97,7 @@
     "method_random": "live",
     "method_comparison": "live",
     "faithfulness_preview": "live",
-    "faithfulness": "locked",
+    "faithfulness": "live",
     "artifacts": "locked",
     "esnli_agreement": "locked",
     "ablations": "locked"
@@ -210,23 +210,54 @@
     }
   ],
   "comparison_implementation_matches_verified_sources": {
-    "api/comparison.py": true,
+    "api/comparison.py": false,
     "api/explainers.py": true,
-    "api/main.py": true,
-    "api/schemas.py": true,
-    "configs/config.yaml": true,
-    "web/src/pages/MethodComparisonPage.tsx": true,
-    "web/src/components/ComparisonResults.tsx": true,
-    "web/src/lib/comparison.ts": true
+    "api/main.py": false,
+    "api/schemas.py": false,
+    "configs/config.yaml": false,
+    "web/src/pages/MethodComparisonPage.tsx": false,
+    "web/src/components/ComparisonResults.tsx": false,
+    "web/src/lib/comparison.ts": false
   },
   "sources": {
-    "configs/config.yaml": "91fe0d6975d5baa8bfea2e0cc0bf267ad0c0e90dc2c21b6dd74e03e95f84d551",
-    "api/main.py": "d59a178afe94b279c99c846c3a678df509dcefce0d9e8af68a6e6366e5954e31",
-    "api/comparison.py": "ebd4ea62d942405911c72eb6fd0edede8f5366e25a9a329165324efdc3402773",
+    "configs/config.yaml": "207cb187fd88c0a376976daf812a154fbe8ef8a2d98e116a4676b8219cc0b943",
+    "api/main.py": "91af695dac02cc6c2c23179e0f9babd66a7818a43b502cc5323cdb542a4bfce3",
+    "api/comparison.py": "eb02f13d398ffa892e7fe35d1fc510bb4517404bd48c6da76ad20fb0666bb5fc",
     "api/explainers.py": "6ff7a6f184aa01763816d82ad76a19171bf91e49651bda1fa1a43f80ee55d033",
-    "web/src/pages/MethodComparisonPage.tsx": "383273436d0f030038a919eccf7a5be7b4e818598a4e2412f48a4bcb0cb427f7",
-    "web/src/components/ComparisonResults.tsx": "8db6a60a0cbbef4872edc2c1cc3f63541207165c03dcce3967f78062799cea37",
+    "web/src/pages/MethodComparisonPage.tsx": "53abc1f133dc29cc1f347de46416be9cf6f2ce456efb8cfed31a03acda081a85",
+    "web/src/components/ComparisonResults.tsx": "4fcb754184d9a9e2ff500fa9856912a38089fd8aa2c330e31df1a06c63b2fa07",
     "results/method_comparison_verification.json": "c335e45c89b3cff085cc703ea19f8be006834c9f2218971b2c28adc4e5de035c",
-    "results/en_pl_api_ui_verification.json": "e65088ec35454feb924e6ad84dc8dfcdfd296fafca93c2c23c7d58a7f15853da"
-  }
+    "results/en_pl_api_ui_verification.json": "e65088ec35454feb924e6ad84dc8dfcdfd296fafca93c2c23c7d58a7f15853da",
+    "api/schemas.py": "8e6d7cc674fd486f250c82e9527f275ee22cd5bebe0df4b7cd4fdf92236037ce",
+    "web/src/lib/comparison.ts": "e029a9499931d12fb57bbd11eab45c57d1f553e2361400a01cff4bf5b7f7ea8b",
+    "web/src/pages/FaithfulnessPage.tsx": "1b9ac80fae1cb01996cd014cf08d1a758707f6ae0eec7eda1f19d665c4024170",
+    "web/src/pages/ResultsPage.tsx": "58a9fa8553a8c6d4c28a1ecc8205143e899b69f3dca5fece56f228482bb5a4c3",
+    "web/public/xai-faithfulness.json": "b4fecea188726526a7495f002830057c24dbb3c0bdd883650509345cbfe8e75c"
+  },
+  "bilstm_nli_fasttext": [
+    {
+      "id": "bilstm_cdsc_e_a_fasttext",
+      "dataset_id": "cdsc_e",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "bilstm_cdsc_e_b_fasttext",
+      "dataset_id": "cdsc_e",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "bilstm_snli_a_fasttext",
+      "dataset_id": "snli",
+      "available": true,
+      "status": "live"
+    },
+    {
+      "id": "bilstm_snli_b_fasttext",
+      "dataset_id": "snli",
+      "available": true,
+      "status": "live"
+    }
+  ]
 }

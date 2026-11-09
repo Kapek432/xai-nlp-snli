@@ -446,17 +446,17 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Główna myśl:** W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
 
-Na poprzednim spotkaniu aplikacja udostępniała modele bazowe EN/PL, predykcję i wyjaśnienia TF-IDF oraz widoki planowanych etapów. Teraz eksplorator udostępnia również wszystkie 12 własnych, dostrojonych Transformerów: DistilBERT dla SST-2 i SNLI oraz HerBERT dla PolEmo2 i CDSC-E, każdy z seedami 42, 43 i 44. Użytkownik wybiera język, zbiór i model, po czym wpisuje własny tekst albo osobno przesłankę i hipotezę.
+Na poprzednim spotkaniu aplikacja udostępniała modele bazowe EN/PL i wyjaśnienia TF-IDF. Teraz Eksplorator udostępnia także 12 dostrojonych Transformerów (po trzy seedy na zbiór) oraz cztery checkpointy BiLSTM z fastText i seedem 42. Dla SNLI i CDSC-E można wybrać A, gdzie para jest jednym ciągiem, lub B, gdzie model koduje przesłankę i hipotezę osobno.
 
 Dla Transformerów działają IG, gradient × wejście, okluzja, losowe ważności, LIME, SHAP i attention rollout. To rzeczywiste obliczenia lokalnego modelu. Kolory rozróżniają atrybucje ze znakiem, rozkład uwagi i losowy punkt odniesienia; nie przedstawiamy ich jako jednakowej skali. Aplikacja pokazuje również ograniczenie długości wejścia i pochodzenie modelu. Wagi muszą być dostępne lokalnie, a LIME i SHAP mogą wymagać dłuższego oczekiwania.
 
-Nowa strona „Porównanie metod” oblicza wybrane wyjaśnienia dla tego samego checkpointu, czyli konkretnego zapisu wag modelu, tego samego wejścia i tej samej pierwotnie przewidzianej klasy. Pokazuje oddzielne heatmapy; w NLI zachowuje osobne segmenty P/H. Zmiana danych usuwa stary wynik, aby nie porównywać przypadkiem odpowiedzi z innego kontekstu. Dodatkowo można obliczyć comp./suff. dla jednego przykładu przez usuwanie słów, przy progach 1, 5, 10, 20 i 50%. Te liczby nie są średnimi dla całego zbioru ani przedziałami ufności.
+Strona „Porównanie metod” liczy wyjaśnienia dla tych samych wag modelu, tego samego wejścia i tej samej pierwotnie przewidzianej klasy. Dla NLI pokazuje osobno przesłankę i hipotezę. Comp./suff. dla tego przykładu można policzyć przez usuwanie lub maskowanie słów, przy progach 1, 5, 10, 20 i 50%. Zakładka „Wierność” pokazuje zapisane krzywe testowe dla Transformerów na czterech zbiorach. „Wyniki modeli” obejmują metryki 57 treningów końcowych i wykresy, w tym porównanie A i B.
 
 Ustawienia interaktywne są jawne: IG 50 kroków, LIME 500 perturbacji, SHAP budżet 2049 ocen i seed metod losowych 101. To konfiguracja do pojedynczego zapytania, odrębna od adaptacyjnej diagnostyki Gaussa dla BiLSTM B opisanej wcześniej. Dostępność aplikacji nie oznacza uruchamiania pełnej kampanii badawczej przy każdym kliknięciu.
 
-**Jeśli pokazujemy krótkie demo:** Wybieramy własny model SST-2 lub CDSC-E, wpisujemy krótkie wejście, zaznaczamy kilka szybszych metod i uruchamiamy porównanie. Wskazujemy wspólną predykcję, różnice w heatmapach i tabelę comp./suff. dla tego konkretnego przykładu. Pełne badanie testowe omawiają wcześniejsze slajdy, nie ten interaktywny przykład.
+**Jeśli pokazujemy krótkie demo:** Wybieramy CDSC-E i BiLSTM B, wskazujemy wariant A na liście modeli, a następnie porównujemy kilka szybkich metod na jednej parze zdań. Pokazujemy wynik comp./suff. po usuwaniu i maskowaniu. Na koniec otwieramy „Wierność”, aby pokazać zapisane krzywe testowe Transformera dla CDSC-E.
 
-**Uwaga do zakresu:** Pełny dashboard wierności, artefakty NLI, zgodność z e-SNLI i ablacje nadal są zablokowane. Interaktywny podgląd comp./suff. działa na stronie porównania metod; nie oznacza odblokowania całego dashboardu. Warianty B i pretrained embeddingi BiLSTM są zbadane poza aplikacją, ale ich funkcje w interfejsie nadal mają blokady. Nie deklarujemy dostępności 45 nowych BiLSTM w eksploratorze.
+**Uwaga do zakresu:** Eksplorator liczy predykcję i atrybucje na żywo dla jednego wejścia. „Wierność” wczytuje wyniki zbiorcze z wcześniejszej ewaluacji. Do korzystania z Eksploratora potrzebne są lokalne wagi wybranego modelu.
 
 ## 41. Ograniczenia interpretacji
 

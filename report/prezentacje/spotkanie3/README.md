@@ -68,7 +68,7 @@ Slajdy 23-24 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określaj�
 
 ## Aktualizacja aplikacji
 
-Slajd 40 pokazuje nowe funkcje względem spotkania 2: 12 własnych Transformerów EN/PL, siedem metod XAI, porównanie heatmap i comp./suff. pojedynczego przykładu. Pełne dashboardy wierności, artefaktów, e-SNLI i ablacji pozostają zablokowane; również warianty B i pretrained BiLSTM nie zostały przedstawione jako dostępne w interfejsie. Bieżący rejestr i flagi sprawdzono przez HTTP TestClient bez wczytywania modeli do nowej inferencji. Hashe implementacji porównania odpowiadają wcześniej zweryfikowanej integracji z rzeczywistymi modelami. Źródła i bieżący stan: `generated/application_status.json`.
+Slajd 40 pokazuje 12 Transformerów EN/PL, BiLSTM A i B dla SNLI i CDSC-E (fastText, seed 42), porównanie metod oraz comp./suff. pojedynczego przykładu przez usuwanie lub maskowanie słów. Zakładka „Wierność” pokazuje zapisane krzywe testowe Transformerów na czterech zbiorach. „Wyniki modeli” obejmują 57 treningów końcowych i nowe wykresy. Stan rejestru aplikacji zapisano w `generated/application_status.json`.
 
 ## Raport i weryfikacja
 

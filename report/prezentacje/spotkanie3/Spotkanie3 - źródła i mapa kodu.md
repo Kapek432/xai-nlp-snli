@@ -56,7 +56,7 @@ Slajd 38 zlicza korzystniejsze średnie od rankingu losowego i najlepsze średni
 
 ## Slajd 40: aktualizacja aplikacji
 
-Zakres odniesienia to slajdy aplikacji z `spotkanie2.tex`. Bieżące API: `api/main.py`, `api/registry.py`, `api/explainers.py`, `api/comparison.py`; interfejs: `web/src/pages/ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `web/src/components/ComparisonResults.tsx`. Rejestr, metody i blokady sprawdzono przez rzeczywiste odpowiedzi HTTP TestClient dla konfiguracji repozytorium. Dostępnych jest 12 własnych Transformerów, po trzy na zbiór. Bieżące hashe kodu porównania są zgodne z raportem `results/method_comparison_verification.json`, który dokumentuje wcześniejszą integrację i kontrolę w przeglądarce. `results/en_pl_api_ui_verification.json` dokumentuje własne modele EN/PL. Przy przygotowaniu tego slajdu nie uruchamiano nowych pełnych inferencji ani GPU; nie deklarujemy nowej weryfikacji działającej przeglądarki. Zapis stanu i fingerprintów: `generated/application_status.json`. Podgląd comp./suff. działa dla pojedynczego przykładu przez delete; pełny widok wierności pozostaje zablokowany.
+Zakres odniesienia to slajdy aplikacji z `spotkanie2.tex`. API: `api/main.py`, `api/registry.py`, `api/explainers.py`, `api/comparison.py`. Interfejs: `web/src/pages/ExplorerPage.tsx`, `MethodComparisonPage.tsx`, `FaithfulnessPage.tsx` i `ResultsPage.tsx`. Rejestr modeli i status funkcji sprawdzono przez HTTP TestClient. Stan i hashe źródeł zapisano w `generated/application_status.json`. Dane „Wierności” pochodzą z zapisanej ewaluacji Transformerów, a metryki modeli z eksportu `scripts/export_web_model_metrics.py`.
 
 ## Slajdy 39-40: ograniczenia i dalsze prace
 
