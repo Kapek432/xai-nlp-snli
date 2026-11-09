@@ -94,7 +94,7 @@ Dla wszystkich pięciu par konfiguracji NLI średnia różnica macro-F1 B minus 
 \input{prezentacje/spotkanie3/generated/transformers.tex}
 \end{table}
 
-W każdym z czterech zadań Transformer uzyskuje wyższe średnie macro-F1 od wszystkich zbadanych wariantów BiLSTM. To wynik jakości predykcji, który nie rozstrzyga wierności wyjaśnień. Archiwa wszystkich 12 treningów końcowych zostały zweryfikowane i zaimportowane; nie oznacza to kompletności oceny XAI dla wszystkich zbiorów.
+W każdym z czterech zadań Transformer uzyskuje wyższe średnie macro-F1 od wszystkich zbadanych wariantów BiLSTM. Różnica względem najwyższego raportowanego wyniku modelu bez Transformera wynosi od 5,89 p.p. na SST-2 do 9,80 p.p. na PolEmo2. Archiwa wszystkich 12 treningów końcowych zweryfikowano i zaimportowano.
 
 \subsection{Poprawność implementacji metod}
 
@@ -102,7 +102,34 @@ W diagnostyce BiLSTM B zaakceptowano 81 z 90 przypadków IG. Pięć nie spełni�
 
 \subsection{Wierność wyjaśnień}
 
-Dla SST-2 odebrano 39 zakończonych zadań XAI: 18 po 872 wejścia i 21 po 250 wejść, z zachowaniem trzech seedów treningu oraz trzech seedów metod losowych. Wspólna analiza wszystkich metod wykorzystuje te same 250 wejść. Łącznie 20\,946 ocen metoda--wejście nie oznacza tylu niezależnych tekstów; ten sam tekst oceniano wielokrotnie. Pilot jest oddzielny od części badawczej.
+\subsubsection{Transformery na czterech zbiorach testowych}
+
+Zweryfikowano 156 zadań badawczych XAI, po 39 dla SST-2, PolEmo2, SNLI i CDSC-E. Dla każdego z trzech seedów treningu (42, 43, 44) uruchomiono cztery metody deterministyczne (IG, gradient $\times$ wejście, okluzję i attention rollout) oraz trzy metody losowe (LIME, SHAP i ranking losowy), każdą z seedami 101, 102 i 103. Wspólna analiza obejmuje 250 wejść testowych na zbiór. Spośród 39 zadań dla SST-2 18 wykonano na pełnym teście (872 wejścia), a w porównaniu wykorzystano z nich wyniki wspólnych 250 wejść. Te same wejścia wykorzystujemy w różnych metodach i seedach.
+
+Tabela~\ref{tab:stage3-xai-leaders} pokazuje najlepsze średnie przy progu 20\% słów. Wyższe comp. oznacza większy spadek prawdopodobieństwa pierwotnej klasy po usunięciu lub zamaskowaniu wskazanych słów. Niższe suff. oznacza mniejszy spadek, gdy wskazane słowa zachowujemy.
+
+\begin{table}[H]
+\centering\small
+\caption{Liderzy średniej wierności na wspólnych 250 wejściach testowych na zbiór. Próg 20\%, trening 42, metody losowe 101. Wartości w p.p. prawdopodobieństwa.}\label{tab:stage3-xai-leaders}
+\begin{tabular}{llcc}
+\toprule
+Zbiór & Sposób oceny & Najwyższe comp. & Najniższe suff. \\
+\midrule
+SST-2   & usuwanie   & LIME (63,68)    & LIME (0,78) \\
+SST-2   & maskowanie & LIME (56,44)    & SHAP ($-0{,}80$) \\
+PolEmo2 & usuwanie   & LIME (51,61)    & SHAP (2,42) \\
+PolEmo2 & maskowanie & Okluzja (42,67) & SHAP (10,29) \\
+SNLI    & usuwanie   & LIME (92,03)    & SHAP (7,75) \\
+SNLI    & maskowanie & LIME (87,52)    & LIME (7,43) \\
+CDSC-E  & usuwanie   & LIME (64,95)    & IG (9,96) \\
+CDSC-E  & maskowanie & LIME (53,46)    & IG (14,03) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LIME osiąga najwyższe comp. w siedmiu z ośmiu ustawień. Wyjątkiem jest maskowanie na PolEmo2, gdzie okluzja osiąga 42,67 p.p. wobec 41,44 p.p. dla LIME. SHAP uzyskuje najniższe suff. w czterech ustawieniach, a LIME i IG w dwóch każde. Na SNLI przy maskowaniu średnie suff. LIME i SHAP dzieli 0,10 p.p. Kolejność opisuje średnie przy ustalonych seedach i progu.
+
+W obu miarach LIME, SHAP, IG i okluzja mają korzystniejsze średnie od rankingu losowego we wszystkich ośmiu ustawieniach. Attention rollout wypada lepiej od rankingu losowego w sześciu z ośmiu ustawień w każdej mierze, z gorszymi średnimi w obu ustawieniach CDSC-E. Gradient $\times$ wejście wypada lepiej od rankingu losowego w dwóch ustawieniach comp. i pięciu ustawieniach suff. Zliczenia dotyczą ustawień, a każde z nich waży tyle samo niezależnie od wielkości różnicy.
 
 \begin{figure}[H]
 \centering
@@ -115,6 +142,27 @@ Dla SST-2 odebrano 39 zakończonych zadań XAI: 18 po 872 wejścia i 21 po 250 w
 \caption{SST-2: mask, identyczne wejścia i seedy jak dla delete. Zmiana interwencji zmienia badane zachowanie modelu.}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{prezentacje/spotkanie3/figures/slides/polemo2_delete.pdf}\par
+\includegraphics[width=.9\linewidth]{prezentacje/spotkanie3/figures/slides/polemo2_mask.pdf}
+\caption{PolEmo2, usuwanie (góra) i maskowanie (dół). Wspólne $n=250$, trening 42, metody losowe 101. Punktowe warunkowe przedziały bootstrap 95\%.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{prezentacje/spotkanie3/figures/slides/snli_delete.pdf}\par
+\includegraphics[width=.9\linewidth]{prezentacje/spotkanie3/figures/slides/snli_mask.pdf}
+\caption{SNLI, usuwanie (góra) i maskowanie (dół). Wspólne $n=250$, trening 42, metody losowe 101. Punktowe warunkowe przedziały bootstrap 95\%.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{prezentacje/spotkanie3/figures/slides/cdsc_e_delete.pdf}\par
+\includegraphics[width=.9\linewidth]{prezentacje/spotkanie3/figures/slides/cdsc_e_mask.pdf}
+\caption{CDSC-E, usuwanie (góra) i maskowanie (dół). Wspólne $n=250$, trening 42, metody losowe 101. Punktowe warunkowe przedziały bootstrap 95\%.}
+\end{figure}
+
+\subsubsection{Diagnostyka BiLSTM B na walidacji}
+
 Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referencyjnych i 90 importów IG, z których 81 jest dostępnych. Do sparowanych porównań używamy wspólnych zaakceptowanych wejść, a nie różnych prób dla różnych metod. Tabela~\ref{tab:stage3-sensitivity} ilustruje wpływ perturbacji na różnicę IG minus occlusion/delete. W CDSC-E zmienia się znak różnicy comprehensiveness przy $k=20\%$. Nie oznacza to uniwersalnego rankingu metod ani efektu samego języka.
 
 \begin{table}[H]
@@ -123,7 +171,7 @@ Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referen
 \input{prezentacje/spotkanie3/generated/sensitivity.tex}
 \end{table}
 
-Pełne wyniki XAI Transformerów dla PolEmo2, SNLI i CDSC-E pozostają do odebrania i weryfikacji. Nie włączamy częściowych kopii zapasowych do końcowego porównania EN/PL.
+W BiLSTM B/fastText przy usuwaniu 20\% słów LIME ma najwyższe comp. na SNLI i CDSC-E (60,94 i 76,33 p.p.), a SHAP najniższe suff. ($-21{,}07$ i $-2{,}45$ p.p.). Przy maskowaniu na CDSC-E najwyższe comp. osiąga okluzja z maską (38,88 p.p.), a najniższe suff. LIME ($-5{,}57$ p.p.). W SNLI po maskowaniu prowadzą LIME w comp. (64,22 p.p.) i okluzja z maską w suff. ($-9{,}15$ p.p.). Ujemne suff. oznacza wzrost średniego prawdopodobieństwa pierwotnej klasy po zachowaniu wskazanych słów. To wyniki opisowe dla sześciu wspólnych par walidacyjnych na zbiór, treningu 42 i seeda metod losowych 101.
 
 \subsection{Artefakty hipotezy w NLI}
 Wyniki analizy atrybucji i testów interwencyjnych dla NLI nie są jeszcze dostępne.
