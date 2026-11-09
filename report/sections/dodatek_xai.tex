@@ -1,0 +1,17 @@
+\section{Pełne krzywe wierności wyjaśnień Transformerów}\label{sec:xai-curves}
+
+Krzywe pokazują średnie na 250 wspólnych wejściach testowych danego zbioru dla treningu 42 i seeda metod losowych 101. Pasma oznaczają punktowe warunkowe przedziały bootstrap 95\%. Na każdym rysunku górny rząd pokazuje usuwanie słów, a dolny maskowanie. W obu rzędach po lewej jest comp., a po prawej suff.
+
+\newcommand{\xaiCurves}[2]{%
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{prezentacje/spotkanie3/figures/slides/#1_delete.pdf}\par
+  \includegraphics[width=\linewidth]{prezentacje/spotkanie3/figures/slides/#1_mask.pdf}
+  \caption{#2. Usuwanie (góra) i maskowanie (dół).}
+  \end{figure}%
+}
+
+\xaiCurves{sst2}{SST-2}
+\xaiCurves{polemo2}{PolEmo2}
+\xaiCurves{snli}{SNLI}
+\xaiCurves{cdsc_e}{CDSC-E}

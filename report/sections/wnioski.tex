@@ -1,9 +1,20 @@
 \section{Wnioski}\label{sec:wnioski}
 
-\subsection{Częściowe odpowiedzi na pytania badawcze}
-Dla RQ1 dostępne są pełne wyniki XAI SST-2 oraz diagnostyczne porównanie metod dla BiLSTM B. Wnioski muszą uwzględniać sposób perturbacji, wspólne wejścia i oddzielne źródła losowości; nie wskazujemy uniwersalnego zwycięzcy. Dla RQ2 potwierdzono zgodność własnego IG i Captum przy ustalonym schemacie Gaussa, a adaptacyjna kontrola numeryczna ujawniła dziewięć niedostępnych przypadków z 90. To wynik kontroli implementacji i zbieżności, a nie dowód semantycznej jakości wyjaśnień.
+\subsection{Odpowiedzi na pytania badawcze}
+\begin{description}
+  \item[RQ1.] Przy progu 20\% słów LIME ma najwyższe comp. w 65 z 72 kombinacji zbioru, perturbacji i seedów Transformerów. Lider suff. częściej zmienia się między ustawieniami. Diagnostyka BiLSTM B również pokazuje zmianę kolejności metod po zmianie sposobu perturbacji.
+  \item[RQ2.] Kontrola analityczna sprawdza własne IG na modelu o znanych wkładach cech. Dla BiLSTM B potwierdzono zgodność z Captum przy 256 punktach Gaussa. Osobna kontrola zupełności i stabilności wkładów zakończyła się akceptacją 81 z 90 przypadków model--wejście.
+  \item[RQ3.] Pytanie pozostaje otwarte do czasu porównania udziału hipotezy w atrybucjach z wynikami interwencji na przesłance.
+  \item[RQ4.] Zarówno w zadaniach EN, jak i PL LIME najczęściej uzyskuje najwyższe comp., a liderzy suff. zależą od zbioru i perturbacji. Porównanie ma charakter opisowy, ponieważ wraz z językiem zmieniają się domena, zestaw klas i model pretrenowany. Część dotycząca zależności od hipotezy pozostaje otwarta.
+\end{description}
 
-RQ3 pozostaje otwarte do czasu przeprowadzenia testów użycia przesłanki i zestawienia ich z atrybucjami. Dla RQ4 diagnostyka obejmuje SNLI i CDSC-E, lecz pełne porównanie XAI Transformerów EN/PL wymaga jeszcze trzech kompletnych odbiorów. Różnic między zadaniami nie można przypisać wyłącznie językowi.
+\subsection{Stan hipotez roboczych}
+\begin{description}
+  \item[H1.] Otwarte. Potrzebne są systematyczne ablacje punktu odniesienia i agregacji atrybucji.
+  \item[H2.] Otwarte. Wyniki rollout względem losowego rankingu dotyczą wierności. Hipoteza wymaga bezpośredniego porównania z IG i surową uwagą.
+  \item[H3.] Zmiany kolejności metod między usuwaniem a maskowaniem wspierają część hipotezy dotyczącą zależności rankingu od perturbacji. Mechanizm związany z wejściami spoza rozkładu pozostaje do sprawdzenia.
+  \item[H4.] Otwarte. Potrzebne są pomiary udziału hipotezy i niezależne wyniki testu użycia przesłanki.
+\end{description}
 
 \subsection{Dalsze prace}
-Następny krok to zakończenie, weryfikacja i import XAI dla PolEmo2, SNLI i CDSC-E. Następnie należy zestawić metody na wspólnych wejściach z oddzielnym raportowaniem seedów treningu i metody, domknąć interwencje NLI, analizę zaznaczeń e-SNLI oraz zaplanowane ablacje. Obecny raport zachowuje status pracy w toku i rozdziela ukończone pomiary od brakujących eksperymentów.
+Dalsze eksperymenty obejmują testy użycia przesłanki w NLI, analizę zgodności z zaznaczeniami e-SNLI oraz zaplanowane ablacje.

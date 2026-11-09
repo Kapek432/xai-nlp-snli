@@ -1,0 +1,254 @@
+{
+  "k_percent": 20,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "method_seeds": [
+    101,
+    102,
+    103
+  ],
+  "leader_counts": {
+    "sst2": {
+      "delete": {
+        "comprehensiveness": {
+          "lime": 7,
+          "shap": 2,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 6,
+          "shap": 1,
+          "ig": 0,
+          "occlusion": 2,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      },
+      "mask": {
+        "comprehensiveness": {
+          "lime": 7,
+          "shap": 2,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 6,
+          "shap": 3,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      }
+    },
+    "polemo2": {
+      "delete": {
+        "comprehensiveness": {
+          "lime": 9,
+          "shap": 0,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 0,
+          "shap": 9,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      },
+      "mask": {
+        "comprehensiveness": {
+          "lime": 6,
+          "shap": 1,
+          "ig": 0,
+          "occlusion": 2,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 0,
+          "shap": 3,
+          "ig": 6,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      }
+    },
+    "snli": {
+      "delete": {
+        "comprehensiveness": {
+          "lime": 9,
+          "shap": 0,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 0,
+          "shap": 9,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      },
+      "mask": {
+        "comprehensiveness": {
+          "lime": 9,
+          "shap": 0,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 3,
+          "shap": 6,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      }
+    },
+    "cdsc_e": {
+      "delete": {
+        "comprehensiveness": {
+          "lime": 9,
+          "shap": 0,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 0,
+          "shap": 3,
+          "ig": 6,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      },
+      "mask": {
+        "comprehensiveness": {
+          "lime": 9,
+          "shap": 0,
+          "ig": 0,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        },
+        "sufficiency": {
+          "lime": 0,
+          "shap": 0,
+          "ig": 9,
+          "occlusion": 0,
+          "attention_rollout": 0,
+          "grad_x_input": 0,
+          "random": 0
+        }
+      }
+    }
+  },
+  "snli_sufficiency_contrast": {
+    "dataset": "snli",
+    "training_seed": 42,
+    "method_seed": 101,
+    "direction": "LIME minus SHAP",
+    "left_experiment_id": "stage3_v1--xai--f5b0228ecf6f518937016373611bfa4e2fbc51d6120f727437f3370a32b962fb",
+    "right_experiment_id": "stage3_v1--xai--d7d085909ca3d08fbb8be89035bae8de00b22ec5f9dd4e12bd14e4c4d71236f6",
+    "interval": {
+      "estimate": -0.001000113431480713,
+      "lower": -0.031982862204304546,
+      "upper": 0.02858147584277612,
+      "n": 250,
+      "n_resamples": 1000,
+      "confidence": 0.95,
+      "seed": 42,
+      "rng": "PCG64",
+      "ci_method": "percentile",
+      "degenerate": false,
+      "direction": "left_minus_right",
+      "paired_n": 250,
+      "left_n": 250,
+      "right_n": 250,
+      "intersection": false,
+      "paired_ids_sha256": "430f2b15bec64b231726678e90d0ea2f7fa4a2eca0609e99f27babf675da1f80",
+      "dropped_left_ids": [],
+      "dropped_right_ids": [],
+      "removal": "mask",
+      "k_percent": 20.0,
+      "metric": "sufficiency",
+      "resampling_unit": "example_id",
+      "favorable_direction": "negative"
+    }
+  },
+  "sources": {
+    "results/sst2_xai_figures_verification.json": {
+      "sha256": "83896a26a8d3012d369f2d01ae233dfbaf3989b30584e1ddc9207e7f43ea9b55",
+      "size": 3578
+    },
+    "results/statistics/sst2-common250--954175276fd61a9129673a2357361e47110ee81b8e69c45714607419a32ca9e0/statistics.json": {
+      "sha256": "d908ba9c9f3e985fe37c9f3ee44ac2883936613a3ffc362a2fdf0508908f4f95",
+      "size": 1052512
+    },
+    "results/polemo2_xai_import_verification.json": {
+      "sha256": "e75bab82b7deb325236b59429b3eadca7d0dcea8df2e17aa7164f41e05a79f40",
+      "size": 1404
+    },
+    "results/polemo2_xai_analysis.json": {
+      "sha256": "a709534f7b328958705f125542d23180360e77074d87b9c2bc5a89a3459af322",
+      "size": 1046902
+    },
+    "results/snli_xai_import_verification.json": {
+      "sha256": "ad967fe6fd81a498a96fe7d620c9c6f295b03eb89633414aa300933cfdb41e0e",
+      "size": 1354
+    },
+    "results/snli_xai_analysis.json": {
+      "sha256": "7ae1abfdddfd4215b87ec4044d7a0cc7cafae7ec4dfc3b63be9f7f28f796b233",
+      "size": 1049525
+    },
+    "results/cdsc_e_xai_import_verification.json": {
+      "sha256": "33916a99c41a5a4756ceac56786b7fb42da36123bf7d5bae46e8e97c03d9844b",
+      "size": 1360
+    },
+    "results/cdsc_e_xai_analysis.json": {
+      "sha256": "c16208f8a0f3e240d5d171eed0b2be158dab057e997a6671c1362577cec21755",
+      "size": 1046837
+    },
+    "results/bilstm_training_comparison.json": {
+      "sha256": "aee8a97c29146cf88fe4941fec7ecedfc11d4726c414fc30c662e9902a2a6caf",
+      "size": 22211
+    }
+  }
+}
