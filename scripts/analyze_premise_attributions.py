@@ -24,17 +24,23 @@ from eval.xai_plan import plan_jobs, task_key
 MODELS = {"snli": "distilbert_snli", "cdsc_e": "herbert_cdsc_e"}
 
 
-def analyze(dataset: str, *, compare_words: bool = False) -> Path:
+def analyze(dataset: str, *, training_seed: int = 42, compare_words: bool = False) -> Path:
     """Validate both publications and save matched records and method summaries."""
+    if compare_words and training_seed != 42:
+        raise ValueError("The hypothesis-only word comparison uses the seed-42 reference")
     root = PROJECT_ROOT
     config = load_config()
     settings = load_settings()
     model_id = MODELS[dataset]
+    if training_seed != 42:
+        model_id += f"_seed{training_seed}"
     checkpoint = settings.models[model_id].path
     assert checkpoint is not None
 
     results = settings.results_dir
     swaps_dir = results / "large/premise_sensitivity" / dataset
+    if training_seed != 42:
+        swaps_dir /= f"seed{training_seed}"
     swaps_manifest = swaps_dir / "premise_sensitivity_run.json"
     swaps_file = swaps_dir / "records.csv"
     swaps = json.loads(swaps_manifest.read_text())
@@ -43,6 +49,8 @@ def analyze(dataset: str, *, compare_words: bool = False) -> Path:
         swaps["status"] != "completed"
         or options["smoke"]
         or options["dataset"] != dataset
+        or options.get("training_seed", 42) != training_seed
+        or model_id not in options["models"]
         or fingerprint(swaps_file) != swaps["outputs"]["records.csv"]
     ):
         raise ValueError("Expected an intact, completed premise-swap run")
@@ -79,7 +87,11 @@ def analyze(dataset: str, *, compare_words: bool = False) -> Path:
     ):
         raise ValueError("Intervention IDs differ from the common test cohort")
 
-    planned = {task_key(task) for task in plan_jobs(dataset, "all") if task["training_seed"] == 42}
+    planned = {
+        task_key(task)
+        for task in plan_jobs(dataset, "all")
+        if task["training_seed"] == training_seed
+    }
     jobs = {}
     inputs = [swaps_manifest, swaps_file, proof_file, archive_manifest, *cohort_paths]
     for job_id in archive["job_ids"]:
@@ -87,9 +99,15 @@ def analyze(dataset: str, *, compare_words: bool = False) -> Path:
         manifest = namespace / "explanation_evaluation_run.json"
         definition = json.loads(manifest.read_text())["experiment"]
         params = definition["parameters"]
-        if params["cost_pilot"] or definition["training_seed"] != 42:
+        if params["cost_pilot"] or definition["training_seed"] != training_seed:
             continue
-        key = (42, definition["method"], definition["method_seed"], params["scope"], False)
+        key = (
+            training_seed,
+            definition["method"],
+            definition["method_seed"],
+            params["scope"],
+            False,
+        )
         if key not in planned or key in jobs:
             raise ValueError("Unexpected or duplicate XAI condition")
         if definition["variant"]["dataset_id"] != dataset or params["cohort_files"] != cohort_files:
@@ -107,11 +125,13 @@ def analyze(dataset: str, *, compare_words: bool = False) -> Path:
         jobs[key] = namespace
         inputs.extend(files)
     if set(jobs) != planned:
-        raise ValueError("Missing seed-42 XAI conditions")
+        raise ValueError(f"Missing XAI conditions for training seed {training_seed}")
 
     kind = "hypothesis_word_agreement" if compare_words else "premise_attributions"
     output = results / "large" / kind / dataset
-    options = {"dataset": dataset, "training_seed": 42}
+    if training_seed != 42:
+        output /= f"seed{training_seed}"
+    options = {"dataset": dataset, "training_seed": training_seed}
     if compare_words:
         baseline_path = settings.models[f"tfidf_{dataset}_hypothesis"].path
         assert baseline_path is not None
@@ -245,11 +265,17 @@ def main() -> None:
     """Analyze one dataset from saved run and XAI artifacts."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True, choices=MODELS)
+    parser.add_argument("--training-seed", type=int, choices=(42, 43, 44), default=42)
     parser.add_argument(
         "--compare-words", action="store_true", help="Compare XAI to hypothesis-only coefficients"
     )
     args = parser.parse_args()
-    print(analyze(args.dataset, compare_words=args.compare_words), flush=True)
+    if args.compare_words and args.training_seed != 42:
+        parser.error("--compare-words requires --training-seed 42")
+    print(
+        analyze(args.dataset, training_seed=args.training_seed, compare_words=args.compare_words),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

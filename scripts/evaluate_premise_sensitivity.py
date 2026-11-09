@@ -16,6 +16,7 @@ from common.config import PROJECT_ROOT, load_config
 from common.runs import ExperimentRun
 from data_io.explain_subsets import load_explain_subsets
 from eval.artifacts import evaluate_premise_swaps
+from eval.xai_figure_data import fingerprint
 
 MODELS = {
     "snli": (
@@ -39,6 +40,7 @@ def main() -> None:
     """Save per-example drops, summaries by original gold class and run provenance."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True, choices=MODELS)
+    parser.add_argument("--training-seed", type=int, choices=(42, 43, 44), default=42)
     parser.add_argument("--limit", type=int, help="Use a random subset for a smoke run")
     args = parser.parse_args()
     torch.set_num_threads(2)
@@ -55,11 +57,14 @@ def main() -> None:
         ]
 
     model_ids = MODELS[args.dataset]
+    if args.training_seed != 42:
+        model_ids = (f"{model_ids[-1]}_seed{args.training_seed}",)
     registry = ModelRegistry(settings.models)
-    inputs = [
+    cohort_files = [
         cohort / name
         for name in ("manifest.json", "test_explain.parquet", "test_explain_slow.parquet")
     ]
+    inputs = cohort_files.copy()
     for model_id in model_ids:
         path = settings.models[model_id].path
         if path is None or not registry.is_available(model_id):
@@ -70,10 +75,30 @@ def main() -> None:
 
     kind = "premise_sensitivity_smoke" if args.limit is not None else "premise_sensitivity"
     output = settings.results_dir / "large" / kind / args.dataset
+    if args.training_seed != 42:
+        reference = output / "premise_sensitivity_run.json"
+        original = json.loads(reference.read_text())
+        protocol = original["config"]["premise_sensitivity"]
+        if (
+            original["status"] != "completed"
+            or protocol["dataset"] != args.dataset
+            or protocol["examples"] != len(cases)
+            or protocol["replacement_count"] != swaps
+            or protocol["smoke"] != (args.limit is not None)
+            or original["config"]["seed"] != seed
+            or any(
+                original["inputs"].get(str(path.relative_to(PROJECT_ROOT))) != fingerprint(path)
+                for path in cohort_files
+            )
+        ):
+            raise ValueError("Premise swap protocol differs from the seed-42 reference")
+        inputs.append(reference)
+        output /= f"seed{args.training_seed}"
     run_config = {
         **config,
         "premise_sensitivity": {
             "dataset": args.dataset,
+            "training_seed": args.training_seed,
             "models": list(model_ids),
             "examples": len(cases),
             "replacement_count": swaps,

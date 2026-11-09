@@ -65,3 +65,22 @@ uv run python -m scripts.analyze_premise_attributions --dataset cdsc_e --compare
 ```
 
 Wyniki trafiają do `results/large/hypothesis_word_agreement/<dataset>/`. Dla SNLI porównanie top 3 objęło 227 par na konfigurację, a dla CDSC-E 244. W SNLI IG osiągnęło średnią zgodność 53,2%, a ranking losowy od 51,1% do 53,2% zależnie od seedu. W CDSC-E IG osiągnęło 36,2%, a ranking losowy od 37,7% do 39,1%. To porównanie opisowe na ograniczonej wspólnej puli słów dla checkpointów Transformerów z seedem treningu 42.
+
+## Powtórzenie dla seedów 43 i 44
+
+Dla DistilBERT na SNLI i HerBERT na CDSC-E powtórzyliśmy pomiar na tych samych 250 parach i z tym samym harmonogramem pięciu podmian na parę. Skrypt sprawdza zgodność danych, liczby podmian i ziarna losowania z manifestem seedu 42. Do każdego checkpointu dołączamy jego 13 zapisanych konfiguracji XAI po weryfikacji tożsamości wag, par i klasy docelowej. Seedy treningu raportujemy oddzielnie.
+
+```bash
+for dataset in snli cdsc_e; do
+  for training_seed in 43 44; do
+    uv run python -m scripts.evaluate_premise_sensitivity --dataset "$dataset" --training-seed "$training_seed"
+    uv run python -m scripts.analyze_premise_attributions --dataset "$dataset" --training-seed "$training_seed"
+  done
+done
+```
+
+Wyniki i manifesty znajdują się w podkatalogach `seed43` i `seed44` odpowiednio w `results/large/premise_sensitivity/<dataset>/` oraz `results/large/premise_attributions/<dataset>/`.
+
+Dla seedów 42, 43 i 44 średni spadek wyniósł odpowiednio 53,1, 50,4 i 54,5 p.p. w SNLI oraz 23,0, 22,4 i 22,0 p.p. w CDSC-E. We wszystkich trzech przebiegach najmniejszy spadek w SNLI dotyczył sprzeczności (od 9,7 do 15,0 p.p.), a w CDSC-E neutralności (od 2,4 do 4,1 p.p.). W CDSC-E kolejność wynikania i sprzeczności zmieniła się przy seedzie 44, a próbka sprzeczności liczyła 16 par.
+
+Korelacja Spearmana dla LIME w SNLI (seed metody 103) wyniosła kolejno -0,46, -0,42 i -0,35. Dla okluzji w CDSC-E wyniosła -0,57, -0,55 i -0,53. W każdym z sześciu przebiegów wszystkie 13 konfiguracji XAI miało po 250 dopasowanych par i zgodne klasy docelowe. Zakresy między seedami są opisowe i dotyczą tych samych par testowych.
