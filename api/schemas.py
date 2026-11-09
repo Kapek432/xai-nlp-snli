@@ -192,6 +192,7 @@ class MetricRow(DatasetMetadata):
     run_id: str | None = None
     seed: int | None = None
     model: str
+    display_name: str | None = None
     task: str
     family: str
     hypothesis_only: bool

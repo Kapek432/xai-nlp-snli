@@ -52,6 +52,7 @@ METRIC_FILES = (
     "cdsc_e_baseline_metrics.csv",
     "polemo2_bilstm_metrics.csv",
     "cdsc_e_bilstm_metrics.csv",
+    "stage3_final_model_metrics.csv",
 )
 
 
@@ -136,6 +137,7 @@ def _parse_metric_row(row: dict[str, str]) -> MetricRow:
         run_id=row.get("run_id") or None,
         seed=int(row["seed"]) if row.get("seed") else None,
         model=name,
+        display_name=row.get("display_name") or None,
         task=dataset.id,
         dataset_id=dataset.id,
         task_type=dataset.task_type,

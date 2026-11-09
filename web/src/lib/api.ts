@@ -146,6 +146,7 @@ export interface ComparisonResult {
 export interface MetricRow extends DatasetMetadata {
   run_id?: string | null
   model: string
+  display_name?: string | null
   task: Task
   family: string
   hypothesis_only: boolean
