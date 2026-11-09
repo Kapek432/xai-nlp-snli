@@ -20,6 +20,7 @@ from api.schemas import (
 from api.settings import ModelSpec
 from common.interface import Explanation, PredictProbaModel, TextInput
 from eval.faithfulness import evaluate_faithfulness
+from neural.vocab import Vocab
 
 logger = logging.getLogger(__name__)
 _PUBLIC_PARAMETERS = {
@@ -140,7 +141,8 @@ def compare_model(
                         [item],
                         [explanation],
                         k_percents=[1, 5, 10, 20, 50],
-                        removal="delete",
+                        removal=body.removal,
+                        mask_token=Vocab.UNK if spec.family == "bilstm" else None,
                         ranking="signed",
                         batch_size=8,
                     )
@@ -153,5 +155,6 @@ def compare_model(
         prediction=prediction,
         input=PredictIn(**body.model_dump()),
         include_faithfulness=body.include_faithfulness,
+        removal=body.removal,
         methods=results,
     )

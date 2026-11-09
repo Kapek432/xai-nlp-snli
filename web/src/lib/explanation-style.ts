@@ -6,9 +6,19 @@ export function explanationLegend(method: string): string {
 }
 
 export function attributionColor(score: number, maxAbs: number, method = ''): string {
-  const alpha = (0.15 + 0.6 * Math.min(1, Math.abs(score) / Math.max(maxAbs, 1e-9))).toFixed(2)
+  if (score === 0 || maxAbs <= 0) return 'transparent'
+  const relative = Math.min(1, Math.abs(score) / maxAbs)
+  const alpha = (0.12 + 0.66 * Math.sqrt(relative)).toFixed(2)
   const rgb = method === 'attention_rollout' ? '37, 99, 235'
     : method === 'random' ? '107, 114, 128'
     : score >= 0 ? '22, 163, 74' : '220, 38, 38'
   return `rgba(${rgb}, ${alpha})`
+}
+
+export function attributionScale(attributions: readonly { importance: number }[]): number {
+  return attributions.reduce((max, { importance }) => Math.max(max, Math.abs(importance)), 0)
+}
+
+export function formatAttribution(value: number): string {
+  return Number(value.toPrecision(4)).toString()
 }

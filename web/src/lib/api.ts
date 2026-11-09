@@ -113,6 +113,8 @@ export interface ExplanationOut {
   attributions: Attribution[]
 }
 
+export type RemovalStrategy = "delete" | "mask"
+
 export interface FaithfulnessPoint {
   k_percent: number
   selected_n: number
@@ -137,12 +139,14 @@ export interface ComparisonResult {
   prediction: Prediction
   input: ModelInput
   include_faithfulness: boolean
+  removal?: RemovalStrategy
   methods: ComparisonMethod[]
 }
 
 export interface MetricRow extends DatasetMetadata {
   run_id?: string | null
   model: string
+  display_name?: string | null
   task: Task
   family: string
   hypothesis_only: boolean
@@ -159,6 +163,7 @@ export interface Figure {
   title: string
   url: string
   language: Language
+  stage?: number
   dataset_ids: string[]
 }
 
@@ -210,10 +215,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ model_id: modelId, ...input }),
     }),
-  compare: (modelId: string, input: ModelInput, methods: string[], includeFaithfulness: boolean) =>
+  compare: (modelId: string, input: ModelInput, methods: string[], includeFaithfulness: boolean, removal: RemovalStrategy = "delete") =>
     request<ComparisonResult>("/api/compare", {
       method: "POST",
-      body: JSON.stringify({ model_id: modelId, ...input, methods, include_faithfulness: includeFaithfulness }),
+      body: JSON.stringify({ model_id: modelId, ...input, methods, include_faithfulness: includeFaithfulness, removal }),
     }),
   explain: (modelId: string, method: string, input: ModelInput, topK: number) =>
     request<ExplanationOut>("/api/explain", {

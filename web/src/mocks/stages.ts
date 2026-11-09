@@ -26,26 +26,6 @@ export const COMP_SUFF_EXAMPLE = [
   { method: "Losowe", comp: 0.09, suff: 0.33 },
 ]
 
-export const K_PERCENTS = [1, 5, 10, 20, 50]
-
-export const FAITHFULNESS_CURVES = K_PERCENTS.map((k, index) => ({
-  k: `${k}%`,
-  IG: [0.08, 0.2, 0.31, 0.45, 0.62][index],
-  LIME: [0.1, 0.23, 0.34, 0.47, 0.63][index],
-  SHAP: [0.11, 0.25, 0.36, 0.5, 0.66][index],
-  Rollout: [0.04, 0.1, 0.16, 0.27, 0.44][index],
-  Losowe: [0.01, 0.04, 0.08, 0.15, 0.3][index],
-}))
-
-export const METHOD_TIMES = [
-  { method: "Attention rollout", ms: 4 },
-  { method: "Gradient x wejście", ms: 9 },
-  { method: "Integrated Gradients (m=50)", ms: 120 },
-  { method: "Occlusion", ms: 160 },
-  { method: "LIME (500 próbek)", ms: 950 },
-  { method: "SHAP (200 ewaluacji)", ms: 1400 },
-]
-
 export const HYPOTHESIS_SHARE = [
   { method: "IG", mh: 0.58, normalized: 0.64 },
   { method: "LIME", mh: 0.61, normalized: 0.67 },

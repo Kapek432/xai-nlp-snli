@@ -52,6 +52,7 @@ METRIC_FILES = (
     "cdsc_e_baseline_metrics.csv",
     "polemo2_bilstm_metrics.csv",
     "cdsc_e_bilstm_metrics.csv",
+    "stage3_final_model_metrics.csv",
 )
 
 
@@ -136,6 +137,7 @@ def _parse_metric_row(row: dict[str, str]) -> MetricRow:
         run_id=row.get("run_id") or None,
         seed=int(row["seed"]) if row.get("seed") else None,
         model=name,
+        display_name=row.get("display_name") or None,
         task=dataset.id,
         dataset_id=dataset.id,
         task_type=dataset.task_type,
@@ -323,6 +325,8 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
         if len(set(body.methods)) != len(body.methods):
             raise HTTPException(status_code=400, detail="Wybierz każdą metodę tylko raz.")
         spec = resolve_spec(body.model_id)
+        if body.include_faithfulness and body.removal == "mask" and spec.family == "tfidf":
+            raise HTTPException(status_code=400, detail="Dla TF-IDF dostępne jest usuwanie słów.")
         for name in body.methods:
             method = settings.methods.get(name)
             if method is None:

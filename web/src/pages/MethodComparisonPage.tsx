@@ -10,8 +10,8 @@ import { TextInputs } from '@/components/TextInputs'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { api, type DatasetInfo, type MethodInfo, type ModelInfo, type ModelInput } from '@/lib/api'
-import { comparisonKey, comparisonMatches, defaultComparisonMethods } from '@/lib/comparison'
+import { api, type DatasetInfo, type MethodInfo, type ModelInfo, type ModelInput, type RemovalStrategy } from '@/lib/api'
+import { comparisonKey, comparisonMatches, defaultComparisonMethods, REMOVAL_LABELS } from '@/lib/comparison'
 import { modelsForDataset } from '@/lib/datasets'
 import { useCapabilities, useDatasets, useFeature, useMethods, useModels } from '@/lib/queries'
 
@@ -57,13 +57,14 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   const [selected,setSelected] = useState(() => defaultComparisonMethods(liveMethods.map(method=>method.id)))
   const [input,setInput] = useState<ModelInput>({})
   const [wantFaithfulness,setWantFaithfulness] = useState(true)
+  const [removal, setRemoval] = useState<RemovalStrategy>('delete')
   const canEvaluate = useFeature('faithfulness_preview')?.status === 'live'
   const includeFaithfulness = canEvaluate && wantFaithfulness
-  const key = comparisonKey(model.id,input,selected,includeFaithfulness)
-  const run = useMutation({mutationFn:(args:{input:ModelInput;methods:string[];includeFaithfulness:boolean;key:string}) =>
-    api.compare(model.id,args.input,args.methods,args.includeFaithfulness)})
+  const key = comparisonKey(model.id,input,selected,includeFaithfulness,removal)
+  const run = useMutation({mutationFn:(args:{input:ModelInput;methods:string[];includeFaithfulness:boolean;removal:RemovalStrategy;key:string}) =>
+    api.compare(model.id,args.input,args.methods,args.includeFaithfulness,args.removal)})
   const current = run.data && run.variables?.key === key
-    && comparisonMatches(run.data,model.id,input,selected,includeFaithfulness)
+    && comparisonMatches(run.data,model.id,input,selected,includeFaithfulness,removal)
   return <div className="space-y-5">
     <Card><CardContent>
       <fieldset disabled={run.isPending} className="space-y-4 disabled:opacity-70">
@@ -77,15 +78,22 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
         </div>
         <p className="text-sm text-muted-foreground">Domyślnie wybrane są szybsze metody. IG: 50 kroków; LIME: 500 perturbacji; SHAP: budżet 2049 ocen. LIME i SHAP mogą liczyć dłużej. Metody losowe używają seeda 101.</p>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={includeFaithfulness} disabled={!canEvaluate}
-          onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Policz comp/suff dla tego przykładu przez usuwanie słów</label>
+          onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Policz comp/suff dla tego przykładu</label>
+        {includeFaithfulness && (model.family === 'tfidf' ?
+          <p className="text-sm text-muted-foreground">Dla TF-IDF dostępne jest usuwanie słów.</p> :
+          <OptionSelect label="Strategia oceny comp/suff" value={removal} options={[
+            {value:'delete', label:REMOVAL_LABELS.delete}, {value:'mask', label:REMOVAL_LABELS.mask},
+          ]} onChange={value=>{setRemoval(value === 'mask' ? 'mask' : 'delete');run.reset()}} />)}
         <TextInputs task={dataset.id} value={input} onChange={value=>{setInput(value);run.reset()}}
           premiseHint={model.hypothesis_only ? 'Ten model widzi tylko hipotezę.' : undefined} />
-        <Button disabled={!selected.length || run.isPending} onClick={()=>run.mutate({input:{...input},methods:[...selected],includeFaithfulness,key})}>
-          {run.isPending && <Loader2Icon className="animate-spin" />}Porównaj metody
-        </Button>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Button disabled={!selected.length || run.isPending} onClick={()=>run.mutate({input:{...input},methods:[...selected],includeFaithfulness,removal,key})}>
+            {run.isPending && <Loader2Icon className="animate-spin" />}Porównaj metody
+          </Button>
+          {run.isPending && <p role="status" className="text-sm">Obliczanie wybranych metod dla jednego przykładu. Wyniki pojawią się po zakończeniu porównania.</p>}
+        </div>
       </fieldset>
     </CardContent></Card>
-    {run.isPending && <p role="status">Obliczanie wybranych metod dla jednego przykładu. Wyniki pojawią się po zakończeniu porównania.</p>}
     {run.isError && <Alert variant="destructive"><AlertDescription>{run.error.message}</AlertDescription></Alert>}
     {run.isSuccess && run.variables?.key === key && !current && <Alert variant="destructive"><AlertDescription>Odpowiedź nie pasuje do wybranego modelu lub wejścia. Uruchom porównanie ponownie.</AlertDescription></Alert>}
     {current && run.data && <ComparisonResults result={run.data} methods={methods} hypothesisOnly={model.hypothesis_only} />}

@@ -15,6 +15,7 @@ test('comparison context retains exact text, method set and metrics choice', () 
   assert.notEqual(key, comparisonKey('own', {text:'good film'}, ['ig','random'], true))
   assert.notEqual(key, comparisonKey('own', {text:'good  film'}, ['ig'], true))
   assert.notEqual(key, comparisonKey('own', {text:'good  film'}, ['ig','random'], false))
+  assert.notEqual(key, comparisonKey('own', {text:'good  film'}, ['ig','random'], true, 'mask'))
 })
 
 test('a response cannot mix runs, targets, inputs or model contexts', () => {
@@ -23,6 +24,9 @@ test('a response cannot mix runs, targets, inputs or model contexts', () => {
     methods:[{method:'ig',explanation:{model_id:'own',run_id:'run42',target_index:1}}],
   }
   assert.equal(comparisonMatches(result,'own',{text:'good'},['ig'],false),true)
+  const masked = {...result, include_faithfulness:true, removal:'mask' as const}
+  assert.equal(comparisonMatches(masked,'own',{text:'good'},['ig'],true,'mask'),true)
+  assert.equal(comparisonMatches(masked,'own',{text:'good'},['ig'],true,'delete'),false)
   assert.equal(comparisonMatches(result,'own',{text:'bad'},['ig'],false),false)
   assert.equal(comparisonMatches({...result,methods:[{method:'ig',explanation:{model_id:'own',run_id:'run43',target_index:1}}]},'own',{text:'good'},['ig'],false),false)
   assert.equal(comparisonMatches({...result,methods:[{method:'ig',explanation:{model_id:'own',run_id:'run42',target_index:0}}]},'own',{text:'good'},['ig'],false),false)
