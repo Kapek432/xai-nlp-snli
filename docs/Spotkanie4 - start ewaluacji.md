@@ -28,4 +28,19 @@ uv run python -m scripts.analyze_premise_attributions --dataset cdsc_e
 
 Korelację rang Spearmana liczymy między udziałem bezwzględnych atrybucji hipotezy a spadkiem prawdopodobieństwa pierwotnej klasy ze znakiem. Ujemna korelacja oznacza, że pary z większym udziałem hipotezy miały zwykle mniejszy spadek po podmianie. Dla SNLI największą ujemną korelację miało LIME (od -0,46 do -0,44 zależnie od seedu metody), a dla CDSC-E okluzja (-0,57). Losowy ranking na CDSC-E też miał ujemną korelację (od -0,13 do -0,07). To opis zależności dla jednego checkpointu na zbiór. Raport zapisuje wynik dla każdej konfiguracji w `results/large/premise_attributions/<dataset>/summary.json`.
 
-Kolejny krok to przedziały niepewności oraz porównanie par w grupach według pewności modelu widzącego samą hipotezę. Następnie dojdzie widok w aplikacji.
+## Przedziały i grupy według pewności
+
+Dla każdego zbioru dzielimy pary według mediany maksymalnego prawdopodobieństwa modelu TF-IDF widzącego wyłącznie hipotezę. Wartości równe medianie trafiają do grupy o wyższej pewności. W obu zbiorach powstały grupy po 125 par. Dla każdej grupy zapisujemy liczebności klas, trafność TF-IDF i Transformera, średni spadek po podmianie oraz udział atrybucji hipotezy i korelację Spearmana osobno dla każdej konfiguracji XAI.
+
+Przedziały 95% liczymy metodą percentylową z 1000 losowań par z powtórzeniami (seed 42). W każdym losowaniu rangi obu miar liczymy od nowa. Przedziały opisują zmienność po parach przy ustalonych checkpointach, grupach i podmianach. Interpretacja zakłada niezależność par i dotyczy każdego przedziału z osobna.
+
+W SNLI model widzący tylko hipotezę osiąga 79,2% trafności w grupie wyższej pewności i 44,8% w grupie niższej. Średni spadek prawdopodobieństwa Transformera po podmianie wynosi odpowiednio 49,1 i 57,1 p.p. W CDSC-E trafność TF-IDF wynosi odpowiednio 75,2% i 72,8%, a średni spadek Transformera 26,2 i 19,9 p.p. W CDSC-E grupa o wyższej pewności obejmuje 95 par neutralnych na 125, a grupa o niższej 91 na 125. Porównanie grup jest opisowe i może odzwierciedlać różnice w składzie grup.
+
+Na pełnych próbach 95% przedział dla korelacji LIME w SNLI (seed metody 103) wynosi od -0,54 do -0,36, a dla okluzji w CDSC-E od -0,66 do -0,46. Dla losowego rankingu na CDSC-E przy seedzie 101 przedział wynosi od -0,26 do -0,02. Pełne zestawienie zachowuje pozostałe seedy i wyniki w obu grupach.
+
+```bash
+uv run python -m scripts.summarize_premise_attributions --dataset snli
+uv run python -m scripts.summarize_premise_attributions --dataset cdsc_e
+```
+
+Podsumowania i manifesty trafiają do `results/large/premise_attribution_groups/<dataset>/`. Następny krok to podpięcie zweryfikowanych podsumowań do widoku artefaktów w aplikacji.
