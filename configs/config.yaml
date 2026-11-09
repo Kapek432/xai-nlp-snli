@@ -253,12 +253,12 @@ app:
       stage: 3
       status: live
       title: Embeddingi GloVe / fastText
-      description: "Wyniki badań: porównanie GloVe (EN) i fastText (EN/PL) z embeddingami uczonymi od zera w raporcie."
+      description: "Porównanie GloVe i fastText z embeddingami uczonymi od zera w raporcie. W Eksploratorze dostępne są warianty A i B z fastText dla NLI."
     - id: biencoder
       stage: 3
       status: live
       title: Bi-encoder B
-      description: "Wyniki badań: porównanie wariantów A i B na SNLI i CDSC-E w raporcie. B koduje przesłankę i hipotezę osobno."
+      description: "Osobne kodowanie przesłanki i hipotezy. W Eksploratorze dostępny jest wariant B z fastText dla SNLI i CDSC-E."
     - id: method_linear_weights
       stage: 2
       status: live
@@ -331,7 +331,7 @@ app:
       description: Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG.
   models:
     - {id: bilstm_polemo2, task: polemo2, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/polemo2.pt, train_hint: "uv run python scripts/train_polish_bilstm.py --dataset polemo2"}
-    - {id: bilstm_cdsc_e, task: cdsc_e, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/cdsc_e.pt, train_hint: "uv run python scripts/train_polish_bilstm.py --dataset cdsc_e"}
+    - {id: bilstm_cdsc_e, task: cdsc_e, family: bilstm, feature: model_bilstm, title: "BiLSTM bazowy (scratch)", path: models/bilstm/cdsc_e.pt, train_hint: "uv run python scripts/train_polish_bilstm.py --dataset cdsc_e"}
     - {id: tfidf_polemo2, task: polemo2, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR", path: models/baselines/polemo2_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset polemo2"}
     - {id: tfidf_cdsc_e_pair, task: cdsc_e, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (para)", path: models/baselines/cdsc_e_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"}
     - {id: tfidf_cdsc_e_hypothesis, task: cdsc_e, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/cdsc_e_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_polish_baselines.py --dataset cdsc_e"}
@@ -339,7 +339,11 @@ app:
     - {id: tfidf_snli_pair, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (para)", path: models/baselines/snli_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
     - {id: tfidf_snli_hypothesis, task: snli, family: tfidf, feature: model_tfidf, title: "TF-IDF + LR (tylko hipoteza)", hypothesis_only: true, path: models/baselines/snli_hypothesis_only_tfidf_lr.joblib, train_hint: "uv run python scripts/train_baselines.py"}
     - {id: bilstm_sst2, task: sst2, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/sst2.pt, train_hint: "uv run python scripts/train_bilstm.py"}
-    - {id: bilstm_snli, task: snli, family: bilstm, feature: model_bilstm, title: "BiLSTM", path: models/bilstm/snli.pt, train_hint: "uv run python scripts/train_bilstm.py"}
+    - {id: bilstm_snli, task: snli, family: bilstm, feature: model_bilstm, title: "BiLSTM bazowy (scratch)", path: models/bilstm/snli.pt, train_hint: "uv run python scripts/train_bilstm.py"}
+    - {id: bilstm_cdsc_e_a_fasttext, task: cdsc_e, family: bilstm, feature: pretrained_embeddings, title: "BiLSTM A CDSC-E (fastText, seed 42)", path: results/large/bilstm_training_received_41462daecf32/results/experiments/stage3_v1--train--1974d2a90b3c224b7520a1b754a83d902fc7404e13624e4f8c7b46dd4618d98d/runs/20261101T140519715379Z-bilstm_variant-b6f7695f/model.pt, train_hint: "Odtwórz zweryfikowany import treningów BiLSTM."}
+    - {id: bilstm_cdsc_e_b_fasttext, task: cdsc_e, family: bilstm, feature: biencoder, title: "BiLSTM B CDSC-E (fastText, seed 42)", path: results/large/bilstm_training_received_41462daecf32/results/experiments/stage3_v1--train--d720cbfc69379db573c626bffe2960de033960a2024f1652dc7832e80c1fde0f/runs/20261101T143722104880Z-bilstm_variant-714d5be7/model.pt, train_hint: "Odtwórz zweryfikowany import treningów BiLSTM."}
+    - {id: bilstm_snli_a_fasttext, task: snli, family: bilstm, feature: pretrained_embeddings, title: "BiLSTM A SNLI (fastText, seed 42)", path: results/large/bilstm_training_received_41462daecf32/results/experiments/stage3_v1--train--4dec378f724ce915cf5bc9c14ca2b8913490fb6b41f373daf68501c0497cb83e/runs/20261031T200933471671Z-bilstm_variant-38eb5638/model.pt, train_hint: "Odtwórz zweryfikowany import treningów BiLSTM."}
+    - {id: bilstm_snli_b_fasttext, task: snli, family: bilstm, feature: biencoder, title: "BiLSTM B SNLI (fastText, seed 42)", path: results/large/bilstm_training_received_41462daecf32/results/experiments/stage3_v1--train--5ee9d7d5e12cdbcf3f590e58b40d7d56ca5d84b5b5dff88afa902efd57e37581/runs/20261101T130645083445Z-bilstm_variant-04599407/model.pt, train_hint: "Odtwórz zweryfikowany import treningów BiLSTM."}
     - {id: distilbert_sst2, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 42)", path: results/experiments/stage3_v1--train--cf8f8fada2478e0cb5a7a7b5cdd9cc8857bb920f1f020d70c70c42eff6ac6739/runs/20261027T021818393649Z-transformer_train-653583d2/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
     - {id: distilbert_sst2_seed43, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 43)", path: results/experiments/stage3_v1--train--9e63a42312ea7199a9a899aabfa1df2a4dff61827f0e5dafc18ccca52c3d070a/runs/20261027T024708835194Z-transformer_train-fa7e3c86/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
     - {id: distilbert_sst2_seed44, task: sst2, family: distilbert, feature: model_distilbert_sst2, title: "DistilBERT SST-2 (seed 44)", path: results/experiments/stage3_v1--train--51db75dd08f200f8141f2e53813d2031ae36bb2c9007d5bec1ace4c6bb351c43/runs/20261027T032212321624Z-transformer_train-c7c87ee8/checkpoint, train_hint: "Odtwórz zaimportowany checkpoint SST-2 z archiwum treningu."}
