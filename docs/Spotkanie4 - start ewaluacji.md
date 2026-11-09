@@ -17,4 +17,15 @@ Pierwszy zestaw modeli obejmuje TF-IDF dla pary i samej hipotezy, BiLSTM A/B z f
 
 Zweryfikowano na CPU pierwszy przebieg pełnej wspólnej próby dla SNLI i CDSC-E: po 250 par, pięć modeli i pięć podmian na parę. Zapisano po 1250 rekordów na zbiór. Kontrola TF-IDF widząca wyłącznie hipotezę miała bezwzględną zmianę poniżej 1e-7 w obu zbiorach.
 
-Następny krok to połączenie wyników podmiany z atrybucjami po identyfikatorach przykładów oraz kontrola zgodności klasy docelowej. Potem dojdą grupy według pewności modelu widzącego samą hipotezę, miary związku między atrybucją i reakcją na podmianę, przedziały niepewności oraz widok w aplikacji.
+## Atrybucje a reakcja na podmianę
+
+Dla DistilBERT na SNLI i HerBERT na CDSC-E (seed treningu 42) połączyliśmy po 13 konfiguracji XAI z wynikami podmian. Skrypt sprawdza odciski plików checkpointu i danych oraz zgodność identyfikatora, treści, etykiety i klasy docelowej. We wszystkich konfiguracjach wykorzystano po 250 par. Zapisaliśmy po 3250 rekordów na zbiór. Konfiguracje różniące się seedem metody korzystają z tych samych par, więc w podsumowaniach każda konfiguracja ma własny wynik.
+
+```bash
+uv run python -m scripts.analyze_premise_attributions --dataset snli
+uv run python -m scripts.analyze_premise_attributions --dataset cdsc_e
+```
+
+Korelację rang Spearmana liczymy między udziałem bezwzględnych atrybucji hipotezy a spadkiem prawdopodobieństwa pierwotnej klasy ze znakiem. Ujemna korelacja oznacza, że pary z większym udziałem hipotezy miały zwykle mniejszy spadek po podmianie. Dla SNLI największą ujemną korelację miało LIME (od -0,46 do -0,44 zależnie od seedu metody), a dla CDSC-E okluzja (-0,57). Losowy ranking na CDSC-E też miał ujemną korelację (od -0,13 do -0,07). To opis zależności dla jednego checkpointu na zbiór. Raport zapisuje wynik dla każdej konfiguracji w `results/large/premise_attributions/<dataset>/summary.json`.
+
+Kolejny krok to przedziały niepewności oraz porównanie par w grupach według pewności modelu widzącego samą hipotezę. Następnie dojdzie widok w aplikacji.
