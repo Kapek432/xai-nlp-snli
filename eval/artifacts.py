@@ -32,7 +32,6 @@ def hypothesis_mass(explanation: Explanation) -> float | None:
 class PremiseSwapResult:
     """Prediction and mean probability drop for one original NLI pair."""
 
-
     original_class: int
     original_probability: float
     delta_prem: float
