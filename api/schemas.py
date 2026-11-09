@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 
 from common.tasks import Language, TaskType
 
+RemovalStrategy = Literal["delete", "mask"]
+
 
 class DatasetOut(BaseModel):
     """Expose dataset identity, source and ordered class labels."""
@@ -94,6 +96,7 @@ class CompareIn(PredictIn):
 
     methods: list[str] = Field(min_length=1, max_length=8)
     include_faithfulness: bool = True
+    removal: RemovalStrategy = "delete"
 
 
 class InputCoverageOut(BaseModel):
@@ -179,6 +182,7 @@ class CompareOut(BaseModel):
     prediction: PredictOut
     input: PredictIn
     include_faithfulness: bool
+    removal: RemovalStrategy = "delete"
     methods: list[ComparisonMethodOut]
 
 

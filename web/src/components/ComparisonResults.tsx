@@ -4,9 +4,9 @@ import { SimpleTable } from '@/components/SimpleTable'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { ComparisonResult, ExplanationOut, MethodInfo, Segment } from '@/lib/api'
-import { comparisonBudget, visibleComparisonText } from '@/lib/comparison'
+import { comparisonBudget, REMOVAL_LABELS, visibleComparisonText } from '@/lib/comparison'
 import { labelText } from '@/lib/datasets'
-import { explanationLegend } from '@/lib/explanation-style'
+import { attributionScale, explanationLegend } from '@/lib/explanation-style'
 import { fixed } from '@/lib/format'
 
 function ComparisonText({text, segment, explanation, truncated}: {
@@ -50,7 +50,8 @@ export function ComparisonResults({result, methods, hypothesisOnly}: {
             <p className="text-xs text-muted-foreground">{explanationLegend(row.method)}</p>
             {row.explanation.attributions.some(item=>item.kind === 'feature') && <div>
               <p className="text-xs text-muted-foreground">Do 12 najsilniejszych cech, w tym n-gramy</p>
-              <AttributionChart attributions={row.explanation.attributions.slice(0,12)} method={row.method} />
+              <AttributionChart attributions={row.explanation.attributions.slice(0,12)} method={row.method}
+                maxAbs={attributionScale(row.explanation.attributions)} />
             </div>}
             {result.prediction.task_type === 'sentiment' ?
               <ComparisonText text={result.input.text ?? ''} segment="text" explanation={row.explanation} truncated={truncated} /> :
@@ -70,9 +71,9 @@ export function ComparisonResults({result, methods, hypothesisOnly}: {
     </div>
     {result.include_faithfulness && <Card><CardHeader>
       <CardTitle>Comprehensiveness i sufficiency</CardTitle>
-      <CardDescription>Jeden przykład, usuwanie słów, ranking według ważności ze znakiem, k = 1/5/10/20/50%. To nie są średnie po zbiorze ani przedziały ufności.</CardDescription>
+      <CardDescription>{REMOVAL_LABELS[result.removal ?? 'delete']} · jeden przykład · k = 1/5/10/20/50%</CardDescription>
     </CardHeader><CardContent className="space-y-3">
-      <p className="text-sm text-muted-foreground">Comp mierzy spadek prawdopodobieństwa klasy po usunięciu wybranych słów, suff po pozostawieniu tylko tych słów. Większe comp i mniejsze suff są pożądane. Wartości ujemne pozostają zachowane; mała liczba słów może dawać ten sam wybór dla różnych k.</p>
+      <p className="text-sm text-muted-foreground">Comp mierzy spadek prawdopodobieństwa po wyłączeniu wybranych słów, a suff po wyłączeniu pozostałych słów. Większe comp i mniejsze suff są pożądane. Ranking uwzględnia znak atrybucji. Przy krótkim tekście różne progi k mogą wskazać te same słowa.</p>
       {points.length ? <SimpleTable rows={points} columns={[
         {header:'Metoda',cell:p=>p.method},
         {header:'k (%)',cell:p=>p.k_percent,numeric:true},

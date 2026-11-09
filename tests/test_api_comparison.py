@@ -70,11 +70,26 @@ def test_comparison_nli_preserves_both_unicode_segments(comparison_factory):
     client, _, model_id = comparison_factory("cdsc_e")
     text = {"premise": "kot śpi.", "hypothesis": "kot."}
     response = client.post(
-        "/api/compare", json={"model_id": model_id, "methods": ["grad_x_input", "random"], **text}
+        "/api/compare",
+        json={
+            "model_id": model_id,
+            "methods": ["grad_x_input", "random"],
+            "removal": "mask",
+            **text,
+        },
     )
     assert response.status_code == 200, response.text
-    for row in response.json()["methods"]:
+    data = response.json()
+    assert data["removal"] == "mask"
+    for row in data["methods"]:
         assert row["error"] is None
+        assert row["faithfulness_error"] is None
+        assert len(row["faithfulness"]) == 5
+        assert all(
+            point["removal"] == "mask"
+            and point["target_index"] == data["prediction"]["predicted_index"]
+            for point in row["faithfulness"]
+        )
         attrs = row["explanation"]["attributions"]
         assert {a["segment"] for a in attrs} == set(text)
         assert all(text[a["segment"]][a["start"] : a["end"]] == a["word"] for a in attrs)

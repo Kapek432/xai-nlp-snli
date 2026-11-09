@@ -323,6 +323,8 @@ def create_app(settings: AppSettings, registry: ModelRegistry) -> FastAPI:
         if len(set(body.methods)) != len(body.methods):
             raise HTTPException(status_code=400, detail="Wybierz każdą metodę tylko raz.")
         spec = resolve_spec(body.model_id)
+        if body.include_faithfulness and body.removal == "mask" and spec.family == "tfidf":
+            raise HTTPException(status_code=400, detail="Dla TF-IDF dostępne jest usuwanie słów.")
         for name in body.methods:
             method = settings.methods.get(name)
             if method is None:

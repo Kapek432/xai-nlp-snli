@@ -29,7 +29,7 @@ export function OptionSelect({ label, value, options, onChange, placeholder }: O
     <div className="flex flex-col gap-1.5">
       <Label>{label}</Label>
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger className="w-full">
+        <SelectTrigger aria-label={label} className="w-full">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent position="popper">

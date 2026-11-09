@@ -69,11 +69,15 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
     <div className="grid gap-4 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardDescription>Predykcja</CardDescription>
+          <CardDescription>Predykcja modelu dla tego wejścia</CardDescription>
           <CardTitle className="text-2xl">{labelText(prediction.predicted_label)}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-5">
           <ProbabilityBars prediction={prediction} />
+          {prediction.run_id && <details className="text-xs text-muted-foreground">
+            <summary>Identyfikator treningu</summary>
+            <p className="break-all">{prediction.run_id}</p>
+          </details>}
           {prediction.input_coverage?.truncated && <p className="rounded-md border p-3 text-sm" role="status">
             Wejście zostało obcięte. Model widział {prediction.input_coverage.retained_tokens} z {prediction.input_coverage.total_tokens} tokenów.
             Predykcja dotyczy fragmentu wejścia mieszczącego się w limicie modelu.
@@ -85,7 +89,7 @@ export function ResultPanel({ result, input, hypothesisOnly, lockedExplanationFe
                   ? "Podświetlenie cech unigramowych" : "Podświetlenie słów"}
               </p>
               <p className="mb-2 text-xs text-muted-foreground">
-                {explanationLegend(explanation.method)}
+                {explanationLegend(explanation.method)} Intensywność odnosi się do najsilniejszej atrybucji w tym wyjaśnieniu.
                 {explanation.attributions.some(a => a.kind === "feature") &&
                   " N-gramy są tylko na wykresie. Wynik TF-IDF dotyczy całej cechy, a nie pojedynczego wystąpienia słowa. Wszystkie jej wystąpienia mają ten sam kolor."}
               </p>
