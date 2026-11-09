@@ -31,7 +31,8 @@ results/experiments/
 results/xai_colab/
 results/statistics/
 results/transformer_training/
-results/figures/
+results/figures/*
+!results/figures/stage3_*.png
 results/gpu_checks/runs/
 results/gpu_checks/figures/
 *.pt

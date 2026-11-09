@@ -73,26 +73,32 @@ def _bilstm_rows():
             )
 
 
-def _transformer_rows():
+def verified_transformer_runs():
+    """Yield the final Transformer runs from the verified training archives."""
     proof_path = RESULTS / "transformer_training_archives_verification.json"
     receipt = _read(RESULTS / "transformer_training_local_import.json")
     if fingerprint(proof_path)["sha256"] != receipt["verification_report_sha256"]:
         raise ValueError("Transformer archive verification has changed")
     for dataset, info in _read(proof_path)["datasets"].items():
-        family = "distilbert" if dataset in {"sst2", "snli"} else "herbert"
-        label = "DistilBERT" if family == "distilbert" else "HerBERT"
         if sorted(run["seed"] for run in info["runs"]) != list(SEEDS):
             raise ValueError(f"Unexpected Transformer run matrix for {dataset}")
         for run in sorted(info["runs"], key=lambda row: row["seed"]):
-            yield from _metric_rows(
-                dataset,
-                f"{dataset}--{family}",
-                label,
-                family,
-                run["seed"],
-                run["run_id"],
-                run["metrics"],
-            )
+            yield dataset, run
+
+
+def _transformer_rows():
+    for dataset, run in verified_transformer_runs():
+        family = "distilbert" if dataset in {"sst2", "snli"} else "herbert"
+        label = "DistilBERT" if family == "distilbert" else "HerBERT"
+        yield from _metric_rows(
+            dataset,
+            f"{dataset}--{family}",
+            label,
+            family,
+            run["seed"],
+            run["run_id"],
+            run["metrics"],
+        )
 
 
 def main():

@@ -384,6 +384,12 @@ app:
       - {premise: "A man plays guitar on stage.", hypothesis: "A man is sleeping in his bed."}
       - {premise: "Two dogs run through a snowy field.", hypothesis: "Nobody is outside."}
   figures:
+    - {name: stage3_sst2_transformer_confusion.png, title: "SST-2: macierz pomyłek DistilBERT", language: en, dataset_ids: [sst2], stage: 3}
+    - {name: stage3_snli_transformer_confusion.png, title: "SNLI: macierz pomyłek DistilBERT", language: en, dataset_ids: [snli], stage: 3}
+    - {name: stage3_snli_bilstm_a_b.png, title: "SNLI: różnica macro-F1 między BiLSTM B i A", language: en, dataset_ids: [snli], stage: 3}
+    - {name: stage3_polemo2_transformer_confusion.png, title: "PolEmo2.0-IN: macierz pomyłek HerBERT", language: pl, dataset_ids: [polemo2], stage: 3}
+    - {name: stage3_cdsc_e_transformer_confusion.png, title: "CDSC-E: macierz pomyłek HerBERT", language: pl, dataset_ids: [cdsc_e], stage: 3}
+    - {name: stage3_cdsc_e_bilstm_a_b.png, title: "CDSC-E: różnica macro-F1 między BiLSTM B i A", language: pl, dataset_ids: [cdsc_e], stage: 3}
     - {name: sst2_class_distribution.png, title: "SST-2: rozkład klas", language: en, dataset_ids: [sst2]}
     - {name: sst2_model_comparison.png, title: "SST-2: accuracy i macro-F1 modeli", language: en, dataset_ids: [sst2]}
     - {name: sst2_baseline_metrics.png, title: "SST-2: metryki baseline", language: en, dataset_ids: [sst2]}

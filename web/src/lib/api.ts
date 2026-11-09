@@ -163,6 +163,7 @@ export interface Figure {
   title: string
   url: string
   language: Language
+  stage?: number
   dataset_ids: string[]
 }
 

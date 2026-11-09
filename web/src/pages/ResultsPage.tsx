@@ -22,7 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { MetricRow, Language } from "@/lib/api"
+import type { Figure, MetricRow, Language } from "@/lib/api"
 import { OptionSelect } from "@/components/OptionSelect"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -142,6 +142,22 @@ function FigureGallery({ language, datasetId }: { language: Language; datasetId:
       </p>
     )
   }
+  const current = figures.filter(figure => figure.stage === 3)
+  const baseline = figures.filter(figure => figure.stage !== 3)
+  return (
+    <div className="space-y-4">
+      {current.length > 0 && <FigureGrid figures={current} />}
+      {baseline.length > 0 && (current.length > 0
+        ? <details className="space-y-3">
+            <summary className="cursor-pointer text-sm font-medium">Rozkłady danych i wykresy modeli bazowych</summary>
+            <FigureGrid figures={baseline} />
+          </details>
+        : <FigureGrid figures={baseline} />)}
+    </div>
+  )
+}
+
+function FigureGrid({ figures }: { figures: Figure[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {figures.map((figure) => (
@@ -243,9 +259,10 @@ export function ResultsPage() {
         </Card>
       </div>
       {dataset && <>
-        <h2 className="mb-2 font-heading text-lg font-semibold">Zapisane wykresy analizy danych — {dataset.title}</h2>
+        <h2 className="mb-2 font-heading text-lg font-semibold">Wykresy uzupełniające — {dataset.title}</h2>
         <p className="mb-4 text-sm text-muted-foreground">
-          Rozkłady klas obejmują train, val i test. Wykresy modeli w galerii dotyczą wcześniejszych eksperymentów bazowych.
+          W macierzy pomyłek każdy wiersz pokazuje, jak model sklasyfikował przykłady z danej klasy.
+          Wykresy etapu 3 korzystają z zapisanych wyników testowych.
         </p>
         <FigureGallery language={language} datasetId={dataset.id} />
       </>}
