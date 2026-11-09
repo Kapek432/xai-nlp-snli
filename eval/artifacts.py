@@ -2,12 +2,52 @@
 
 from __future__ import annotations
 
+import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from math import fsum, isfinite
 
 import numpy as np
+from scipy.stats import spearmanr
 
-from common.interface import Explanation, PredictProbaModel
+from common.interface import Explanation, PredictProbaModel, TokenAttribution
+from common.words import word_spans
+
+
+def hypothesis_word_agreement(
+    hypothesis: str,
+    attributions: Iterable[TokenAttribution],
+    coefficients: Mapping[str, float],
+    *,
+    top_k: int = 3,
+) -> dict:
+    """Compare absolute ranks on complete hypothesis unigrams shared by both models."""
+    if top_k < 1:
+        raise ValueError("top_k must be positive")
+    complete = {(span.start, span.end, span.text) for span in word_spans(hypothesis)}
+    scores: dict[str, float] = {}
+    for token in attributions:
+        word = token.word.lower()
+        if (
+            token.kind == "token"
+            and token.segment == "hypothesis"
+            and (token.start, token.end, token.word) in complete
+            and re.fullmatch(r"\w{2,}", word)
+            and word in coefficients
+        ):
+            scores[word] = max(scores.get(word, 0.0), abs(token.importance))
+    words = sorted(scores)
+    weights = {word: abs(coefficients[word]) for word in words}
+    variable = len(set(scores.values())) > 1 and len(set(weights.values())) > 1
+    overlap = None
+    if len(words) > top_k and variable:
+        xai_top = sorted(words, key=scores.__getitem__, reverse=True)[:top_k]
+        linear_top = sorted(words, key=weights.__getitem__, reverse=True)[:top_k]
+        overlap = len(set(xai_top).intersection(linear_top)) / top_k
+    rho = None
+    if len(words) >= 3 and variable:
+        rho = float(spearmanr([scores[word] for word in words], list(weights.values())).statistic)
+    return {"shared_words": len(words), "overlap": overlap, "spearman": rho}
 
 
 def hypothesis_mass(explanation: Explanation) -> float | None:

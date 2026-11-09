@@ -52,3 +52,16 @@ To samo polecenie zapisuje osobny plik `results/large/premise_attribution_groups
 W SNLI średni spadek wynosi 76,8 p.p. dla wynikania (86 par, przedział 95% od 69,4 do 83,5), 66,4 p.p. dla neutralności (82 pary, od 58,0 do 73,5) i 15,0 p.p. dla sprzeczności (82 pary, od 8,9 do 21,8). W CDSC-E wynosi odpowiednio 76,2 p.p. (48 par, od 63,9 do 87,7), 4,1 p.p. (186 par, od 1,2 do 7,4) i 83,8 p.p. (16 par, od 63,6 do 98,2).
 
 Dla LIME w SNLI (seed 103) korelacje w obrębie klas wynoszą odpowiednio -0,32, -0,27 i -0,14. Dla okluzji w CDSC-E wynoszą -0,57, -0,30 i -0,24. W obu przykładach przedział dla sprzeczności obejmuje zero, a na CDSC-E jest szeroki (od -0,69 do 0,33). Zbiorcze korelacje mogą częściowo odzwierciedlać różnice między klasami. Wyniki opisują reakcję na pięć zapisanych podmian na parę dla checkpointu z seedem 42.
+
+## Zgodność słów z modelem widzącym tylko hipotezę
+
+Porównujemy ranking atrybucji Transformera z rankingiem bezwzględnych współczynników TF-IDF dla tej samej klasy, którą Transformer przewidział przed podmianą. Wspólną pulę tworzą pełne słowa hipotezy obecne w słowniku unigramów TF-IDF. Pomijamy fragmenty obciętych słów, interpunkcję i n-gramy wielowyrazowe. Przy powtórzeniach słowa bierzemy największą bezwzględną atrybucję. Remisy w top 3 rozstrzygamy alfabetycznie.
+
+Dla każdej pary liczymy udział wspólnych słów w top 3, jeśli wspólna pula ma co najmniej cztery słowa. Korelację rang liczymy dla co najmniej trzech słów. Stałe rankingi pomijamy. Zapisujemy liczby par wykorzystanych w każdej mierze i raportujemy wyniki osobno dla każdej metody i seedu.
+
+```bash
+uv run python -m scripts.analyze_premise_attributions --dataset snli --compare-words
+uv run python -m scripts.analyze_premise_attributions --dataset cdsc_e --compare-words
+```
+
+Wyniki trafiają do `results/large/hypothesis_word_agreement/<dataset>/`. Dla SNLI porównanie top 3 objęło 227 par na konfigurację, a dla CDSC-E 244. W SNLI IG osiągnęło średnią zgodność 53,2%, a ranking losowy od 51,1% do 53,2% zależnie od seedu. W CDSC-E IG osiągnęło 36,2%, a ranking losowy od 37,7% do 39,1%. To porównanie opisowe na ograniczonej wspólnej puli słów dla checkpointów Transformerów z seedem treningu 42.

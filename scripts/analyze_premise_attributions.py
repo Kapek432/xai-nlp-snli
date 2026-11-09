@@ -10,11 +10,12 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from api.settings import load_settings
+from baselines.tfidf_lr import TfidfLogRegBaseline
 from common.config import PROJECT_ROOT, load_config
 from common.interface import Explanation, TokenAttribution
 from common.runs import ExperimentRun
 from data_io.explain_subsets import load_explain_subsets
-from eval.artifacts import hypothesis_mass
+from eval.artifacts import hypothesis_mass, hypothesis_word_agreement
 from eval.explanation_store import digest
 from eval.published_jobs import load_published_job
 from eval.xai_figure_data import fingerprint
@@ -23,7 +24,7 @@ from eval.xai_plan import plan_jobs, task_key
 MODELS = {"snli": "distilbert_snli", "cdsc_e": "herbert_cdsc_e"}
 
 
-def analyze(dataset: str) -> Path:
+def analyze(dataset: str, *, compare_words: bool = False) -> Path:
     """Validate both publications and save matched records and method summaries."""
     root = PROJECT_ROOT
     config = load_config()
@@ -108,9 +109,27 @@ def analyze(dataset: str) -> Path:
     if set(jobs) != planned:
         raise ValueError("Missing seed-42 XAI conditions")
 
-    output = results / "large/premise_attributions" / dataset
-    run_config = {**config, "premise_attributions": {"dataset": dataset, "training_seed": 42}}
-    with ExperimentRun(root, output, "premise_attributions", run_config, inputs) as run:
+    kind = "hypothesis_word_agreement" if compare_words else "premise_attributions"
+    output = results / "large" / kind / dataset
+    options = {"dataset": dataset, "training_seed": 42}
+    if compare_words:
+        baseline_path = settings.models[f"tfidf_{dataset}_hypothesis"].path
+        assert baseline_path is not None
+        if fingerprint(baseline_path) != swaps["inputs"].get(str(baseline_path.relative_to(root))):
+            raise ValueError("Hypothesis-only checkpoint differs from the intervention input")
+        inputs.append(baseline_path)
+        options["top_k"] = 3
+    run_config = {**config, kind: options}
+    with ExperimentRun(root, output, kind, run_config, inputs) as run:
+        if compare_words:
+            baseline = TfidfLogRegBaseline.load(baseline_path)
+            if baseline.input_mode != "hypothesis":
+                raise ValueError("Expected a hypothesis-only TF-IDF model")
+            weights = {
+                label: dict(baseline.class_weights(class_index=label))
+                for label in baseline.label_names
+            }
+            hypotheses = cases.set_index("example_id").hypothesis.to_dict()
         records, summaries = [], []
         for key, namespace in jobs.items():
             _, method, method_seed, _, _ = key
@@ -128,9 +147,29 @@ def analyze(dataset: str) -> Path:
                 ) or swap.label != label:
                     raise ValueError(f"Label or input identity mismatch for {example_id}")
                 target_matches = example["target_index"] == swap.original_class
+                tokens = [TokenAttribution(**word) for word in example["attributions"]]
+                if compare_words:
+                    if not target_matches:
+                        raise ValueError(f"Target class differs for {example_id}")
+                    condition.append(
+                        {
+                            "example_id": example_id,
+                            "label": label,
+                            "target": example["target_index"],
+                            "method": method,
+                            "method_seed": method_seed,
+                            **hypothesis_word_agreement(
+                                hypotheses[example_id],
+                                tokens,
+                                weights[example["target_index"]],
+                                top_k=options["top_k"],
+                            ),
+                        }
+                    )
+                    continue
                 mass = hypothesis_mass(
                     Explanation(
-                        [TokenAttribution(**word) for word in example["attributions"]],
+                        tokens,
                         method,
                         model_id,
                         dataset,
@@ -150,6 +189,24 @@ def analyze(dataset: str) -> Path:
                 }
                 condition.append(row)
             records.extend(condition)
+            if compare_words:
+                agreement = pd.DataFrame(condition)
+                summaries.append(
+                    {
+                        "method": method,
+                        "method_seed": method_seed,
+                        "cohort_n": len(condition),
+                        "overlap_n": int(agreement.overlap.notna().sum()),
+                        "mean_overlap": float(agreement.overlap.mean())
+                        if agreement.overlap.notna().any()
+                        else None,
+                        "spearman_n": int(agreement.spearman.notna().sum()),
+                        "mean_spearman": float(agreement.spearman.mean())
+                        if agreement.spearman.notna().any()
+                        else None,
+                    }
+                )
+                continue
             matched = [
                 row
                 for row in condition
@@ -188,7 +245,11 @@ def main() -> None:
     """Analyze one dataset from saved run and XAI artifacts."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True, choices=MODELS)
-    print(analyze(parser.parse_args().dataset), flush=True)
+    parser.add_argument(
+        "--compare-words", action="store_true", help="Compare XAI to hypothesis-only coefficients"
+    )
+    args = parser.parse_args()
+    print(analyze(args.dataset, compare_words=args.compare_words), flush=True)
 
 
 if __name__ == "__main__":
