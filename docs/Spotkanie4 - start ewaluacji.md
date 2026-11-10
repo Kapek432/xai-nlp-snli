@@ -209,3 +209,19 @@ uv run --no-sync python -m scripts.evaluate_esnli_agreement \
 - [x] Policzono zgodność e-SNLI na wspólnej próbie SNLI z zapisanych atrybucji.
 - [x] Przeniesiono zweryfikowane wyniki e-SNLI do raportu LaTeX.
 - [x] Zakładka e-SNLI pokazuje wyniki według klasy i segmentu oraz obie pary z raportu.
+
+## Pilotaż ablacji IG dla Transformerów
+
+Na walidacji wybieramy losowo po dwa wejścia z każdej klasy, z seedem losowania 42. Na każdym zbiorze używamy checkpointu Transformera z seedem treningu 42. Wszystkie warunki mają te same wejścia i objaśniają tę samą pierwotnie przewidzianą klasę. Referencja to Captum z regułą punktu środkowego, baseline PAD, agregacja sumą, logit i 50 kroków. Zmieniamy po jednym ustawieniu: agregację na średnią lub maksimum bezwzględne z zachowaniem znaku, baseline na wektor zerowy lub średni embedding treningowy, logit na prawdopodobieństwo, a liczbę kroków na 16, 32, 64 lub 128.
+
+Średni embedding to średnia wektorów checkpointu ważona liczbą wystąpień tokenów treści w lokalnym zbiorze treningowym, przy natywnym limicie długości modelu. Wykluczamy padding i identyfikatory specjalne z wyjątkiem UNK. Wzdłuż ścieżki IG zachowujemy oryginalne maski i embeddingi tokenów strukturalnych. Comp. i suff. liczymy dla usuwania i maskowania w progach 1, 5, 10, 20 i 50%. Raport zapisuje wyniki pojedynczych wejść, sparowane różnice względem referencji i punktowe przedziały bootstrap. Błąd zupełności mierzymy przed agregacją podsłów i interpretujemy w jednostkach wyjaśnianej wielkości. Przedziały z tej małej, zbalansowanej próby służą diagnostyce.
+
+```bash
+for dataset in sst2 snli polemo2 cdsc_e; do
+  uv run --no-sync python -m scripts.evaluate_transformer_ig_ablations --dataset "$dataset"
+done
+```
+
+Wyniki pilotażu trafiają do `results/large/transformer_ig_ablations/val_per_class_2/`.
+
+Przy usuwaniu 20% pozycji zmiana baseline'u z PAD na zero zwiększyła średnie comp. na SST-2 o 20,7 p.p., a na SNLI zmniejszyła je o 49,4 p.p. na zbadanych wejściach. Dla SNLI zwiększenie liczby kroków z 50 do 128 obniżyło średni bezwzględny błąd zupełności z 1,151 do 0,038 logitu, bez zmiany średnich comp. i suff. przy tym progu i usuwaniu. Są to obserwacje z pilotażu na czterech wejściach SST-2 i sześciu parach SNLI.
