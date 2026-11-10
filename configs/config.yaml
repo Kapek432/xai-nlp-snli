@@ -196,7 +196,7 @@ app:
     - {id: 1, title: Harmonogram, meeting: "Spotkanie 1", status: done}
     - {id: 2, title: Fundament, meeting: "Spotkanie 2", status: done}
     - {id: 3, title: Metody XAI, meeting: "Spotkanie 3", status: done}
-    - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: planned}
+    - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: done}
     - {id: 5, title: Oddanie, meeting: "Spotkanie 4", status: planned}
   features:
     - id: explorer
