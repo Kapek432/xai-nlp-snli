@@ -225,5 +225,45 @@ Najwyższe średnie IoU miało attention rollout (29,6\%). LIME osiągnęło od 
 
 Dla attention rollout średnie IoU wyniosło 9,7\% w przesłance ($n=211$) i 43,3\% w hipotezie ($n=212$). Oba wyniki pochodzą z jednego rankingu całej pary, więc zależą także od tego, ile miejsc z puli 20\% przypada na każdy segment.
 
+\paragraph{Przykłady zaznaczeń.} W tabelach~\ref{tab:esnli-example-contradiction} i~\ref{tab:esnli-example-neutral} pogrubienie wskazuje wybrane słowa, a podkreślenie wyróżnia wybrane kropki. Pokazujemy dwie pary dobrane dla zilustrowania różnic między metodami. Predykcja DistilBERT zgadza się w obu przypadkach z etykietą e-SNLI. Każda metoda wybiera najwyżej ocenione 20\% pozycji z całej pary, z zaokrągleniem w górę. LIME i SHAP korzystają z seedu 101. Znaki interpunkcyjne są osobnymi pozycjami w rankingu, a adnotacja człowieka obejmuje także kropkę, jeśli należy ona do zaznaczonego tokenu źródłowego.
+
+% SNLI snli:test:8896:a5c545580eca62b4; ERASER 21687074.jpg#4r1c
+\begin{table}[H]
+\centering\small
+\caption{Przykład sprzeczności. W hipotezie pojawia się śnieg, a przesłanka opisuje lato.}
+\label{tab:esnli-example-contradiction}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}r@{}}
+\toprule
+Źródło & Przesłanka & Hipoteza & IoU \\
+\midrule
+Człowiek & A beach boardwalk during \textbf{summertime}\underline{.} & A path covered by \textbf{snow}\underline{.} & n/d \\
+LIME & A \textbf{beach} \textbf{boardwalk} during summertime. & A path covered by \textbf{snow}. & 16,7\% \\
+SHAP & A beach \textbf{boardwalk} during \textbf{summertime}. & A path covered by \textbf{snow}. & 40,0\% \\
+IG & A \textbf{beach} boardwalk during summertime. & A path covered by \textbf{snow}\underline{.} & 40,0\% \\
+Attention rollout & A beach boardwalk during summertime\underline{.} & A path covered by \textbf{snow}\underline{.} & 75,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SNLI snli:test:7286:476606ca7aa68487; ERASER 3162940296.jpg#4r1n
+\begin{table}[H]
+\centering\small
+\caption{Przykład neutralności. Przesłanka opisuje rzucanie płatków róż, a hipoteza mówi o ślubie.}
+\label{tab:esnli-example-neutral}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}r@{}}
+\toprule
+Źródło & Przesłanka & Hipoteza & IoU \\
+\midrule
+Człowiek & Rose petals being thrown at an asian couple. & A couple \textbf{just} \textbf{got} \textbf{married}\underline{.} & n/d \\
+LIME & Rose petals being thrown at an asian couple. & A couple \textbf{just} \textbf{got} \textbf{married}. & 75,0\% \\
+SHAP & \textbf{Rose} petals being thrown at an asian couple. & A couple just \textbf{got} \textbf{married}. & 40,0\% \\
+IG & Rose petals \textbf{being} thrown at an asian \textbf{couple}. & A couple just got \textbf{married}. & 16,7\% \\
+Attention rollout & Rose petals being thrown at an asian couple\underline{.} & A couple just got \textbf{married}\underline{.} & 40,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W pierwszym przykładzie SHAP wskazuje zarówno \emph{summertime}, jak i \emph{snow}. Attention rollout osiąga wyższe IoU, ponieważ wybiera \emph{snow} oraz obie kropki, które też należą do referencji. W drugim przykładzie LIME wybiera całą frazę \emph{just got married}, a SHAP wskazuje \emph{got married} i słowo \emph{Rose} z przesłanki.
+
 \subsection{Ablacje}
 Do uzupełnienia pozostaje pełna analiza wrażliwości IG.
