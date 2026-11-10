@@ -321,7 +321,7 @@ app:
       description: Udział hipotezy, podmiana przesłanki i grupy pewności w SNLI i CDSC-E.
     - id: esnli_agreement
       stage: 5
-      status: locked
+      status: live
       title: Zgodność z e-SNLI
       description: Precision/recall/IoU wyjaśnień względem ludzkich zaznaczeń.
     - id: ablations

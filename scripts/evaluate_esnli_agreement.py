@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 from collections import Counter, defaultdict
+from dataclasses import asdict
 from pathlib import Path
 from statistics import fmean
 
@@ -24,6 +25,11 @@ from eval.xai_figure_data import METHODS, STOCHASTIC, fingerprint
 SEGMENTS = ("premise", "hypothesis")
 TRAINING_SEED = 42
 K_PERCENT = 20
+REPORT_EXAMPLES = (
+    "snli:test:8896:a5c545580eca62b4",
+    "snli:test:7286:476606ca7aa68487",
+)
+EXAMPLE_METHODS = (("lime", 101), ("shap", 101), ("ig", None), ("attention_rollout", None))
 
 
 def _eligible_positions(item, words):
@@ -142,6 +148,7 @@ def evaluate(source: Path) -> dict:
         raise ValueError("Publications differ in checkpoint or source cohort")
     exclusions = Counter()
     records = []
+    examples = {}
     for case in cases.itertuples(index=False):
         item = (case.premise, case.hypothesis)
         candidates = annotations.get(tuple(tuple(sentence.split()) for sentence in item), [])
@@ -178,9 +185,30 @@ def evaluate(source: Path) -> dict:
         if layouts != {tuple((w.segment, w.start, w.end, w.text) for w in words)}:
             exclusions["incomplete_word_coverage"] += 1
             continue
+        example = None
+        if case.example_id in REPORT_EXAMPLES:
+            example = dict(
+                example_id=case.example_id,
+                label=NLI_LABELS[case.label],
+                premise=item[0],
+                hypothesis=item[1],
+                words=[asdict(word) for word in words],
+                human=sorted(human),
+                methods=[],
+            )
+            examples[case.example_id] = example
         for (method, seed), values in scores.items():
             ranked = top_k_indices([values[i] for i in eligible], K_PERCENT, ranking="signed")
             selected = {eligible[i] for i in ranked}
+            if example is not None and (method, seed) in EXAMPLE_METHODS:
+                example["methods"].append(
+                    dict(
+                        method=method,
+                        method_seed=seed,
+                        selected=sorted(selected),
+                        iou=_metrics(selected, human)["iou"],
+                    )
+                )
             for segment in ("pair", *SEGMENTS):
                 scope = {i for i, word in enumerate(words) if segment in ("pair", word.segment)}
                 records.append(
@@ -236,6 +264,7 @@ def evaluate(source: Path) -> dict:
         exclusions=dict(exclusions),
         summary=summary,
         records=records,
+        examples=[examples[key] for key in REPORT_EXAMPLES if key in examples],
     )
 
 
@@ -244,10 +273,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--annotations", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--web-output", type=Path, help="Export the summary and report examples")
     args = parser.parse_args()
     result = evaluate(args.annotations)
+    if args.web_output and len(result["examples"]) != len(REPORT_EXAMPLES):
+        raise ValueError("The web export requires both verified report examples")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     _write_json(args.output, result)
+    if args.web_output:
+        args.web_output.parent.mkdir(parents=True, exist_ok=True)
+        _write_json(
+            args.web_output, {key: value for key, value in result.items() if key != "records"}
+        )
     print(f"Eligible pairs: {result['eligible_n']}/{result['cohort_n']}; {result['exclusions']}")
 
 

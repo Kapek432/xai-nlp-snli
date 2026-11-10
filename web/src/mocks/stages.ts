@@ -26,14 +26,6 @@ export const COMP_SUFF_EXAMPLE = [
   { method: "Losowe", comp: 0.09, suff: 0.33 },
 ]
 
-export const ESNLI_AGREEMENT = [
-  { method: "IG", precision: 0.48, recall: 0.52, f1: 0.5, iou: 0.34 },
-  { method: "LIME", precision: 0.51, recall: 0.49, f1: 0.5, iou: 0.35 },
-  { method: "SHAP", precision: 0.53, recall: 0.51, f1: 0.52, iou: 0.36 },
-  { method: "Rollout", precision: 0.36, recall: 0.4, f1: 0.38, iou: 0.24 },
-  { method: "Losowe", precision: 0.18, recall: 0.2, f1: 0.19, iou: 0.11 },
-]
-
 export const AGGREGATION_ABLATION = [
   { aggregation: "suma", comp: 0.46 },
   { aggregation: "średnia", comp: 0.41 },

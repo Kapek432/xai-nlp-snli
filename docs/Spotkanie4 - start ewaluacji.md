@@ -202,9 +202,10 @@ Dla całych par najwyższe średnie IoU miało LIME z seedem 102 (30,1%, przedzi
 ```bash
 uv run --no-sync python -m scripts.evaluate_esnli_agreement \
   --annotations /ścieżka/do/eraser_esnli-test.arrow \
-  --output results/large/esnli_agreement/report.json
+  --output results/large/esnli_agreement/report.json \
+  --web-output web/public/xai-esnli-agreement.json
 ```
 
 - [x] Policzono zgodność e-SNLI na wspólnej próbie SNLI z zapisanych atrybucji.
 - [x] Przeniesiono zweryfikowane wyniki e-SNLI do raportu LaTeX.
-- [ ] Pokazać zweryfikowane wyniki e-SNLI w zakładce aplikacji.
+- [x] Zakładka e-SNLI pokazuje wyniki według klasy i segmentu oraz obie pary z raportu.
