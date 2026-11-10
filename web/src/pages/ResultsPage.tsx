@@ -124,8 +124,8 @@ function LeadingModel({ model, runnerUp, dataset, split }: {
 
 function AccuracyChart({ rows }: { rows: ModelSummary[] }) {
   const data = rows.map(row => ({
-    model: row.model, "Trafność": Number(row.accuracy.mean.toFixed(2)),
-    "F1 macro": Number(row.f1.mean.toFixed(2)),
+    model: row.model, "Accuracy": Number(row.accuracy.mean.toFixed(2)),
+    "Macro-F1": Number(row.f1.mean.toFixed(2)),
   }))
   return (
     <ResponsiveContainer width="100%" height={Math.max(230, rows.length * 32 + 70)}>
@@ -135,8 +135,8 @@ function AccuracyChart({ rows }: { rows: ModelSummary[] }) {
         <YAxis type="category" dataKey="model" width={134} tick={{ fontSize: 12 }} interval={0} />
         <Tooltip formatter={(value) => `${value}%`} />
         <Legend />
-        <Bar isAnimationActive={false} dataKey="Trafność" fill="var(--color-chart-1)" radius={4} />
-        <Bar isAnimationActive={false} dataKey="F1 macro" fill="var(--color-chart-3)" radius={4} />
+        <Bar isAnimationActive={false} dataKey="Accuracy" fill="var(--color-chart-1)" radius={4} />
+        <Bar isAnimationActive={false} dataKey="Macro-F1" fill="var(--color-chart-3)" radius={4} />
       </BarChart>
     </ResponsiveContainer>
   )
@@ -149,8 +149,8 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
         <TableRow>
           <TableHead>Dataset</TableHead>
           <TableHead>Model</TableHead>
-          <TableHead className="text-right">Trafność</TableHead>
-          <TableHead className="text-right">F1 macro</TableHead>
+          <TableHead className="text-right">Accuracy</TableHead>
+          <TableHead className="text-right">Macro-F1</TableHead>
           <TableHead className="text-right">n</TableHead>
           <TableHead>Seed</TableHead>
           <TableHead>Przebieg</TableHead>
@@ -253,7 +253,7 @@ export function ResultsPage() {
       <PageHeader
         title="Wyniki modeli"
         featureId="results"
-        description="Trafność i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
+        description="Accuracy i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
       />
       <div className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
         <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
@@ -289,7 +289,7 @@ export function ResultsPage() {
           <CardContent>
             <SimpleTable rows={summary} highlightFirstRow columns={[
               { header: "Model", cell: row => row.model },
-              { header: "Trafność", cell: row => <ModelMetric metric={row.accuracy} />, numeric: true },
+              { header: "Accuracy", cell: row => <ModelMetric metric={row.accuracy} />, numeric: true },
               { header: "Macro-F1", cell: row => <ModelMetric metric={row.f1} bar />, numeric: true },
               { header: "n", cell: row => row.n.toLocaleString("pl"), numeric: true },
               { header: "Treningi", cell: row => row.count, numeric: true },
@@ -305,7 +305,7 @@ export function ResultsPage() {
         </Card>
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>Trafność i macro-F1 · {dataset?.title}</CardTitle>
+            <CardTitle>Accuracy i macro-F1 · {dataset?.title}</CardTitle>
             <CardDescription>{SPLIT_TITLES[split]}</CardDescription>
           </CardHeader>
           <CardContent>

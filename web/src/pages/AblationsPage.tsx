@@ -87,7 +87,7 @@ function AblationGuide() {
             pożądane wartości. Δ pokazuje różnicę względem referencji w punktach procentowych.
           </p>
           <p>
-            <strong>Wykres.</strong> Błąd zupełności pokazuje, jak dokładnie suma wkładów odtwarza zmianę logitu
+            <strong>Wykres.</strong> Completeness error pokazuje, jak dokładnie suma wkładów odtwarza zmianę logitu
             między punktem odniesienia a wejściem. Na przykład więcej kroków może zmniejszyć ten błąd,
             choć zestaw najwyżej ocenionych słów pozostaje taki sam.
           </p>
@@ -162,7 +162,7 @@ function SavedResults({ results }: { results: Results }) {
         </CardContent>
       </Card>
       <Card>
-        <CardHeader><CardTitle>Błąd zupełności a liczba kroków</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Completeness error a liczba kroków</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-muted-foreground">
             Średni bezwzględny błąd w jednostkach logitu. Na wykresie zmienia się tylko liczba kroków.
@@ -173,7 +173,7 @@ function SavedResults({ results }: { results: Results }) {
               <XAxis dataKey="steps" type="number" domain={[16, 128]} ticks={[16, 32, 50, 64, 128]} />
               <YAxis width={70} tickFormatter={value => errorFormat.format(value)} />
               <Tooltip labelFormatter={value => `${value} kroków`}
-                formatter={value => [errorFormat.format(Number(value)), "Błąd (logit)"]} />
+                formatter={value => [errorFormat.format(Number(value)), "Completeness error (logit)"]} />
               <Line dataKey="error" stroke="var(--color-chart-1)" strokeWidth={2} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>

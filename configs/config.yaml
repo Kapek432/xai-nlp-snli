@@ -208,7 +208,7 @@ app:
       stage: 2
       status: live
       title: Wyniki modeli
-      description: Trafność i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych.
+      description: Accuracy i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych.
     - id: progress
       stage: 2
       status: live
