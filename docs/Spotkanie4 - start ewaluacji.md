@@ -152,3 +152,18 @@ uv run python -m scripts.evaluate_bilstm_ab --dataset cdsc_e --phase slow
 Zakończono osiem przebiegów. Plik `slow_paired.json` zawiera 40 kontrastów na zbiór. Wszystkie mają po 250 par. W niezależnej kontroli ponownie obliczyliśmy średnie różnice i przedziały bootstrap z rekordów pojedynczych par oraz potwierdziliśmy zgodność wejść i klas docelowych z pierwszą serią.
 
 Przy progu 20% i usuwaniu słów comprehensiveness wzrosła w B względem A o 10,4 p.p. dla LIME i 7,4 p.p. dla SHAP na SNLI oraz o 22,4 i 17,1 p.p. na CDSC-E. Sufficiency po usuwaniu wzrosła dla obu metod na obu zbiorach. Dla SHAP na SNLI jej przedział 95% obejmował zero (od -0,2 do 7,8 p.p.). Przy maskowaniu sufficiency spadła dla LIME i SHAP odpowiednio o 14,4 i 15,1 p.p. na SNLI oraz 44,9 i 45,6 p.p. na CDSC-E. W opisowej kontroli na parach, dla których A i B przewidziały tę samą klasę, znaki tych kontrastów pozostały zgodne (178 par SNLI i 185 par CDSC-E).
+
+## Pilotaż adaptacyjnego IG na wspólnej próbie testowej A/B
+
+Z 250 wspólnych par testowych na zbiór wybieramy osiem unikalnych par według równomiernie rozmieszczonych rang długości. Zapisujemy ich oryginalne identyfikatory i używamy dokładnie tych samych par dla A i B. Pilotaż obejmuje fastText, seed treningu 42 i oryginalną klasę przewidzianą przez każdy checkpoint. Zachowujemy bazę PAD, CPU/float64, drabinę Gaussa-Legendre’a 256–4096, progi dotychczasowych kontroli i limit 180 s na przypadek. Wybór według długości ma sprawdzić działanie procedury na różnych długościach i obejmuje skrajne przypadki.
+
+```bash
+uv run python scripts/validate_bilstm_ab_ig_test.py --dataset snli --run
+uv run python scripts/validate_bilstm_ab_ig_test.py --dataset cdsc_e --run
+```
+
+Plany i wyniki trafiają do `results/large/bilstm_ab_ig_test/<dataset>/`. Polecenie bez `--run` audytuje stan. Po przerwaniu `--run` wznawia kolejkę od niezapisanych przypadków. Raportujemy osobno akceptację, niepowodzenie numeryczne, timeout i błąd wykonania. Pilotaż mierzy pokrycie numeryczne, a pełny kontrast wierności IG wymaga osobnego przebiegu.
+
+Zaakceptowano wszystkie 32 pomiary, po osiem dla każdej kombinacji zbioru i architektury. W 31 przypadkach wystarczyło 1024 punktów całkowania. Jedna para CDSC-E w modelu B wymagała 2048 punktów. Mediany czasu procesu, wraz z ładowaniem modelu i kontrolami, wyniosły od 26,5 do 27,9 s w czterech kombinacjach. Hashe wszystkich zapisanych przypadków są zgodne z indeksami. Sprawdziliśmy również zgodność wejść i klas docelowych z wcześniejszą ewaluacją A/B na wspólnej próbie.
+
+Wynik obejmuje osiem celowo dobranych par na zbiór i seed treningu 42. Pokrycie pełnych 250 par i końcowy pomiar comp./suff. dla IG pozostają do sprawdzenia. Wyjaśnienia z błędem numerycznym lub timeoutem należy uwzględniać w mianowniku pokrycia, a kontrasty liczyć na parach zaakceptowanych dla obu checkpointów.
