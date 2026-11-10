@@ -44,7 +44,7 @@ function NavEntry({ item }: { item: NavItem }) {
       className={({ isActive }) =>
         cn(
           "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors",
-          isActive ? "bg-muted font-medium" : "text-muted-foreground hover:bg-muted/60",
+          isActive ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
         )
       }
     >
@@ -73,13 +73,18 @@ function CurrentStage() {
 
 export function Layout() {
   return (
-    <div className="flex min-h-svh">
-      <aside className="sticky top-0 flex h-svh w-72 shrink-0 flex-col gap-6 border-r bg-card/50 p-4">
-        <div>
-          <p className="font-heading text-lg font-semibold">XAI w NLP</p>
-          <p className="text-xs text-muted-foreground">Sentyment i NLI · EN / PL</p>
+    <div className="min-h-svh border-t-4 border-transparent [border-image:linear-gradient(90deg,#7542ea,#d859e8)_1] lg:flex">
+      <aside className="flex flex-col gap-4 border-b border-sidebar-border bg-sidebar p-4 text-sidebar-foreground lg:sticky lg:top-0 lg:h-svh lg:w-60 lg:shrink-0 lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-b-0">
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-linear-to-br from-violet-600 to-fuchsia-700 text-white">
+            <LayersIcon className="size-4" />
+          </span>
+          <div>
+            <p className="font-heading text-lg font-semibold">XAI w NLP</p>
+            <p className="text-xs text-muted-foreground">Sentyment i NLI · EN / PL</p>
+          </div>
         </div>
-        <nav className="flex flex-col gap-1">
+        <nav aria-label="Zakładki aplikacji" className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
           {NAV_ITEMS.map((item) => (
             <NavEntry key={item.to} item={item} />
           ))}
@@ -88,7 +93,7 @@ export function Layout() {
           <CurrentStage />
         </div>
       </aside>
-      <main className="min-w-0 flex-1 p-8">
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-6xl">
           <Outlet />
         </div>
@@ -109,8 +114,8 @@ export function PageHeader({
   const feature = useFeature(featureId ?? "")
   return (
     <header className="mb-6">
-      <div className="flex items-center gap-3">
-        <h1 className="font-heading text-2xl font-semibold">{title}</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
         {feature && <StageBadge stage={feature.stage} status={feature.status} />}
       </div>
       <p className="mt-1 text-muted-foreground">{description}</p>

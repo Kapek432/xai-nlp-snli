@@ -91,7 +91,7 @@ function ComparedCard({ item }: { item: Compared }) {
 
 function NliWalkthrough() {
   return (
-    <Card className="mb-4">
+    <Card className="mb-4 bg-accent/40">
       <CardHeader>
         <CardTitle>Jak sprawdzamy, czy model korzysta z przesłanki?</CardTitle>
         <CardDescription>

@@ -49,7 +49,7 @@ interface Results {
 
 function AblationGuide() {
   return (
-    <Card>
+    <Card className="bg-accent/40">
       <CardHeader>
         <CardTitle>Co to jest ablacja?</CardTitle>
         <CardDescription>

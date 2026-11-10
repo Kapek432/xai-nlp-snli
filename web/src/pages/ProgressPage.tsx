@@ -14,7 +14,7 @@ const STATUS_LABEL: Record<Stage["status"], string> = {
 }
 
 function StageIcon({ status }: { status: Stage["status"] }) {
-  if (status === "done") return <CheckCircle2Icon className="size-6 text-green-600" />
+  if (status === "done") return <CheckCircle2Icon className="size-6 text-emerald-400" />
   if (status === "current") return <CircleDotIcon className="size-6 text-primary" />
   return <CircleIcon className="size-6 text-muted-foreground" />
 }
@@ -24,7 +24,7 @@ function FeatureRow({ feature }: { feature: Feature }) {
   return (
     <li className="flex items-start gap-2 text-sm">
       {live ? (
-        <UnlockIcon className="mt-0.5 size-4 shrink-0 text-green-600" />
+        <UnlockIcon className="mt-0.5 size-4 shrink-0 text-emerald-400" />
       ) : (
         <LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       )}

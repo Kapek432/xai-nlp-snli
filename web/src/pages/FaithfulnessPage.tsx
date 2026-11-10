@@ -23,7 +23,7 @@ import { REMOVAL_LABELS } from "@/lib/comparison"
 
 const SERIES = [
   { id: "ig", label: "IG", color: "var(--color-chart-1)" },
-  { id: "grad_x_input", label: "Gradient × wejście", color: "#963b97" },
+  { id: "grad_x_input", label: "Gradient × wejście", color: "#e69be9" },
   { id: "occlusion", label: "Okluzja", color: "var(--color-chart-5)" },
   { id: "lime", label: "LIME", color: "var(--color-chart-3)" },
   { id: "shap", label: "SHAP", color: "var(--color-chart-4)" },
