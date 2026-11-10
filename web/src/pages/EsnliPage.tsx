@@ -73,7 +73,7 @@ function estimate(value: Estimate, pairN: number) {
 function Pair({ example, selected, human = false }: { example: Example; selected: number[]; human?: boolean }) {
   const markClass = human
     ? "rounded bg-teal-900/70 px-0.5 font-semibold text-teal-100 underline decoration-teal-300 underline-offset-2"
-    : "rounded bg-violet-900/65 px-0.5 font-semibold text-violet-100"
+    : "rounded bg-violet-400/45 px-0.5 font-semibold text-violet-50 inset-ring inset-ring-violet-300/60"
   const attributions: Attribution[] = selected.map(index => {
     const { text, ...position } = example.words[index]
     return { ...position, word: text, kind: "token", importance: 1 }
