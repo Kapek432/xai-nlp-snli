@@ -188,7 +188,8 @@ Dla CDSC-E podajemy `--dataset cdsc_e`. W pełnej kolejce pominięcie `--run` i 
 
 Sprawdzenie kolejki na rzeczywistych checkpointach dało po 17 zaakceptowanych przypadków na zbiór: 16 z pilotażu i jeden nowy. Następnie uruchomiono pełne kolejki dla obu zbiorów.
 
-- [ ] **Oczekujemy na końcowe wyniki IG BiLSTM A/B dla SNLI i CDSC-E.** W katalogach pod `results/large/bilstm_ab_ig_full/` sprawdzić, czy `pending` w `latest.json` wynosi 0 i czy powstał `faithfulness.json`. Po zakończeniu obu kolejek zweryfikować pokrycie osobno dla A i B oraz liczbę wspólnych zaakceptowanych par. Uzupełnić porównanie testowe w raporcie i materiałach spotkania 4.
+- [x] Zakończono i zweryfikowano pełną ewaluację IG BiLSTM A/B. Na SNLI zaakceptowano po 250 przypadków dla A i B. Na CDSC-E zaakceptowano 246 dla A i 250 dla B. Sparowane wyniki obejmują odpowiednio 250 i 246 par. Przy progu 20% wariant B ma wyższe comp. przy usuwaniu i maskowaniu. Suff. wzrasta przy usuwaniu i spada przy maskowaniu.
+- [ ] Przenieść końcowe wyniki IG BiLSTM A/B do prezentacji na spotkanie 4.
 - [x] Analizę podmian przesłanki i artefaktów hipotezy (RQ3) przeniesiono do raportu na podstawie gotowych wyników.
 
 ## Zgodność z ludzkimi zaznaczeniami w e-SNLI
@@ -225,3 +226,5 @@ done
 Wyniki pilotażu trafiają do `results/large/transformer_ig_ablations/val_per_class_2/`.
 
 Przy usuwaniu 20% pozycji zmiana baseline'u z PAD na zero zwiększyła średnie comp. na SST-2 o 20,7 p.p., a na SNLI zmniejszyła je o 49,4 p.p. na zbadanych wejściach. Dla SNLI zwiększenie liczby kroków z 50 do 128 obniżyło średni bezwzględny błąd zupełności z 1,151 do 0,038 logitu, bez zmiany średnich comp. i suff. przy tym progu i usuwaniu. Są to obserwacje z pilotażu na czterech wejściach SST-2 i sześciu parach SNLI.
+
+Pilotaż zakończył się dla wszystkich czterech zbiorów. Zwiększenie liczby kroków z 50 do 128 zmniejszyło średni bezwzględny błąd zupełności również na CDSC-E (z 0,799 do 0,114 logitu) i PolEmo2.0-IN (z 1,178 do 0,162). Uruchomiono rozszerzoną próbę z `--per-class 8` (16, 24, 32 i 24 wejścia odpowiednio dla SST-2, SNLI, PolEmo2.0-IN i CDSC-E). Każda większa próba zawiera wejścia z pilotażu. Wyniki i logi trafiają do `results/large/transformer_ig_ablations/val_per_class_8/`.

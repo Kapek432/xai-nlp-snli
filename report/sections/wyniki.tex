@@ -165,6 +165,28 @@ Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referen
 
 W BiLSTM B/fastText przy usuwaniu 20\% słów LIME ma najwyższe comp. na SNLI i CDSC-E (60,94 i 76,33 p.p.), a SHAP najniższe suff. ($-21{,}07$ i $-2{,}45$ p.p.). Przy maskowaniu na CDSC-E najwyższe comp. osiąga okluzja z maską (38,88 p.p.), a najniższe suff. LIME ($-5{,}57$ p.p.). W SNLI po maskowaniu prowadzą LIME w comp. (64,22 p.p.) i okluzja z maską w suff. ($-9{,}15$ p.p.). Ujemne suff. oznacza wzrost średniego prawdopodobieństwa pierwotnej klasy po zachowaniu wskazanych słów. To wyniki opisowe dla sześciu wspólnych par walidacyjnych na zbiór, treningu 42 i seeda metod losowych 101.
 
+\subsubsection{Adaptacyjne IG dla wariantów A i B na teście}
+
+Na 250 wspólnych parach testowych z każdego zbioru porównujemy BiLSTM A i B z fastText (seed 42). Używamy punktu odniesienia PAD i adaptacyjnego całkowania w float64 dla logitu pierwotnie przewidzianej klasy. Na SNLI kryteria numeryczne spełniły wszystkie przypadki obu modeli. Na CDSC-E zaakceptowano 246 z 250 przypadków A i 250 z 250 przypadków B. Wierność porównujemy na 246 parach CDSC-E z zaakceptowanymi wyjaśnieniami obu wariantów.
+
+\begin{table}[H]
+\centering\small
+\caption{Adaptacyjne IG na teście. Sparowane różnice B minus A przy $k=20\%$, w p.p. W nawiasach punktowe przedziały 95\% z 1000 losowań par.}
+\label{tab:bilstm-ab-ig-test}
+\begin{tabular}{llrrr}
+\toprule
+Zbiór & Perturbacja & Pary & $\Delta$ Comp. & $\Delta$ Suff. \\
+\midrule
+SNLI & Usuwanie & 250 & 11,4 [7,3; 15,2] & 8,6 [3,4; 13,8] \\
+SNLI & Maskowanie & 250 & 11,2 [8,5; 13,8] & -10,0 [-14,0; -5,8] \\
+CDSC-E & Usuwanie & 246 & 17,9 [13,8; 22,3] & 19,3 [14,3; 24,8] \\
+CDSC-E & Maskowanie & 246 & 26,5 [21,6; 31,5] & -34,3 [-38,0; -30,5] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B uzyskał wyższe comp. na obu zbiorach przy obu perturbacjach. Znak różnicy suff. zależał od perturbacji. Po usunięciu pozostałych słów prawdopodobieństwo klasy spadało w B bardziej niż w A, a po ich zamaskowaniu spadało mniej. Ten kierunek różnic utrzymał się po ograniczeniu porównania do par, dla których oba modele przewidziały tę samą klasę (178 par SNLI i 184 pary CDSC-E). Przedziały są warunkowe względem ustalonych checkpointów i par z zaakceptowanym IG.
+
 \subsection{Artefakty hipotezy w NLI}
 Podmiana przesłanki zmieniła prawdopodobieństwo w kontrolnym modelu TF-IDF widzącym tylko hipotezę o mniej niż $10^{-7}$. Dla DistilBERT na SNLI średni spadek dla seedów 42, 43 i 44 wyniósł 53,1, 50,4 i 54,5~p.p., a dla HerBERT na CDSC-E 23,0, 22,4 i 22,0~p.p. Najmniejszy średni spadek we wszystkich trzech treningach dotyczył sprzeczności w SNLI i neutralności w CDSC-E.
 
@@ -265,5 +287,24 @@ Attention rollout & Rose petals being thrown at an asian couple. & \textbf{A} co
 
 W pierwszym przykładzie SHAP i attention rollout wybierają \emph{summertime} oraz \emph{snow}, dokładnie pokrywając zaznaczenie człowieka. W drugim przykładzie LIME pokrywa całą zaznaczoną frazę \emph{just got married}. SHAP wybiera \emph{got married} i słowo \emph{Rose} z przesłanki.
 
-\subsection{Ablacje}
-Do uzupełnienia pozostaje pełna analiza wrażliwości IG.
+\subsection{Ablacje IG na próbie walidacyjnej}
+
+Pilotaż obejmuje po dwa wejścia z każdej klasy i jeden checkpoint na zbiór (seed 42). Referencja to baseline PAD, suma atrybucji podsłów, logit i 50 kroków reguły punktu środkowego. W każdym z dziewięciu wariantów zmieniamy jeden parametr. Porównujemy dwa inne baseline'y (wektor zerowy i średni embedding tokenów treści z treningu), dwie agregacje (średnia i maksimum według wartości bezwzględnej z zachowaniem znaku), prawdopodobieństwo zamiast logitu oraz 16, 32, 64 i 128 kroków.
+
+\begin{table}[H]
+\centering\small
+\caption{Średni bezwzględny błąd zupełności IG w pilotażu, w jednostkach logitu. Porównanie zmienia tylko liczbę kroków.}
+\label{tab:transformer-ig-ablation-pilot}
+\begin{tabular}{lrrr}
+\toprule
+Zbiór & Wejścia & 50 kroków & 128 kroków \\
+\midrule
+SST-2 & 4 & 0,006 & 0,003 \\
+SNLI & 6 & 1,151 & 0,038 \\
+PolEmo2.0-IN & 8 & 1,178 & 0,162 \\
+CDSC-E & 6 & 0,799 & 0,114 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na wszystkich czterech próbach błąd zupełności był mniejszy przy 128 krokach. Na SNLI średnie comp. i suff. przy usuwaniu 20\% pozycji były takie same przy obu liczbach kroków. Zmiana baseline'u z PAD na zero przy tym progu zwiększyła średnie comp. o 20,7~p.p. na SST-2 i zmniejszyła je o 49,4~p.p. na SNLI. Wyniki opisują małe próby walidacyjne. Rozszerzenie do ośmiu wejść na klasę jest w toku.
