@@ -126,3 +126,16 @@ uv run python -m scripts.benchmark_bilstm_xai --dataset cdsc_e
 ```
 
 W katalogu `results/large/bilstm_xai_cost/<dataset>/` zapisano 84 rekordy na zbiór, podsumowanie i manifest wiążący wyniki z checkpointami oraz planem walidacji. Do ewaluacji na teście pozostaje określenie zakresu, w jakim stosujemy adaptacyjny protokół IG i jak raportujemy jego pokrycie.
+
+## Porównanie A/B na wspólnej próbie testowej
+
+Porównanie obejmuje BiLSTM A i B z fastText i seedem treningu 42 na tych samych 250 parach testowych na zbiór. Pierwsza seria obejmuje ranking losowy (seed 101), gradient × wejście oraz okluzję przez usuwanie i przez maskowanie. Każdy model wyjaśnia własną pierwotnie przewidzianą klasę. Różnicę B minus A liczymy na sparowanych identyfikatorach przykładów, z 1000 resamplami bootstrap. Przedziały 95% są warunkowe względem dwóch checkpointów, a kontrasty obejmują też różnice w ich przewidywaniach i strojeniu.
+
+```bash
+uv run python -m scripts.evaluate_bilstm_ab --dataset snli --phase fast
+uv run python -m scripts.evaluate_bilstm_ab --dataset cdsc_e --phase fast
+```
+
+Wyniki, manifesty i stan wznowienia trafiają do `results/large/bilstm_ab_test/<dataset>/`. Eksport `fast_paired.json` zawiera średnie A i B oraz sparowane różnice dla progów 1, 5, 10, 20 i 50%, obu perturbacji i obu metryk. Osobna faza `--phase slow` obejmuje LIME i SHAP. Ilościowa ocena IG dla B wymaga adaptacyjnej kwalifikacji numerycznej.
+
+Pierwsza seria zakończyła 16 przebiegów i dała 80 sparowanych kontrastów na zbiór. Dla okluzji przez usuwanie, ocenianej przy usuwaniu 20% słów, różnica B minus A w comprehensiveness wyniosła 7,3 p.p. na SNLI (95% od 3,9 do 10,4) i 20,2 p.p. na CDSC-E (od 16,3 do 24,2). W tym samym ustawieniu sufficiency wzrosła w B o 7,6 p.p. na SNLI i 19,5 p.p. na CDSC-E. Wyższa wartość comp. oznacza większy spadek po usunięciu wskazanych słów, a wyższa suff. oznacza większy spadek po pozostawieniu tylko wskazanych słów.
