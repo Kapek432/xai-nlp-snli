@@ -166,7 +166,31 @@ Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referen
 W BiLSTM B/fastText przy usuwaniu 20\% słów LIME ma najwyższe comp. na SNLI i CDSC-E (60,94 i 76,33 p.p.), a SHAP najniższe suff. ($-21{,}07$ i $-2{,}45$ p.p.). Przy maskowaniu na CDSC-E najwyższe comp. osiąga okluzja z maską (38,88 p.p.), a najniższe suff. LIME ($-5{,}57$ p.p.). W SNLI po maskowaniu prowadzą LIME w comp. (64,22 p.p.) i okluzja z maską w suff. ($-9{,}15$ p.p.). Ujemne suff. oznacza wzrost średniego prawdopodobieństwa pierwotnej klasy po zachowaniu wskazanych słów. To wyniki opisowe dla sześciu wspólnych par walidacyjnych na zbiór, treningu 42 i seeda metod losowych 101.
 
 \subsection{Artefakty hipotezy w NLI}
-Na tym etapie dostępne są wyniki bazowe modeli pary i samej hipotezy. Analiza udziału hipotezy w atrybucjach oraz test podmiany przesłanki pozostają do wykonania.
+Podmiana przesłanki zmieniła prawdopodobieństwo w kontrolnym modelu TF-IDF widzącym tylko hipotezę o mniej niż $10^{-7}$. Dla DistilBERT na SNLI średni spadek dla seedów 42, 43 i 44 wyniósł 53,1, 50,4 i 54,5~p.p., a dla HerBERT na CDSC-E 23,0, 22,4 i 22,0~p.p. Najmniejszy średni spadek we wszystkich trzech treningach dotyczył sprzeczności w SNLI i neutralności w CDSC-E.
+
+\begin{table}[H]
+\centering\small
+\caption{Średni spadek prawdopodobieństwa pierwotnej klasy po podmianie przesłanki według rzeczywistej klasy, w p.p. Seed treningu 42, po pięć podmian na parę.}
+\label{tab:rq3-premise-drop}
+\begin{tabular}{llrrl}
+\toprule
+Zbiór & Klasa & $n$ & Średnia & Przedział 95\% \\
+\midrule
+SNLI & Wynikanie   & 86 & 76,8 & [69,4; 83,5] \\
+     & Neutralność & 82 & 66,4 & [58,0; 73,5] \\
+     & Sprzeczność & 82 & 15,0 & [8,9; 21,8] \\
+CDSC-E & Wynikanie   & 48  & 76,2 & [63,9; 87,7] \\
+       & Neutralność & 186 & 4,1  & [1,2; 7,4] \\
+       & Sprzeczność & 16  & 83,8 & [63,6; 98,2] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Przy seedzie treningu 42 większy udział hipotezy w atrybucjach wiązał się z mniejszym spadkiem po podmianie m.in. dla LIME (seed metody 103) w SNLI ($\rho=-0{,}46$, przedział 95\% od $-0{,}54$ do $-0{,}36$) i dla okluzji w CDSC-E ($\rho=-0{,}57$, od $-0{,}66$ do $-0{,}46$). Dla seedów treningu 43 i 44 korelacje pozostały ujemne w obu tych konfiguracjach. Dla par sprzecznych oba przedziały obejmowały zero. W CDSC-E kontrolny ranking losowy z seedem 101 także miał ujemną korelację zbiorczą ($\rho=-0{,}13$).
+
+W SNLI trafność modelu widzącego tylko hipotezę wyniosła 79,2\% w grupie wyższej pewności i 44,8\% w grupie niższej. Średni spadek prawdopodobieństwa DistilBERT wyniósł odpowiednio 49,1 i 57,1~p.p. W CDSC-E trafność TF-IDF wyniosła 75,2\% i 72,8\%, a spadek dla HerBERT 26,2 i 19,9~p.p. Każda grupa liczyła 125 par.
+
+Średnia zgodność top 3 dla IG z rankingiem TF-IDF wyniosła 53,2\% na 227 parach SNLI i 36,2\% na 244 parach CDSC-E. Dla rankingu losowego zakresy między seedami wyniosły 51,1--53,2\% oraz 37,7--39,1\%. Na tej wspólnej puli słów IG nie wykazało wyraźnej przewagi nad kontrolą losową.
 
 \subsection{Ablacje i analiza dodatkowa}
 Wyniki ablacji i analizy zgodności z zaznaczeniami ludzkimi nie są jeszcze dostępne.

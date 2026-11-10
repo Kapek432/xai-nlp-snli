@@ -14,7 +14,7 @@ Starsze wyniki bazowe pochodzą z pojedynczych treningów; rozszerzony etap rapo
 
 Próba BiLSTM B jest mała, celowo dobrana na walidacji i obejmuje braki numeryczne IG. Akceptacja 81 z 90 przypadków ogranicza zakres porównania; wykluczenia mogą być systematyczne. Nie wyznaczamy na tej podstawie populacyjnych przedziałów ufności ani ogólnego rankingu metod. Zgodność własnego IG z Captum dla 256 punktów Gaussa nie weryfikuje całej adaptacyjnej drabiny ani wierności atrybucji.
 
-Testy interwencyjne NLI, zgodność z zaznaczeniami e-SNLI oraz pełna macierz ablacji pozostają otwarte. Zgodność z ludzkimi zaznaczeniami dotyczy wyłącznie e-SNLI i jest innym kryterium niż wierność modelowi.
+Przedziały dla reakcji na podmianę przesłanki są warunkowe względem wylosowanych podmian. W CDSC-E próba 16 par sprzecznych ogranicza precyzję porównań w tej klasie. Pełna macierz ablacji pozostaje otwarta. Zgodność z ludzkimi zaznaczeniami dotyczy wyłącznie e-SNLI i jest innym kryterium niż wierność modelowi.
 
 \subsection{Zagrożenia dla trafności}
 Różnice EN/PL obejmują język, domenę, rozmiar danych, liczbę klas i różne modele pretrenowane. Nie przypisujemy różnic jakości samemu językowi. Dla XAI porównujemy rankingi i trendy wewnątrz zbiorów na wspólnych wejściach; nie utożsamiamy wiarygodności dla człowieka z wiernością modelowi. Losowa podmiana przesłanki tworzy parę bez automatycznie znanej prawidłowej etykiety. Sam udział atrybucji hipotezy nie dowodzi ignorowania przesłanki.

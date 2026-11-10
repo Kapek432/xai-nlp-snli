@@ -184,4 +184,7 @@ uv run --no-sync python scripts/evaluate_bilstm_ab_ig.py --dataset snli --metric
 
 Dla CDSC-E podajemy `--dataset cdsc_e`. W pełnej kolejce pominięcie `--run` i `--metrics` sprawdza stan bez obliczania nowych przypadków. Plany, stany i raporty pełnej serii są w `results/large/bilstm_ab_ig_full/<dataset>/`.
 
-Sprawdzenie kolejki na rzeczywistych checkpointach dało po 17 zaakceptowanych przypadków na zbiór: 16 z pilotażu i jeden nowy. Do wykonania pozostają po 483 przypadki.
+Sprawdzenie kolejki na rzeczywistych checkpointach dało po 17 zaakceptowanych przypadków na zbiór: 16 z pilotażu i jeden nowy. Następnie uruchomiono pełne kolejki dla obu zbiorów.
+
+- [ ] **Oczekujemy na końcowe wyniki IG BiLSTM A/B dla SNLI i CDSC-E.** W katalogach pod `results/large/bilstm_ab_ig_full/` sprawdzić, czy `pending` w `latest.json` wynosi 0 i czy powstał `faithfulness.json`. Po zakończeniu obu kolejek zweryfikować pokrycie osobno dla A i B oraz liczbę wspólnych zaakceptowanych par. Uzupełnić porównanie testowe w raporcie i materiałach spotkania 4.
+- [x] Analizę podmian przesłanki i artefaktów hipotezy (RQ3) przeniesiono do raportu na podstawie gotowych wyników.

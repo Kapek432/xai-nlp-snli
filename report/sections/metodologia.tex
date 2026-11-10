@@ -52,7 +52,11 @@ Dla RQ2 protokół obejmuje trzy kontrole: odtworzenie wkładów $w_i x_i$ w mod
 
 \subsection{Analiza artefaktów hipotezy}
 
-W planie RQ3 uwzględniono udział masy atrybucji przypisanej hipotezie $M_H$ i średnie ważności tokenów w obu zdaniach z pominięciem tokenów specjalnych. Plan zakłada porównanie ważnych słów hipotezy z cechami modelu otrzymującego tylko hipotezę oraz grupowanie przykładów według pewności tego modelu. W planowanym teście interwencyjnym podmienimy przesłankę przy niezmienionej hipotezie. Wysoki udział hipotezy w wyjaśnieniu sam w sobie nie dowodzi ignorowania przesłanki \cite{gururangan2018,belinkov2019}.
+Na wspólnej próbie 250 par testowych na zbiór podmieniamy przesłankę na pięć różnych przesłanek z tego samego zbioru. Zachowujemy hipotezę i tę samą listę podmian dla wszystkich modeli i seedów. Od prawdopodobieństwa pierwotnie przewidzianej klasy odejmujemy średnie prawdopodobieństwo tej klasy po podmianach. Zachowujemy ujemne różnice. TF-IDF widzący tylko hipotezę służy jako kontrola techniczna.
+
+Udział hipotezy $M_H$ to suma bezwzględnych atrybucji słów hipotezy podzielona przez sumę bezwzględnych atrybucji słów obu zdań. Wykluczamy pozycje specjalne, a przy zerowej sumie pomijamy wynik. Korelację rang Spearmana między $M_H$ i reakcją na podmianę liczymy osobno dla każdej konfiguracji XAI. Dla seeda treningu 42 analizujemy też rzeczywiste klasy oraz grupy wyznaczone przez medianę maksymalnego prawdopodobieństwa modelu widzącego tylko hipotezę. Przedziały 95\% pochodzą z 1000 losowań par z powtórzeniami metodą percentylową przy ustalonym checkpointcie i ustalonych podmianach.
+
+Dla seeda 42 porównujemy też trzy najwyżej ocenione słowa hipotezy w rankingach bezwzględnych atrybucji Transformera i bezwzględnych współczynników TF-IDF dla klasy przewidzianej przez Transformera. Wspólna pula obejmuje pełne słowa hipotezy występujące w słowniku unigramów TF-IDF. Wymagamy co najmniej czterech słów, a przy powtórzeniach używamy największej bezwzględnej atrybucji.
 
 \subsection{Decyzje metodologiczne}
 
