@@ -14,6 +14,7 @@ import {
 import { SimpleTable } from "@/components/SimpleTable"
 import { PageHeader } from "@/components/Layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
 import {
   Table,
   TableBody,
@@ -255,8 +256,9 @@ export function ResultsPage() {
         description="Trafność i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
       />
       <div className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
-        <Tabs value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
-          <TabsList aria-label="Język wyników"><TabsTrigger value="en">Angielski</TabsTrigger><TabsTrigger value="pl">Polski</TabsTrigger></TabsList>
+        <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
+          <Label asChild><span id="results-language-label">Język</span></Label>
+          <TabsList aria-labelledby="results-language-label"><TabsTrigger value="en">Angielski</TabsTrigger><TabsTrigger value="pl">Polski</TabsTrigger></TabsList>
         </Tabs>
         <OptionSelect label="Zbiór" value={dataset?.id ?? ""} options={choices.map(d => ({ value: d.id, label: d.title }))}
           onChange={value => { setChosenDataset(value); setRunId("all") }} />

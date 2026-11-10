@@ -6,6 +6,7 @@ import { LockedOverlay } from "@/components/LockedOverlay"
 import { SimpleTable } from "@/components/SimpleTable"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Checkbox } from "@/components/ui/checkbox"
 import type { Attribution } from "@/lib/api"
 import { highlightParts } from "@/lib/highlights"
 import { useFeature } from "@/lib/queries"
@@ -163,10 +164,10 @@ function Examples({ results }: { results: Results }) {
             <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
               <fieldset>
                 <legend className="text-sm font-medium">Metody do porównania</legend>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {Object.entries(METHOD_NAMES).map(([id, name]) => (
-                    <label key={id} className="flex items-center gap-1.5 text-sm">
-                      <input type="checkbox" checked={methods.includes(id)} onChange={() => toggleMethod(id)} />
+                    <label key={id} className="inline-flex min-h-8 cursor-pointer items-center gap-2 rounded-md border border-border px-2.5 py-1 text-sm transition-colors hover:border-input has-checked:border-primary/40 has-checked:bg-accent has-checked:text-accent-foreground">
+                      <Checkbox checked={methods.includes(id)} onChange={() => toggleMethod(id)} />
                       {name}
                     </label>
                   ))}
