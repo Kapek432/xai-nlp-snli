@@ -167,3 +167,21 @@ Plany i wyniki trafiają do `results/large/bilstm_ab_ig_test/<dataset>/`. Polece
 Zaakceptowano wszystkie 32 pomiary, po osiem dla każdej kombinacji zbioru i architektury. W 31 przypadkach wystarczyło 1024 punktów całkowania. Jedna para CDSC-E w modelu B wymagała 2048 punktów. Mediany czasu procesu, wraz z ładowaniem modelu i kontrolami, wyniosły od 26,5 do 27,9 s w czterech kombinacjach. Hashe wszystkich zapisanych przypadków są zgodne z indeksami. Sprawdziliśmy również zgodność wejść i klas docelowych z wcześniejszą ewaluacją A/B na wspólnej próbie.
 
 Wynik obejmuje osiem celowo dobranych par na zbiór i seed treningu 42. Pokrycie pełnych 250 par i końcowy pomiar comp./suff. dla IG pozostają do sprawdzenia. Wyjaśnienia z błędem numerycznym lub timeoutem należy uwzględniać w mianowniku pokrycia, a kontrasty liczyć na parach zaakceptowanych dla obu checkpointów.
+
+## Wierność adaptacyjnego IG na parach testowych A/B
+
+Na ośmiu parach pilotażowych na zbiór policzyliśmy comp. i suff. dla obu checkpointów fastText (seed 42). Do rankingu użyliśmy atrybucji logitu z zachowaniem znaku, zsumowanych po pozycjach tego samego słowa. Metryki mierzą zmianę prawdopodobieństwa klasy pierwotnie przewidzianej przez dany model. Sprawdziliśmy usuwanie i maskowanie przez `<unk>` dla 1, 5, 10, 20 i 50% widocznych słów oraz oba końce skali (0 i 100%). Pełne wiersze i średnie zapisują się w `faithfulness.json` obok indeksu pilotażu.
+
+Dla progu 20% różnice B minus A po usunięciu słów wyniosły +3,7 p.p. comp. i +10,8 p.p. suff. na SNLI oraz +38,4 i +8,5 p.p. na CDSC-E. Wyższa comp. wskazuje, że usunięcie wskazanych słów silniej osłabia pierwotną predykcję B. Wyższa suff. oznacza, że samo pozostawienie wskazanych słów gorzej ją odtwarza. Przy maskowaniu comp. wzrosła o 4,7 i 24,8 p.p., a suff. spadła o 15,5 i 31,4 p.p. odpowiednio na SNLI i CDSC-E. Na siedmiu parach SNLI, dla których modele przewidziały tę samą klasę, mała dodatnia różnica comp. dla usuwania zmieniła znak (-0,8 p.p.). Wszystkie osiem par CDSC-E miało zgodne klasy. To opis celowo dobranych par, bez wniosku o przewadze na pełnej próbie.
+
+Pełna kolejka zamraża 250 wspólnych par na zbiór i planuje 500 przypadków A/B. Importuje 16 zaakceptowanych przypadków pilotażu tylko przy zgodnych identyfikatorach, modelach, wejściach, klasach i ustawieniach całkowania. Zapisuje wynik po każdym przypadku i po restarcie podejmuje kolejkę od pierwszej brakującej pozycji. Raport wymaga próby wykonania wszystkich zaplanowanych przypadków. W mianowniku pokrycia pozostają timeouty i błędy numeryczne, a średnie A/B liczymy na parach zaakceptowanych po obu stronach. Raport pokazuje też osobno pary ze zgodną przewidzianą klasą.
+
+```bash
+uv run --no-sync python scripts/evaluate_bilstm_ab_ig.py --dataset snli --pilot --metrics
+uv run --no-sync python scripts/evaluate_bilstm_ab_ig.py --dataset snli --run --max-new-cases 500
+uv run --no-sync python scripts/evaluate_bilstm_ab_ig.py --dataset snli --metrics
+```
+
+Dla CDSC-E podajemy `--dataset cdsc_e`. W pełnej kolejce pominięcie `--run` i `--metrics` sprawdza stan bez obliczania nowych przypadków. Plany, stany i raporty pełnej serii są w `results/large/bilstm_ab_ig_full/<dataset>/`.
+
+Sprawdzenie kolejki na rzeczywistych checkpointach dało po 17 zaakceptowanych przypadków na zbiór: 16 z pilotażu i jeden nowy. Do wykonania pozostają po 483 przypadki.
