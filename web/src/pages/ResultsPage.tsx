@@ -12,6 +12,7 @@ import {
 } from "recharts"
 
 import { SimpleTable } from "@/components/SimpleTable"
+import { InfoPopover } from "@/components/InfoPopover"
 import { PageHeader } from "@/components/Layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -280,11 +281,16 @@ export function ResultsPage() {
       <div className="mb-8 grid grid-cols-1 gap-4 2xl:grid-cols-2">
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>Tabela metryk</CardTitle>
-            <CardDescription>
-              Dla kilku treningów podajemy średnią ± odchylenie standardowe. n to liczba przykładów w wybranym podziale.
-              {dataset?.id === "sst2" && split === "test" && " Test SST-2 to oficjalna walidacja GLUE."}
-            </CardDescription>
+            <CardTitle className="flex items-center gap-1">
+              Tabela metryk
+              <InfoPopover label="Jak czytać tabelę metryk">
+                <p>Dla kilku treningów podajemy średnią ± odchylenie standardowe. Litera n oznacza liczbę przykładów w wybranym podziale.</p>
+                <p>Model większościowy wybiera najczęstszą klasę z danych treningowych.</p>
+              </InfoPopover>
+            </CardTitle>
+            {dataset?.id === "sst2" && split === "test" && (
+              <CardDescription>Test SST-2 to oficjalna walidacja GLUE.</CardDescription>
+            )}
           </CardHeader>
           <CardContent>
             <SimpleTable rows={summary} highlightFirstRow columns={[
@@ -294,9 +300,6 @@ export function ResultsPage() {
               { header: "n", cell: row => row.n.toLocaleString("pl"), numeric: true },
               { header: "Treningi", cell: row => row.count, numeric: true },
             ]} />
-            {summary.length > 0 && <p className="mt-3 text-xs text-muted-foreground">
-              Model większościowy wybiera najczęstszą klasę z danych treningowych.
-            </p>}
             {rows.length > 0 && <details className="mt-4 space-y-2 text-sm">
               <summary>Wyniki poszczególnych treningów</summary>
               <MetricsTable rows={rows} />

@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 
 import { PageHeader } from "@/components/Layout"
+import { InfoPopover } from "@/components/InfoPopover"
 import { LockedOverlay } from "@/components/LockedOverlay"
 import { SimpleTable } from "@/components/SimpleTable"
 import { Button } from "@/components/ui/button"
@@ -210,12 +211,19 @@ function SavedResults({ results }: { results: Results }) {
   return (
     <div className="space-y-4">
       <Card>
-        <CardHeader><CardTitle>Metryki zgodności</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-1">
+            Metryki zgodności
+            <InfoPopover label="Jak liczymy metryki zgodności">
+              <p>Pomijamy kropki dołączone do końca słowa.</p>
+              <p>Przy zerowym mianowniku wynik dla danej pary jest pomijany. Liczba w nawiasie pokazuje, ile par weszło do średniej danej metryki.</p>
+            </InfoPopover>
+          </CardTitle>
+        </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-muted-foreground">
             DistilBERT · seed treningu {results.training_seed} · {results.eligible_n} z {results.cohort_n} par
             testowych SNLI z dopasowaną adnotacją i poprawną predykcją · top {results.k_percent}% pozycji.
-            Pomijamy kropki dołączone do końca słowa.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-sm font-medium">Część pary
@@ -242,10 +250,6 @@ function SavedResults({ results }: { results: Results }) {
                 ? "-" : `${percent.format(lower)} - ${percent.format(upper)}`
             }, numeric: true },
           ]} />
-          <p className="text-xs text-muted-foreground">
-            Przy zerowym mianowniku wynik dla danej pary jest pomijany. Liczba w nawiasie pokazuje,
-            ile par weszło do średniej danej metryki.
-          </p>
         </CardContent>
       </Card>
       <Examples results={results} />

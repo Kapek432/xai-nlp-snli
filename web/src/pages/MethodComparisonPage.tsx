@@ -1,8 +1,9 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { InfoIcon, Loader2Icon } from 'lucide-react'
+import { Loader2Icon } from 'lucide-react'
 
 import { ComparisonResults } from '@/components/ComparisonResults'
+import { InfoPopover } from '@/components/InfoPopover'
 import { PageHeader } from '@/components/Layout'
 import { LockedOverlay } from '@/components/LockedOverlay'
 import { OptionSelect } from '@/components/OptionSelect'
@@ -57,8 +58,6 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   const liveMethods = methods.filter(method => method.status === 'live' && method.families.includes(model.family))
   const [selected,setSelected] = useState(() => defaultComparisonMethods(liveMethods.map(method=>method.id)))
   const [input,setInput] = useState<ModelInput>({})
-  const [showMethodInfo, setShowMethodInfo] = useState(false)
-  const methodInfoId = useId()
   const [wantFaithfulness,setWantFaithfulness] = useState(true)
   const [removal, setRemoval] = useState<RemovalStrategy>('delete')
   const canEvaluate = useFeature('faithfulness_preview')?.status === 'live'
@@ -74,11 +73,10 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
         <legend className="mb-3 text-sm font-medium">
           <span className="inline-flex items-center gap-1">
             Metody do porównania
-            <Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground"
-              aria-label="Informacje o metodach" aria-expanded={showMethodInfo} aria-controls={methodInfoId}
-              onClick={() => setShowMethodInfo(visible => !visible)}>
-              <InfoIcon aria-hidden="true" />
-            </Button>
+            <InfoPopover label="Informacje o metodach">
+              <p>Domyślnie wybrane są szybsze metody. LIME i SHAP mogą liczyć dłużej.</p>
+              <p>IG używa 50 kroków, LIME 500 perturbacji, a SHAP ma budżet 2049 ocen. Metody losowe używają seeda 101.</p>
+            </InfoPopover>
           </span>
         </legend>
         <div className="flex flex-wrap gap-x-5 gap-y-3">
@@ -87,11 +85,6 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
               setSelected(previous => event.target.checked ? [...previous,method.id] : previous.filter(id=>id!==method.id));run.reset()
             }} />{method.title}
           </label>)}
-        </div>
-        <div id={methodInfoId} hidden={!showMethodInfo}
-          className="rounded-lg border border-primary/25 bg-accent/40 px-3 py-2.5 text-sm text-muted-foreground">
-          <p>Domyślnie wybrane są szybsze metody. LIME i SHAP mogą liczyć dłużej.</p>
-          <p className="mt-1">IG używa 50 kroków, LIME 500 perturbacji, a SHAP ma budżet 2049 ocen. Metody losowe używają seeda 101.</p>
         </div>
         <label className="flex items-center gap-2 text-sm"><Checkbox checked={includeFaithfulness} disabled={!canEvaluate}
           onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Policz comp/suff dla tego przykładu</label>

@@ -14,6 +14,7 @@ import {
 } from "recharts"
 
 import { PageHeader } from "@/components/Layout"
+import { InfoPopover } from "@/components/InfoPopover"
 import { LockedOverlay } from "@/components/LockedOverlay"
 import { SimpleTable } from "@/components/SimpleTable"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -125,13 +126,17 @@ function MethodCosts({ cost, points, testN }: {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Koszt metod a wierność przy 20% słów</CardTitle>
+        <CardTitle className="flex items-center gap-1">
+          Koszt metod a wierność przy 20% słów
+          <InfoPopover label="Jak mierzymy koszt metod">
+            <p>Czasy to średnie na przykład. Czas pomiaru metryk obejmuje wszystkie progi i obie strategie perturbacji.</p>
+            <p>Comp. i suff. dotyczą wybranej strategii na wspólnych wejściach testowych.</p>
+          </InfoPopover>
+        </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          Czasy to średnie na przykład z {cost.validation_n} wejść walidacyjnych na {cost.device}.
-          Pomiar metryk obejmuje całą siatkę progów i obie strategie.
-          Comp. i suff. w tabeli pochodzą z {testN} wspólnych wejść testowych dla wybranej strategii.
+          Czas z {cost.validation_n} wejść walidacyjnych na {cost.device} · Wierność z {testN} wejść testowych
         </p>
         <SimpleTable rows={rows} columns={[
           { header: "Metoda", cell: r => SERIES.find(s => s.id === r.method)?.label ?? r.method },
