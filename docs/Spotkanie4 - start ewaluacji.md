@@ -139,3 +139,16 @@ uv run python -m scripts.evaluate_bilstm_ab --dataset cdsc_e --phase fast
 Wyniki, manifesty i stan wznowienia trafiają do `results/large/bilstm_ab_test/<dataset>/`. Eksport `fast_paired.json` zawiera średnie A i B oraz sparowane różnice dla progów 1, 5, 10, 20 i 50%, obu perturbacji i obu metryk. Osobna faza `--phase slow` obejmuje LIME i SHAP. Ilościowa ocena IG dla B wymaga adaptacyjnej kwalifikacji numerycznej.
 
 Pierwsza seria zakończyła 16 przebiegów i dała 80 sparowanych kontrastów na zbiór. Dla okluzji przez usuwanie, ocenianej przy usuwaniu 20% słów, różnica B minus A w comprehensiveness wyniosła 7,3 p.p. na SNLI (95% od 3,9 do 10,4) i 20,2 p.p. na CDSC-E (od 16,3 do 24,2). W tym samym ustawieniu sufficiency wzrosła w B o 7,6 p.p. na SNLI i 19,5 p.p. na CDSC-E. Wyższa wartość comp. oznacza większy spadek po usunięciu wskazanych słów, a wyższa suff. oznacza większy spadek po pozostawieniu tylko wskazanych słów.
+
+## LIME i SHAP na wspólnej próbie A/B
+
+Druga seria korzysta z tych samych 250 par testowych na zbiór, checkpointów fastText z seedem treningu 42 i seedu metody 101. LIME ma budżet 500 próbek, a SHAP 2049 ocen. Obie metody budują ranking z perturbacji przez usuwanie. Wierność gotowego rankingu mierzymy przez usuwanie oraz maskowanie dla pięciu progów. Wyjaśniana klasa pozostaje pierwotną predykcją danego checkpointu.
+
+```bash
+uv run python -m scripts.evaluate_bilstm_ab --dataset snli --phase slow
+uv run python -m scripts.evaluate_bilstm_ab --dataset cdsc_e --phase slow
+```
+
+Zakończono osiem przebiegów. Plik `slow_paired.json` zawiera 40 kontrastów na zbiór. Wszystkie mają po 250 par. W niezależnej kontroli ponownie obliczyliśmy średnie różnice i przedziały bootstrap z rekordów pojedynczych par oraz potwierdziliśmy zgodność wejść i klas docelowych z pierwszą serią.
+
+Przy progu 20% i usuwaniu słów comprehensiveness wzrosła w B względem A o 10,4 p.p. dla LIME i 7,4 p.p. dla SHAP na SNLI oraz o 22,4 i 17,1 p.p. na CDSC-E. Sufficiency po usuwaniu wzrosła dla obu metod na obu zbiorach. Dla SHAP na SNLI jej przedział 95% obejmował zero (od -0,2 do 7,8 p.p.). Przy maskowaniu sufficiency spadła dla LIME i SHAP odpowiednio o 14,4 i 15,1 p.p. na SNLI oraz 44,9 i 45,6 p.p. na CDSC-E. W opisowej kontroli na parach, dla których A i B przewidziały tę samą klasę, znaki tych kontrastów pozostały zgodne (178 par SNLI i 185 par CDSC-E).
