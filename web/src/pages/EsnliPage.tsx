@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query"
 import { PageHeader } from "@/components/Layout"
 import { LockedOverlay } from "@/components/LockedOverlay"
 import { SimpleTable } from "@/components/SimpleTable"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Attribution } from "@/lib/api"
 import { highlightParts } from "@/lib/highlights"
 import { useFeature } from "@/lib/queries"
@@ -51,12 +52,14 @@ interface Results {
   cohort_n: number
   eligible_n: number
   summary: SummaryRow[]
+  report_example_ids: string[]
   examples: Example[]
 }
 
 const percent = new Intl.NumberFormat("pl-PL", {
   style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1,
 })
+const DEFAULT_METHODS = ["attention_rollout", "ig", "shap", "lime"]
 const selectClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
 
 function estimate(value: Estimate, pairN: number) {
@@ -90,11 +93,113 @@ function Pair({ example, selected }: { example: Example; selected: number[] }) {
   )
 }
 
+function Examples({ results }: { results: Results }) {
+  const [label, setLabel] = useState<Label>("all")
+  const [query, setQuery] = useState("")
+  const [exampleId, setExampleId] = useState("")
+  const [methods, setMethods] = useState(DEFAULT_METHODS)
+  const [seed, setSeed] = useState(101)
+  const needle = query.trim().toLowerCase()
+  const matching = results.examples.filter(example =>
+    (label === "all" || example.label === label)
+    && (example.premise.toLowerCase().includes(needle) || example.hypothesis.toLowerCase().includes(needle)),
+  )
+  const index = Math.max(0, matching.findIndex(example => example.example_id === exampleId))
+  const example = matching[index]
+  const methodRows = methods.flatMap(id => example?.methods.filter(method =>
+    method.method === id && (method.method_seed === null || method.method_seed === seed),
+  ) ?? [])
+
+  function toggleMethod(id: string) {
+    setMethods(current => current.includes(id) ? current.filter(method => method !== id) : [...current, id])
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Przeglądaj zaznaczenia w e-SNLI</CardTitle>
+        <CardDescription>
+          Wybierz parę ze wspólnej próby testowej z adnotacją i poprawną predykcją DistilBERT.
+          IoU mierzy, jaki odsetek wszystkich pozycji zaznaczonych przez człowieka lub metodę wskazali oboje.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <label className="block space-y-1.5 text-sm font-medium">
+            <span>Szukaj w przesłance lub hipotezie</span>
+            <input type="search" className={selectClass} value={query} placeholder="Wpisz fragment zdania po angielsku"
+              onChange={event => setQuery(event.target.value)} />
+          </label>
+          <label className="block text-sm font-medium">Klasa przykładu
+            <select className={selectClass} value={label} onChange={event => setLabel(event.target.value as Label)}>
+              {Object.entries(LABELS).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
+            </select>
+          </label>
+        </div>
+        <p role="status" className="text-sm text-muted-foreground">
+          Pasujące pary {matching.length} z {results.examples.length}
+        </p>
+        {example ? (
+          <>
+            <label className="block min-w-0 text-sm font-medium">Para testowa
+              <select className={selectClass} value={example.example_id} onChange={event => setExampleId(event.target.value)}>
+                {matching.map(item => (
+                  <option key={item.example_id} value={item.example_id}>
+                    {LABELS[item.label]} · {item.premise}{results.report_example_ids.includes(item.example_id) ? " · z raportu" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="outline" size="sm" disabled={index === 0}
+                onClick={() => setExampleId(matching[index - 1].example_id)}>Poprzednia para</Button>
+              <Button variant="outline" size="sm" disabled={index === matching.length - 1}
+                onClick={() => setExampleId(matching[index + 1].example_id)}>Następna para</Button>
+              <span className="text-sm tabular-nums text-muted-foreground">{index + 1} / {matching.length}</span>
+            </div>
+            <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <fieldset>
+                <legend className="text-sm font-medium">Metody do porównania</legend>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                  {Object.entries(METHOD_NAMES).map(([id, name]) => (
+                    <label key={id} className="flex items-center gap-1.5 text-sm">
+                      <input type="checkbox" checked={methods.includes(id)} onChange={() => toggleMethod(id)} />
+                      {name}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <label className="block text-sm font-medium">Seed LIME, SHAP i rankingu losowego
+                <select className={selectClass} value={seed} onChange={event => setSeed(Number(event.target.value))}>
+                  {[101, 102, 103].map(value => <option key={value}>{value}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className="rounded-lg border p-3">
+              <h3 className="mb-1 font-medium">Zaznaczenia człowieka</h3>
+              <Pair example={example} selected={example.human} />
+            </div>
+            {methodRows.map(method => (
+              <div className="rounded-lg border p-3" key={method.method}>
+                <h3 className="mb-1 font-medium">
+                  {METHOD_NAMES[method.method]}{method.method_seed !== null && ` · seed ${method.method_seed}`}
+                  <span className="ml-2 text-sm text-muted-foreground">IoU {percent.format(method.iou)}</span>
+                </h3>
+                <Pair example={example} selected={method.selected} />
+              </div>
+            ))}
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground">Brak par pasujących do wyszukiwania i klasy.</p>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
 function SavedResults({ results }: { results: Results }) {
   const [segment, setSegment] = useState<Segment>("pair")
   const [label, setLabel] = useState<Label>("all")
-  const [exampleIndex, setExampleIndex] = useState(0)
-  const example = results.examples[exampleIndex]
   const rows = results.summary.filter(row => row.segment === segment && row.label === label)
     .sort((a, b) => (b.iou.estimate ?? -1) - (a.iou.estimate ?? -1))
 
@@ -139,31 +244,7 @@ function SavedResults({ results }: { results: Results }) {
           </p>
         </CardContent>
       </Card>
-      <Card>
-        <CardHeader><CardTitle>Przykłady zaznaczeń</CardTitle></CardHeader>
-        <CardContent className="space-y-3">
-          <label className="block text-sm font-medium">Para z raportu
-            <select className={selectClass} value={exampleIndex} onChange={e => setExampleIndex(Number(e.target.value))}>
-              {results.examples.map((item, index) => (
-                <option key={item.example_id} value={index}>{LABELS[item.label]} · {item.premise}</option>
-              ))}
-            </select>
-          </label>
-          <div className="rounded-lg border p-3">
-            <p className="mb-1 font-medium">Zaznaczenia człowieka</p>
-            <Pair example={example} selected={example.human} />
-          </div>
-          {example.methods.map(method => (
-            <div className="rounded-lg border p-3" key={method.method}>
-              <p className="mb-1 font-medium">
-                {METHOD_NAMES[method.method]}{method.method_seed !== null && ` · seed ${method.method_seed}`}
-                <span className="ml-2 text-sm text-muted-foreground">IoU {percent.format(method.iou)}</span>
-              </p>
-              <Pair example={example} selected={method.selected} />
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+      <Examples results={results} />
     </div>
   )
 }

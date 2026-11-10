@@ -5,7 +5,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { PageHeader } from "@/components/Layout"
 import { LockedOverlay } from "@/components/LockedOverlay"
 import { SimpleTable } from "@/components/SimpleTable"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { useFeature } from "@/lib/queries"
 
 const DATASETS: Record<string, string> = { sst2: "SST-2", snli: "SNLI", polemo2: "PolEmo2.0-IN", cdsc_e: "CDSC-E" }
@@ -47,6 +47,56 @@ interface Results {
   datasets: Dataset[]
 }
 
+function AblationGuide() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Co to jest ablacja?</CardTitle>
+        <CardDescription>
+          Zmieniamy jedno ustawienie Integrated Gradients (IG) i sprawdzamy, jak wpływa na wyjaśnienie.
+          Dla każdego wariantu używamy tych samych wejść walidacyjnych, tego samego modelu i tej samej klasy docelowej.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4 text-sm">
+        <p>
+          <strong>Ustawienie referencyjne</strong> zaczyna od tokenu PAD, sumuje wkłady podsłów do wyniku słowa,
+          wyjaśnia logit (wynik modelu przed przeliczeniem na prawdopodobieństwo) i używa 50 kroków obliczeń.
+        </p>
+        <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <div>
+            <dt className="font-medium">Punkt odniesienia</dt>
+            <dd className="text-muted-foreground">Od jakiej reprezentacji wejścia IG zaczyna pomiar wkładu słów.</dd>
+          </div>
+          <div>
+            <dt className="font-medium">Agregacja podsłów</dt>
+            <dd className="text-muted-foreground">Jak łączymy wkłady części tokenizowanego słowa w jeden wynik.</dd>
+          </div>
+          <div>
+            <dt className="font-medium">Skala wyjścia</dt>
+            <dd className="text-muted-foreground">Czy IG wyjaśnia logit, czy prawdopodobieństwo tej samej klasy.</dd>
+          </div>
+          <div>
+            <dt className="font-medium">Liczba kroków</dt>
+            <dd className="text-muted-foreground">W ilu punktach między odniesieniem a właściwym wejściem obliczamy gradient.</dd>
+          </div>
+        </dl>
+        <div className="space-y-2 border-t pt-3">
+          <p>
+            <strong>Tabela.</strong> Comp. pokazuje, o ile spada prawdopodobieństwo po usunięciu lub zamaskowaniu
+            wskazanych słów. W suff. zachowujemy te słowa, a zmieniamy resztę. Wysokie comp. i niskie suff. to
+            pożądane wartości. Δ pokazuje różnicę względem referencji w punktach procentowych.
+          </p>
+          <p>
+            <strong>Wykres.</strong> Błąd zupełności pokazuje, jak dokładnie suma wkładów odtwarza zmianę logitu
+            między punktem odniesienia a wejściem. Na przykład więcej kroków może zmniejszyć ten błąd,
+            choć zestaw najwyżej ocenionych słów pozostaje taki sam.
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 function SavedResults({ results }: { results: Results }) {
   const [datasetId, setDatasetId] = useState("sst2")
   const [removal, setRemoval] = useState<Removal>("delete")
@@ -73,6 +123,7 @@ function SavedResults({ results }: { results: Results }) {
 
   return (
     <div className="space-y-4">
+      <AblationGuide />
       <Card>
         <CardHeader><CardTitle>Wierność wyjaśnień IG</CardTitle></CardHeader>
         <CardContent className="space-y-3">
@@ -106,8 +157,7 @@ function SavedResults({ results }: { results: Results }) {
             { header: "Δ Suff. [95%]", cell: row => delta(row, "sufficiency"), numeric: true },
           ]} />
           <p className="text-sm text-muted-foreground">
-            Każdy wariant zmienia jedno ustawienie względem referencji: PAD, suma atrybucji podsłów, logit i 50 kroków.
-            Δ to sparowana różnica wariant minus referencja w p.p. Nawiasy pokazują punktowe przedziały bootstrap 95%.
+            Nawiasy pokazują punktowe przedziały bootstrap 95% dla różnic liczonych na tych samych wejściach.
           </p>
         </CardContent>
       </Card>

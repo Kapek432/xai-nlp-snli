@@ -209,7 +209,7 @@ uv run --no-sync python -m scripts.evaluate_esnli_agreement \
 
 - [x] Policzono zgodność e-SNLI na wspólnej próbie SNLI z zapisanych atrybucji.
 - [x] Przeniesiono zweryfikowane wyniki e-SNLI do raportu LaTeX.
-- [x] Zakładka e-SNLI pokazuje wyniki według klasy i segmentu oraz obie pary z raportu.
+- [x] Zakładka e-SNLI pokazuje wyniki według klasy i segmentu oraz pozwala przeglądać wszystkie 212 ocenionych par z adnotacjami i zapisanymi zaznaczeniami metod. Dwie pary z raportu są oznaczone na liście.
 
 ## Pilotaż ablacji IG dla Transformerów
 
