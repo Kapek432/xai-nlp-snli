@@ -190,3 +190,20 @@ Sprawdzenie kolejki na rzeczywistych checkpointach dało po 17 zaakceptowanych p
 
 - [ ] **Oczekujemy na końcowe wyniki IG BiLSTM A/B dla SNLI i CDSC-E.** W katalogach pod `results/large/bilstm_ab_ig_full/` sprawdzić, czy `pending` w `latest.json` wynosi 0 i czy powstał `faithfulness.json`. Po zakończeniu obu kolejek zweryfikować pokrycie osobno dla A i B oraz liczbę wspólnych zaakceptowanych par. Uzupełnić porównanie testowe w raporcie i materiałach spotkania 4.
 - [x] Analizę podmian przesłanki i artefaktów hipotezy (RQ3) przeniesiono do raportu na podstawie gotowych wyników.
+
+## Zgodność z ludzkimi zaznaczeniami w e-SNLI
+
+Porównaliśmy zapisane atrybucje DistilBERT z seedem treningu 42 z zaznaczeniami w teście ERASER e-SNLI. Dopasowanie wymagało identycznej kolejności tokenów rozdzielonych białymi znakami w obu zdaniach, zgodności etykiety i pełnej widoczności słów. Na wspólnej próbie SNLI 3 z 250 par nie miały dopasowania, a na kolejnych 35 model przewidział inną klasę niż ta, której dotyczą zaznaczenia. Wszystkie 13 konfiguracji XAI porównujemy na tych samych 212 pozostałych parach.
+
+Dla każdej pary wybieramy 20% wystąpień słów o najwyższych atrybucjach ze znakiem, zaokrąglając liczbę słów w górę. Pozycje rozróżniamy według segmentu i offsetu. Obliczamy precision, recall i IoU dla całej pary oraz dla każdej części pary, filtrując ten sam wybór do przesłanki lub hipotezy. Pomijamy niezdefiniowane wyniki, gdy odpowiedni mianownik wynosi zero, i zapisujemy faktyczną liczebność dla każdej miary. Raport zawiera osobne wyniki dla klas oraz punktowe przedziały bootstrap z 1000 losowań par.
+
+Dla całych par najwyższe średnie IoU w tym porównaniu miało attention rollout (29,6%, przedział 95% od 27,5 do 32,0%). IG osiągnęło 23,9% (od 21,7 do 26,2%), a ranking losowy od 11,8 do 12,8% zależnie od seedu. To zestawienie zgodności z zaznaczeniami ludzi przy ustalonym checkpointcie i progu, na parach z poprawną predykcją modelu. Wierność mierzymy osobno.
+
+```bash
+uv run --no-sync python -m scripts.evaluate_esnli_agreement \
+  --annotations /ścieżka/do/eraser_esnli-test.arrow \
+  --output results/large/esnli_agreement/report.json
+```
+
+- [x] Policzono zgodność e-SNLI na wspólnej próbie SNLI z zapisanych atrybucji.
+- [ ] Przenieść zweryfikowane wyniki e-SNLI do raportu LaTeX i zakładki aplikacji.
