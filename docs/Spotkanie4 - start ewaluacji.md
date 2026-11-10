@@ -98,3 +98,16 @@ Dla SNLI średni czas wyjaśnienia na próbie walidacyjnej wyniósł 0,12 s dla 
 ## Pokrycie BiLSTM
 
 Mamy wyniki klasyfikacji dla 15 wariantów BiLSTM i trzech seedów, łącznie 45 checkpointów. Porównanie metod XAI na celowo dobranych parach walidacyjnych obejmuje pięć wariantów B dla SNLI i CDSC-E, po trzy seedy na wariant. Dla IG dostępnych było 81 z 90 par model-wejście. Do pełnej macierzy XAI BiLSTM brakuje ewaluacji na wspólnej próbie testowej. Pierwszy krok to ustalenie protokołu IG dla wariantu B na większej próbie oraz sprawdzenie kosztu metod na wariantach A i B.
+
+## Rozszerzona walidacja IG dla BiLSTM B
+
+Sprawdziliśmy BiLSTM B z fastText i seedem 42 na 12 nowych parach walidacyjnych SNLI i 12 CDSC-E. Każda próba jest rozłączna z sześcioma wcześniejszymi parami danego zbioru. Nowe pary wybraliśmy deterministycznie według rang długości, z puli wyznaczonej przed obliczeniami. Surowe długości wyniosły 15–38 tokenów w SNLI i 16–38 w CDSC-E. Zachowaliśmy oryginalną klasę docelową, bazę PAD, obliczenia CPU/float64, drabinę Gaussa-Legendre’a 256–4096, limit 180 s na przypadek oraz wcześniejsze kryteria zupełności i stabilności atrybucji. Dla nowych par nie było niezależnej referencji Simpsona.
+
+Wszystkie 24 pary spełniły kryteria. W SNLI wszystkie 12 przypadków zaakceptowano na poziomie 1024 punktów. W CDSC-E jedenaście przypadków zaakceptowano na poziomie 1024, a jeden na poziomie 2048. Mediany czasu procesu wyniosły 29,4 s dla SNLI i 28,9 s dla CDSC-E. Pomiar obejmuje uruchomienie procesu i ładowanie modelu, a kolejki obu zbiorów działały równolegle. Wynik dotyczy wybranych checkpointów i zakresu długości na walidacji. Pełna kwalifikacja pozostałych wariantów, seedów i dłuższych wejść pozostaje otwarta.
+
+```bash
+uv run python scripts/validate_bilstm_ig_expansion.py --dataset snli --run
+uv run python scripts/validate_bilstm_ig_expansion.py --dataset cdsc_e --run
+```
+
+Polecenie bez `--run` odczytuje i sprawdza zapisany stan. Plany, indeksy i wyniki pojedynczych par trafiają do `results/large/bilstm_ig_expansion/<dataset>/`. Kolejka wznawia pracę od pierwszego niezapisanego przypadku.
