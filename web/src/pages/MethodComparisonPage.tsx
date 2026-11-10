@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { Loader2Icon } from 'lucide-react'
+import { InfoIcon, Loader2Icon } from 'lucide-react'
 
 import { ComparisonResults } from '@/components/ComparisonResults'
 import { PageHeader } from '@/components/Layout'
@@ -57,6 +57,8 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   const liveMethods = methods.filter(method => method.status === 'live' && method.families.includes(model.family))
   const [selected,setSelected] = useState(() => defaultComparisonMethods(liveMethods.map(method=>method.id)))
   const [input,setInput] = useState<ModelInput>({})
+  const [showMethodInfo, setShowMethodInfo] = useState(false)
+  const methodInfoId = useId()
   const [wantFaithfulness,setWantFaithfulness] = useState(true)
   const [removal, setRemoval] = useState<RemovalStrategy>('delete')
   const canEvaluate = useFeature('faithfulness_preview')?.status === 'live'
@@ -69,7 +71,16 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   return <div className="space-y-5">
     <Card><CardContent>
       <fieldset disabled={run.isPending} className="space-y-4 disabled:opacity-70">
-        <legend className="mb-3 text-sm font-medium">Metody do porównania</legend>
+        <legend className="mb-3 text-sm font-medium">
+          <span className="inline-flex items-center gap-1">
+            Metody do porównania
+            <Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground"
+              aria-label="Informacje o metodach" aria-expanded={showMethodInfo} aria-controls={methodInfoId}
+              onClick={() => setShowMethodInfo(visible => !visible)}>
+              <InfoIcon aria-hidden="true" />
+            </Button>
+          </span>
+        </legend>
         <div className="flex flex-wrap gap-x-5 gap-y-3">
           {liveMethods.map(method => <label key={method.id} className="flex items-center gap-2 text-sm">
             <Checkbox checked={selected.includes(method.id)} onChange={event => {
@@ -77,7 +88,11 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
             }} />{method.title}
           </label>)}
         </div>
-        <p className="text-sm text-muted-foreground">Domyślnie wybrane są szybsze metody. IG: 50 kroków; LIME: 500 perturbacji; SHAP: budżet 2049 ocen. LIME i SHAP mogą liczyć dłużej. Metody losowe używają seeda 101.</p>
+        <div id={methodInfoId} hidden={!showMethodInfo}
+          className="rounded-lg border border-primary/25 bg-accent/40 px-3 py-2.5 text-sm text-muted-foreground">
+          <p>Domyślnie wybrane są szybsze metody. LIME i SHAP mogą liczyć dłużej.</p>
+          <p className="mt-1">IG używa 50 kroków, LIME 500 perturbacji, a SHAP ma budżet 2049 ocen. Metody losowe używają seeda 101.</p>
+        </div>
         <label className="flex items-center gap-2 text-sm"><Checkbox checked={includeFaithfulness} disabled={!canEvaluate}
           onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Policz comp/suff dla tego przykładu</label>
         {includeFaithfulness && (model.family === 'tfidf' ?
