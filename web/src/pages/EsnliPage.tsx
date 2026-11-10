@@ -68,7 +68,10 @@ function estimate(value: Estimate, pairN: number) {
   return value.n === pairN ? score : `${score} (n = ${value.n})`
 }
 
-function Pair({ example, selected }: { example: Example; selected: number[] }) {
+function Pair({ example, selected, human = false }: { example: Example; selected: number[]; human?: boolean }) {
+  const markClass = human
+    ? "rounded bg-sky-200 px-0.5 font-semibold text-sky-950 underline underline-offset-2"
+    : "rounded bg-amber-200 px-0.5 font-semibold text-amber-950"
   const attributions: Attribution[] = selected.map(index => {
     const { text, ...position } = example.words[index]
     return { ...position, word: text, kind: "token", importance: 1 }
@@ -81,7 +84,7 @@ function Pair({ example, selected }: { example: Example; selected: number[] }) {
           <p lang="en" className="leading-relaxed">
             {highlightParts(example[segment], attributions, segment).map((part, index) =>
               part.score === undefined ? <span key={index}>{part.text}</span> : (
-                <mark key={index} className="rounded bg-amber-200 px-0.5 font-semibold text-amber-950">
+                <mark key={index} className={markClass}>
                   {part.text}
                 </mark>
               ),
@@ -175,9 +178,9 @@ function Examples({ results }: { results: Results }) {
                 </select>
               </label>
             </div>
-            <div className="rounded-lg border p-3">
-              <h3 className="mb-1 font-medium">Zaznaczenia człowieka</h3>
-              <Pair example={example} selected={example.human} />
+            <div className="rounded-lg border border-sky-500/50 bg-sky-500/10 p-3">
+              <h3 className="mb-1 font-semibold">Zaznaczenia człowieka</h3>
+              <Pair example={example} selected={example.human} human />
             </div>
             {methodRows.map(method => (
               <div className="rounded-lg border p-3" key={method.method}>
