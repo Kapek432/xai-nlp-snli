@@ -48,7 +48,7 @@ Abnar i~Zuidema \cite{abnar2020} zauważają, że w wyższych warstwach transfor
 \begin{equation}
   \tilde{A}^{(l)} = 0{,}5\,A^{(l)} + 0{,}5\,I, \qquad R^{(l)} = \tilde{A}^{(l)} R^{(l-1)} ,
 \end{equation}
-gdzie $A^{(l)}$ to attention uśrednione po głowach, a ważności tokenów odczytuje się z wiersza $R^{(L)}$ odpowiadającego tokenowi \texttt{[CLS]}. W tej postaci wyniki są nieujemne i nie zależą od klasy, a tokeny specjalne zajmują znaczną część masy i trzeba je wyłączyć z rankingu. Praca \cite{abnar2020} ocenia rollout przez korelację z innymi atrybucjami (blank-out, gradienty wejścia), a nie testem wierności w sensie ERASER, i korelacje te zależą od modelu oraz zadania. Dla DistilBERT \cite{sanh2019} dostrojonego na SST-2 autorzy raportują bardzo niską korelację rollout z gradientami wejścia (nieco wyższą niż dla surowego attention), co traktujemy jako hipotezę do sprawdzenia, a nie wynik.
+gdzie $A^{(l)}$ to attention uśrednione po głowach, a ważności tokenów odczytuje się z wiersza $R^{(L)}$ odpowiadającego tokenowi \texttt{[CLS]}. W tej postaci wyniki są nieujemne i nie zależą od klasy, a tokeny specjalne zajmują znaczną część masy i trzeba je wyłączyć z rankingu. Praca \cite{abnar2020} ocenia rollout przez korelację z innymi atrybucjami (blank-out, gradienty wejścia), a nie testem wierności w sensie ERASER, i korelacje te zależą od modelu oraz zadania. Dla DistilBERT \cite{sanh2019} dostrojonego na SST-2 autorzy raportują bardzo niską korelację rollout z gradientami wejścia (nieco wyższą niż dla surowego attention), co stanowi motywację dla porównania z IG w rozdziale~\ref{sec:wyniki-h2}.
 
 \begin{table}[H]
 \centering
@@ -80,7 +80,7 @@ Spór o status attention dobrze ilustruje, jak wnioski zależą od definicji. Ja
 
 Ograniczenie jest istotne: powyższe prace dotyczą przede wszystkim sieci rekurencyjnych (głównie BiLSTM), a nie transformerów. Ostrożność wobec surowego attention nie przesądza więc, jak wypadnie rollout w DistilBERT.
 
-\paragraph{Konsekwencje dla badania.} Attention rollout traktujemy jako jedną z ocenianych metod, a nie jako założone wyjaśnienie, a porównanie z surową uwagą pozostaje częścią planowanej weryfikacji. Wynik rollout interpretujemy osobno dla SST-2 i dla NLI, bo zadania z dwiema sekwencjami mogą się różnić.
+\paragraph{Konsekwencje dla badania.} Attention rollout traktujemy jako jedną z ocenianych metod, a nie jako założone wyjaśnienie, a porównanie z surową uwagą jest częścią weryfikacji H2. Wynik rollout interpretujemy osobno dla SST-2 i dla NLI, bo zadania z dwiema sekwencjami mogą się różnić.
 
 \subsection{Ocena wyjaśnień}\label{sec:ocena} % zweyfikowane
 

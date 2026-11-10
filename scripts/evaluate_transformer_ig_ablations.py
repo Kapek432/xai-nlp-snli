@@ -1,8 +1,9 @@
-"""Run paired, one-factor Transformer IG ablations on a validation sample."""
+"""Run paired, one-factor Transformer IG ablations on a validation or held-out test sample."""
 
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 from importlib.metadata import version
 from pathlib import Path
 from statistics import fmean
@@ -43,6 +44,20 @@ class AblationModel(TransformerPredictProba):
         baseline = torch.where(batch.special_mask.unsqueeze(-1), actual, self.reference_embedding)
         return actual, baseline
 
+    def attribution_logits(self, embedded, batch):
+        """Apply the same native mask and positions to each midpoint in a chunk."""
+        size = embedded.shape[0]
+        if size > 1 and batch.input_ids.shape[0] == 1:
+            batch = replace(
+                batch,
+                input_ids=batch.input_ids.expand(size, -1),
+                attention_mask=batch.attention_mask.expand(size, -1),
+                model_inputs={
+                    key: value.expand(size, -1) for key, value in batch.model_inputs.items()
+                },
+            )
+        return super().attribution_logits(embedded, batch)
+
 
 def _mean_embedding(model, train, columns):
     """Average checkpoint embeddings over retained content-token occurrences in train."""
@@ -79,7 +94,7 @@ def _mean_embedding(model, train, columns):
     return mean.to(weight.dtype), total
 
 
-def _conditions(config):
+def _conditions(config, split):
     reference = {
         "baseline": "pad",
         "aggregation": "sum",
@@ -92,9 +107,12 @@ def _conditions(config):
             if alternative != value:
                 yield f"{factor}:{alternative}", {**reference, factor: alternative}
 
+    if split == "test":
+        yield "embedding_reduction:signed_max", {**reference, "embedding_reduction": "signed_max"}
+
 
 def _summarize(records):
-    """Compare each condition with the reference on identical validation IDs."""
+    """Compare each condition with the reference on identical input IDs."""
     reference = {
         (r["removal"], r["k_percent"], r["example_id"]): r for r in records["reference"]["metrics"]
     }
@@ -129,34 +147,34 @@ def _summarize(records):
     return results
 
 
-def evaluate(dataset: str, per_class: int) -> dict:
+def evaluate(dataset: str, per_class: int, *, split: str = "val") -> dict:
     """Compute every configured contrast for one seed-42 Transformer."""
     config = load_config()
     checkpoint = load_settings().models[MODELS[dataset]].path
     if checkpoint is None:
         raise ValueError("Missing Transformer checkpoint")
     directory = Path(config["paths"]["data_processed"]) / dataset
-    train_path, val_path = directory / "train.parquet", directory / "val.parquet"
+    train_path, sample_path = directory / "train.parquet", directory / f"{split}.parquet"
     spec = get_dataset(dataset)
     columns = ["premise", "hypothesis"] if spec.task_type == "nli" else ["text"]
     train = pd.read_parquet(train_path, columns=columns)
-    val = pd.read_parquet(val_path, columns=[*columns, "label"])
-    sample = val.groupby("label").sample(n=per_class, random_state=42).sort_index()
+    population = pd.read_parquet(sample_path, columns=[*columns, "label"])
+    sample = population.groupby("label").sample(n=per_class, random_state=42).sort_index()
     if set(sample.label) != set(spec.label_names):
-        raise ValueError("Validation sample lacks classes")
+        raise ValueError("Sample lacks classes")
     texts = (
         sample[columns[0]].tolist()
         if len(columns) == 1
         else list(sample[columns].itertuples(index=False, name=None))
     )
-    ids = [f"{dataset}:val:{i}" for i in sample.index]
+    ids = [f"{dataset}:{split}:{i}" for i in sample.index]
     model = AblationModel.load(checkpoint, device=torch.device("cpu"))
     targets = model.predict_proba(texts).argmax(axis=1).tolist()
     print(f"{dataset}: {len(texts)} par lub tekstów; średni embedding treningowy", flush=True)
     mean, token_count = _mean_embedding(model, train, columns)
     baselines = {"pad": None, "zero": torch.zeros_like(mean), "mean_training_embedding": mean}
     records = {}
-    for name, settings in _conditions(config):
+    for name, settings in _conditions(config, split):
         print(f"{dataset}: {name}", flush=True)
         model.reference_embedding = baselines[settings["baseline"]]
         options = {key: value for key, value in settings.items() if key != "baseline"}
@@ -168,6 +186,7 @@ def evaluate(dataset: str, per_class: int) -> dict:
                 model_name=MODELS[dataset],
                 target=target,
                 backend="captum",
+                integration_batch_size=8 if split == "test" else 1,
                 **options,
             )[0]
             for item, target in zip(texts, targets, strict=True)
@@ -205,7 +224,7 @@ def evaluate(dataset: str, per_class: int) -> dict:
         )
     inputs = [
         train_path,
-        val_path,
+        sample_path,
         PROJECT_ROOT / "configs/config.yaml",
         Path(__file__).resolve(),
         *(
@@ -226,8 +245,10 @@ def evaluate(dataset: str, per_class: int) -> dict:
         dataset=dataset,
         model=MODELS[dataset],
         checkpoint_run_id=model.run_id,
-        scope="class_balanced_validation_pilot",
-        split="val",
+        scope="class_balanced_validation_pilot"
+        if split == "val"
+        else "class_balanced_test_ablation",
+        split=split,
         sample_seed=42,
         per_class=per_class,
         examples=[
@@ -237,6 +258,7 @@ def evaluate(dataset: str, per_class: int) -> dict:
         device="cpu",
         backend="captum",
         integration="riemann_middle",
+        integration_batch_size=8 if split == "test" else 1,
         training_content_tokens=token_count,
         versions={
             package: version(package) for package in ("torch", "transformers", "captum", "pandas")
@@ -252,17 +274,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", choices=MODELS, required=True)
     parser.add_argument("--per-class", type=int, default=2)
+    parser.add_argument("--split", choices=("val", "test"), default="val")
     parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     if args.per_class < 1 or args.threads < 1:
         parser.error("per-class and threads must be positive")
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
-    report = evaluate(args.dataset, args.per_class)
+    report = evaluate(args.dataset, args.per_class, split=args.split)
     output = (
         PROJECT_ROOT
         / "results/large/transformer_ig_ablations"
-        / f"val_per_class_{args.per_class}"
+        / f"{args.split}_per_class_{args.per_class}"
         / f"{args.dataset}.json"
     )
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -53,7 +53,7 @@ tectonic main.tex
 # albo: latexmk -xelatex main.tex
 ```
 
-## Odtworzenie porównania uwagi i IG (H2)
+## Odtworzenie analiz hipotez H1–H4
 
 Po odtworzeniu sześciu checkpointów DistilBERT z rejestru `app.models`, prób `data/processed/xai/full_v1/{sst2,snli}` i zweryfikowanych publikacji XAI SST-2 oraz SNLI uruchom w katalogu repozytorium:
 
@@ -62,6 +62,19 @@ uv run python -m scripts.evaluate_attention_agreement
 ```
 
 Skrypt wyznacza surową uwagę na CPU, weryfikuje rollout i zapisuje podsumowanie w [`results/attention_agreement.json`](results/attention_agreement.json). Wyniki dla poszczególnych wejść trafiają do `results/large/attention_agreement/examples.jsonl`.
+
+Ablacje IG na niezależnej próbie testowej (H1) wymagają lokalnych danych `train.parquet`, `test.parquet` i checkpointów z seedem 42. Diagnostyka perturbacji (H3) oraz porównanie segmentów NLI (H4) korzystają z tych samych zweryfikowanych publikacji XAI co raport.
+
+```bash
+for dataset in sst2 snli polemo2 cdsc_e; do
+  uv run python -m scripts.evaluate_transformer_ig_ablations --dataset "$dataset" --split test --per-class 8
+done
+uv run python -m scripts.export_web_ig_ablations --test-summary
+uv run python -m scripts.evaluate_perturbation_shift
+uv run python -m scripts.evaluate_nli_segment_perturbation
+```
+
+Podsumowania są w [`results/transformer_ig_test_ablations.json`](results/transformer_ig_test_ablations.json), [`results/perturbation_shift.json`](results/perturbation_shift.json) i [`results/nli_segment_perturbation.json`](results/nli_segment_perturbation.json). Szczegółowe wyniki trafiają do `results/large/`.
 
 ## Dane i baseline’y (Sprint 1)
 

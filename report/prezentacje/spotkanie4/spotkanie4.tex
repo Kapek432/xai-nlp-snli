@@ -340,7 +340,7 @@ SNLI & $-49{,}4$ ($n=6$) & $-15{,}1$ ($n=24$) \\
 \begin{itemize}
 \item Podmiana przesłanki może zmienić rzeczywistą relację zdań.
 \item e-SNLI obejmuje poprawne predykcje jednego modelu i mierzy zgodność z adnotacjami.
-\item Ablacje obejmują walidację i jeden seed treningu na zbiór.
+\item Ablacje obejmują małe próby walidacyjne i testowe oraz jeden seed treningu na zbiór.
 \item Zgodność z rankingiem IG zależy od tego, czy uwzględniamy znak wkładu.
 \end{itemize}
 \end{frame}
@@ -363,6 +363,46 @@ SNLI & 0,086--0,135 & 0,115--0,127 & $-0{,}012$ do $+0{,}029$ \\
 \item \textbf{IG bez znaku.} W SNLI rollout zyskuje 0,062--0,076 punktu korelacji we wszystkich trzech checkpointach.
 \end{itemize}
 \smallnote{Zakresy obejmują wyniki dla seedów 42, 43 i 44. $\rho$ mierzy zgodność kolejności słów, a wierność mierzymy osobno przez perturbacje.}
+\end{frame}
+
+\begin{frame}{H3: czy nietypowość tekstu wyjaśnia reakcję modelu?}
+\begin{block}{Pomiar}
+Model bigramowy uczymy na oryginalnych tekstach. Sprawdzamy, jak zmienia się przewidywalność słów po usunięciu lub maskowaniu.
+\end{block}
+\begin{itemize}
+\item Maskowanie zwiększa nietypowość bardziej niż usuwanie we wszystkich czterech zbiorach, zarówno w comp., jak i suff.
+\item Na tym samym wejściu metody z większym wzrostem nietypowości po zmianie delete na mask nie dawały systematycznie większej zmiany predykcji.
+\end{itemize}
+\smallnote{250 wejść na zbiór, siedem metod, próg 20\%, jeden checkpoint na zbiór. Korelacje dotyczą nietypowości leksykalnej.}
+\end{frame}
+
+\begin{frame}{Co zmienia perturbacja samej hipotezy?}
+\small
+Usuwamy lub maskujemy tę samą liczbę słów wysoko ocenionych przez IG. Zmieniamy tylko jeden segment pary.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Zbiór & Usuwanie (p.p.) & Maskowanie (p.p.) \\
+\midrule
+SNLI & $+22{,}5$ & $+22{,}2$ \\
+CDSC-E & $+17{,}1$ & $+7{,}8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Wynik.} W obu zbiorach model mocniej reagował na perturbację wybranych słów hipotezy niż na perturbację słów przesłanki.
+\smallnote{Tabela pokazuje różnicę spadku prawdopodobieństwa klasy, hipoteza minus przesłanka. Po 250 par i jeden checkpoint na zbiór.}
+\end{frame}
+
+\begin{frame}{H1: redukcja embeddingu zmienia wybór słów}
+\begin{block}{Co porównujemy}
+Dla każdego tokenu IG zwraca wektor wkładów. Sumę jego wymiarów zastępujemy najsilniejszą składową z zachowaniem znaku. Pozostałe ustawienia są stałe.
+\end{block}
+\begin{itemize}
+\item Zmienił się zestaw czołowych 20\% słów w \textbf{94 z 96 wejść testowych}.
+\item Na CDSC-E comp. przy usuwaniu 20\% słów zmieniło się o $-33{,}4$ p.p.
+\item Błąd zupełności był identyczny. Redukcja dotyczy rankingu słów po obliczeniu IG.
+\end{itemize}
+\smallnote{Po osiem wejść na klasę w każdym zbiorze. Punkt odniesienia IG testujemy oddzielnie. Jego efekt zależy od zbioru i próby.}
 \end{frame}
 
 \begin{frame}{Pytania}

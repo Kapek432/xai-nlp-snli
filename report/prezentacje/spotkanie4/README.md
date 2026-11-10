@@ -1,6 +1,6 @@
 # Spotkanie 4 - materiały
 
-- [Prezentacja PDF](spotkanie4.pdf) - 29 slajdów w motywie AGH, proporcje 16:9.
+- [Prezentacja PDF](spotkanie4.pdf) - 32 slajdy w motywie AGH, proporcje 16:9.
 - [Źródło LaTeX Beamer](spotkanie4.tex) - edytowalna prezentacja.
 - [Plan mówienia](Spotkanie4%20-%20plan%20m%C3%B3wienia.md) - objaśnienia slajdów i scenariusz demonstracji.
 
@@ -29,3 +29,5 @@ Wykres podmiany wymaga lokalnych podsumowań w `results/large/premise_attributio
 - Slajdy 18-20 korzystają z `web/public/xai-esnli-agreement.json`. Wartości uwzględniają wykluczenie kropek dołączonych do końca słowa.
 - Slajdy 21-24 zestawiają pilotaż oraz rozszerzoną walidację z `results/large/transformer_ig_ablations/`. Większa próba zawiera wejścia z pilotażu.
 - Slajd 25 odpowiada zakładkom dostępnym w aplikacji. Plan mówienia wskazuje slajdy zastępcze na wypadek problemu z demonstracją.
+
+- Slajdy 28-31 wykorzystują podsumowania `results/attention_agreement.json`, `results/perturbation_shift.json`, `results/nli_segment_perturbation.json` i `results/transformer_ig_test_ablations.json`.

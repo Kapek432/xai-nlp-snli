@@ -25,6 +25,7 @@ def _integrate(
     *,
     backend: IgBackend,
     n_steps: int,
+    integration_batch_size: int = 1,
 ) -> Tensor:
     if backend == "captum":
         from captum.attr import IntegratedGradients
@@ -36,7 +37,7 @@ def _integrate(
                 baselines=baseline,
                 n_steps=n_steps,
                 method="riemann_middle",
-                internal_batch_size=1,
+                internal_batch_size=integration_batch_size,
             )
             .detach()
         )
@@ -61,6 +62,8 @@ def _explain_one(
     task: str,
     score: Score,
     aggregation: Aggregation,
+    embedding_reduction: Literal["sum", "signed_max"],
+    integration_batch_size: int,
 ) -> Explanation:
     started = perf_counter()
     batch = model.encode_for_attribution([item])  # type: ignore[arg-type]
@@ -76,11 +79,22 @@ def _explain_one(
         logits = model.attribution_logits(embedded, batch)
         return (logits.softmax(-1) if score == "probability" else logits)[:, target_index]
 
-    raw = _integrate(forward, actual, baseline, backend=backend, n_steps=n_steps)
+    raw = _integrate(
+        forward,
+        actual,
+        baseline,
+        backend=backend,
+        n_steps=n_steps,
+        integration_batch_size=integration_batch_size,
+    )
     with torch.no_grad():
         output_delta = float((forward(actual) - forward(baseline)).item())
     attribution_sum = float(raw.sum())
-    token_scores = raw.sum(dim=-1)[0].tolist()
+    if embedding_reduction == "signed_max":
+        peak = raw.abs().argmax(dim=-1, keepdim=True)
+        token_scores = raw.gather(-1, peak)[0, :, 0].tolist()
+    else:
+        token_scores = raw.sum(dim=-1)[0].tolist()
     token_words = batch.token_words[0]
     attributions = aggregate_token_scores(
         batch.source_words[0] if batch.source_words is not None else input_words(item),
@@ -129,6 +143,8 @@ def explain_ig(
     task: str = "sst2",
     score: Score = "logit",
     aggregation: Aggregation = "sum",
+    embedding_reduction: Literal["sum", "signed_max"] = "sum",
+    integration_batch_size: int = 1,
 ) -> list[Explanation]:
     """Explain a fixed original class using embedding-space Integrated Gradients.
 
@@ -142,6 +158,8 @@ def explain_ig(
         task: Dataset identifier stored on the explanation.
         score: Explain logits or class probabilities.
         aggregation: Word aggregation; completeness always uses raw embedding attribution.
+        embedding_reduction: Reduce dimensions by sum or signed largest absolute coordinate.
+        integration_batch_size: Captum path batch size for adapters supporting repeated inputs.
 
     Returns:
         Explanations with visible source spans, fixed target and completeness diagnostics.
@@ -156,6 +174,10 @@ def explain_ig(
         raise ValueError("Target must be a nonnegative class index")
     if score not in {"logit", "probability"} or aggregation not in {"sum", "mean", "max"}:
         raise ValueError("Invalid output score or aggregation")
+    if embedding_reduction not in {"sum", "signed_max"}:
+        raise ValueError("Invalid embedding reduction")
+    if type(integration_batch_size) is not int or integration_batch_size < 1:
+        raise ValueError("Integration batch size must be a positive integer")
     if not isinstance(model, GradientModel):
         raise TypeError("Integrated Gradients requires a gradient-capable model adapter")
     return [
@@ -169,6 +191,8 @@ def explain_ig(
             task=task,
             score=score,
             aggregation=aggregation,
+            embedding_reduction=embedding_reduction,
+            integration_batch_size=integration_batch_size,
         )
         for item in texts
     ]

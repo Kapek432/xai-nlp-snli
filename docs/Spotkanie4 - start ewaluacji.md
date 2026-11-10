@@ -233,3 +233,12 @@ W rozszerzonej próbie zwiększenie liczby kroków z 50 do 128 zmniejszyło śre
 
 - [x] Przygotowano prezentację końcową i plan mówienia, w tym scenariusz demonstracji. Materiały są w `report/prezentacje/spotkanie4/`.
 - [ ] Przećwiczyć prezentację i demonstrację.
+
+
+## Weryfikacja hipotez H1–H4
+
+- [x] Porównano rollout i surową uwagę z IG na SST-2 i SNLI dla trzech treningów DistilBERT. Wyniki według znaku i wartości bezwzględnej IG są w `results/attention_agreement.json`.
+- [x] Odtworzono usuwanie i maskowanie dla siedmiu metod na 250 wejściach każdego zbioru i sprawdzono związek różnic nietypowości leksykalnej z reakcją modelu. Wyniki są w `results/perturbation_shift.json`.
+- [x] Porównano perturbację przesłanki i hipotezy przy takim samym budżecie słów wybranych przez IG. Wyniki dla SNLI i CDSC-E są w `results/nli_segment_perturbation.json`.
+
+- [x] Powtórzono ablacje IG na niezależnych 96 wejściach testowych z czterech zbiorów i porównano redukcję wymiarów embeddingu. Zweryfikowane podsumowanie jest w `results/transformer_ig_test_ablations.json`.

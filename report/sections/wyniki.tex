@@ -187,6 +187,29 @@ CDSC-E & Maskowanie & 246 & 26,5 [21,6; 31,5] & -34,3 [-38,0; -30,5] \\
 
 B uzyskał wyższe comp. na obu zbiorach przy obu perturbacjach. Znak różnicy suff. zależał od perturbacji. Po usunięciu pozostałych słów prawdopodobieństwo klasy spadało w B bardziej niż w A, a po ich zamaskowaniu spadało mniej. Ten kierunek różnic utrzymał się po ograniczeniu porównania do par, dla których oba modele przewidziały tę samą klasę (178 par SNLI i 184 pary CDSC-E). Przedziały są warunkowe względem ustalonych checkpointów i par z zaakceptowanym IG.
 
+\subsection{Perturbacje a odchylenie od danych treningowych}\label{sec:wyniki-h3}
+
+Usuwanie i maskowanie zwiększały średnią nietypowość leksykalną względem oryginalnych wejść we wszystkich zbiorach, przy czym wzrost dla maskowania był większy. Nadwyżka wynosiła 1,80--2,37 nata na token dla comp. i 3,88--5,57 dla suff. Wszystkie przedziały dla tej różnicy leżały powyżej zera. Większe odchylenie maskowania względem usuwania nie wiązało się jednak systematycznie z większą bezwzględną zmianą predykcji. Średnie korelacje wewnątrz wejścia były bliskie zera lub ujemne (tab.~\ref{tab:perturbation-shift}).
+
+\begin{table}[H]
+\centering\small
+\caption{Maskowanie minus usuwanie przy progu 20\%. Po lewej różnica nietypowości leksykalnej w natach na token. Po prawej średnia korelacja tej różnicy z różnicą w sile reakcji modelu na perturbację, z punktowym przedziałem 95\%. Po 250 wejść na zbiór.}
+\label{tab:perturbation-shift}
+\begin{tabular}{lrrll}
+\toprule
+& \multicolumn{2}{c}{Różnica nietypowości} & \multicolumn{2}{c}{Korelacja z reakcją} \\
+Zbiór & Comp. & Suff. & Comp. & Suff. \\
+\midrule
+SST-2 & 1,89 & 5,20 & $-0{,}01$ [$-0{,}07$; $0{,}06$] & $0{,}04$ [$-0{,}02$; $0{,}11$] \\
+SNLI & 2,37 & 5,57 & $-0{,}06$ [$-0{,}11$; $-0{,}001$] & $0{,}00$ [$-0{,}06$; $0{,}05$] \\
+PolEmo2.0-IN & 1,87 & 4,87 & $-0{,}06$ [$-0{,}11$; $-0{,}001$] & $-0{,}08$ [$-0{,}13$; $-0{,}03$] \\
+CDSC-E & 1,80 & 3,88 & $-0{,}01$ [$-0{,}07$; $0{,}04$] & $-0{,}14$ [$-0{,}19$; $-0{,}09$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W odwróconych parach metod zgodność kierunku odchylenia z kierunkiem różnicy metryki po maskowaniu wynosiła od 46,5\% do 56,6\%. Dla suff. w SST-2 przedział punktowy wyniósł 51,3--61,6\%, czyli w tym przypadku zgodność była częstsza niż 50\%. Wynik zależał od zadania i metryki, bez jednolitej przewagi takiego kierunku w całym porównaniu.
+
 \subsection{Zgodność rollout i surowej uwagi z IG}\label{sec:wyniki-h2}
 
 Dla rankingu IG ze znakiem średnia korelacja rollout z IG wynosi od 0,173 do 0,201 w SST-2 oraz od 0,115 do 0,127 w SNLI. W pięciu z sześciu porównań rollout uzyskał niższą średnią niż surowa uwaga. Przedziały różnicy leżą w całości poniżej zera dla SST-2 przy seedzie 44 i powyżej zera dla SNLI przy seedzie 42. W czterech pozostałych porównaniach obejmują zero (tab.~\ref{tab:h2-attention}).
@@ -238,6 +261,9 @@ Przy seedzie treningu 42 większy udział hipotezy w atrybucjach wiązał się z
 W SNLI trafność modelu widzącego tylko hipotezę wyniosła 79,2\% w grupie wyższej pewności i 44,8\% w grupie niższej. Średni spadek prawdopodobieństwa DistilBERT wyniósł odpowiednio 49,1 i 57,1~p.p. W CDSC-E trafność TF-IDF wyniosła 75,2\% i 72,8\%, a spadek dla HerBERT 26,2 i 19,9~p.p. Każda grupa liczyła 125 par.
 
 Średnia zgodność top 3 dla IG z rankingiem TF-IDF wyniosła 53,2\% na 227 parach SNLI i 36,2\% na 244 parach CDSC-E. Dla rankingu losowego zakresy między seedami wyniosły 51,1--53,2\% oraz 37,7--39,1\%. Na tej wspólnej puli słów IG nie wykazało wyraźnej przewagi nad kontrolą losową.
+
+\paragraph{Perturbowanie pojedynczego segmentu.}
+Dla tych samych 250 par na zbiór i checkpointu z seedem 42 wybieramy najwyżej ocenione przez IG słowa osobno w przesłance i w hipotezie. Budżet to 20\% widocznych słów całej pary, zaokrąglone w górę i ograniczone długością krótszego widocznego segmentu. Perturbujemy tylko wybrany segment i mierzymy spadek prawdopodobieństwa pierwotnej klasy. W SNLI perturbacja hipotezy dawała średnio większy spadek niż perturbacja przesłanki o 22,5~p.p. przy usuwaniu (95\% PU 13,6--31,5) i o 22,2~p.p. przy maskowaniu (13,4--31,0). W CDSC-E różnice wyniosły odpowiednio 17,1~p.p. (9,6--24,7) i 7,8~p.p. (1,4--14,6). Wynik opisuje reakcję na perturbacje wybranych słów przy zrównanym budżecie. Podmiana całej przesłanki mierzy reakcję na inną interwencję.
 
 \subsection{Zgodność z ludzkimi zaznaczeniami w e-SNLI}
 
@@ -351,3 +377,26 @@ CDSC-E & 1,0 & -12,4 & 0,2 & 0,0 & -8,7 \\
 \end{table}
 
 Efekt baseline'u zależał od próby. W pilotażu przejście z PAD na zero zwiększyło comp. na SST-2 o 20,7~p.p., a na SNLI zmniejszyło je o 49,4~p.p. Po rozszerzeniu próby zmiany wyniosły odpowiednio około 0 i $-15{,}1$~p.p. W obu przypadkach punktowy przedział 95\% dla sparowanej różnicy obejmował zero. Zmiana skali z logitu na prawdopodobieństwo obniżyła comp. w tej konfiguracji na PolEmo2.0-IN o 12,5~p.p. (95\% od $-24{,}2$ do $-3{,}2$) i na CDSC-E o 8,7~p.p. (od $-18{,}8$ do $-0{,}9$). Przedziały pochodzą z 1000 losowań wejść z powtórzeniami i opisują pojedyncze kontrasty przy ustalonym checkpointcie. Próby są zbalansowane według klas i służą ocenie wrażliwości ustawień na walidacji.
+
+\subsection{Ablacje IG na niezależnej próbie testowej}\label{sec:wyniki-h1}
+
+Na teście porównaliśmy 11 ustawień IG na 96 wejściach, po osiem na klasę. Przejście z sumy wymiarów embeddingu na największą składową bezwzględną z zachowaniem znaku zmieniło zestaw czołowych 20\% słów w 94 z 96 wejść. Comp. zmalało we wszystkich ośmiu porównaniach (cztery zbiory, dwie perturbacje), a w 5 z nich górna granica punktowego przedziału 95\% leżała poniżej zera. Błąd zupełności pozostał identyczny, bo obie redukcje korzystają z tego samego tensora atrybucji.
+
+\begin{table}[H]
+\centering\small
+\caption{Zmiana wierności IG po zastąpieniu sumy wymiarów embeddingu najsilniejszą składową ze znakiem. W kolumnie „Zmiana słów” podano liczbę wejść, dla których zmienił się zestaw czołowych 20\% słów. Różnice comp. i suff. wyrażono w p.p. względem sumy.}
+\label{tab:embedding-reduction-test}
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+Zbiór & Zmiana słów & Comp. & Suff. & Comp. & Suff. \\
+\midrule
+SST-2 & 15/16 & $-24{,}1$ & $+27{,}9$ & $-21{,}4$ & $+27{,}5$ \\
+SNLI & 23/24 & $-22{,}7$ & $+5{,}2$ & $-22{,}5$ & $-0{,}4$ \\
+PolEmo2.0-IN & 32/32 & $-40{,}4$ & $+24{,}6$ & $-41{,}4$ & $+26{,}1$ \\
+CDSC-E & 24/24 & $-33{,}4$ & $+42{,}2$ & $-35{,}0$ & $+33{,}8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Efekt zmiany baseline'u z PAD na zero dla comp. przy usuwaniu 20\% słów wyniósł $+14{,}9$~p.p. w SST-2 i $-22{,}2$~p.p. w SNLI. W obu przypadkach punktowe przedziały 95\% obejmowały zero. Kierunek oszacowania zależał od zbioru, a wielkość efektu zmieniała się między próbami. Przejście z 50 do 128 kroków zmniejszyło średni błąd zupełności we wszystkich czterech zbiorach testowych. Raportujemy błąd zupełności oddzielnie od wierności, którą mierzymy na słowach po redukcji i agregacji.

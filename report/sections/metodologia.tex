@@ -1,6 +1,6 @@
 \section{Metodologia i dane}\label{sec:metodologia}
 
-Protokół obejmuje dobór danych i modeli, ocenę jakości predykcji, porównanie wyjaśnień oraz planowaną diagnostykę zależności modeli NLI od hipotezy. Ustawienia modeli i metod dobieramy na zbiorach treningowych i walidacyjnych; zbiory testowe służą końcowej ocenie.
+Protokół obejmuje dobór danych i modeli, ocenę jakości predykcji, porównanie wyjaśnień oraz diagnostykę zależności modeli NLI od hipotezy. Ustawienia modeli i metod dobieramy na zbiorach treningowych i walidacyjnych; zbiory testowe służą końcowej ocenie.
 
 \subsection{Zbiory danych}
 
@@ -31,7 +31,7 @@ Porównanie obejmuje trzy poziomy złożoności:
 
 Zaimplementowano Integrated Gradients, LIME, SHAP w wariancie PermutationExplainer oraz attention rollout dla transformerów; ich podstawy opisano w podrozdz.~\ref{sec:metody}. Punkty odniesienia stanowią losowe ważności, usuwanie pojedynczych słów, gradient $\times$ wejście i dokładne wkłady cech modelu liniowego $a_i=w_i x_i$, obliczane w skali logitu.
 
-W NLI perturbacje obejmują łącznie oba zdania, dzięki czemu otrzymujemy jedno wyjaśnienie pary. Perturbowanie wyłącznie hipotezy jest planowaną ablacją. Dla IG punktem odniesienia są embeddingi dopełnienia na pozycjach tokenów treści; tokeny specjalne pozostają bez zmian. W badaniu Transformerów IG korzysta z 50 kroków w Captum. IG i gradient $\times$ wejście wyjaśniają logit, a wkłady podsłów sumujemy na poziomie słów. LIME wykorzystuje 500 próbek, a SHAP ma budżet 2049 ewaluacji. Okluzja, LIME i SHAP tworzą wyjaśnienia z użyciem usuwania słów. Gotowe rankingi wszystkich metod oceniamy osobno przez usuwanie i maskowanie.
+W NLI perturbacje obejmują łącznie oba zdania, dzięki czemu otrzymujemy jedno wyjaśnienie pary. W dodatkowej ablacji NLI perturbujemy pojedynczy segment przy takim samym budżecie słów dla przesłanki i hipotezy. Dla IG punktem odniesienia są embeddingi dopełnienia na pozycjach tokenów treści; tokeny specjalne pozostają bez zmian. W badaniu Transformerów IG korzysta z 50 kroków w Captum. IG i gradient $\times$ wejście wyjaśniają logit, a wkłady podsłów sumujemy na poziomie słów. LIME wykorzystuje 500 próbek, a SHAP ma budżet 2049 ewaluacji. Okluzja, LIME i SHAP tworzą wyjaśnienia z użyciem usuwania słów. Gotowe rankingi wszystkich metod oceniamy osobno przez usuwanie i maskowanie.
 
 \subsection{Metryki oceny wyjaśnień}
 
@@ -41,7 +41,15 @@ Wierność oceniamy miarami \emph{comprehen\-siveness} i \emph{suffi\-ciency} z 
 
 Z ludzkich zaznaczeń i z puli pozycji dla metod usuwamy kropki stojące bez odstępu na końcu tokenu ze słowem, np.\ kropkę w \emph{snow.} Z pozostałych $n$ pozycji całej pary wybieramy $\lceil 0{,}2n\rceil$ pozycji o najwyższych atrybucjach ze znakiem. Miary \emph{precision} i \emph{recall} opisują odpowiednio udział trafień wśród pozycji wskazanych przez metodę oraz udział trafień wśród pozycji zaznaczonych przez ludzi. IoU to stosunek liczby wspólnych pozycji do liczby pozycji w sumie obu zbiorów. Te same wybory filtrujemy do przesłanki lub hipotezy. Średnie liczymy po parach z określoną wartością miary, pomijając przypadki z zerowym mianownikiem. Raport zapisuje liczebności i wyniki także według klas. Punktowe przedziały 95\% wyznaczamy z 1000 losowań par z powtórzeniami.
 
-\paragraph{Powtórzenia i analiza wrażliwości.} XAI Transformerów wykonano dla trzech niezależnych treningów na zbiór i trzech seedów każdej metody losowej na checkpoint. Metody deterministyczne obliczano raz na checkpoint. Zmienność treningów i metod uwzględniamy przez porównanie osobnych ustawień. Do dalszych eksperymentów pozostają ablacje agregacji ważności, punktu odniesienia IG, skali wyjścia i liczby kroków IG.
+\paragraph{Powtórzenia i analiza wrażliwości.} XAI Transformerów wykonano dla trzech niezależnych treningów na zbiór i trzech seedów każdej metody losowej na checkpoint. Metody deterministyczne obliczano raz na checkpoint. Zmienność treningów i metod uwzględniamy przez porównanie osobnych ustawień. W osobnych ablacjach zmieniamy agregację podsłów, punkt odniesienia IG, skalę wyjścia i liczbę kroków IG. Na niezależnej próbie testowej powtarzamy te porównania i dodatkowo zmieniamy redukcję wymiarów embeddingu.
+
+\paragraph{Ablacje IG na teście (H1).}
+Z każdego zbioru testowego losujemy po osiem wejść z każdej klasy (seed 42), odrębnie od wcześniej badanych wejść walidacyjnych. Używamy jednego checkpointu na zbiór (seed treningu 42). Powtarzamy jednoczynnikowe kontrasty walidacyjne i dodajemy osobny wariant redukcji wymiarów embeddingu. Zamiast sumy składowych wektora IG tokenu wybieramy składową o największej wartości bezwzględnej wraz z jej znakiem. Dopiero potem łączymy wyniki podsłów w słowa. W obu wariantach błąd zupełności pochodzi z pełnego tensora IG. Porównania wierności są sparowane względem wejścia i pierwotnej klasy modelu. Liczymy punktowe przedziały bootstrap z 1000 powtórzeń.
+
+\paragraph{Odchylenie od rozkładu tekstów treningowych (H3).}
+Zgodnie z motywacją \cite{hase2021} sprawdzamy, czy zmiana rodzaju perturbacji zwiększa nietypowość tekstu i czy większe odchylenie wiąże się z większą zmianą predykcji. Na oryginalnych tekstach treningowych każdego zbioru dopasowujemy słowny model bigramowy. Normalizujemy wielkość liter, zachowujemy interpunkcję i wspólny symbol maski, a słowa o częstości poniżej dwóch zamieniamy na symbol nieznanego słowa. Prawdopodobieństwa bigramów wygładzamy rozkładem unigramów (waga 10, dodanie jednego do liczników unigramów). Segmenty par NLI mają osobne granice. Odchylenie to wzrost średniego ujemnego logarytmu prawdopodobieństwa tokenów względem widocznego dla klasyfikatora fragmentu tekstu oryginalnego, w natach na token.
+
+Odtwarzamy zapisane perturbacje dla 250 wspólnych wejść każdego zbioru, siedmiu metod, seedu treningu 42 i seedu metod losowych 101. Ustalamy próg 20\%, analizujemy osobno comp. i suff. Na każdym wejściu obliczamy dla każdej metody różnicę odchylenia mask minus delete oraz różnicę bezwzględnych zmian prawdopodobieństwa pierwotnej klasy mask minus delete. Mierzymy korelację Spearmana tych różnic pomiędzy metodami wewnątrz wejścia, po czym uśredniamy korelacje. Dodatkowo analizujemy pary metod, dla których kolejność wyników odwraca się między delete i mask. Sprawdzamy, czy metoda o wyższej wartości comp. lub suff. po maskowaniu miała również większy wzrost nietypowości. Remisy pomijamy, a odsetki uśredniamy po wejściach z co najmniej jednym takim odwróceniem. Punktowe przedziały 95\% wyznaczamy z 1000 losowań wejść z powtórzeniami.
 
 \paragraph{Zgodność uwagi z IG (H2).}
 Dla DistilBERT porównujemy surową uwagę i rollout z IG osobno na 250 wspólnych wejściach testowych SST-2 i 250 parach SNLI, dla seedów treningu 42, 43 i 44. Surową uwagę definiujemy jako średnią po głowach w ostatniej warstwie, odczytaną z wiersza \texttt{[CLS]}. Rollout składa macierze kolejnych warstw z uwzględnieniem połączeń resztkowych \cite{abnar2020}. Obie metody opisują uwagę niezależnie od klasy. IG liczymy dla logitu klasy przewidzianej przez dany checkpoint, z baseline'em \texttt{[PAD]} i 50 punktami całkowania (Captum). Wykorzystujemy opublikowane wyniki IG i rollout. Surową uwagę wyznaczamy z tych samych wag, sprawdzając zgodność odtworzonego rollout z zapisanymi wynikami. Porównujemy te same widoczne wystąpienia słów po zsumowaniu wkładów podsłów i pominięciu znaczników specjalnych.
@@ -83,7 +91,7 @@ Modele & TF-IDF z regresją logistyczną, BiLSTM, DistilBERT i HerBERT \\
 Kontrola NLI & Dodatkowy model otrzymujący wyłącznie hipotezę \\
 Kodowanie NLI & Wspólne i osobne kodowanie zdań w BiLSTM \\
 Embeddingi & Uczone od zera, GloVe dla EN, fastText dla EN/PL \\
-Perturbacje & Usuwanie i maskowanie tokenów; oba zdania NLI, osobna hipoteza w planowanej ablacji \\
+Perturbacje & Usuwanie i maskowanie tokenów; oba zdania NLI oraz każdy segment osobno w ablacji \\
 Ocena wyjaśnień & Wierność, koszt obliczeń oraz zgodność z zaznaczeniami e-SNLI \\
 Analiza wrażliwości & Agregacja, punkt odniesienia, skala wyjścia i liczba kroków IG \\
 \bottomrule

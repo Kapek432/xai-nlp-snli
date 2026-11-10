@@ -1,6 +1,6 @@
 # Spotkanie 4 - plan mówienia
 
-Materiał do 29 slajdów. Scenariusz demonstracji jest przy slajdzie 25. W rozmowie o wynikach rozróżniamy pary testowe, wejścia walidacyjne i przypadki model-wejście.
+Materiał do 32 slajdów. Scenariusz demonstracji jest przy slajdzie 25. W rozmowie o wynikach rozróżniamy pary testowe, wejścia walidacyjne i przypadki model-wejście.
 
 ### 1. Strona tytułowa
 
@@ -108,7 +108,7 @@ RQ1 i RQ4 podsumowujemy przez wspólne wzorce i różnice między zadaniami. Dla
 
 ### 27. Granice wniosków
 
-Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji. Zależność kolejności metod od perturbacji jest widoczna, ale H3 zawiera również osobne pytanie o mechanizm związany z wejściami spoza rozkładu.
+Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji i teście dla jednego checkpointu na zbiór. Miara H3 opisuje nietypowość leksykalną, której częścią jest obecność rzadkiego znacznika maski.
 
 ### 28. H2: czy rollout jest bliżej IG niż surowa uwaga?
 
@@ -116,6 +116,18 @@ Porównujemy kolejność słów na 250 tych samych wejściach na zbiór, osobno 
 
 Przy IG ze znakiem na początku rankingu są słowa najsilniej wspierające przewidzianą klasę. Rollout ma niską średnią zgodność z tym rankingiem. Jest wyżej od surowej uwagi tylko w SNLI przy seedzie 42. W czterech z sześciu porównań przedziały obejmują zero. Dla SST-2 przy seedzie 44 rollout wypada wyraźnie słabiej. Gdy sortujemy po sile wkładu IG niezależnie od znaku, w SNLI rollout ma wyższą średnią korelację dla wszystkich trzech seedów. To częściowe wsparcie H2 i wynik dotyczący zgodności rankingów.
 
-### 29. Pytania
+### 29. H3: czy nietypowość tekstu wyjaśnia reakcję modelu?
+
+Uczymy model kolejności słów wyłącznie na oryginalnych tekstach treningowych. Jeśli sekwencja słów staje się trudniejsza do przewidzenia po perturbacji, wynik nietypowości rośnie. Maskowanie dawało większy wzrost niż usuwanie w każdym zbiorze. Następnie na każdym wejściu porównujemy siedem metod i pytamy, czy większy wzrost nietypowości idzie w parze z większą zmianą prawdopodobieństwa. Korelacje są bliskie zera albo ujemne. Ten test nie potwierdza przewidywanego mechanizmu przy zastosowanej mierze.
+
+### 30. Co zmienia perturbacja samej hipotezy?
+
+W każdym segmencie wybieramy słowa według IG, a liczba zmienianych słów jest taka sama. W tabeli jest różnica między spadkiem po zmianie hipotezy a spadkiem po zmianie przesłanki. Dodatnie wartości oznaczają silniejszą reakcję na zmianę hipotezy. Porównujemy wybrane słowa przy równym budżecie, podczas gdy wcześniejszy slajd o podmianie dotyczy całej przesłanki.
+
+### 31. H1: redukcja embeddingu zmienia wybór słów
+
+Dla każdego tokenu dostajemy wektor wkładów. Możemy zsumować wszystkie składowe lub wziąć tę o największej wartości bezwzględnej ze znakiem. To odrębne od późniejszego łączenia podsłów. Na teście zestaw czołowych 20% słów zmienia się w 94 z 96 wejść. Comp. przy usuwaniu 20% słów w CDSC-E spada o 33,4 p.p. Kompletność obliczamy z pełnego wektora, więc sam sposób tworzenia rankingu jej nie zmienia. Porównanie PAD z zerem daje różne wyniki w zależności od zbioru i próby.
+
+### 32. Pytania
 
 W pytaniach można wrócić do tabeli prób na slajdzie 4, do definicji comp. i suff. na slajdzie 6 albo do przykładu e-SNLI na slajdzie 20. Szczegółowe źródła i komendy odtwarzania są w README materiałów.

@@ -162,6 +162,28 @@ def test_completeness_is_measured_before_subword_aggregation(backend, aggregatio
     assert result.metadata["convergence_delta"] == 0
 
 
+def test_signed_max_keeps_coordinate_sign_without_changing_completeness():
+    class TwoCoordinates(AnalyticalModel):
+        def attribution_embeddings(self, batch):
+            actual, _ = super().attribution_embeddings(batch)
+            actual = torch.cat((actual, -2 * actual), dim=-1)
+            return actual, torch.zeros_like(actual)
+
+    options = dict(target=0, n_steps=8)
+    default = explain_ig(TwoCoordinates(), ["2 3"], **options)[0]
+    reduced = explain_ig(
+        TwoCoordinates(),
+        ["2 3"],
+        **options,
+        embedding_reduction="signed_max",
+        integration_batch_size=4,
+    )[0]
+    np.testing.assert_allclose(default.importances(), [-4, -6], atol=1e-12)
+    np.testing.assert_allclose(reduced.importances(), [-8, -12], atol=1e-12)
+    assert reduced.metadata["attribution_sum"] == default.metadata["attribution_sum"]
+    assert reduced.metadata["convergence_delta"] == 0
+
+
 @pytest.mark.parametrize("backend", ["own", "captum"])
 def test_target_stays_fixed_when_winning_class_changes_along_path(backend):
     class SwitchingModel(AnalyticalModel):

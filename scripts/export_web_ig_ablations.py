@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 
@@ -11,6 +12,11 @@ from scripts.evaluate_transformer_ig_ablations import K_VALUES, MODELS, REMOVALS
 
 INPUT = PROJECT_ROOT / "results/large/transformer_ig_ablations"
 RUNNER = "scripts/evaluate_transformer_ig_ablations.py"
+# Historical validation runs predate the independent test protocol.
+VALIDATION_RUNNER = {
+    "sha256": "3a5d38f4b35bcbd809e2d90dc58f74f3c07436f1f605e680003791c2f9b3936d",
+    "size": 10411,
+}
 EXPECTED_N = {"sst2": 16, "snli": 24, "polemo2": 32, "cdsc_e": 24}
 EXPECTED_KEYS = {
     "reference",
@@ -23,15 +29,21 @@ EXPECTED_KEYS = {
 }
 
 
-def _validate(report: dict, dataset: str, per_class: int, runner: dict) -> dict:
+def _validate(
+    report: dict, dataset: str, per_class: int, runner: dict, *, split: str = "val"
+) -> dict:
+    expected_keys = EXPECTED_KEYS | (
+        {"embedding_reduction:signed_max"} if split == "test" else set()
+    )
+    accepted_runners = [runner, VALIDATION_RUNNER] if split == "val" else [runner]
     if (
         report["dataset"] != dataset
         or report["model"] != MODELS[dataset]
-        or report["split"] != "val"
+        or report["split"] != split
         or report["sample_seed"] != 42
         or report["per_class"] != per_class
-        or report["inputs"][RUNNER] != runner
-        or set(report["records"]) != EXPECTED_KEYS
+        or report["inputs"][RUNNER] not in accepted_runners
+        or set(report["records"]) != expected_keys
     ):
         raise ValueError(f"Unexpected ablation protocol for {dataset}")
     examples = {case["id"]: (case["label"], case["target"]) for case in report["examples"]}
@@ -42,7 +54,7 @@ def _validate(report: dict, dataset: str, per_class: int, runner: dict) -> dict:
         or len(examples) != expected_n
         or any(sum(gold == label for gold, _ in examples.values()) != per_class for label in labels)
     ):
-        raise ValueError(f"Unexpected validation cohort for {dataset}")
+        raise ValueError(f"Unexpected {split} cohort for {dataset}")
     expected_rows = {
         (case, removal, k) for case in examples for removal in REMOVALS for k in K_VALUES
     }
@@ -82,9 +94,63 @@ def _validate(report: dict, dataset: str, per_class: int, runner: dict) -> dict:
     return examples
 
 
+def _export_test_summary(runner):
+    sources = [INPUT / f"test_per_class_8/{dataset}.json" for dataset in MODELS]
+    datasets = {}
+    for dataset, source in zip(MODELS, sources, strict=True):
+        report = json.loads(source.read_text())
+        examples = _validate(report, dataset, 8, runner, split="test")
+        groups = report["records"]
+        for reference, reduced in zip(
+            groups["reference"]["ig"], groups["embedding_reduction:signed_max"]["ig"], strict=True
+        ):
+            if any(
+                reference[key] != reduced[key]
+                for key in ("example_id", "output_delta", "attribution_sum", "convergence_delta")
+            ):
+                raise ValueError(f"Embedding reduction changed raw IG completeness for {dataset}")
+        reference_selections = {
+            (row["example_id"], row["k_percent"]): set(row["selected_indices"])
+            for row in groups["reference"]["metrics"]
+            if row["removal"] == "delete"
+        }
+        changed_at_20 = sum(
+            reference_selections[row["example_id"], 20] != set(row["selected_indices"])
+            for row in groups["embedding_reduction:signed_max"]["metrics"]
+            if row["removal"] == "delete" and row["k_percent"] == 20
+        )
+        datasets[dataset] = {
+            "n": len(examples),
+            "embedding_reduction_changed_top20_n": changed_at_20,
+            "checkpoint_run_id": report["checkpoint_run_id"],
+            "conditions": {
+                key: {
+                    **group,
+                    "metrics": [point for point in group["metrics"] if point["k_percent"] == 20],
+                }
+                for key, group in report["summary"].items()
+            },
+        }
+    _write_json(
+        PROJECT_ROOT / "results/transformer_ig_test_ablations.json",
+        dict(
+            split="test",
+            per_class=8,
+            sources=fingerprint_files(sources, PROJECT_ROOT),
+            datasets=datasets,
+        ),
+    )
+
+
 def main() -> None:
     """Export 10 conditions for each dataset after replaying the saved contrasts."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--test-summary", action="store_true")
+    args = parser.parse_args()
     runner = fingerprint_files([PROJECT_ROOT / RUNNER], PROJECT_ROOT)[RUNNER]
+    if args.test_summary:
+        _export_test_summary(runner)
+        return
     sources = [INPUT / f"val_per_class_{n}/{dataset}.json" for dataset in MODELS for n in (2, 8)]
     fingerprints = fingerprint_files(sources, PROJECT_ROOT)
     datasets = []

@@ -10,11 +10,8 @@
 
 \subsection{Stan hipotez roboczych}
 \begin{description}
-  \item[H1.] Częściowo zbadana. Zmiana baseline’u lub agregacji podsłów zmieniała wierność IG na walidacji. Efekty zależały od zbioru i próby. Agregacja po wymiarze embeddingu pozostaje do sprawdzenia.
+  \item[H1.] Wsparta w zakresie wrażliwości na ustawienia (rozdz.~\ref{sec:wyniki-h1}). Na niezależnej próbie testowej redukcja wymiarów embeddingu zmieniała wybór słów i wierność. Efekty zmiany baseline’u zależały od zbioru i próby.
   \item[H2.] Częściowo wsparta (rozdz.~\ref{sec:wyniki-h2}). Zgodność rollout z IG ze znakiem jest niska (średnia $\rho=0{,}115$--$0{,}201$). Przewidywana przewaga nad surową uwagą występuje w jednym z sześciu porównań średnich. W SNLI rollout zyskuje w każdym z trzech checkpointów przy rankingu według bezwzględnej wartości IG.
-  \item[H3.] Zmiany kolejności metod między usuwaniem a maskowaniem wspierają część hipotezy dotyczącą zależności rankingu od perturbacji. Mechanizm związany z wejściami spoza rozkładu pozostaje do sprawdzenia.
-  \item[H4.] Częściowe wsparcie. Ujemna zależność występowała w części konfiguracji, a wyniki w obrębie klas były zróżnicowane.
+  \item[H3.] Zmiany kolejności metod między usuwaniem a maskowaniem wspierają część hipotezy dotyczącą zależności rankingu od perturbacji. Maskowanie zwiększało nietypowość leksykalną bardziej niż usuwanie we wszystkich zbiorach. Porównanie wewnątrz wejść nie wsparło przewidywania, że większe odchylenie wiąże się z silniejszą reakcją predykcji (rozdz.~\ref{sec:wyniki-h3}).
+  \item[H4.] Częściowe wsparcie. Ujemna zależność występowała w części konfiguracji, a wyniki w obrębie klas były zróżnicowane. Przy równym budżecie perturbacja wybranych słów hipotezy dawała większy średni spadek prawdopodobieństwa niż perturbacja słów przesłanki w obu zbiorach NLI.
 \end{description}
-
-\subsection{Dalsze prace}
-Ewaluację adaptacyjnego IG dla wariantów BiLSTM A i B zakończono na wspólnych parach testowych SNLI i CDSC-E. Rozszerzone ablacje IG dla Transformerów zakończono na walidacji. Dalsza praca może sprawdzić obserwowane efekty na niezależnej próbie testowej.
