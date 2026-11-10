@@ -289,22 +289,40 @@ W pierwszym przykładzie SHAP i attention rollout wybierają \emph{summertime} o
 
 \subsection{Ablacje IG na próbie walidacyjnej}
 
-Pilotaż obejmuje po dwa wejścia z każdej klasy i jeden checkpoint na zbiór (seed 42). Referencja to baseline PAD, suma atrybucji podsłów, logit i 50 kroków reguły punktu środkowego. W każdym z dziewięciu wariantów zmieniamy jeden parametr. Porównujemy dwa inne baseline'y (wektor zerowy i średni embedding tokenów treści z treningu), dwie agregacje (średnia i maksimum według wartości bezwzględnej z zachowaniem znaku), prawdopodobieństwo zamiast logitu oraz 16, 32, 64 i 128 kroków.
+Rozszerzona próba obejmuje po osiem wejść z każdej klasy. Zawiera też wszystkie wejścia z pilotażu (po dwa na klasę). Używamy jednego checkpointu na zbiór (seed 42). Referencja to baseline PAD, suma atrybucji podsłów, logit i 50 kroków reguły punktu środkowego. W każdym z dziewięciu wariantów zmieniamy jeden parametr. Porównujemy wektor zerowy i średni embedding tokenów treści z treningu jako alternatywne baseline'y, średnią i maksimum według wartości bezwzględnej z zachowaniem znaku jako alternatywne agregacje podsłów, prawdopodobieństwo zamiast logitu oraz 16, 32, 64 i 128 kroków. Każdy kontrast liczymy na identycznych wejściach i dla tej samej pierwotnie przewidzianej klasy.
 
 \begin{table}[H]
 \centering\small
-\caption{Średni bezwzględny błąd zupełności IG w pilotażu, w jednostkach logitu. Porównanie zmienia tylko liczbę kroków.}
-\label{tab:transformer-ig-ablation-pilot}
+\caption{Średni bezwzględny błąd zupełności IG w jednostkach logitu na rozszerzonej próbie walidacyjnej. Porównanie zmienia tylko liczbę kroków.}
+\label{tab:transformer-ig-ablation}
 \begin{tabular}{lrrr}
 \toprule
 Zbiór & Wejścia & 50 kroków & 128 kroków \\
 \midrule
-SST-2 & 4 & 0,006 & 0,003 \\
-SNLI & 6 & 1,151 & 0,038 \\
-PolEmo2.0-IN & 8 & 1,178 & 0,162 \\
-CDSC-E & 6 & 0,799 & 0,114 \\
+SST-2 & 16 & 0,0075 & 0,0027 \\
+SNLI & 24 & 0,4047 & 0,0188 \\
+PolEmo2.0-IN & 32 & 1,9103 & 0,1971 \\
+CDSC-E & 24 & 1,4247 & 0,1748 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Na wszystkich czterech próbach błąd zupełności był mniejszy przy 128 krokach. Na SNLI średnie comp. i suff. przy usuwaniu 20\% pozycji były takie same przy obu liczbach kroków. Zmiana baseline'u z PAD na zero przy tym progu zwiększyła średnie comp. o 20,7~p.p. na SST-2 i zmniejszyła je o 49,4~p.p. na SNLI. Wyniki opisują małe próby walidacyjne. Rozszerzenie do ośmiu wejść na klasę jest w toku.
+W obu próbach błąd zupełności był mniejszy przy 128 krokach we wszystkich zbiorach. Na rozszerzonym SNLI średnie comp. i suff. dla 50 i 128 kroków przy usuwaniu 20\% pozycji pozostały takie same. Na CDSC-E różnica suff. wyniosła 8,1~p.p. Mniejszy błąd całkowania może więc zmienić wynik perturbacji, ale zależy to od tego, czy zmieni się wybór słów.
+
+\begin{table}[H]
+\centering\small
+\caption{Zmiana średniego comp. względem referencji po usunięciu 20\% pozycji, w p.p. Każda kolumna zmienia jedno ustawienie.}
+\label{tab:transformer-ig-ablation-contrasts}
+\begin{tabular}{lrrrrr}
+\toprule
+Zbiór & Zero & Śr. embedding & Śr. podsłów & Maks. podsłów & Prawdop. \\
+\midrule
+SST-2 & 0,0 & -5,2 & -10,1 & -5,8 & -4,3 \\
+SNLI & -15,1 & -9,9 & 0,0 & 0,0 & -6,2 \\
+PolEmo2.0-IN & 0,3 & 8,3 & -3,5 & -3,5 & -12,5 \\
+CDSC-E & 1,0 & -12,4 & 0,2 & 0,0 & -8,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Efekt baseline'u zależał od próby. W pilotażu przejście z PAD na zero zwiększyło comp. na SST-2 o 20,7~p.p., a na SNLI zmniejszyło je o 49,4~p.p. Po rozszerzeniu próby zmiany wyniosły odpowiednio około 0 i $-15{,}1$~p.p. W obu przypadkach punktowy przedział 95\% dla sparowanej różnicy obejmował zero. Zmiana skali z logitu na prawdopodobieństwo obniżyła comp. w tej konfiguracji na PolEmo2.0-IN o 12,5~p.p. (95\% od $-24{,}2$ do $-3{,}2$) i na CDSC-E o 8,7~p.p. (od $-18{,}8$ do $-0{,}9$). Przedziały pochodzą z 1000 losowań wejść z powtórzeniami i opisują pojedyncze kontrasty przy ustalonym checkpointcie. Próby są zbalansowane według klas i służą ocenie wrażliwości ustawień na walidacji.

@@ -25,17 +25,3 @@ export const COMP_SUFF_EXAMPLE = [
   { method: "Rollout", comp: 0.22, suff: 0.21 },
   { method: "Losowe", comp: 0.09, suff: 0.33 },
 ]
-
-export const AGGREGATION_ABLATION = [
-  { aggregation: "suma", comp: 0.46 },
-  { aggregation: "średnia", comp: 0.41 },
-  { aggregation: "max |a|", comp: 0.43 },
-]
-
-export const IG_STEPS_ABLATION = [
-  { steps: 10, delta: 0.21 },
-  { steps: 20, delta: 0.09 },
-  { steps: 50, delta: 0.03 },
-  { steps: 100, delta: 0.012 },
-  { steps: 300, delta: 0.004 },
-]

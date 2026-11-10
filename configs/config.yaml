@@ -326,7 +326,7 @@ app:
       description: Precision/recall/IoU wyjaśnień względem ludzkich zaznaczeń.
     - id: ablations
       stage: 5
-      status: locked
+      status: live
       title: Ablacje
       description: Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG.
   models:
