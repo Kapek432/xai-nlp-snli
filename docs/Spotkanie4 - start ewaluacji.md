@@ -111,3 +111,18 @@ uv run python scripts/validate_bilstm_ig_expansion.py --dataset cdsc_e --run
 ```
 
 Polecenie bez `--run` odczytuje i sprawdza zapisany stan. Plany, indeksy i wyniki pojedynczych par trafiają do `results/large/bilstm_ig_expansion/<dataset>/`. Kolejka wznawia pracę od pierwszego niezapisanego przypadku.
+
+## Koszt metod XAI dla BiLSTM A i B
+
+Zmierzyliśmy koszt siedmiu konfiguracji na CPU z czterema wątkami Torch. Użyliśmy checkpointów A i B z fastText i seedem treningu 42. Oba modele w obrębie zbioru dostały tych samych sześć par wybranych według długości z rozszerzonej próby walidacyjnej. Każde wyjaśnienie dotyczy oryginalnie przewidzianej klasy danego modelu. Pomiar obejmuje IG przy 50 krokach z Captum, gradient × wejście, okluzję przez usuwanie i maskowanie, ranking losowy, LIME przy 500 próbach i SHAP z budżetem 2049. Metody losowe używają seedu 101.
+
+Osobno mierzymy czas wyjaśnienia i czas pełnej siatki comp./suff. dla usuwania i maskowania. Pomiar zaczyna się po rozgrzaniu predykcji i obejmuje pierwsze wywołanie każdej metody. Modele uruchamiano w stałej kolejności A, B. Czasy mają charakter opisowy i dotyczą małej próby o długości 15–38 tokenów w SNLI i 16–38 w CDSC-E. IG przy 50 krokach to ustawienie interaktywne. Adaptacyjna kwalifikacja numeryczna IG ma osobny pomiar i inne granice pomiaru czasu.
+
+Na SNLI średni czas wyjaśnienia A i B wyniósł odpowiednio 0,29 i 0,45 s dla IG, 0,15 i 0,18 s dla LIME oraz 0,55 i 0,75 s dla SHAP. Na CDSC-E wyniósł 0,33 i 0,35 s dla IG, 0,15 i 0,17 s dla LIME oraz 0,61 i 0,68 s dla SHAP. Średni czas całej siatki comp./suff. w warunkach tego przebiegu mieścił się między 13 i 37 ms na parę.
+
+```bash
+uv run python -m scripts.benchmark_bilstm_xai --dataset snli
+uv run python -m scripts.benchmark_bilstm_xai --dataset cdsc_e
+```
+
+W katalogu `results/large/bilstm_xai_cost/<dataset>/` zapisano 84 rekordy na zbiór, podsumowanie i manifest wiążący wyniki z checkpointami oraz planem walidacji. Do ewaluacji na teście pozostaje określenie zakresu, w jakim stosujemy adaptacyjny protokół IG i jak raportujemy jego pokrycie.
