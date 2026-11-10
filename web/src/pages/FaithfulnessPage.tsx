@@ -50,6 +50,13 @@ interface DatasetResults {
   n: number
   source: { path: string; sha256: string }
   jobs: { method: string; training_seed: number; method_seed: number | null; points: Point[] }[]
+  cost?: {
+    device: string
+    validation_n: number
+    training_seed: number
+    method_seed: number
+    timings: { method: string; explanation_seconds: number; grid_seconds: number }[]
+  }
 }
 
 interface MethodPoint extends Point {
@@ -98,6 +105,41 @@ function FaithfulnessChart({ points, metric }: { points: MethodPoint[]; metric: 
             ))}
           </LineChart>
         </ResponsiveContainer>
+      </CardContent>
+    </Card>
+  )
+}
+
+function MethodCosts({ cost, points, testN }: {
+  cost: NonNullable<DatasetResults["cost"]>
+  points: MethodPoint[]
+  testN: number
+}) {
+  const seconds = (value: number) => value.toLocaleString("pl-PL", { maximumFractionDigits: 4 })
+  const rows = [...cost.timings].sort((a, b) => a.explanation_seconds - b.explanation_seconds)
+  const metric = (method: string, name: Metric) => {
+    const point = points.find(p => p.method === method && p.metric === name && p.k === 20)
+    return point ? percentPoints(point.estimate) : "—"
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Koszt metod a wierność przy 20% słów</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <p className="text-sm text-muted-foreground">
+          Czasy to średnie na przykład z {cost.validation_n} wejść walidacyjnych na {cost.device}.
+          Pomiar metryk obejmuje całą siatkę progów i obie strategie.
+          Comp. i suff. w tabeli pochodzą z {testN} wspólnych wejść testowych dla wybranej strategii.
+        </p>
+        <SimpleTable rows={rows} columns={[
+          { header: "Metoda", cell: r => SERIES.find(s => s.id === r.method)?.label ?? r.method },
+          { header: "Czas wyjaśnienia (s)", cell: r => seconds(r.explanation_seconds), numeric: true },
+          { header: "Czas pomiaru metryk (s)", cell: r => seconds(r.grid_seconds), numeric: true },
+          { header: "Comp. ↑ (p.p.)", cell: r => metric(r.method, "comprehensiveness"), numeric: true },
+          { header: "Suff. ↓ (p.p.)", cell: r => metric(r.method, "sufficiency"), numeric: true },
+        ]} />
       </CardContent>
     </Card>
   )
@@ -155,6 +197,14 @@ function SavedResults({ datasets }: { datasets: DatasetResults[] }) {
         <FaithfulnessChart metric="comprehensiveness" points={points} />
         <FaithfulnessChart metric="sufficiency" points={points} />
       </div>
+      {dataset.cost && (
+        training === dataset.cost.training_seed && seed === dataset.cost.method_seed
+          ? <MethodCosts cost={dataset.cost} points={points} testN={dataset.n} />
+          : <p className="text-sm text-muted-foreground">
+              Porównanie kosztu z wiernością jest dostępne dla seedu treningu {dataset.cost.training_seed}
+              {" "}i seedu metod losowych {dataset.cost.method_seed}.
+            </p>
+      )}
       <details className="space-y-3 text-sm">
         <summary>Wartości i przedziały 95%</summary>
         <SimpleTable rows={points} columns={[

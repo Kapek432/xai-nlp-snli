@@ -95,6 +95,8 @@ uv run python -m scripts.export_xai_cost_vs_faithfulness
 
 Dla SNLI średni czas wyjaśnienia na próbie walidacyjnej wyniósł 0,12 s dla okluzji, 0,91 s dla LIME i 3,34 s dla SHAP. Przy usuwaniu 20% słów LIME miało wyższą comprehensiveness (92,0 p.p.), a SHAP niższą sufficiency (7,8 p.p.). Na PolEmo2.0-IN średnie czasy LIME i SHAP wyniosły 4,98 s oraz 13,86 s. Czasy uwzględniają koszt pierwszego wywołania metody po rozgrzaniu predykcji. Próba długości i środowisko mogą się różnić między zbiorami, więc porównania kosztu interpretujemy w obrębie zbioru. Pomiary nie szacują średniego czasu na całej populacji testowej.
 
+Zakładka „Wierność wyjaśnień” pokazuje tę tabelę dla wybranego zbioru i strategii. Porównanie jest dostępne przy seedzie treningu 42 i seedzie metod losowych 101. Eksport `uv run python -m scripts.export_web_faithfulness` korzysta z zapisanego CSV i sprawdza, czy wartości comp./suff. przy 20% są zgodne z krzywymi w aplikacji.
+
 ## Pokrycie BiLSTM
 
 Mamy wyniki klasyfikacji dla 15 wariantów BiLSTM i trzech seedów, łącznie 45 checkpointów. Porównanie metod XAI na celowo dobranych parach walidacyjnych obejmuje pięć wariantów B dla SNLI i CDSC-E, po trzy seedy na wariant. Dla IG dostępnych było 81 z 90 par model-wejście. Do pełnej macierzy XAI BiLSTM brakuje ewaluacji na wspólnej próbie testowej. Pierwszy krok to ustalenie protokołu IG dla wariantu B na większej próbie oraz sprawdzenie kosztu metod na wariantach A i B.
