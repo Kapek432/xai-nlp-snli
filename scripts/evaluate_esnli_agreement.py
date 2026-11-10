@@ -26,6 +26,24 @@ TRAINING_SEED = 42
 K_PERCENT = 20
 
 
+def _eligible_positions(item, words):
+    """Exclude periods attached to the end of a whitespace-delimited word."""
+    sentences = dict(zip(SEGMENTS, item, strict=True))
+    return [
+        i
+        for i, word in enumerate(words)
+        if not (
+            word.text == "."
+            and word.start > 0
+            and sentences[word.segment][word.start - 1].isalnum()
+            and (
+                word.end == len(sentences[word.segment])
+                or sentences[word.segment][word.end].isspace()
+            )
+        )
+    ]
+
+
 def _human_positions(annotation, item, words):
     """Project half-open e-SNLI token spans onto original word occurrences."""
     evidence = {}
@@ -136,7 +154,8 @@ def evaluate(source: Path) -> dict:
             continue
 
         words = input_words(item)
-        human = _human_positions(annotation, item, words)
+        eligible = _eligible_positions(item, words)
+        human = _human_positions(annotation, item, words).intersection(eligible)
         if not human:
             exclusions["no_highlights"] += 1
             continue
@@ -160,7 +179,8 @@ def evaluate(source: Path) -> dict:
             exclusions["incomplete_word_coverage"] += 1
             continue
         for (method, seed), values in scores.items():
-            selected = set(top_k_indices(values, K_PERCENT, ranking="signed"))
+            ranked = top_k_indices([values[i] for i in eligible], K_PERCENT, ranking="signed")
+            selected = {eligible[i] for i in ranked}
             for segment in ("pair", *SEGMENTS):
                 scope = {i for i, word in enumerate(words) if segment in ("pair", word.segment)}
                 records.append(
@@ -210,6 +230,7 @@ def evaluate(source: Path) -> dict:
         ),
         training_seed=TRAINING_SEED,
         k_percent=K_PERCENT,
+        position_policy="exclude_attached_word_final_periods",
         cohort_n=len(cases),
         eligible_n=len(cases) - sum(exclusions.values()),
         exclusions=dict(exclusions),
