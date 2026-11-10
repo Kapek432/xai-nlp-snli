@@ -168,9 +168,9 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
               {(row.f1_macro * 100).toFixed(1)}%
             </TableCell>
             <TableCell className="text-right tabular-nums">{row.n.toLocaleString("pl")}</TableCell>
-            <TableCell>{row.seed ?? "—"}</TableCell>
+            <TableCell>{row.seed ?? "-"}</TableCell>
             <TableCell className="max-w-40 truncate text-xs text-muted-foreground" title={row.run_id ?? undefined}>
-              {row.run_id ?? "Historyczny — bez identyfikatora"}
+              {row.run_id ?? "Historyczny - bez identyfikatora"}
             </TableCell>
           </TableRow>
         ))}
@@ -314,7 +314,7 @@ export function ResultsPage() {
         </Card>
       </div>
       {dataset && <>
-        <h2 className="mb-2 font-heading text-lg font-semibold">Wykresy uzupełniające — {dataset.title}</h2>
+        <h2 className="mb-2 font-heading text-lg font-semibold">Wykresy uzupełniające - {dataset.title}</h2>
         <p className="mb-4 text-sm text-muted-foreground">
           W macierzy pomyłek każdy wiersz pokazuje, jak model sklasyfikował przykłady z danej klasy.
           Wykresy etapu 3 korzystają z zapisanych wyników testowych.

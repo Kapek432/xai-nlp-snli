@@ -119,7 +119,7 @@ function MethodCosts({ cost, points, testN }: {
   const rows = [...cost.timings].sort((a, b) => a.explanation_seconds - b.explanation_seconds)
   const metric = (method: string, name: Metric) => {
     const point = points.find(p => p.method === method && p.metric === name && p.k === 20)
-    return point ? percentPoints(point.estimate) : "—"
+    return point ? percentPoints(point.estimate) : "-"
   }
 
   return (

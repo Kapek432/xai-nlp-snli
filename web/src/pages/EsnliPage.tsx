@@ -64,7 +64,7 @@ const DEFAULT_METHODS = ["attention_rollout", "ig", "shap", "lime"]
 const selectClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
 
 function estimate(value: Estimate, pairN: number) {
-  if (value.estimate === null) return "—"
+  if (value.estimate === null) return "-"
   const score = percent.format(value.estimate)
   return value.n === pairN ? score : `${score} (n = ${value.n})`
 }
@@ -231,7 +231,7 @@ function SavedResults({ results }: { results: Results }) {
           </div>
           <SimpleTable rows={rows} columns={[
             { header: "Metoda", cell: row => METHOD_NAMES[row.method] ?? row.method },
-            { header: "Seed metody", cell: row => row.method_seed ?? "—", numeric: true },
+            { header: "Seed metody", cell: row => row.method_seed ?? "-", numeric: true },
             { header: "Pary", cell: row => row.pair_n, numeric: true },
             { header: "Precision", cell: row => estimate(row.precision, row.pair_n), numeric: true },
             { header: "Recall", cell: row => estimate(row.recall, row.pair_n), numeric: true },
@@ -239,7 +239,7 @@ function SavedResults({ results }: { results: Results }) {
             { header: "Przedział 95% dla IoU", cell: row => {
               const { lower, upper } = row.iou
               return lower === undefined || upper === undefined
-                ? "—" : `${percent.format(lower)} – ${percent.format(upper)}`
+                ? "-" : `${percent.format(lower)} - ${percent.format(upper)}`
             }, numeric: true },
           ]} />
           <p className="text-xs text-muted-foreground">

@@ -113,7 +113,7 @@ function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: Model
         <div className="grid gap-4 md:grid-cols-2">
           <OptionSelect label="Metoda wyjaśnienia" value={method?.id ?? ""}
             options={methodOptions(modelMethods)} onChange={value => { setChosenMethodId(value); run.reset() }}
-            placeholder="Tylko predykcja — brak dostępnej metody" />
+            placeholder="Tylko predykcja - brak dostępnej metody" />
           <div className="flex flex-col gap-3"><Label>Top-k cech: {topK}</Label>
             <Slider min={5} max={30} step={1} value={[topK]} onValueChange={([value]) => setTopK(value)} disabled={!method} />
           </div>

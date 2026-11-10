@@ -112,11 +112,11 @@ function SavedResults({ results }: { results: Results }) {
     item.removal === removal && item.k_percent === threshold && item.metric === metric)
   const mean = (condition: Condition, metric: Metric) => {
     const value = point(condition, metric)
-    return value ? points.format(value.mean * 100) : "—"
+    return value ? points.format(value.mean * 100) : "-"
   }
   const delta = (condition: Condition, metric: Metric) => {
     const value = point(condition, metric)?.delta_vs_reference
-    if (!value || condition.id === "reference") return "—"
+    if (!value || condition.id === "reference") return "-"
     const [estimate, lower, upper] = [value.estimate, value.lower, value.upper].map(x => points.format(x * 100))
     return `${estimate} [${lower}; ${upper}]`
   }
