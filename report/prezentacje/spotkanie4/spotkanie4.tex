@@ -341,8 +341,28 @@ SNLI & $-49{,}4$ ($n=6$) & $-15{,}1$ ($n=24$) \\
 \item Podmiana przesłanki może zmienić rzeczywistą relację zdań.
 \item e-SNLI obejmuje poprawne predykcje jednego modelu i mierzy zgodność z adnotacjami.
 \item Ablacje obejmują walidację i jeden seed treningu na zbiór.
-\item Bezpośrednie porównanie rollout z surową uwagą i IG (H2) pozostaje otwarte.
+\item Zgodność z rankingiem IG zależy od tego, czy uwzględniamy znak wkładu.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{H2: czy rollout jest bliżej IG niż surowa uwaga?}
+\small
+\textbf{Porównanie.} DistilBERT, po 250 tych samych wejść testowych na zbiór, trzy checkpointy. Surowa uwaga pochodzi z ostatniej warstwy, rollout łączy wszystkie warstwy.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Średnia $\rho$ z IG ze znakiem & Surowa uwaga & Rollout & $\Delta$ rollout minus surowa \\
+\midrule
+SST-2 & 0,180--0,292 & 0,173--0,201 & $-0{,}117$ do $-0{,}008$ \\
+SNLI & 0,086--0,135 & 0,115--0,127 & $-0{,}012$ do $+0{,}029$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{IG ze znakiem.} Rollout ma wyższą średnią korelację tylko w 1 z 6 porównań.
+\item \textbf{IG bez znaku.} W SNLI rollout zyskuje 0,062--0,076 punktu korelacji we wszystkich trzech checkpointach.
+\end{itemize}
+\smallnote{Zakresy obejmują wyniki dla seedów 42, 43 i 44. $\rho$ mierzy zgodność kolejności słów, a wierność mierzymy osobno przez perturbacje.}
 \end{frame}
 
 \begin{frame}{Pytania}

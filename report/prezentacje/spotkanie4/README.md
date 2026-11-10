@@ -1,6 +1,6 @@
 # Spotkanie 4 - materiały
 
-- [Prezentacja PDF](spotkanie4.pdf) - 28 slajdów w motywie AGH, proporcje 16:9.
+- [Prezentacja PDF](spotkanie4.pdf) - 29 slajdów w motywie AGH, proporcje 16:9.
 - [Źródło LaTeX Beamer](spotkanie4.tex) - edytowalna prezentacja.
 - [Plan mówienia](Spotkanie4%20-%20plan%20m%C3%B3wienia.md) - objaśnienia slajdów i scenariusz demonstracji.
 

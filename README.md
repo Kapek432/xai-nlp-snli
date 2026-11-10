@@ -53,6 +53,16 @@ tectonic main.tex
 # albo: latexmk -xelatex main.tex
 ```
 
+## Odtworzenie porównania uwagi i IG (H2)
+
+Po odtworzeniu sześciu checkpointów DistilBERT z rejestru `app.models`, prób `data/processed/xai/full_v1/{sst2,snli}` i zweryfikowanych publikacji XAI SST-2 oraz SNLI uruchom w katalogu repozytorium:
+
+```bash
+uv run python -m scripts.evaluate_attention_agreement
+```
+
+Skrypt wyznacza surową uwagę na CPU, weryfikuje rollout i zapisuje podsumowanie w [`results/attention_agreement.json`](results/attention_agreement.json). Wyniki dla poszczególnych wejść trafiają do `results/large/attention_agreement/examples.jsonl`.
+
 ## Dane i baseline’y (Sprint 1)
 
 Pełna instrukcja od zera: [`docs/Sprint1 - uruchomienie.md`](docs/Sprint1%20-%20uruchomienie.md).

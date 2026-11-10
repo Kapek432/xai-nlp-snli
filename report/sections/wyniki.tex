@@ -187,6 +187,31 @@ CDSC-E & Maskowanie & 246 & 26,5 [21,6; 31,5] & -34,3 [-38,0; -30,5] \\
 
 B uzyskał wyższe comp. na obu zbiorach przy obu perturbacjach. Znak różnicy suff. zależał od perturbacji. Po usunięciu pozostałych słów prawdopodobieństwo klasy spadało w B bardziej niż w A, a po ich zamaskowaniu spadało mniej. Ten kierunek różnic utrzymał się po ograniczeniu porównania do par, dla których oba modele przewidziały tę samą klasę (178 par SNLI i 184 pary CDSC-E). Przedziały są warunkowe względem ustalonych checkpointów i par z zaakceptowanym IG.
 
+\subsection{Zgodność rollout i surowej uwagi z IG}\label{sec:wyniki-h2}
+
+Dla rankingu IG ze znakiem średnia korelacja rollout z IG wynosi od 0,173 do 0,201 w SST-2 oraz od 0,115 do 0,127 w SNLI. W pięciu z sześciu porównań rollout uzyskał niższą średnią niż surowa uwaga. Przedziały różnicy leżą w całości poniżej zera dla SST-2 przy seedzie 44 i powyżej zera dla SNLI przy seedzie 42. W czterech pozostałych porównaniach obejmują zero (tab.~\ref{tab:h2-attention}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Średnia korelacja rang Spearmana z IG ze znakiem. $\Delta$ oznacza rollout minus surowa uwaga. Każdy wiersz obejmuje 250 tych samych wejść w obrębie zbioru.}
+  \label{tab:h2-attention}
+  \begin{tabular}{lrrrrl}
+    \toprule
+    Zbiór & Seed & Surowa uwaga & Rollout & $\Delta$ & 95\% PU dla $\Delta$ \\
+    \midrule
+    SST-2 & 42 & 0,180 & 0,173 & $-0{,}008$ & $[-0{,}049;\;0{,}031]$ \\
+    SST-2 & 43 & 0,237 & 0,201 & $-0{,}035$ & $[-0{,}078;\;0{,}004]$ \\
+    SST-2 & 44 & 0,292 & 0,175 & $-0{,}117$ & $[-0{,}156;\;-0{,}081]$ \\
+    SNLI  & 42 & 0,086 & 0,115 & $+0{,}029$ & $[0{,}005;\;0{,}052]$ \\
+    SNLI  & 43 & 0,135 & 0,122 & $-0{,}012$ & $[-0{,}044;\;0{,}020]$ \\
+    SNLI  & 44 & 0,134 & 0,127 & $-0{,}007$ & $[-0{,}037;\;0{,}023]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wybór czołowych słów daje podobny obraz. Średni indeks Jaccarda dla rollout i IG ze znakiem mieści się w przedziale 0,226--0,246, a rollout uzyskuje wyższą średnią od surowej uwagi tylko dla SNLI przy seedzie 42. Po zmianie rankingu na bezwzględne wartości IG w SNLI rollout zyskuje 0,062--0,076 punktu korelacji w każdym z trzech checkpointów, a wszystkie trzy przedziały różnicy leżą powyżej zera. W SST-2 różnice średnich pozostają ujemne ($-0{,}121$ do $-0{,}012$). Wyższa korelacja całego rankingu SNLI według wartości bezwzględnych nie przekłada się na systematycznie większy zbiór wspólnych słów w czołowych 20\%.
+
 \subsection{Artefakty hipotezy w NLI}
 Podmiana przesłanki zmieniła prawdopodobieństwo w kontrolnym modelu TF-IDF widzącym tylko hipotezę o mniej niż $10^{-7}$. Dla DistilBERT na SNLI średni spadek dla seedów 42, 43 i 44 wyniósł 53,1, 50,4 i 54,5~p.p., a dla HerBERT na CDSC-E 23,0, 22,4 i 22,0~p.p. Najmniejszy średni spadek we wszystkich trzech treningach dotyczył sprzeczności w SNLI i neutralności w CDSC-E.
 

@@ -9,6 +9,8 @@ Wierność jest zależna od operacjonalizacji interwencji. Delete usuwa słowo i
 
 Przy usuwaniu 20\% słów, dla treningu 42 i seeda metody 101, LIME osiąga najwyższe comp. na czterech próbach Transformerów i obu próbach diagnostycznych BiLSTM B. Na Transformerach po przejściu do maskowania średnie comp. LIME maleją we wszystkich zbiorach, od 4,51 p.p. w SNLI do 11,49 p.p. w CDSC-E. Suff. LIME zmienia się w obu kierunkach. Wyniki rozróżniają dwie własności rankingu: wskazanie słów, których brak obniża prawdopodobieństwo klasy, oraz wskazanie zestawu słów wystarczającego do podtrzymania tego prawdopodobieństwa.
 
+W H2 zmiana kryterium rankingu IG zmienia interpretację SNLI. Uwaga jest nieujemna i niezależna od klasy, podczas gdy IG ze znakiem porządkuje słowa według wsparcia logitu konkretnej klasy. Wartości bezwzględne IG uwzględniają również duże wkłady przeciwko tej klasie. Porównanie mierzy zgodność dwóch sposobów przypisywania ważności. Wierność wobec predykcji oceniamy oddzielnie przez perturbacje.
+
 \subsection{Ograniczenia}
 Starsze wyniki bazowe pochodzą z pojedynczych treningów; rozszerzony etap raportuje średnią i SD z trzech seedów. Trzy powtórzenia nadal nie pozwalają stabilnie oszacować wszystkich źródeł zmienności. Bootstrap po wejściach dla czterech zbiorów jest warunkowy względem checkpointu i seeda metody. Punktowe przedziały opisują niepewność dla konkretnych punktów krzywej. Zliczenia liderów na rysunku~\ref{fig:xai-seed-stability} opisują powtarzalność kolejności średnich w sprawdzonych ustawieniach. Do oceny wielkości różnicy dwóch metod na tych samych wejściach można użyć sparowanego kontrastu, jak w porównaniu LIME z SHAP dla SNLI.
 

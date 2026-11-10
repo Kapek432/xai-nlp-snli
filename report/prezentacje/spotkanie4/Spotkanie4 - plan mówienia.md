@@ -1,6 +1,6 @@
 # Spotkanie 4 - plan mówienia
 
-Materiał do 28 slajdów. Scenariusz demonstracji jest przy slajdzie 25. W rozmowie o wynikach rozróżniamy pary testowe, wejścia walidacyjne i przypadki model-wejście.
+Materiał do 29 slajdów. Scenariusz demonstracji jest przy slajdzie 25. W rozmowie o wynikach rozróżniamy pary testowe, wejścia walidacyjne i przypadki model-wejście.
 
 ### 1. Strona tytułowa
 
@@ -108,8 +108,14 @@ RQ1 i RQ4 podsumowujemy przez wspólne wzorce i różnice między zadaniami. Dla
 
 ### 27. Granice wniosków
 
-Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji. H2 wymaga osobnej analizy zgodności rankingów rollout, surowej uwagi i IG. Zależność kolejności metod od perturbacji jest widoczna, ale H3 zawiera również osobne pytanie o mechanizm związany z wejściami spoza rozkładu.
+Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji. Zależność kolejności metod od perturbacji jest widoczna, ale H3 zawiera również osobne pytanie o mechanizm związany z wejściami spoza rozkładu.
 
-### 28. Pytania
+### 28. H2: czy rollout jest bliżej IG niż surowa uwaga?
+
+Porównujemy kolejność słów na 250 tych samych wejściach na zbiór, osobno w każdym z trzech treningów DistilBERT. Surowa uwaga to wagi od tokenu klasyfikacyjnego z ostatniej warstwy, uśrednione po głowach. Rollout składa uwagę z wszystkich warstw. Korelacja rang Spearmana mówi, czy obie metody ustawiają słowa w podobnej kolejności.
+
+Przy IG ze znakiem na początku rankingu są słowa najsilniej wspierające przewidzianą klasę. Rollout ma niską średnią zgodność z tym rankingiem. Jest wyżej od surowej uwagi tylko w SNLI przy seedzie 42. W czterech z sześciu porównań przedziały obejmują zero. Dla SST-2 przy seedzie 44 rollout wypada wyraźnie słabiej. Gdy sortujemy po sile wkładu IG niezależnie od znaku, w SNLI rollout ma wyższą średnią korelację dla wszystkich trzech seedów. To częściowe wsparcie H2 i wynik dotyczący zgodności rankingów.
+
+### 29. Pytania
 
 W pytaniach można wrócić do tabeli prób na slajdzie 4, do definicji comp. i suff. na slajdzie 6 albo do przykładu e-SNLI na slajdzie 20. Szczegółowe źródła i komendy odtwarzania są w README materiałów.
