@@ -72,8 +72,8 @@ function estimate(value: Estimate, pairN: number) {
 
 function Pair({ example, selected, human = false }: { example: Example; selected: number[]; human?: boolean }) {
   const markClass = human
-    ? "rounded bg-sky-200 px-0.5 font-semibold text-sky-950 underline underline-offset-2"
-    : "rounded bg-amber-200 px-0.5 font-semibold text-amber-950"
+    ? "rounded bg-teal-900/70 px-0.5 font-semibold text-teal-100 underline decoration-teal-300 underline-offset-2"
+    : "rounded bg-violet-900/65 px-0.5 font-semibold text-violet-100"
   const attributions: Attribution[] = selected.map(index => {
     const { text, ...position } = example.words[index]
     return { ...position, word: text, kind: "token", importance: 1 }
@@ -180,8 +180,8 @@ function Examples({ results }: { results: Results }) {
                 </select>
               </label>
             </div>
-            <div className="rounded-lg border border-sky-500/50 bg-sky-500/10 p-3">
-              <h3 className="mb-1 font-semibold">Zaznaczenia człowieka</h3>
+            <div className="rounded-lg border border-teal-400/35 bg-teal-950/30 p-3">
+              <h3 className="mb-1 font-semibold text-teal-100">Zaznaczenia człowieka</h3>
               <Pair example={example} selected={example.human} human />
             </div>
             {methodRows.map(method => (
