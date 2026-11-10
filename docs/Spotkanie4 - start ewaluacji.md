@@ -189,7 +189,7 @@ Dla CDSC-E podajemy `--dataset cdsc_e`. W pełnej kolejce pominięcie `--run` i 
 Sprawdzenie kolejki na rzeczywistych checkpointach dało po 17 zaakceptowanych przypadków na zbiór: 16 z pilotażu i jeden nowy. Następnie uruchomiono pełne kolejki dla obu zbiorów.
 
 - [x] Zakończono i zweryfikowano pełną ewaluację IG BiLSTM A/B. Na SNLI zaakceptowano po 250 przypadków dla A i B. Na CDSC-E zaakceptowano 246 dla A i 250 dla B. Sparowane wyniki obejmują odpowiednio 250 i 246 par. Przy progu 20% wariant B ma wyższe comp. przy usuwaniu i maskowaniu. Suff. wzrasta przy usuwaniu i spada przy maskowaniu.
-- [ ] Przenieść końcowe wyniki IG BiLSTM A/B do prezentacji na spotkanie 4.
+- [x] Przeniesiono końcowe wyniki IG BiLSTM A/B do prezentacji na spotkanie 4.
 - [x] Analizę podmian przesłanki i artefaktów hipotezy (RQ3) przeniesiono do raportu na podstawie gotowych wyników.
 
 ## Zgodność z ludzkimi zaznaczeniami w e-SNLI
@@ -230,3 +230,6 @@ Przy usuwaniu 20% pozycji zmiana baseline'u z PAD na zero zwiększyła średnie 
 Pilotaż zakończył się dla wszystkich czterech zbiorów. Zwiększenie liczby kroków z 50 do 128 zmniejszyło średni bezwzględny błąd zupełności również na CDSC-E (z 0,799 do 0,114 logitu) i PolEmo2.0-IN (z 1,178 do 0,162). Zakończono rozszerzoną próbę z `--per-class 8` (16, 24, 32 i 24 wejścia odpowiednio dla SST-2, SNLI, PolEmo2.0-IN i CDSC-E). Każda większa próba zawiera wejścia z pilotażu. Wyniki i logi trafiają do `results/large/transformer_ig_ablations/val_per_class_8/`.
 
 W rozszerzonej próbie zwiększenie liczby kroków z 50 do 128 zmniejszyło średni błąd zupełności na wszystkich zbiorach. Efekty zmiany baseline’u z PAD na zero przy usuwaniu 20% pozycji osłabły względem pilotażu. Wyniki, porównanie prób i ograniczenia trafiły do raportu, a zakładka „Ablacje” pokazuje wszystkie warianty oraz oba sposoby perturbacji. Eksport do aplikacji odtwarza `uv run --no-sync python -m scripts.export_web_ig_ablations`.
+
+- [x] Przygotowano prezentację końcową i plan mówienia, w tym scenariusz demonstracji. Materiały są w `report/prezentacje/spotkanie4/`.
+- [ ] Przećwiczyć prezentację i demonstrację.
