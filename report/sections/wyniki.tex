@@ -192,5 +192,38 @@ W SNLI trafność modelu widzącego tylko hipotezę wyniosła 79,2\% w grupie wy
 
 Średnia zgodność top 3 dla IG z rankingiem TF-IDF wyniosła 53,2\% na 227 parach SNLI i 36,2\% na 244 parach CDSC-E. Dla rankingu losowego zakresy między seedami wyniosły 51,1--53,2\% oraz 37,7--39,1\%. Na tej wspólnej puli słów IG nie wykazało wyraźnej przewagi nad kontrolą losową.
 
-\subsection{Ablacje i analiza dodatkowa}
-Wyniki ablacji i analizy zgodności z zaznaczeniami ludzkimi nie są jeszcze dostępne.
+\subsection{Zgodność z ludzkimi zaznaczeniami w e-SNLI}
+
+Z 250 wspólnych par SNLI trzy nie miały dokładnego dopasowania w e-SNLI. Dla kolejnych 35 DistilBERT przewidział klasę inną niż ta, której dotyczyły zaznaczenia ludzi. Wszystkie 13 konfiguracji porównujemy na pozostałych 212 parach (77 przypadków wynikania, 62 neutralności i 73 sprzeczności).
+
+\begin{table}[H]
+\centering\small
+\caption{Średnia zgodność z ludzkimi zaznaczeniami dla całej pary, w procentach. DistilBERT z seedem treningu 42, 212 par i próg 20\%. Przedział 95\% dotyczy IoU.}
+\label{tab:esnli-agreement}
+\begin{tabular}{lrrrrl}
+\toprule
+Metoda & Seed metody & Precyzja & Czułość & IoU & Przedział 95\% \\
+\midrule
+Integrated Gradients & n/d & 36,7 & 43,9 & 23,9 & [21,7, 26,2] \\
+Gradient $\times$ wejście & n/d & 25,1 & 26,5 & 14,4 & [12,7, 16,1] \\
+Okluzja & n/d & 42,6 & 51,7 & 28,1 & [26,0, 30,0] \\
+LIME & 101 & 41,9 & 51,1 & 27,5 & [25,4, 29,4] \\
+LIME & 102 & 42,4 & 51,9 & 28,0 & [25,9, 30,0] \\
+LIME & 103 & 40,3 & 49,5 & 26,5 & [24,3, 28,5] \\
+SHAP & 101 & 40,5 & 50,2 & 26,7 & [24,5, 28,7] \\
+SHAP & 102 & 40,3 & 49,9 & 26,2 & [24,2, 28,0] \\
+SHAP & 103 & 41,1 & 50,9 & 26,9 & [25,0, 28,8] \\
+Attention rollout & n/d & 44,0 & 53,9 & 29,6 & [27,5, 32,0] \\
+Ranking losowy & 101 & 21,3 & 19,9 & 11,8 & [10,1, 13,6] \\
+Ranking losowy & 102 & 22,1 & 21,5 & 12,3 & [10,7, 14,1] \\
+Ranking losowy & 103 & 23,1 & 22,5 & 12,8 & [11,1, 14,4] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Najwyższe średnie IoU miało attention rollout (29,6\%). LIME osiągnęło od 26,5 do 28,0\%, SHAP od 26,2 do 26,9\%, a ranking losowy od 11,8 do 12,8\%. Zakresy opisują trzy seedy każdej metody. Przedziały w tabeli opisują niepewność pojedynczych średnich. Do oceny różnic między metodami potrzebne byłyby przedziały dla sparowanych kontrastów.
+
+Dla attention rollout średnie IoU wyniosło 9,7\% w przesłance ($n=211$) i 43,3\% w hipotezie ($n=212$). Oba wyniki pochodzą z jednego rankingu całej pary, więc zależą także od tego, ile miejsc z puli 20\% przypada na każdy segment.
+
+\subsection{Ablacje}
+Do uzupełnienia pozostaje pełna analiza wrażliwości IG.

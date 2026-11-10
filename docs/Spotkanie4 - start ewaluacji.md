@@ -206,4 +206,5 @@ uv run --no-sync python -m scripts.evaluate_esnli_agreement \
 ```
 
 - [x] Policzono zgodność e-SNLI na wspólnej próbie SNLI z zapisanych atrybucji.
-- [ ] Przenieść zweryfikowane wyniki e-SNLI do raportu LaTeX i zakładki aplikacji.
+- [x] Przeniesiono zweryfikowane wyniki e-SNLI do raportu LaTeX.
+- [ ] Pokazać zweryfikowane wyniki e-SNLI w zakładce aplikacji.
