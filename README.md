@@ -1,128 +1,111 @@
-# XAI w NLP: porównanie metod i artefakty SNLI
+# XAI w NLP - porównanie metod i artefakty NLI
 
-Projekt z przedmiotu Studio Projektowego: lokalne metody wyjaśnialności (Integrated Gradients, LIME, SHAP, attention rollout) na SST-2 i SNLI na językach angielskim, oraz osobne dane na językach polskim, z analizą artefaktów hipotezy.
+Projekt ze Studia Projektowego bada lokalne wyjaśnienia modeli NLP w dwóch zadaniach. Sentyment oceniamy na angielskim SST-2 i polskim PolEmo2.0-IN, a rozpoznawanie wynikania tekstowego (NLI) na angielskim SNLI i polskim CDSC-E. e-SNLI służy do osobnego porównania wyjaśnień z zaznaczeniami ludzi.
 
-Repozytorium: [Kapek432/xai-nlp-snli](https://github.com/Kapek432/xai-nlp-snli)
+Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz Transformery DistilBERT i HerBERT. W NLI BiLSTM A koduje parę jako jeden ciąg, a BiLSTM B koduje przesłankę i hipotezę osobno tym samym enkoderem. Badane metody XAI to Integrated Gradients (IG), gradient × wejście, okluzja, LIME, SHAP i attention rollout, z losowym rankingiem jako kontrolą. Dostępność metod zależy od modelu.
 
-Wymagania: **Python 3.11+**, [uv](https://github.com/astral-sh/uv).
+- [Raport końcowy LaTeX](report/main.tex) i [wnioski dla RQ1-RQ4 oraz H1-H4](report/sections/wnioski.tex)
+- [Prezentacja na spotkanie 4](report/prezentacje/spotkanie4/spotkanie4.pdf) i [plan mówienia](report/prezentacje/spotkanie4/Spotkanie4%20-%20plan%20m%C3%B3wienia.md)
+- [Dokumentacja eksperymentów i komendy odtwarzania](docs/Spotkanie4%20-%20start%20ewaluacji.md)
 
-## Szybki start
+## Uruchomienie aplikacji
+
+Wymagania to Python 3.11-3.13 (zalecany 3.12), [uv](https://github.com/astral-sh/uv), Node.js 22.12+ i npm.
 
 ```bash
 git clone https://github.com/Kapek432/xai-nlp-snli.git
 cd xai-nlp-snli
-uv sync --group dev --python 3.12
-uv run pytest
-# jeśli pobieranie modeli z HF wisi, wyłącz Xet:
-# export HF_HUB_DISABLE_XET=1
-uv run jupyter notebook notebooks/00_prototype.ipynb
+uv sync --locked --group dev --python 3.12
 ```
 
-Prototyp (Sprint 0) preferuje lokalny checkpoint `models/hf/distilbert-sst2` (poza gitem), a gdy go brak — Hub: `distilbert-base-uncased-finetuned-sst-2-english`. Wyjaśnia kilka zdań przez Captum IG oraz LIME i mierzy czas.
-
-Python: **3.11–3.13** (pin w `pyproject.toml`; rekomendowane 3.12).
-
-SST-2 dzielimy grupami identycznych tekstów; sprawdzamy ich rozłączność między train/val/test. Nie jest to audyt rozłączności według źródłowych zdań SST. Historia przebiegów, zgodność checkpointów i odtwarzanie wyników: [`docs/Sprint1 - uruchomienie.md`](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników).
-
-## Struktura
-
-```
-configs/          # config.yaml (ziarna, ścieżki, hiperparametry)
-common/           # interfejs modelu, agregacja podsłów, seed
-baselines/        # TF-IDF + LR
-neural/           # BiLSTM (scratch; GloVe/B później)
-api/              # FastAPI: modele, wyjaśnienia, wyniki, flagi etapów
-web/              # aplikacja React (Vite + TS + Tailwind + shadcn/ui)
-explain/          # metody XAI (szkielety -> pełna logika w Sprint 3)
-eval/             # wierność, zgoda, stabilność, artefakty
-data/             # raw/ i processed/ (poza gitem poza .gitkeep)
-models/           # checkpointy (poza gitem)
-notebooks/        # prototyp i eksperymenty
-results/          # małe CSV w gicie; duże pliki poza gitem
-tests/
-docs/             # plan, decisions.md, harmonogram
-report/           # dokumentacja LaTeX
-sandbox/          # notatniki eksploracyjne (poza ścieżką główną)
-```
-
-## Raport LaTeX
+Uruchom backend z katalogu głównego repozytorium.
 
 ```bash
-cd report
-tectonic main.tex
-# albo: latexmk -xelatex main.tex
+uv run uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## Odtworzenie analiz hipotez H1–H4
+W drugim terminalu, również z katalogu głównego, uruchom frontend.
 
-Po odtworzeniu sześciu checkpointów DistilBERT z rejestru `app.models`, prób `data/processed/xai/full_v1/{sst2,snli}` i zweryfikowanych publikacji XAI SST-2 oraz SNLI uruchom w katalogu repozytorium:
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Otwórz [aplikację](http://localhost:5173/) lub adres wypisany przez frontend, jeśli domyślny port jest zajęty. Stan backendu sprawdzisz pod [`/api/health`](http://127.0.0.1:8000/api/health), a dostępność wag pod [`/api/models`](http://127.0.0.1:8000/api/models). Pole `available` wskazuje, czy dany model jest dostępny do użycia.
+
+Zakładki **Wierność**, **Artefakty NLI**, **Zgodność z e-SNLI** i **Ablacje** korzystają z zapisanych eksportów w [`web/public/`](web/public/). Pokazują wyniki od razu po sklonowaniu repozytorium. Zakładka **Wyniki modeli** odczytuje zapisane metryki i dostępne wykresy z API. **Eksplorator** i **Porównanie metod** do obliczeń na własnym tekście potrzebują checkpointu wybranego modelu. Ścieżki modeli i wykresów ustala [`configs/config.yaml`](configs/config.yaml).
+
+## Dane, checkpointy i archiwa XAI
+
+W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy. Przetworzone dane, wagi oraz pełne historie treningów i ewaluacji są w lokalnych katalogach `data/processed/`, `models/`, `results/experiments/` i `results/large/`. Do odtworzenia raportowanych wyników przywróć wersje danych i artefaktów z odpowiadających im archiwów. Odtworzenie plików przez ponowny trening tworzy nowy przebieg.
+
+- **Dane i modele bazowe.** [Instrukcja EN](docs/Sprint1%20-%20uruchomienie.md) obejmuje SST-2, SNLI i trening baseline'ów. [Instrukcja PL](docs/PL%20-%20przygotowanie%20danych.md) opisuje przypięte rewizje PolEmo2.0-IN i CDSC-E oraz kierunek par CDSC-E. W SST-2 podział grupuje identyczne teksty. Kontrola obejmuje identyczność tekstów, bez audytu pochodzenia zdań.
+- **BiLSTM i Transformery.** [Trening i odbiór BiLSTM](docs/Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) oraz [trening i odbiór Transformerów](docs/Etap3%20-%20trening%20transformerow%20Colab.md) opisują archiwa wag i dowody importu. Dla demonstracji przywróć checkpointy do ścieżek z rejestru `app.models`.
+- **Wyniki XAI.** [Instrukcja ewaluacji i wznawiania na Colabie](docs/Etap3%20-%20ewaluacja%20XAI%20Colab.md) opisuje paczki i [notebook 09](notebooks/09_colab_xai_drive_resume.ipynb). Do analiz lokalnych potrzebne są wersjonowane próby `data/processed/xai/full_v1/<dataset>` i publikacje XAI w układzie wskazanym przez `results/*_xai_import_verification.json`.
+
+Notebook [prototypu SST-2](notebooks/00_prototype.ipynb) pokazuje krótką demonstrację Captum IG i LIME. Starsze wyniki i ich odtwarzanie opisują [materiały EN](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników) i [analizy PL](docs/PL%20-%20analizy.md). Kolejne etapy dokumentuje [plan realizacji](docs/Plan%20realizacji.md).
+
+## Odtworzenie analiz ze spotkania 4
+
+Polecenia wykonuj z katalogu głównego. Identyfikatory zbiorów to `sst2`, `snli`, `polemo2` i `cdsc_e`. Gotowe podsumowania pozwalają sprawdzić liczby z raportu bez uruchamiania eksperymentów.
+
+**H1 - ablacje IG.** Wymagane są `train.parquet` i `test.parquet` dla czterech zbiorów oraz ich checkpointy z seedem 42. To 96 wejść testowych (po osiem na klasę) i 11 ustawień IG. Skrypty liczą atrybucje na CPU. Wynik zbiorczy to [`transformer_ig_test_ablations.json`](results/transformer_ig_test_ablations.json).
+
+```bash
+(
+  set -e
+  for dataset in sst2 snli polemo2 cdsc_e; do
+    uv run python -m scripts.evaluate_transformer_ig_ablations --dataset "$dataset" --split test --per-class 8
+  done
+  uv run python -m scripts.export_web_ig_ablations --test-summary
+)
+```
+
+**H2 - rollout i surowa uwaga.** Wymagane są publikacje XAI, wspólne próby SST-2 i SNLI oraz sześć checkpointów DistilBERT (seedy 42, 43 i 44 dla obu zadań). Skrypt wylicza surową uwagę i sprawdza odtworzony rollout. Wynik zbiorczy to [`attention_agreement.json`](results/attention_agreement.json).
 
 ```bash
 uv run python -m scripts.evaluate_attention_agreement
 ```
 
-Skrypt wyznacza surową uwagę na CPU, weryfikuje rollout i zapisuje podsumowanie w [`results/attention_agreement.json`](results/attention_agreement.json). Wyniki dla poszczególnych wejść trafiają do `results/large/attention_agreement/examples.jsonl`.
-
-Ablacje IG na niezależnej próbie testowej (H1) wymagają lokalnych danych `train.parquet`, `test.parquet` i checkpointów z seedem 42. Diagnostyka perturbacji (H3) oraz porównanie segmentów NLI (H4) korzystają z tych samych zweryfikowanych publikacji XAI co raport.
+**H3 - diagnostyka perturbacji.** Wymagane są `train.parquet`, wspólne próby i publikacje XAI wszystkich czterech zbiorów. Skrypt odtwarza perturbowane wejścia oraz mierzy ich nietypowość leksykalną modelem bigramowym. Zapisane zmiany prawdopodobieństwa pochodzą z publikacji XAI. Wynik zbiorczy to [`perturbation_shift.json`](results/perturbation_shift.json).
 
 ```bash
-for dataset in sst2 snli polemo2 cdsc_e; do
-  uv run python -m scripts.evaluate_transformer_ig_ablations --dataset "$dataset" --split test --per-class 8
-done
-uv run python -m scripts.export_web_ig_ablations --test-summary
 uv run python -m scripts.evaluate_perturbation_shift
+```
+
+**H4 - perturbacja przesłanki i hipotezy.** Wymagane są próby i publikacje XAI SNLI oraz CDSC-E, a także dwa checkpointy z seedem 42. Skrypt liczy reakcję modelu na zmianę jednego segmentu przy tej samej liczbie słów. Wynik zbiorczy to [`nli_segment_perturbation.json`](results/nli_segment_perturbation.json). Wcześniejsze porównania z podmianą całej przesłanki i modelem widzącym tylko hipotezę, a także odtworzenie e-SNLI, opisują [notatki eksperymentalne](docs/Spotkanie4%20-%20start%20ewaluacji.md).
+
+```bash
 uv run python -m scripts.evaluate_nli_segment_perturbation
 ```
 
-Podsumowania są w [`results/transformer_ig_test_ablations.json`](results/transformer_ig_test_ablations.json), [`results/perturbation_shift.json`](results/perturbation_shift.json) i [`results/nli_segment_perturbation.json`](results/nli_segment_perturbation.json). Szczegółowe wyniki trafiają do `results/large/`.
+Szczegółowe wyniki wszystkich tych przebiegów trafiają do `results/large/`. Eksport `--test-summary` zapisuje podsumowanie H1 do `results/`. Zakładka **Ablacje** korzysta z osobnego eksportu walidacyjnego.
 
-## Dane i baseline’y (Sprint 1)
+## Kompilacja materiałów
 
-Pełna instrukcja od zera: [`docs/Sprint1 - uruchomienie.md`](docs/Sprint1%20-%20uruchomienie.md).
+Zapisane figury wystarczą do kompilacji raportu i prezentacji. Uruchom z katalogu głównego repozytorium.
 
 ```bash
-export HF_HUB_DISABLE_XET=1   # gdy pobieranie z Hub wisi
-uv run python scripts/prepare_data.py
-uv run python scripts/tune_baselines.py    # lekki grid na val
-uv run python scripts/train_baselines.py
-uv run python scripts/tune_bilstm.py       # lekki grid (lepiej na Colab GPU)
-uv run python scripts/train_bilstm.py      # S1b: BiLSTM (scratch + SEP; czyta tuning)
-uv run jupyter notebook notebooks/01_sprint1_presentation.ipynb
+mkdir -p output/pdf
+(cd report && tectonic --outdir ../output/pdf main.tex)
+(cd report/prezentacje/spotkanie4 && tectonic spotkanie4.tex)
 ```
 
-## Aplikacja (React + FastAPI)
+Raport powstaje w `output/pdf/main.pdf`. Druga komenda przebudowuje zapisany PDF prezentacji. [README prezentacji](report/prezentacje/spotkanie4/README.md) wskazuje źródła liczb i zależności potrzebne do odtworzenia figur.
 
-Pełna aplikacja od Etapu 2: funkcje z kolejnych etapów są widoczne jako atrapy z nakładką „Dostępne w Etapie X” i odblokowywane w sekcji `app.features` w `configs/config.yaml`. Wymaga zapisanych modeli (`train_baselines.py`, `train_bilstm.py`) i Node.js 20+.
+## Struktura i kontrola zmian
 
-```bash
-uv run uvicorn api.main:app --reload          # terminal 1: API (127.0.0.1:8000)
-cd web && npm install && npm run dev          # terminal 2: http://localhost:5173
-```
-
-Wyniki: `results/baseline_metrics.csv`, `bilstm_metrics.csv`, `baseline_explanations.json`.  
-Każdy nowy trening/tuning zachowuje też pełny przebieg w `results/runs/<run_id>/` (manifest, kod źródłowy, wyniki i checkpointy). Nowe metryki i modele zawierają `run_id`. Outline: [`docs/Spotkanie2 - outline.md`](docs/Spotkanie2%20-%20outline.md).
-
-## Plan
-
-Szczegółowy plan sprintów: [`docs/Plan realizacji.md`](docs/Plan%20realizacji.md).
-
-Rozszerzenie EN/PL: [plan i harmonogram](docs/Plan%20rozszerzenia%20PL.md). Wdrożone: przygotowanie PolEmo2.0-IN/CDSC-E, trening TF-IDF PL (w tym NLI tylko hipotezy), wybór języka/datasetu w UI i osobne wyniki z macro-F1. [Instrukcja danych i treningu PL](docs/PL%20-%20przygotowanie%20danych.md) opisuje przypięcie rewizji i audyt kierunku CDSC-E. [Pierwsze wyniki](docs/PL%20-%20wyniki%20TF-IDF.md) pochodzą z rzeczywistych runów.
-
-BiLSTM PL: [notebook Colab GPU](notebooks/03_colab_train_polish_bilstm.ipynb) i [instrukcja eksportu/importu](docs/PL%20-%20BiLSTM%20Colab.md). Pełne wyniki GPU zostały zaimportowane i zweryfikowane; [zestawienie BiLSTM PL](docs/PL%20-%20wyniki%20BiLSTM.md). Raport i harmonogram używają fontspec (Tectonic lub XeLaTeX).
-
-Checkpointy (`models/`), przetworzone dane (`data/processed/`), figury i pełne przebiegi (`results/figures/`, `results/runs/`) są poza gitem — po klonie odtwórz je skryptami albo skopiuj z lokalnej kopii roboczej. Manifesty starych runów mogą jeszcze zawierać bezwzględne ścieżki z poprzedniego monorepo; nie wpływają na nowe przebiegi.
-
-Analizy EN odtwarza `uv run python scripts/analyze_english.py`: sprawdza metryki istniejących checkpointów, tworzy macierze pomyłek, metryki większościowe i wykresy analogiczne do PL. Galeria EN/PL pokazuje wspólny zestaw analiz bez krzywych kolejnych epok; porównania train/val/test pozostają dostępne. Manifest: `results/english_analysis_run.json`.
-
-Analizy PL odtwarza `uv run python scripts/analyze_polish.py`: rozkłady klas, metryki, cechy LR, para vs hipoteza, macierze pomyłek i historia BiLSTM. Skrypt korzysta z zapisanych danych/modeli i nie uruchamia treningu. Wykresy pojawiają się w Wynikach po wyborze języka i datasetu. [Opis analiz PL](docs/PL%20-%20analizy.md) obejmuje odtworzenie i interpretację wykresów.
-
-## Styl docstringów
-
-Docstringi Pythona zapisujemy w stylu Google: krótki opis zakończony kropką, a w razie potrzeby sekcje `Args:`, `Returns:`, `Raises:` i `Attributes:`. Opisujemy znaczenie argumentów i wyników; typy pozostają w adnotacjach funkcji. Zachowujemy język istniejącego opisu. Proste właściwości mogą mieć docstring jednowierszowy; funkcje z argumentami powinny opisywać je w `Args:`. Dla szkieletów jawnie dokumentujemy `NotImplementedError`.
-
-Ruff sprawdza styl Google oraz obecność docstringów publicznych klas, metod i funkcji. Testy nie wymagają docstringów, ponieważ ich nazwy opisują sprawdzany warunek. Notebooki pozostają poza domyślnym lintowaniem całego kodu; ich docstringi sprawdzamy osobnym poleceniem. TypeScript korzysta z JSDoc.
+- `common/`, `data_io/`, `configs/` - interfejsy, dane, protokoły i konfiguracja
+- `baselines/`, `neural/` - trening i predykcje modeli
+- `explain/`, `eval/`, `scripts/` - atrybucje, metryki, eksperymenty i eksporty
+- `api/`, `web/` - backend i frontend demonstracji
+- `tests/`, `docs/`, `notebooks/`, `report/` - testy, instrukcje, notebooki i materiały
 
 ```bash
+uv run pytest -q
 uv run ruff check .
-uv run ruff check notebooks/*.ipynb --select D101,D102,D103,D2,D3,D4
+(cd web && npm test && npm run build)
 ```
+
+Docstringi Pythona stosują styl Google. Typy pozostają w adnotacjach funkcji. Notebooki można sprawdzić oddzielnie poleceniem `uv run ruff check notebooks/*.ipynb --select D101,D102,D103,D2,D3,D4`.
