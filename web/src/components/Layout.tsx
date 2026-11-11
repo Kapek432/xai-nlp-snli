@@ -46,7 +46,7 @@ function NavEntry({ item, compact }: { item: NavItem; compact: boolean }) {
       title={compact ? item.label : undefined}
       className={({ isActive }) =>
         cn(
-          "flex min-w-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm motion-safe:transition-[background-color,color,padding] motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+          "flex h-9 min-w-0 items-center gap-2.5 rounded-lg px-3 text-sm motion-safe:transition-[background-color,color,padding] motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
           compact && "justify-center px-0 lg:justify-start lg:pl-4",
           isActive ? "bg-sidebar-primary font-semibold text-sidebar-primary-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         )
@@ -55,7 +55,7 @@ function NavEntry({ item, compact }: { item: NavItem; compact: boolean }) {
       <Icon aria-hidden className="size-4 shrink-0" />
       <span className={cn(
         "min-w-0 truncate motion-safe:transition-[max-width,opacity] motion-safe:duration-200",
-        compact ? "sr-only opacity-0 lg:not-sr-only lg:max-w-0" : "max-w-48 opacity-100",
+        compact ? "max-w-0 opacity-0 max-lg:sr-only" : "max-w-48 opacity-100",
       )}>{item.label}</span>
       {!compact && feature && feature.status === "locked" && (
         <StageBadge stage={feature.stage} status={feature.status} />
