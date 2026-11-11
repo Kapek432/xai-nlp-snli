@@ -84,8 +84,8 @@ export function Layout() {
   const toggleLabel = compact ? "Rozwiń menu boczne" : "Zwiń menu boczne"
 
   return (
-    <div className="flex min-h-svh flex-col">
-      <header className="flex items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 py-1 sm:px-6">
+    <div className="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+      <header className="flex shrink-0 items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 py-1 sm:px-6">
         <img
           src={`${import.meta.env.BASE_URL}agh-logo.jpg`}
           alt="Akademia Górniczo-Hutnicza w Krakowie"
@@ -95,9 +95,9 @@ export function Layout() {
         />
         <p className="border-l pl-4 font-heading font-semibold">XAI w analizie tekstu</p>
       </header>
-      <div className="flex flex-1 flex-col lg:flex-row">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <aside className={cn(
-          "flex flex-col gap-2 border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:shrink-0 lg:overflow-x-hidden lg:overflow-y-auto lg:border-r lg:border-b-0 lg:motion-safe:transition-[width,padding] lg:motion-safe:duration-200 lg:motion-safe:ease-in-out",
+          "sticky top-0 z-10 flex max-h-svh shrink-0 flex-col gap-2 overflow-x-hidden overflow-y-auto border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:static lg:border-r lg:border-b-0 lg:motion-safe:transition-[width,padding] lg:motion-safe:duration-200 lg:motion-safe:ease-in-out",
           compact ? "p-2 lg:w-16" : "p-4 lg:w-60",
         )}>
           <nav
@@ -118,13 +118,16 @@ export function Layout() {
               aria-controls="app-navigation"
               title={toggleLabel}
               onClick={() => setCompact(value => !value)}
-              className="grid size-9 place-items-center self-end rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring"
+              className={cn(
+                "grid size-9 shrink-0 place-items-center rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+                compact ? "self-center" : "self-end",
+              )}
             >
               <ToggleIcon aria-hidden className="size-4" />
             </button>
           </div>
         </aside>
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:overflow-y-auto lg:p-8">
           <div className="mx-auto max-w-6xl">
             <Outlet />
           </div>
