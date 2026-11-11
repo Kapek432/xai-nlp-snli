@@ -65,17 +65,32 @@ W modelu TF-IDF widzącym wyłącznie hipotezę wynik pozostaje taki sam z dokł
 \smallnote{Po 250 par testowych na zbiór, seed treningu 42, klasy rzeczywiste. Kreski oznaczają punktowe przedziały 95\%. W trzech treningach najmniejszy spadek przypada na sprzeczność w SNLI i neutralność w CDSC-E.}
 \end{frame}
 
-\begin{frame}{Udział hipotezy a reakcja modelu}
+\begin{frame}{Ile atrybucji przypada na hipotezę?}
+Pytamy, czy pary, w których metoda XAI przypisuje większy udział hipotezie, słabiej reagują na podmianę przesłanki.
 \[
-M_H=\frac{\sum_{\text{słowa hipotezy}} |a_i|}
-          {\sum_{\text{słowa obu zdań}} |a_i|}
+M_H=\frac{\sum_{i\in\text{hipoteza}} |a_i|}
+          {\sum_{i\in\text{cała para}} |a_i|}
 \]
-\begin{itemize}
-\item LIME na SNLI: $\rho=-0{,}46$ (seed metody 103).
-\item Okluzja na CDSC-E: $\rho=-0{,}57$.
-\item Dla sprzeczności przedziały w obu konfiguracjach obejmują zero.
-\end{itemize}
-\smallnote{Ujemna korelacja oznacza, że większy udział hipotezy zwykle towarzyszył mniejszemu spadkowi po podmianie. Pokazano seed treningu 42.}
+$a_i$ to atrybucja słowa. Wartość bezwzględna uwzględnia siłę wkładu niezależnie od jego znaku.
+\begin{exampleblock}{Przykład obliczenia}
+Jeśli suma $|a_i|$ wynosi 6 w hipotezie i 4 w przesłance, to $M_H=6/(6+4)=60\%$.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Większy udział hipotezy, słabsza reakcja na podmianę}
+Dla każdej pary zestawiamy $M_H$ ze średnim spadkiem prawdopodobieństwa pierwotnie przewidzianej klasy po pięciu podmianach przesłanki.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Zbiór i model & Metoda & Spearman $\rho$ \\
+\midrule
+SNLI / DistilBERT & LIME (seed 103) & $-0{,}46$ \\
+CDSC-E / HerBERT & Okluzja & $-0{,}57$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Jak czytać wynik?} Ujemne $\rho$ oznacza, że pary z wyższym $M_H$ zwykle miały mniejszy spadek.
+\smallnote{Po 250 par testowych, seed treningu 42. W samej klasie sprzeczności przedziały 95\% obejmują zero w obu konfiguracjach.}
 \end{frame}
 
 \begin{frame}{Co zmienia perturbacja samej hipotezy?}
