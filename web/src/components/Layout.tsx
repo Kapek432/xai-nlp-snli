@@ -74,9 +74,15 @@ function CurrentStage() {
 export function Layout() {
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="flex min-h-16 items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 sm:px-6">
-        <span aria-hidden className="border-r pr-4 text-lg font-bold tracking-tight text-primary">XAI</span>
-        <p className="font-heading font-semibold">XAI w analizie tekstu</p>
+      <header className="flex items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 py-1 sm:px-6">
+        <img
+          src={`${import.meta.env.BASE_URL}agh-logo.jpg`}
+          alt="Akademia Górniczo-Hutnicza w Krakowie"
+          width={471}
+          height={744}
+          className="h-[76px] w-auto shrink-0"
+        />
+        <p className="border-l pl-4 font-heading font-semibold">XAI w analizie tekstu</p>
       </header>
       <div className="flex flex-1 flex-col lg:flex-row">
         <aside className="flex flex-col gap-4 border-b border-sidebar-border bg-sidebar p-4 text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:w-60 lg:shrink-0 lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-b-0">
