@@ -26,7 +26,7 @@ Najpierw wróć do pytania H4. Jeśli wyjaśnienie koncentruje się na hipotezie
 
 ### 7. Większy udział hipotezy, słabsza reakcja na podmianę
 
-Dla każdej pary mamy dwie liczby: udział atrybucji hipotezy i średni spadek po pięciu podmianach przesłanki. Korelacja Spearmana porównuje kolejność par według tych dwóch wielkości. Ujemny wynik oznacza, że pary z wysokim udziałem hipotezy zwykle mają mniejszy spadek. Pokaż dwa przykłady z pełnych prób. Po podziale na klasy przedziały dla sprzeczności obejmują zero. Na CDSC-E słabszą ujemną korelację miała też kontrola losowa.
+Liczymy Spearmana, żeby sprawdzić, czy wyjaśnienie skupione na hipotezie pozwala oczekiwać słabszej reakcji modelu na zmianę przesłanki. Dla każdej pary mamy dwie liczby: udział atrybucji hipotezy i średni spadek po pięciu podmianach przesłanki. Spearman porównuje kolejność par według tych dwóch wielkości. Dzięki temu sprawdzamy, czy zależność ma oczekiwany kierunek, nawet jeśli spadek nie zmienia się proporcjonalnie do udziału hipotezy. Ujemny wynik oznacza, że pary z wysokim udziałem hipotezy zwykle mają mniejszy spadek. Pokaż dwa przykłady z pełnych prób. Po podziale na klasy przedziały dla sprzeczności obejmują zero. Na CDSC-E słabszą ujemną korelację miała też kontrola losowa.
 
 ### 8. Co zmienia perturbacja samej hipotezy?
 
