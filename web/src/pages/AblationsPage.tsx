@@ -131,7 +131,7 @@ function SavedResults({ results }: { results: Results }) {
             {dataset.model.startsWith("distilbert") ? "DistilBERT" : "HerBERT"} · seed treningu 42 · {dataset.n}
             {" "}wejść walidacyjnych, po {results.per_class} na klasę. Próba zawiera {dataset.pilot_n} wejść z pilotażu.
           </p>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div data-tour-target="ablation-filters" className="grid gap-3 sm:grid-cols-3">
             <OptionSelect label="Zbiór" value={datasetId} onChange={setDatasetId}
               options={results.datasets.map(item => ({ value: item.id, label: DATASETS[item.id] }))} />
             <OptionSelect label="Strategia oceny" value={removal}

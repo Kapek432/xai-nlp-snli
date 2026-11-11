@@ -70,7 +70,7 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   return <div className="space-y-5">
     <Card><CardContent>
       <fieldset disabled={run.isPending} className="space-y-4 disabled:opacity-70">
-        <fieldset>
+        <fieldset data-tour-target="comparison-methods">
           <legend className="mb-3 text-sm font-medium">
             <span className="inline-flex items-center gap-1">
               Metody do porównania

@@ -64,7 +64,7 @@ export function ProgressPage() {
           </div>
         </CardContent>
       </Card>
-      <ol className="relative space-y-6 border-l pl-8">
+      <ol data-tour-target="project-stages" className="relative space-y-6 border-l pl-8">
         {stages.map((stage) => {
           const stageFeatures = features.filter((feature) => feature.stage === stage.id)
           return (

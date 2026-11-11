@@ -166,7 +166,7 @@ function SavedResults({ datasets }: { datasets: DatasetResults[] }) {
     <div className="space-y-4">
       <Card>
         <CardContent className="space-y-3">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-tour-target="faithfulness-filters" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <OptionSelect label="Zbiór" value={datasetId}
               options={datasets.map(item => ({ value: item.id, label: item.title }))}
               onChange={setDatasetId} />

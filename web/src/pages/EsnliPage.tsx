@@ -145,11 +145,13 @@ function Examples({ results }: { results: Results }) {
         </p>
         {example ? (
           <>
-            <OptionSelect label="Para testowa" value={example.example_id} onChange={setExampleId}
-              options={matching.map(item => ({
-                value: item.example_id,
-                label: `${LABELS[item.label]} · ${item.premise}${results.report_example_ids.includes(item.example_id) ? " · z raportu" : ""}`,
-              }))} />
+            <div data-tour-target="esnli-pair">
+              <OptionSelect label="Para testowa" value={example.example_id} onChange={setExampleId}
+                options={matching.map(item => ({
+                  value: item.example_id,
+                  label: `${LABELS[item.label]} · ${item.premise}${results.report_example_ids.includes(item.example_id) ? " · z raportu" : ""}`,
+                }))} />
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" disabled={index === 0}
                 onClick={() => setExampleId(matching[index - 1].example_id)}>Poprzednia para</Button>

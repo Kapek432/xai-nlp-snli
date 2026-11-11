@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react"
+import { useRef, useState, type ReactNode } from "react"
 import {
   BarChart3Icon,
   FlaskConicalIcon,
@@ -12,8 +12,10 @@ import {
   SearchIcon,
   type LucideIcon,
 } from "lucide-react"
-import { NavLink, Outlet } from "react-router-dom"
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 
+import { AppTour, TOUR_STEPS } from "@/components/AppTour"
+import { Button } from "@/components/ui/button"
 import { StageBadge } from "@/components/StageBadge"
 import { useCapabilities, useFeature } from "@/lib/queries"
 import { cn } from "@/lib/utils"
@@ -80,25 +82,55 @@ function CurrentStage() {
 
 export function Layout() {
   const [compact, setCompact] = useState(false)
+  const [tourActive, setTourActive] = useState(false)
+  const contentRef = useRef<HTMLElement>(null)
+  const tourButton = useRef<HTMLButtonElement>(null)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const tourIndex = TOUR_STEPS.findIndex(step => step.path === pathname.replace(/\/$/, "") || step.path === pathname)
+  const showTour = tourActive && tourIndex >= 0
+
+  function goToStep(index: number) {
+    const path = TOUR_STEPS[index].path
+    if (pathname !== path) void navigate(path)
+  }
+
+  function closeTour() {
+    setTourActive(false)
+    tourButton.current?.focus()
+  }
+
   const ToggleIcon = compact ? PanelLeftOpenIcon : PanelLeftCloseIcon
   const toggleLabel = compact ? "Rozwiń menu boczne" : "Zwiń menu boczne"
 
   return (
-    <div className="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+    <div className={cn("flex min-h-svh flex-col lg:h-svh lg:overflow-hidden", showTour && "h-svh overflow-hidden")}>
       <header className="flex shrink-0 items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 py-1 sm:px-6">
         <img
           src={`${import.meta.env.BASE_URL}agh-logo.jpg`}
           alt="Akademia Górniczo-Hutnicza w Krakowie"
           width={471}
           height={744}
-          className="h-[76px] w-auto shrink-0"
+          className={cn("h-[76px] w-auto shrink-0", showTour && "max-sm:h-12")}
         />
         <p className="border-l pl-4 font-heading font-semibold">XAI w analizie tekstu</p>
+        <Button ref={tourButton} variant="outline" size="sm" className="ml-auto"
+          onClick={() => {
+            if (showTour) {
+              closeTour()
+              return
+            }
+            goToStep(0)
+            setTourActive(true)
+          }}>
+          {showTour ? "Zakończ oprowadzenie" : "Oprowadź mnie"}
+        </Button>
       </header>
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <aside className={cn(
           "sticky top-0 z-10 flex max-h-svh shrink-0 flex-col gap-2 overflow-x-hidden overflow-y-auto border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:static lg:border-r lg:border-b-0 lg:motion-safe:transition-[width,padding] lg:motion-safe:duration-200 lg:motion-safe:ease-in-out",
           compact ? "p-2 lg:w-16" : "p-4 lg:w-60",
+          showTour && "max-lg:max-h-[23svh]",
         )}>
           <nav
             id="app-navigation"
@@ -127,11 +159,16 @@ export function Layout() {
             </button>
           </div>
         </aside>
-        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:overflow-y-auto lg:p-8">
-          <div className="mx-auto max-w-6xl">
-            <Outlet />
-          </div>
-        </main>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {showTour && <AppTour index={tourIndex} contentRef={contentRef} onStep={goToStep} onClose={closeTour} />}
+          <main ref={contentRef} className={cn("min-w-0 flex-1 scroll-py-4 p-4 sm:p-6 lg:overflow-y-auto lg:p-8",
+            showTour && "overflow-y-auto",
+          )}>
+            <div className="mx-auto max-w-6xl">
+              <Outlet />
+            </div>
+          </main>
+        </div>
       </div>
     </div>
   )

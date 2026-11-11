@@ -123,12 +123,14 @@ function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: Model
         {(method?.id === "lime" || method?.id === "shap") && <p className="text-sm text-muted-foreground" role="status">
           Obliczenie tej metody może potrwać dłużej.
         </p>}
-        <TextInputs task={dataset.id} value={input} onChange={setInput}
-          premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined} />
-        <Button disabled={!model || !isUsable(model) || run.isPending}
-          onClick={() => model && run.mutate({ modelId: model.id, method: method?.id ?? null, input: { ...input } })}>
-          {run.isPending && <Loader2Icon className="animate-spin" />} Wyjaśnij
-        </Button>
+        <div data-tour-target="explorer-example" className="space-y-5">
+          <TextInputs task={dataset.id} value={input} onChange={setInput}
+            premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined} />
+          <Button disabled={!model || !isUsable(model) || run.isPending}
+            onClick={() => model && run.mutate({ modelId: model.id, method: method?.id ?? null, input: { ...input } })}>
+            {run.isPending && <Loader2Icon className="animate-spin" />} Wyjaśnij
+          </Button>
+        </div>
       </CardContent></Card>
       {run.isError && <Alert variant="destructive" className="mb-4">
         <AlertTitle>Nie udało się</AlertTitle><AlertDescription>{run.error.message}</AlertDescription>

@@ -256,7 +256,7 @@ export function ResultsPage() {
         featureId="results"
         description="Accuracy i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
       />
-      <div className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
+      <div data-tour-target="results-filters" className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
         <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
           <Label asChild><span id="results-language-label">Język</span></Label>
           <TabsList aria-labelledby="results-language-label"><TabsTrigger value="en">Angielski</TabsTrigger><TabsTrigger value="pl">Polski</TabsTrigger></TabsList>

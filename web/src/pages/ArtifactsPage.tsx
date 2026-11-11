@@ -171,7 +171,7 @@ function NliDemo({ dataset }: { dataset: NliDataset }) {
           {models.isPending && <p role="status" className="text-sm text-muted-foreground">Ładowanie modeli…</p>}
           {models.isError && <p role="alert" className="text-sm text-destructive">Nie udało się pobrać listy modeli.</p>}
           {models.isSuccess && !pair && <p role="status" className="text-sm text-muted-foreground">Brak lokalnych checkpointów modeli pary dla tego zbioru.</p>}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div data-tour-target="nli-models" className="grid gap-3 sm:grid-cols-2">
             <OptionSelect label="Model pary" value={pair?.id ?? ""} disabled={!pair}
               placeholder="Brak dostępnego modelu"
               onChange={value => { setPairId(value); compare.reset() }}
