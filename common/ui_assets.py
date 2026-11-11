@@ -26,9 +26,9 @@ WEB_EXPORTS = (
 def _project_path(value: str) -> str:
     path = PurePosixPath(value)
     if path.is_absolute() or ".." in path.parts or "\\" in value or str(path) != value:
-        raise ValueError(f"Ścieżka musi być względna wobec projektu: {value}")
+        raise ValueError(f"Path must be relative to the project: {value}")
     if not path.parts or path.parts[0] not in {"models", "results"}:
-        raise ValueError(f"Nieobsługiwana ścieżka zasobów: {value}")
+        raise ValueError(f"Unsupported asset path: {value}")
     return value
 
 
@@ -78,17 +78,17 @@ def _require_inventory(names: set[str], layout: dict) -> None:
                 )
                 for name in names
             ):
-                raise ValueError(f"Brak wag modelu w paczce: {model['id']}")
+                raise ValueError(f"Missing model weights in bundle: {model['id']}")
         else:
             required.add(path)
     missing = required - names
     if missing:
-        raise ValueError("Brak wymaganych zasobów: " + ", ".join(sorted(missing)))
+        raise ValueError("Missing required assets: " + ", ".join(sorted(missing)))
     if not any(
         str(PurePosixPath(name).parent) == layout["results"] and name.endswith(".csv")
         for name in names
     ):
-        raise ValueError("Brak metryk CSV w paczce")
+        raise ValueError("Missing metric CSV files in bundle")
 
 
 def collect_assets(root: Path) -> tuple[dict, list[Path]]:
@@ -106,7 +106,7 @@ def collect_assets(root: Path) -> tuple[dict, list[Path]]:
             )
             weights = list(path.glob("*.safetensors")) + list(path.glob("pytorch_model*.bin"))
             if not weights:
-                raise ValueError(f"Brak wag modelu: {model['id']} ({path})")
+                raise ValueError(f"Missing model weights: {model['id']} ({path})")
             sources.update(file for file in path.rglob("*") if file.is_file())
         else:
             required.append(path)
@@ -119,10 +119,10 @@ def collect_assets(root: Path) -> tuple[dict, list[Path]]:
     )
     for path in sorted(sources):
         if not path.is_file():
-            raise FileNotFoundError(f"Brak wymaganego zasobu: {path}")
+            raise FileNotFoundError(f"Missing required asset: {path}")
         name = path.relative_to(root).as_posix()
         if not _allowed(name, layout) or path.resolve() != path.absolute():
-            raise ValueError(f"Niedozwolony plik lub dowiązanie: {path}")
+            raise ValueError(f"Disallowed file or symlink: {path}")
     _require_inventory({path.relative_to(root).as_posix() for path in sources}, layout)
     return layout, sorted(sources)
 
@@ -132,10 +132,10 @@ def export_assets(root: Path, output: Path) -> dict:
     layout, sources = collect_assets(root)
     size = sum(path.stat().st_size for path in sources)
     print(
-        f"Modele: {len(layout['models'])}, pliki: {len(sources)}, dane: {size / 1e9:.2f} GB",
+        f"Models: {len(layout['models'])}, files: {len(sources)}, data: {size / 1e9:.2f} GB",
         flush=True,
     )
-    print("Pakowanie i sprawdzanie SHA-256. Duże wagi mogą zająć kilka minut.", flush=True)
+    print("Packaging and checking SHA-256. Large weights may take a few minutes.", flush=True)
     return write_archive(
         root, output, sources, MANIFEST, {"kind": "xai-ui-assets", "catalog": layout}
     )
@@ -149,35 +149,35 @@ def import_assets(root: Path, archive: Path, *, replace: bool = False) -> dict:
     """
     root = root.resolve()
     layout = catalog(root)
-    print("Sprawdzanie ZIP-a i sum SHA-256 wszystkich plików...", flush=True)
+    print("Verifying the ZIP and SHA-256 checksums of all files...", flush=True)
     with verified_archive(archive, MANIFEST) as (zip_file, manifest):
         if manifest.get("kind") != "xai-ui-assets" or manifest.get("catalog") != layout:
             raise ValueError(
-                "Paczka nie pasuje do konfiguracji modeli i wykresów. "
-                "Użyj tej samej wersji projektu co nadawca."
+                "Bundle does not match the model and figure configuration. "
+                "Use the same project version as the sender."
             )
         _require_inventory(set(manifest["files"]), layout)
         pending = []
         for name, expected in manifest["files"].items():
             if not _allowed(name, layout):
-                raise ValueError(f"Niedozwolona ścieżka zasobu: {name}")
+                raise ValueError(f"Disallowed asset path: {name}")
             target = root / name
             if target.resolve() != target.absolute():
-                raise ValueError(f"Ścieżka docelowa zawiera dowiązanie: {name}")
+                raise ValueError(f"Destination path contains a symlink: {name}")
             parent = target.parent
             while parent != root:
                 if parent.exists() and not parent.is_dir():
-                    raise ValueError(f"Katalog docelowy jest plikiem: {parent}")
+                    raise ValueError(f"Destination directory is a file: {parent}")
                 parent = parent.parent
             if target.exists():
                 if not target.is_file():
-                    raise ValueError(f"Ścieżka docelowa nie jest plikiem: {name}")
+                    raise ValueError(f"Destination path is not a file: {name}")
                 with target.open("rb") as source:
                     if _fingerprint(source) == expected:
                         continue
                 if not replace:
                     raise ValueError(
-                        f"Inna wersja pliku: {name}. Aby ją zastąpić, dodaj --replace."
+                        f"Different existing file: {name}. Add --replace to overwrite it."
                     )
             pending.append(name)
         for index, name in enumerate(pending, 1):
@@ -189,7 +189,7 @@ def import_assets(root: Path, archive: Path, *, replace: bool = False) -> dict:
                     shutil.copyfileobj(source, destination, length=1024 * 1024)
                 with Path(temporary).open("rb") as source:
                     if _fingerprint(source) != manifest["files"][name]:
-                        raise ValueError(f"ZIP zmienił się podczas importu: {name}")
+                        raise ValueError(f"ZIP changed during import: {name}")
                 if replace:
                     os.replace(temporary, target)
                 else:

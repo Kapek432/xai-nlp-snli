@@ -26,14 +26,14 @@ def main() -> None:
             for path in sources:
                 print(f"{path.stat().st_size:>12}  {path.relative_to(ROOT)}")
             print(
-                f"Modele: {len(layout['models'])}, pliki: {len(sources)}, "
-                f"bajty: {sum(p.stat().st_size for p in sources)}"
+                f"Models: {len(layout['models'])}, files: {len(sources)}, "
+                f"bytes: {sum(p.stat().st_size for p in sources)}"
             )
             return
         manifest = export_assets(ROOT, args.output)
-        print(f"Gotowe: {args.output.resolve()} ({len(manifest['files'])} plików)")
+        print(f"Done: {args.output.resolve()} ({len(manifest['files'])} files)")
     except (OSError, ValueError) as error:
-        parser.exit(1, f"Eksport przerwany: {error}\n")
+        parser.exit(1, f"Export failed: {error}\n")
 
 
 if __name__ == "__main__":

@@ -21,12 +21,12 @@ def main() -> None:
     try:
         result = import_assets(ROOT, args.archive, replace=args.replace)
         print(
-            f"Gotowe. Modele: {result['models']}, pliki: {result['files']}, "
-            f"zapisane: {result['written']}."
+            f"Done. Models: {result['models']}, files: {result['files']}, "
+            f"written: {result['written']}."
         )
-        print("Uruchom backend i frontend według README.md.")
+        print("Start the backend and frontend as described in README.md.")
     except (OSError, ValueError) as error:
-        parser.exit(1, f"Import przerwany: {error}\n")
+        parser.exit(1, f"Import failed: {error}\n")
 
 
 if __name__ == "__main__":

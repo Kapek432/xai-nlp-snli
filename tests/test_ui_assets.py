@@ -87,7 +87,7 @@ def test_incompatible_catalog_is_rejected(tmp_path):
     receiver(source, target)
     config = target / "configs/config.yaml"
     config.write_text(config.read_text().replace("models/lr.joblib", "models/other.joblib"))
-    with pytest.raises(ValueError, match="konfiguracji"):
+    with pytest.raises(ValueError, match="configuration"):
         import_assets(target, archive)
     assert not (target / "models").exists()
 
@@ -122,7 +122,7 @@ def test_missing_weights_cannot_be_exported(tmp_path):
     root = tmp_path / "source"
     project(root)
     (root / "results/train/checkpoint/model.safetensors").unlink()
-    with pytest.raises(ValueError, match="Brak wag"):
+    with pytest.raises(ValueError, match="Missing model weights"):
         export_assets(root, tmp_path / "assets.zip")
     assert not (tmp_path / "assets.zip").exists()
 
