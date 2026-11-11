@@ -18,7 +18,7 @@ Dla każdej oryginalnej pary wybieramy klasę przewidzianą przez model i śledz
 
 ### 5. Reakcja na podmianę zależy od klasy
 
-Porównujemy klasy rzeczywiste w ramach każdego zbioru. Przy seedzie 42 najmniejszy spadek w SNLI przypada na sprzeczność, około 15,0 p.p., a w CDSC-E na neutralność, około 4,1 p.p. Ten porządek najniższych wyników utrzymał się przy seedach 43 i 44. Grupa sprzeczności CDSC-E ma tylko 16 par, co widać po szerokim przedziale.
+Lewy panel pokazuje DistilBERT na SNLI, a prawy HerBERT na CDSC-E. Porównujemy klasy rzeczywiste w ramach każdego zbioru. Przy seedzie 42 najmniejszy spadek w SNLI przypada na sprzeczność, około 15,0 p.p., a w CDSC-E na neutralność, około 4,1 p.p. Ten porządek najniższych wyników utrzymał się przy seedach 43 i 44. Grupa sprzeczności CDSC-E ma tylko 16 par, co widać po szerokim przedziale.
 
 ### 6. Udział hipotezy a reakcja modelu
 
