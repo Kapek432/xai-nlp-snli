@@ -1,6 +1,6 @@
 # Spotkanie 4 - materiały
 
-- [Prezentacja PDF](spotkanie4.pdf) - 26 slajdów w motywie AGH, proporcje 16:9.
+- [Prezentacja PDF](spotkanie4.pdf) - 30 slajdów w motywie AGH, proporcje 16:9.
 - [Źródło LaTeX Beamer](spotkanie4.tex) - edytowalna prezentacja.
 - [Plan mówienia](Spotkanie4%20-%20plan%20m%C3%B3wienia.md) - objaśnienia slajdów i scenariusz demonstracji.
 
@@ -29,4 +29,5 @@ Wykres podmiany wymaga lokalnych podsumowań w `results/large/premise_attributio
 - Slajdy 16-18 korzystają kolejno z `results/transformer_ig_test_ablations.json`, `results/attention_agreement.json` i `results/perturbation_shift.json`.
 - Slajdy 19-21 korzystają z `results/large/bilstm_ab_ig_full/{snli,cdsc_e}/faithfulness.json` oraz zestawień LIME i SHAP w notatkach na spotkanie 4.
 - Slajd 22 korzysta z `results/xai_cost_vs_faithfulness.csv`. Czas i wierność odnoszą się do różnych prób wskazanych na slajdzie.
-- Slajd 23 odpowiada zakładkom dostępnym w aplikacji. Plan mówienia wskazuje slajdy zastępcze na wypadek problemu z demonstracją.
+- Slajdy 23-24 opisują funkcje aplikacji i przebieg demonstracji. Plan mówienia wskazuje slajdy zastępcze na wypadek problemu z demonstracją.
+- Slajdy 25-26 podsumowują H1-H4 zgodnie z sekcją „Wnioski” raportu.

@@ -314,7 +314,17 @@ SHAP & 3,34 & 86,40 & 7,75\\
 \smallnote{Czas samego wyjaśnienia: średnia z 10 wejść walidacyjnych na Tesli T4. Wierność: 250 par testowych, usuwanie 20\% pozycji. Trening 42, seed metod losowych 101.}
 \end{frame}
 
-\section{Demo i wnioski}
+\section{Aplikacja i demonstracja}
+
+\begin{frame}{Co można zrobić w aplikacji?}
+\begin{block}{Sprawdzić własny przykład}
+W Eksploratorze wpisujemy opinię lub parę zdań. Porównanie metod pokazuje, które słowa wskazują różne wyjaśnienia i jak predykcja reaguje na ich usunięcie lub maskowanie.
+\end{block}
+\begin{block}{Przejrzeć wyniki eksperymentów}
+Wyniki modeli zawierają zapisane metryki i wykresy. Osobne widoki pokazują wierność, artefakty NLI, zgodność z e-SNLI i ablacje IG.
+\end{block}
+\smallnote{Przewodnik przechodzi przez zakładki i pokazuje przykładowe użycie. Obliczenia na żywo wymagają backendu i wag wybranego modelu.}
+\end{frame}
 
 \begin{frame}{Demonstracja aplikacji}
 \begin{enumerate}
@@ -323,6 +333,26 @@ SHAP & 3,34 & 86,40 & 7,75\\
 \item \textbf{Ablacje:} zmiana zbioru i porównanie 50 z 128 krokami.
 \item \textbf{Wierność:} porównanie czasu metod na SNLI.
 \end{enumerate}
+\end{frame}
+
+\section{Hipotezy i podsumowanie}
+
+\begin{frame}{H1 i H2: od czego zależą rankingi słów?}
+\begin{block}{H1. Ustawienia Integrated Gradients - wsparta w zakresie wrażliwości}
+Zmiana redukcji wymiarów embeddingu zmieniła zestaw czołowych słów w 94 z 96 wejść testowych. Wpływ punktu odniesienia zależał od zbioru i próby.
+\end{block}
+\begin{block}{H2. Rollout bliżej IG niż surowa uwaga - częściowo wsparta}
+Dla IG ze znakiem rollout był bliżej IG w 1 z 6 porównań średnich. Dla rankingu według wartości bezwzględnych IG w SNLI przewaga wystąpiła w każdym z trzech checkpointów.
+\end{block}
+\end{frame}
+
+\begin{frame}{H3 i H4: co ujawniają perturbacje?}
+\begin{block}{H3. Sposób perturbacji i nietypowość tekstu - częściowo wsparta}
+Usuwanie i maskowanie zmieniały kolejność metod. Maskowanie silniej zwiększało nietypowość leksykalną. Test nie wykazał, że większa nietypowość systematycznie oznacza silniejszą reakcję predykcji.
+\end{block}
+\begin{block}{H4. Udział hipotezy a wykorzystanie przesłanki - częściowo wsparta}
+Większy udział hipotezy wiązał się ze słabszą reakcją na podmianę przesłanki w części konfiguracji. Przy równej liczbie zmienianych słów model silniej reagował na zmianę hipotezy w obu zbiorach.
+\end{block}
 \end{frame}
 
 \begin{frame}{Wnioski z nowych eksperymentów}
@@ -341,6 +371,17 @@ SHAP & 3,34 & 86,40 & 7,75\\
 \item Ablacje obejmują małe próby walidacyjne i testowe oraz jeden seed treningu na zbiór.
 \item Zgodność z rankingiem IG zależy od tego, czy uwzględniamy znak wkładu.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{Co zamykamy po spotkaniu 4?}
+\begin{itemize}
+\item \textbf{Modele.} Porównaliśmy modele bazowe, BiLSTM i Transformery w analizie sentymentu oraz NLI, po polsku i po angielsku.
+\item \textbf{Ewaluacja XAI.} Zestawiliśmy metody według wierności i kosztu. Osobno sprawdziliśmy zgodność z adnotacjami ludzi, poprawność obliczeń IG i zachowanie modeli po zmianie wejścia.
+\item \textbf{Rezultat projektu.} Aplikacja udostępnia wyniki i pozwala sprawdzać własne przykłady. Raport dokumentuje eksperymenty, odpowiedzi na hipotezy i ograniczenia.
+\end{itemize}
+\begin{exampleblock}{Ostatni krok}
+Oddanie raportu końcowego.
+\end{exampleblock}
 \end{frame}
 
 \begin{frame}{Pytania}

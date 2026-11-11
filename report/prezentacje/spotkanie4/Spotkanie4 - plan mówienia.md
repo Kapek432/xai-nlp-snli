@@ -90,18 +90,34 @@ Na tym slajdzie patrzymy na comp. wyłącznie przy usuwaniu i na suff. wyłączn
 
 Rozdzielamy dwa pomiary. Czas dotyczy samego wyjaśnienia na 10 celowo dobranych wejściach walidacyjnych na Tesli T4. Comp. i suff. pochodzą z 250 par testowych. W pokazanym ustawieniu okluzja była najszybsza spośród trzech metod, LIME uzyskało najwyższe comp., a SHAP najniższe suff. Czasy porównujemy w obrębie tego zbioru.
 
-### 23. Demonstracja aplikacji
+### 23. Co można zrobić w aplikacji?
+
+Pokaż dwa sposoby pracy. Dla własnego tekstu wybieramy model i liczymy predykcję oraz atrybucje na żywo. Do tego potrzeba backendu i wag modelu. Zapisane wyniki eksperymentów można przeglądać bez ponownego uruchamiania ewaluacji. Przewodnik pomaga przejść przez wszystkie zakładki.
+
+### 24. Demonstracja aplikacji
 
 Pokaż nowe zakładki: Artefakty NLI, Zgodność e-SNLI i Ablacje. Porównaj reakcję na podmianę według klasy, przełącz parę e-SNLI i wybrane metody, a potem porównaj 50 i 128 kroków IG. W zakładce Wierność pokaż tabelę kosztu dla SNLI. W razie problemu z demo użyj slajdów 5, 11, 13 i 22.
 
-### 24. Wnioski z nowych eksperymentów
+### 25. H1 i H2: od czego zależą rankingi słów?
+
+W H1 wyraźny efekt dotyczy sposobu sprowadzania wektora atrybucji do jednej liczby na token. Zmiana punktu odniesienia dawała różne wyniki zależnie od zbioru i próby. H2 ma częściowe wsparcie. Rozróżnij ranking według wkładu wspierającego klasę od rankingu według siły wkładu bez względu na znak. W SNLI wybór rankingu zmienia ocenę rollout.
+
+### 26. H3 i H4: co ujawniają perturbacje?
+
+Dla H3 oddziel zmianę kolejności metod od proponowanego wyjaśnienia tej zmiany. Maska częściej tworzyła nietypowe sekwencje, ale test nie wykazał systematycznego związku z siłą reakcji predykcji. Dla H4 przytocz dwa eksperymenty: korelację udziału hipotezy z reakcją na podmianę przesłanki i zmianę słów przy równym budżecie. Pierwszy efekt zależy od konfiguracji, drugi powtarza się na SNLI i CDSC-E.
+
+### 27. Wnioski z nowych eksperymentów
 
 Podsumuj cztery wyniki. W NLI oddziel reakcję na podmianę całej przesłanki od zmiany tej samej liczby słów w każdym segmencie. W e-SNLI przypomnij, że IoU opisuje zbieżność z zaznaczeniami ludzi. W IG oddziel dokładność całkowania od wyboru słów. Dla BiLSTM B podkreśl zależność sufficiency od perturbacji.
 
-### 25. Granice wniosków
+### 28. Granice wniosków
 
 Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji i teście dla jednego checkpointu na zbiór. Miara H3 opisuje nietypowość leksykalną, której częścią jest obecność rzadkiego znacznika maski.
 
-### 26. Pytania
+### 29. Co zamykamy po spotkaniu 4?
+
+Zepnij cały projekt w trzech krokach: porównanie modeli na czterech zbiorach, ocena wyjaśnień z kilku perspektyw i aplikacja, w której można odtworzyć najważniejsze porównania lub sprawdzić własny tekst. Po spotkaniu pozostaje oddanie raportu końcowego.
+
+### 30. Pytania
 
 Szczegółowe źródła i komendy odtwarzania są w README materiałów.
