@@ -47,14 +47,16 @@ export function ExplorerPage() {
       <PageHeader title="Eksplorator" featureId="explorer"
         description="Wybierz język danych, zadanie, dataset, model i metodę wyjaśnienia." />
       <div className="mb-4 flex flex-wrap gap-4">
-        <Tabs value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null) }}>
-          <TabsList aria-label="Język danych">
+        <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null) }}>
+          <Label asChild><span id="explorer-language-label">Język</span></Label>
+          <TabsList aria-labelledby="explorer-language-label">
             <TabsTrigger value="en">Angielski</TabsTrigger>
             <TabsTrigger value="pl">Polski</TabsTrigger>
           </TabsList>
         </Tabs>
-        <Tabs value={taskType} onValueChange={value => { setTaskType(value as TaskType); setChosenDataset(null) }}>
-          <TabsList aria-label="Zadanie">
+        <Tabs className="gap-1.5" value={taskType} onValueChange={value => { setTaskType(value as TaskType); setChosenDataset(null) }}>
+          <Label asChild><span id="explorer-task-label">Zadanie</span></Label>
+          <TabsList aria-labelledby="explorer-task-label">
             <TabsTrigger value="sentiment">Sentyment</TabsTrigger>
             <TabsTrigger value="nli">NLI</TabsTrigger>
           </TabsList>
