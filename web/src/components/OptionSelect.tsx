@@ -22,21 +22,22 @@ interface OptionSelectProps {
   options: Option[]
   onChange: (value: string) => void
   placeholder?: string
+  disabled?: boolean
 }
 
-export function OptionSelect({ label, value, options, onChange, placeholder }: OptionSelectProps) {
+export function OptionSelect({ label, value, options, onChange, placeholder, disabled }: OptionSelectProps) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <Label>{label}</Label>
-      <Select value={value} onValueChange={onChange}>
+      <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger aria-label={label} className="w-full">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent position="popper">
+        <SelectContent position="popper" align="start" className="max-w-(--radix-select-content-available-width)">
           {options.map((option) => (
             <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
-              <span className="flex w-full items-center justify-between gap-3">
-                <span>{option.label}</span>
+              <span className="flex min-w-0 w-full items-center justify-between gap-3">
+                <span className="truncate" title={option.label}>{option.label}</span>
                 {option.suffix}
               </span>
             </SelectItem>

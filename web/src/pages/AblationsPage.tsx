@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
+import { OptionSelect } from "@/components/OptionSelect"
 import { PageHeader } from "@/components/Layout"
 import { LockedOverlay } from "@/components/LockedOverlay"
 import { SimpleTable } from "@/components/SimpleTable"
@@ -15,7 +16,6 @@ const LABELS: Record<string, string> = {
   "aggregation:mean": "Agregacja: średnia", "aggregation:max": "Agregacja: maks. |atrybucji|",
   "score:probability": "Prawdopodobieństwo",
 }
-const selectClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
 const points = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 2 })
 const errorFormat = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 4 })
 
@@ -132,22 +132,14 @@ function SavedResults({ results }: { results: Results }) {
             {" "}wejść walidacyjnych, po {results.per_class} na klasę. Próba zawiera {dataset.pilot_n} wejść z pilotażu.
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="text-sm font-medium">Zbiór
-              <select className={selectClass} value={datasetId} onChange={e => setDatasetId(e.target.value)}>
-                {results.datasets.map(item => <option key={item.id} value={item.id}>{DATASETS[item.id]}</option>)}
-              </select>
-            </label>
-            <label className="text-sm font-medium">Strategia oceny
-              <select className={selectClass} value={removal} onChange={e => setRemoval(e.target.value === "mask" ? "mask" : "delete")}>
-                <option value="delete">Usuwanie</option>
-                <option value="mask">Maskowanie</option>
-              </select>
-            </label>
-            <label className="text-sm font-medium">Próg wyboru słów
-              <select className={selectClass} value={threshold} onChange={e => setThreshold(Number(e.target.value))}>
-                {[1, 5, 10, 20, 50].map(k => <option key={k} value={k}>{k}%</option>)}
-              </select>
-            </label>
+            <OptionSelect label="Zbiór" value={datasetId} onChange={setDatasetId}
+              options={results.datasets.map(item => ({ value: item.id, label: DATASETS[item.id] }))} />
+            <OptionSelect label="Strategia oceny" value={removal}
+              onChange={value => setRemoval(value === "mask" ? "mask" : "delete")}
+              options={[{ value: "delete", label: "Usuwanie" }, { value: "mask", label: "Maskowanie" }]} />
+            <OptionSelect label="Próg wyboru słów" value={String(threshold)}
+              onChange={value => setThreshold(Number(value))}
+              options={[1, 5, 10, 20, 50].map(k => ({ value: String(k), label: `${k}%` }))} />
           </div>
           <SimpleTable rows={dataset.conditions} columns={[
             { header: "Wariant", cell: row => LABELS[row.id] ?? `${row.settings.n_steps} kroków` },

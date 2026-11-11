@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { Loader2Icon } from "lucide-react"
 
+import { OptionSelect } from "@/components/OptionSelect"
 import { ProbabilityBars } from "@/components/charts"
 import { HighlightedText } from "@/components/HighlightedText"
 import { LockedOverlay } from "@/components/LockedOverlay"
@@ -171,20 +172,17 @@ function NliDemo({ dataset }: { dataset: NliDataset }) {
           {models.isError && <p role="alert" className="text-sm text-destructive">Nie udało się pobrać listy modeli.</p>}
           {models.isSuccess && !pair && <p role="status" className="text-sm text-muted-foreground">Brak lokalnych checkpointów modeli pary dla tego zbioru.</p>}
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm font-medium">Model pary
-              <select className={selectClass} value={pair?.id ?? ""} disabled={!pair}
-                onChange={event => { setPairId(event.target.value); compare.reset() }}>
-                {!pair && <option value="">Brak dostępnego modelu</option>}
-                {pairModels.map(model => <option key={model.id} value={model.id}>{model.title}</option>)}
-              </select>
-            </label>
-            <label className="text-sm font-medium">Model samej hipotezy
-              <select className={selectClass} value={baseline?.id ?? ""} disabled={!baselines.length}
-                onChange={event => { setBaselineId(event.target.value); compare.reset() }}>
-                <option value="">{baselines.length ? "Pomiń porównanie" : "Brak dostępnego modelu"}</option>
-                {baselines.map(model => <option key={model.id} value={model.id}>{model.title}</option>)}
-              </select>
-            </label>
+            <OptionSelect label="Model pary" value={pair?.id ?? ""} disabled={!pair}
+              placeholder="Brak dostępnego modelu"
+              onChange={value => { setPairId(value); compare.reset() }}
+              options={pairModels.map(model => ({ value: model.id, label: model.title }))} />
+            <OptionSelect label="Model samej hipotezy" value={baselines.length ? baseline?.id ?? "skip" : ""}
+              disabled={!baselines.length} placeholder="Brak dostępnego modelu"
+              onChange={value => { setBaselineId(value === "skip" ? "" : value); compare.reset() }}
+              options={[
+                { value: "skip", label: "Pomiń porównanie" },
+                ...baselines.map(model => ({ value: model.id, label: model.title })),
+              ]} />
           </div>
           <Button variant="outline" onClick={() => {
             setInput(WALKTHROUGH_EXAMPLES[dataset].input)
@@ -268,7 +266,6 @@ const METHODS = [
   ["attention_rollout", "Attention rollout"],
   ["random", "Ranking losowy"],
 ] as const
-const selectClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
 
 async function loadArtifactResults(): Promise<ArtifactResults[]> {
   const response = await fetch(`${import.meta.env.BASE_URL}xai-premise-artifacts.json`)
@@ -342,16 +339,11 @@ function SavedArtifactResults({ dataset }: { dataset: ArtifactResults }) {
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="grid items-end gap-3 sm:max-w-lg sm:grid-cols-2">
-            <label className="text-sm font-medium">Grupa
-              <select className={selectClass} value={group} onChange={event => setGroup(event.target.value as Group)}>
-                {Object.entries(GROUP_LABELS).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
-              </select>
-            </label>
-            <label className="text-sm font-medium">Seed LIME, SHAP i rankingu losowego
-              <select className={selectClass} value={seed} onChange={event => setSeed(Number(event.target.value))}>
-                {[101, 102, 103].map(value => <option key={value}>{value}</option>)}
-              </select>
-            </label>
+            <OptionSelect label="Grupa" value={group} onChange={value => setGroup(value as Group)}
+              options={Object.entries(GROUP_LABELS).map(([value, title]) => ({ value, label: title }))} />
+            <OptionSelect label="Seed LIME, SHAP i rankingu losowego" value={String(seed)}
+              onChange={value => setSeed(Number(value))}
+              options={["101", "102", "103"].map(value => ({ value, label: value }))} />
           </div>
           <SimpleTable rows={conditions} columns={[
             { header: "Metoda", cell: row => row.title },
@@ -383,12 +375,11 @@ export function ArtifactsPage() {
       <PageHeader title="Artefakty NLI" featureId="artifacts"
         description="Jak modele korzystają z obu zdań pary w SNLI i CDSC-E." />
       <NliWalkthrough />
-      <label className="mb-4 block max-w-xs text-sm font-medium">Zbiór dla tabel i porównania na żywo
-        <select className={selectClass} value={datasetId}
-          onChange={event => setDatasetId(event.target.value as NliDataset)}>
-          {Object.entries(NLI_DATASETS).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
-        </select>
-      </label>
+      <div className="mb-4 max-w-xs">
+        <OptionSelect label="Zbiór dla tabel i porównania na żywo" value={datasetId}
+          onChange={value => setDatasetId(value as NliDataset)}
+          options={Object.entries(NLI_DATASETS).map(([value, title]) => ({ value, label: title }))} />
+      </div>
       <LockedOverlay featureId="artifacts">
         {results.isPending && <p role="status">Ładowanie zapisanych wyników…</p>}
         {results.isError && <p role="alert">Nie udało się wczytać wyników artefaktów NLI.</p>}

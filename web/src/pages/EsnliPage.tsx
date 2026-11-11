@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 
+import { OptionSelect } from "@/components/OptionSelect"
 import { PageHeader } from "@/components/Layout"
 import { InfoPopover } from "@/components/InfoPopover"
 import { LockedOverlay } from "@/components/LockedOverlay"
@@ -62,7 +63,7 @@ const percent = new Intl.NumberFormat("pl-PL", {
   style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1,
 })
 const DEFAULT_METHODS = ["attention_rollout", "ig", "shap", "lime"]
-const selectClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
+const searchClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
 
 function estimate(value: Estimate, pairN: number) {
   if (value.estimate === null) return "-"
@@ -133,29 +134,22 @@ function Examples({ results }: { results: Results }) {
         <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <label className="block space-y-1.5 text-sm font-medium">
             <span>Szukaj w przesłance lub hipotezie</span>
-            <input type="search" className={selectClass} value={query} placeholder="Wpisz fragment zdania po angielsku"
+            <input type="search" className={searchClass} value={query} placeholder="Wpisz fragment zdania po angielsku"
               onChange={event => setQuery(event.target.value)} />
           </label>
-          <label className="block text-sm font-medium">Klasa przykładu
-            <select className={selectClass} value={label} onChange={event => setLabel(event.target.value as Label)}>
-              {Object.entries(LABELS).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-            </select>
-          </label>
+          <OptionSelect label="Klasa przykładu" value={label} onChange={value => setLabel(value as Label)}
+            options={Object.entries(LABELS).map(([value, title]) => ({ value, label: title }))} />
         </div>
         <p role="status" className="text-sm text-muted-foreground">
           Pasujące pary {matching.length} z {results.examples.length}
         </p>
         {example ? (
           <>
-            <label className="block min-w-0 text-sm font-medium">Para testowa
-              <select className={selectClass} value={example.example_id} onChange={event => setExampleId(event.target.value)}>
-                {matching.map(item => (
-                  <option key={item.example_id} value={item.example_id}>
-                    {LABELS[item.label]} · {item.premise}{results.report_example_ids.includes(item.example_id) ? " · z raportu" : ""}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <OptionSelect label="Para testowa" value={example.example_id} onChange={setExampleId}
+              options={matching.map(item => ({
+                value: item.example_id,
+                label: `${LABELS[item.label]} · ${item.premise}${results.report_example_ids.includes(item.example_id) ? " · z raportu" : ""}`,
+              }))} />
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" disabled={index === 0}
                 onClick={() => setExampleId(matching[index - 1].example_id)}>Poprzednia para</Button>
@@ -175,11 +169,9 @@ function Examples({ results }: { results: Results }) {
                   ))}
                 </div>
               </fieldset>
-              <label className="block text-sm font-medium">Seed LIME, SHAP i rankingu losowego
-                <select className={selectClass} value={seed} onChange={event => setSeed(Number(event.target.value))}>
-                  {[101, 102, 103].map(value => <option key={value}>{value}</option>)}
-                </select>
-              </label>
+              <OptionSelect label="Seed LIME, SHAP i rankingu losowego" value={String(seed)}
+                onChange={value => setSeed(Number(value))}
+                options={["101", "102", "103"].map(value => ({ value, label: value }))} />
             </div>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
               <span className={example.label === "contradiction"
@@ -235,16 +227,10 @@ function SavedResults({ results }: { results: Results }) {
             testowych SNLI z dopasowaną adnotacją i poprawną predykcją · top {results.k_percent}% pozycji.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm font-medium">Część pary
-              <select className={selectClass} value={segment} onChange={e => setSegment(e.target.value as Segment)}>
-                {Object.entries(SEGMENTS).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-              </select>
-            </label>
-            <label className="text-sm font-medium">Klasa NLI
-              <select className={selectClass} value={label} onChange={e => setLabel(e.target.value as Label)}>
-                {Object.entries(LABELS).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-              </select>
-            </label>
+            <OptionSelect label="Część pary" value={segment} onChange={value => setSegment(value as Segment)}
+              options={Object.entries(SEGMENTS).map(([value, title]) => ({ value, label: title }))} />
+            <OptionSelect label="Klasa NLI" value={label} onChange={value => setLabel(value as Label)}
+              options={Object.entries(LABELS).map(([value, title]) => ({ value, label: title }))} />
           </div>
           <SimpleTable rows={rows} columns={[
             { header: "Metoda", cell: row => METHOD_NAMES[row.method] ?? row.method },
