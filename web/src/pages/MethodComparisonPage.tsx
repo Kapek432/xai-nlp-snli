@@ -70,29 +70,39 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   return <div className="space-y-5">
     <Card><CardContent>
       <fieldset disabled={run.isPending} className="space-y-4 disabled:opacity-70">
-        <legend className="mb-3 text-sm font-medium">
-          <span className="inline-flex items-center gap-1">
-            Metody do porównania
-            <InfoPopover label="Informacje o metodach">
-              <p>Domyślnie wybrane są szybsze metody. LIME i SHAP mogą liczyć dłużej.</p>
-              <p>IG używa 50 kroków, LIME 500 perturbacji, a SHAP ma budżet 2049 ocen. Metody losowe używają seeda 101.</p>
-            </InfoPopover>
-          </span>
-        </legend>
-        <div className="flex flex-wrap gap-x-5 gap-y-3">
-          {liveMethods.map(method => <label key={method.id} className="flex items-center gap-2 text-sm">
-            <Checkbox checked={selected.includes(method.id)} onChange={event => {
-              setSelected(previous => event.target.checked ? [...previous,method.id] : previous.filter(id=>id!==method.id));run.reset()
-            }} />{method.title}
-          </label>)}
-        </div>
-        <label className="flex items-center gap-2 text-sm"><Checkbox checked={includeFaithfulness} disabled={!canEvaluate}
-          onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Policz comp/suff dla tego przykładu</label>
-        {includeFaithfulness && (model.family === 'tfidf' ?
-          <p className="text-sm text-muted-foreground">Dla TF-IDF dostępne jest usuwanie słów.</p> :
-          <OptionSelect label="Strategia oceny comp/suff" value={removal} options={[
-            {value:'delete', label:REMOVAL_LABELS.delete}, {value:'mask', label:REMOVAL_LABELS.mask},
-          ]} onChange={value=>{setRemoval(value === 'mask' ? 'mask' : 'delete');run.reset()}} />)}
+        <fieldset>
+          <legend className="mb-3 text-sm font-medium">
+            <span className="inline-flex items-center gap-1">
+              Metody do porównania
+              <InfoPopover label="Informacje o metodach">
+                <p>Domyślnie wybrane są szybsze metody. LIME i SHAP mogą liczyć dłużej.</p>
+                <p>IG używa 50 kroków, LIME 500 perturbacji, a SHAP ma budżet 2049 ocen. Metody losowe używają seeda 101.</p>
+              </InfoPopover>
+            </span>
+          </legend>
+          <div className="flex flex-wrap gap-x-5 gap-y-3">
+            {liveMethods.map(method => <label key={method.id} className="flex items-center gap-2 text-sm">
+              <Checkbox checked={selected.includes(method.id)} onChange={event => {
+                setSelected(previous => event.target.checked ? [...previous,method.id] : previous.filter(id=>id!==method.id));run.reset()
+              }} />{method.title}
+            </label>)}
+          </div>
+        </fieldset>
+        <section aria-labelledby="comparison-faithfulness-heading" className="space-y-3 border-t pt-4">
+          <div className="space-y-1">
+            <h3 id="comparison-faithfulness-heading" className="text-sm font-medium">Ocena wierności (comp/suff)</h3>
+            <p className="text-sm text-muted-foreground">
+              Sprawdź, jak zmienia się predykcja po usunięciu lub pozostawieniu słów wskazanych przez każdą wybraną metodę.
+            </p>
+          </div>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={includeFaithfulness} disabled={!canEvaluate}
+            onChange={event=>{setWantFaithfulness(event.target.checked);run.reset()}} />Oblicz metryki dla tego przykładu</label>
+          {includeFaithfulness && (model.family === 'tfidf' ?
+            <p className="text-sm text-muted-foreground">Dla TF-IDF dostępne jest usuwanie słów.</p> :
+            <OptionSelect label="Strategia oceny comp/suff" value={removal} options={[
+              {value:'delete', label:REMOVAL_LABELS.delete}, {value:'mask', label:REMOVAL_LABELS.mask},
+            ]} onChange={value=>{setRemoval(value === 'mask' ? 'mask' : 'delete');run.reset()}} />)}
+        </section>
         <TextInputs task={dataset.id} value={input} onChange={value=>{setInput(value);run.reset()}}
           premiseHint={model.hypothesis_only ? 'Ten model widzi tylko hipotezę.' : undefined} />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
