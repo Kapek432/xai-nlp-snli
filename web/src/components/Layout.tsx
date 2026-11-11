@@ -46,14 +46,17 @@ function NavEntry({ item, compact }: { item: NavItem; compact: boolean }) {
       title={compact ? item.label : undefined}
       className={({ isActive }) =>
         cn(
-          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
-          compact && "justify-center px-0",
+          "flex min-w-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm motion-safe:transition-[background-color,color,padding] motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+          compact && "justify-center px-0 lg:justify-start lg:pl-4",
           isActive ? "bg-sidebar-primary font-semibold text-sidebar-primary-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         )
       }
     >
       <Icon aria-hidden className="size-4 shrink-0" />
-      <span className={compact ? "sr-only" : "flex-1"}>{item.label}</span>
+      <span className={cn(
+        "min-w-0 truncate motion-safe:transition-[max-width,opacity] motion-safe:duration-200",
+        compact ? "sr-only opacity-0 lg:not-sr-only lg:max-w-0" : "max-w-48 opacity-100",
+      )}>{item.label}</span>
       {!compact && feature && feature.status === "locked" && (
         <StageBadge stage={feature.stage} status={feature.status} />
       )}
@@ -94,7 +97,7 @@ export function Layout() {
       </header>
       <div className="flex flex-1 flex-col lg:flex-row">
         <aside className={cn(
-          "flex flex-col gap-2 border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0",
+          "flex flex-col gap-2 border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:shrink-0 lg:overflow-x-hidden lg:overflow-y-auto lg:border-r lg:border-b-0 lg:motion-safe:transition-[width,padding] lg:motion-safe:duration-200 lg:motion-safe:ease-in-out",
           compact ? "p-2 lg:w-16" : "p-4 lg:w-60",
         )}>
           <nav
@@ -115,10 +118,7 @@ export function Layout() {
               aria-controls="app-navigation"
               title={toggleLabel}
               onClick={() => setCompact(value => !value)}
-              className={cn(
-                "grid size-9 place-items-center rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
-                compact ? "self-center" : "self-start",
-              )}
+              className="grid size-9 place-items-center self-end rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring"
             >
               <ToggleIcon aria-hidden className="size-4" />
             </button>
