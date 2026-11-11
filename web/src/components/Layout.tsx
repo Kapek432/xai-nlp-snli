@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import {
   BarChart3Icon,
   FlaskConicalIcon,
@@ -6,6 +6,8 @@ import {
   HighlighterIcon,
   LayersIcon,
   MapIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
   ScaleIcon,
   SearchIcon,
   type LucideIcon,
@@ -34,23 +36,25 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/postep", label: "Postęp", featureId: "progress", icon: MapIcon },
 ]
 
-function NavEntry({ item }: { item: NavItem }) {
+function NavEntry({ item, compact }: { item: NavItem; compact: boolean }) {
   const feature = useFeature(item.featureId)
   const Icon = item.icon
   return (
     <NavLink
       to={item.to}
       end
+      title={compact ? item.label : undefined}
       className={({ isActive }) =>
         cn(
           "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+          compact && "justify-center px-0",
           isActive ? "bg-sidebar-primary font-semibold text-sidebar-primary-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         )
       }
     >
-      <Icon className="size-4 shrink-0" />
-      <span className="flex-1">{item.label}</span>
-      {feature && feature.status === "locked" && (
+      <Icon aria-hidden className="size-4 shrink-0" />
+      <span className={compact ? "sr-only" : "flex-1"}>{item.label}</span>
+      {!compact && feature && feature.status === "locked" && (
         <StageBadge stage={feature.stage} status={feature.status} />
       )}
     </NavLink>
@@ -72,6 +76,10 @@ function CurrentStage() {
 }
 
 export function Layout() {
+  const [compact, setCompact] = useState(false)
+  const ToggleIcon = compact ? PanelLeftOpenIcon : PanelLeftCloseIcon
+  const toggleLabel = compact ? "Rozwiń menu boczne" : "Zwiń menu boczne"
+
   return (
     <div className="flex min-h-svh flex-col">
       <header className="flex items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 py-1 sm:px-6">
@@ -85,13 +93,32 @@ export function Layout() {
         <p className="border-l pl-4 font-heading font-semibold">XAI w analizie tekstu</p>
       </header>
       <div className="flex flex-1 flex-col lg:flex-row">
-        <aside className="flex flex-col gap-4 border-b border-sidebar-border bg-sidebar p-4 text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:w-60 lg:shrink-0 lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-b-0">
-          <nav aria-label="Zakładki aplikacji" className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
-            {NAV_ITEMS.map((item) => (
-              <NavEntry key={item.to} item={item} />
-            ))}
+        <aside className={cn(
+          "flex flex-col gap-2 border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0",
+          compact ? "p-2 lg:w-16" : "p-4 lg:w-60",
+        )}>
+          <button
+            type="button"
+            aria-label={toggleLabel}
+            aria-expanded={!compact}
+            aria-controls="app-navigation"
+            title={toggleLabel}
+            onClick={() => setCompact(value => !value)}
+            className={cn(
+              "grid size-9 place-items-center rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+              compact ? "self-center" : "self-end",
+            )}
+          >
+            <ToggleIcon aria-hidden className="size-4" />
+          </button>
+          <nav
+            id="app-navigation"
+            aria-label="Zakładki aplikacji"
+            className={cn("grid gap-1 lg:grid-cols-1", compact ? "grid-cols-4 sm:grid-cols-8" : "grid-cols-2 sm:grid-cols-4")}
+          >
+            {NAV_ITEMS.map(item => <NavEntry key={item.to} item={item} compact={compact} />)}
           </nav>
-          <div className="mt-auto">
+          <div className={compact ? "sr-only" : "mt-auto"}>
             <CurrentStage />
           </div>
         </aside>
