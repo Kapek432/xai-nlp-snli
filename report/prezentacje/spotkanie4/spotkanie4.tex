@@ -353,22 +353,40 @@ Wyniki modeli zawierają zapisane metryki i wykresy. Osobne widoki pokazują wie
 
 \section{Hipotezy i podsumowanie}
 
-\begin{frame}{H1 i H2: od czego zależą rankingi słów?}
-\begin{block}{H1. Ustawienia Integrated Gradients - wsparta w zakresie wrażliwości}
-Zmiana redukcji wymiarów embeddingu zmieniła zestaw czołowych słów w 94 z 96 wejść testowych. Wpływ punktu odniesienia zależał od zbioru i próby.
+\begin{frame}{H1. Wrażliwość Integrated Gradients}
+\begin{block}{Pytanie}
+Czy wybór punktu odniesienia i sposób łączenia składowych atrybucji w obrębie embeddingu zmieniają wyjaśnienia IG?
 \end{block}
-\begin{block}{H2. Rollout bliżej IG niż surowa uwaga - częściowo wsparta}
-Dla IG ze znakiem rollout był bliżej IG w 1 z 6 porównań średnich. Dla rankingu według wartości bezwzględnych IG w SNLI przewaga wystąpiła w każdym z trzech checkpointów.
-\end{block}
+\begin{exampleblock}{Wsparta w zakresie wrażliwości na ustawienia}
+Zmiana sposobu łączenia składowych atrybucji zmieniła zestaw czołowych słów w 94 z 96 wejść testowych. Efekt zmiany punktu odniesienia zależał od zbioru i próby.
+\end{exampleblock}
 \end{frame}
 
-\begin{frame}{H3 i H4: co ujawniają perturbacje?}
-\begin{block}{H3. Sposób perturbacji i nietypowość tekstu - częściowo wsparta}
-Usuwanie i maskowanie zmieniały kolejność metod. Maskowanie silniej zwiększało nietypowość leksykalną. Test nie wykazał, że większa nietypowość systematycznie oznacza silniejszą reakcję predykcji.
+\begin{frame}{H2. Rollout a surowa uwaga}
+\begin{block}{Pytanie}
+Jak silna jest zgodność rollout z IG na DistilBERT i czy rollout jest bliższy IG niż surowa uwaga?
 \end{block}
-\begin{block}{H4. Udział hipotezy a wykorzystanie przesłanki - częściowo wsparta}
-Większy udział hipotezy wiązał się ze słabszą reakcją na podmianę przesłanki w części konfiguracji. Przy równej liczbie zmienianych słów model silniej reagował na zmianę hipotezy w obu zbiorach.
+\begin{exampleblock}{Częściowo wsparta}
+Zgodność rollout z IG ze znakiem była słaba. Rollout wypadał lepiej od surowej uwagi w 1 z 6 porównań. W SNLI po uszeregowaniu słów według wartości bezwzględnych IG rollout uzyskał wyższą zgodność we wszystkich trzech checkpointach.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{H3. Usuwanie i maskowanie słów}
+\begin{block}{Pytanie}
+Czy sposób perturbacji zmienia kolejność metod i czy większa nietypowość tekstu wiąże się z silniejszą reakcją modelu?
 \end{block}
+\begin{exampleblock}{Częściowo wsparta}
+Usuwanie i maskowanie zmieniały kolejność metod. Maskowanie silniej zwiększało nietypowość leksykalną. Na tych samych wejściach test nie wykazał systematycznego związku większej nietypowości z silniejszą reakcją predykcji.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{H4. Udział hipotezy w wyjaśnieniu NLI}
+\begin{block}{Pytanie}
+Czy w obrębie danej klasy większy udział atrybucji hipotezy wiąże się ze słabszą reakcją na podmianę przesłanki?
+\end{block}
+\begin{exampleblock}{Częściowo wsparta}
+Ujemna zależność wystąpiła w części konfiguracji, a wyniki różniły się między klasami. W osobnym teście przy równej liczbie zmienianych słów modele na SNLI i CDSC-E silniej reagowały na zmianę hipotezy.
+\end{exampleblock}
 \end{frame}
 
 \begin{frame}{Wnioski z nowych eksperymentów}
@@ -396,7 +414,7 @@ Większy udział hipotezy wiązał się ze słabszą reakcją na podmianę przes
 \item \textbf{Rezultat projektu.} Aplikacja udostępnia wyniki i pozwala sprawdzać własne przykłady. Raport dokumentuje eksperymenty, odpowiedzi na hipotezy i ograniczenia.
 \end{itemize}
 \begin{exampleblock}{Ostatni krok}
-Oddanie raportu końcowego.
+Dokończenie i oddanie raportu końcowego.
 \end{exampleblock}
 \end{frame}
 

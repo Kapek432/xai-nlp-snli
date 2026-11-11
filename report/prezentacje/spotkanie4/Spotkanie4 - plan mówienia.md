@@ -102,26 +102,34 @@ Pokaż dwa sposoby pracy. Dla własnego tekstu wybieramy model i liczymy predykc
 
 Pokaż nowe zakładki: Artefakty NLI, Zgodność e-SNLI i Ablacje. Porównaj reakcję na podmianę według klasy, przełącz parę e-SNLI i wybrane metody, a potem porównaj 50 i 128 kroków IG. W zakładce Wierność pokaż tabelę kosztu dla SNLI. W razie problemu z demo użyj slajdów 5, 12, 14 i 23.
 
-### 26. H1 i H2: od czego zależą rankingi słów?
+### 26. H1. Wrażliwość Integrated Gradients
 
-W H1 wyraźny efekt dotyczy sposobu sprowadzania wektora atrybucji do jednej liczby na token. Zmiana punktu odniesienia dawała różne wyniki zależnie od zbioru i próby. H2 ma częściowe wsparcie. Rozróżnij ranking według wkładu wspierającego klasę od rankingu według siły wkładu bez względu na znak. W SNLI wybór rankingu zmienia ocenę rollout.
+Czy wybór punktu odniesienia i sposób łączenia składowych atrybucji w obrębie embeddingu zmieniają wyjaśnienia IG? Wsparta w zakresie wrażliwości na ustawienia. Zmiana sposobu łączenia składowych atrybucji zmieniła zestaw czołowych słów w 94 z 96 wejść testowych. Efekt zmiany punktu odniesienia zależał od zbioru i próby. Wyjaśnij, że punkt odniesienia wyznacza początek ścieżki całkowania. Łączenie składowych odbywa się już po obliczeniu atrybucji i wpływa na wybór słów.
 
-### 27. H3 i H4: co ujawniają perturbacje?
+### 27. H2. Rollout a surowa uwaga
 
-Dla H3 oddziel zmianę kolejności metod od proponowanego wyjaśnienia tej zmiany. Maska częściej tworzyła nietypowe sekwencje, ale test nie wykazał systematycznego związku z siłą reakcji predykcji. Dla H4 przytocz dwa eksperymenty: korelację udziału hipotezy z reakcją na podmianę przesłanki i zmianę słów przy równym budżecie. Pierwszy efekt zależy od konfiguracji, drugi powtarza się na SNLI i CDSC-E.
+Jak silna jest zgodność rollout z IG na DistilBERT i czy rollout jest bliższy IG niż surowa uwaga? Częściowo wsparta. Zgodność rollout z IG ze znakiem była słaba. Rollout wypadał lepiej od surowej uwagi w 1 z 6 porównań. W SNLI po uszeregowaniu słów według wartości bezwzględnych IG rollout uzyskał wyższą zgodność we wszystkich trzech checkpointach. Przy IG ze znakiem kolejność odzwierciedla wsparcie przewidzianej klasy. Wartość bezwzględna uwzględnia też silne wkłady przeciwko tej klasie.
 
-### 28. Wnioski z nowych eksperymentów
+### 28. H3. Usuwanie i maskowanie słów
+
+Czy sposób perturbacji zmienia kolejność metod i czy większa nietypowość tekstu wiąże się z silniejszą reakcją modelu? Częściowo wsparta. Usuwanie i maskowanie zmieniały kolejność metod. Maskowanie silniej zwiększało nietypowość leksykalną. Na tych samych wejściach test nie wykazał systematycznego związku większej nietypowości z silniejszą reakcją predykcji. Oddziel obserwowaną zmianę kolejności metod od mechanizmu zaproponowanego w hipotezie. Nietypowość mierzyliśmy modelem bigramowym.
+
+### 29. H4. Udział hipotezy w wyjaśnieniu NLI
+
+Czy w obrębie danej klasy większy udział atrybucji hipotezy wiąże się ze słabszą reakcją na podmianę przesłanki? Częściowo wsparta. Ujemna zależność wystąpiła w części konfiguracji, a wyniki różniły się między klasami. W osobnym teście przy równej liczbie zmienianych słów modele na SNLI i CDSC-E silniej reagowały na zmianę hipotezy. Pierwszy test wiąże rozkład atrybucji z reakcją na podmianę całej przesłanki. Drugi porównuje reakcję na zmianę tej samej liczby słów w obu segmentach.
+
+### 30. Wnioski z nowych eksperymentów
 
 Podsumuj cztery wyniki. W NLI oddziel reakcję na podmianę całej przesłanki od zmiany tej samej liczby słów w każdym segmencie. W e-SNLI przypomnij, że IoU opisuje zbieżność z zaznaczeniami ludzi. W IG oddziel dokładność całkowania od wyboru słów. Dla BiLSTM B podkreśl zależność sufficiency od perturbacji.
 
-### 29. Granice wniosków
+### 31. Granice wniosków
 
 Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji i teście dla jednego checkpointu na zbiór. Miara H3 opisuje nietypowość leksykalną, której częścią jest obecność rzadkiego znacznika maski.
 
-### 30. Co zamykamy po spotkaniu 4?
+### 32. Co zamykamy po spotkaniu 4?
 
 Zepnij cały projekt w trzech krokach: porównanie modeli na czterech zbiorach, ocena wyjaśnień z kilku perspektyw i aplikacja, w której można odtworzyć najważniejsze porównania lub sprawdzić własny tekst. Po spotkaniu pozostaje oddanie raportu końcowego.
 
-### 31. Pytania
+### 33. Pytania
 
 Szczegółowe źródła i komendy odtwarzania są w README materiałów.
