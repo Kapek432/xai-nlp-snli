@@ -6,41 +6,41 @@ export const TOUR_STEPS = [
   {
     path: "/", target: "explorer-example", title: "Wyjaśnij predykcję",
     result: "explorer-result",
-    description: "Przewodnik wczytuje przykład i uruchamia wyjaśnienie. Wynik pokazuje przewidzianą klasę oraz słowa, którym metoda przypisała największą wagę.",
+    description: "Wpisz własny tekst lub wybierz przykład. Zobaczysz przewidzianą klasę i podświetlenie słów ważnych dla wyniku.",
   },
   {
     path: "/wyniki", target: "results-filters", title: "Porównaj jakość modeli",
     result: "results-table",
-    description: "Przewodnik zmienia zbiór na SNLI i pokazuje tabelę wyników. Accuracy to odsetek trafnych predykcji. Macro-F1 uśrednia F1 obliczone osobno dla każdej klasy.",
+    description: "Wybierz zbiór danych i porównaj wyniki modeli w tabeli według Accuracy i Macro-F1.",
   },
   {
     path: "/porownanie", target: "comparison-methods", title: "Zestaw różne wyjaśnienia",
     result: "comparison-result",
-    description: "Przewodnik wybiera szybkie metody i porównuje ich wyjaśnienia dla tego samego tekstu. Comp/suff pokazuje reakcję modelu na usunięcie lub pozostawienie wskazanych słów.",
+    description: "Wybierz kilka metod, aby zestawić ich zaznaczenia dla tego samego tekstu. Włącz comp/suff, aby sprawdzić, jak model reaguje na usunięcie lub pozostawienie zaznaczonych słów.",
   },
   {
     path: "/wiernosc", target: "faithfulness-filters", title: "Sprawdź wierność wyjaśnienia",
     result: "faithfulness-chart",
-    description: "Przewodnik przełącza usuwanie na maskowanie i pokazuje zapisane wyniki. Wyższe comp oznacza większy spadek po ukryciu ważnych słów. Niższe suff oznacza mniejszy spadek po pozostawieniu ważnych słów.",
+    description: "Przełącz między usuwaniem a maskowaniem słów i porównaj zapisane wyniki metod na wykresach.",
   },
   {
     path: "/artefakty", target: "nli-models", title: "Sprawdź, czy model potrzebuje przesłanki",
     result: "nli-result",
-    description: "Przewodnik wczytuje parę, podmienia przesłankę i uruchamia porównanie predykcji. Model samej hipotezy jest uwzględniany, jeśli jest dostępny.",
+    description: "Podmień przesłankę i zobacz, jak zmieni się predykcja. Gdy dostępny jest model samej hipotezy, możesz porównać jego wynik z predykcją dla całej pary.",
   },
   {
     path: "/esnli", target: "esnli-pair", title: "Porównaj wyjaśnienie z adnotacją człowieka",
     result: "esnli-highlights",
-    description: "Przewodnik zmienia parę i pokazuje zaznaczenia człowieka oraz metod. IoU mierzy udział wspólnych zaznaczeń wśród wszystkich wskazanych pozycji.",
+    description: "Wybierz parę zdań i zobacz, które słowa zaznaczył człowiek, a które wskazały metody. Wynik IoU pokazuje stopień zgodności tych zaznaczeń.",
   },
   {
     path: "/ablacje", target: "ablation-filters", title: "Sprawdź wpływ ustawień Integrated Gradients",
     result: "ablation-table",
-    description: "Przewodnik zmienia próg na 10% i pokazuje tabelę. Ablacja polega na zmianie jednego ustawienia względem konfiguracji odniesienia.",
+    description: "Zmień próg wyboru słów i porównaj w tabeli, jak różne ustawienia Integrated Gradients wpływają na wyniki comp/suff.",
   },
   {
     path: "/postep", target: "project-stages", title: "Zobacz etapy projektu",
-    description: "Przejrzyj listę etapów i przypisane do nich funkcje. Ikony pokazują, które funkcje są dostępne.",
+    description: "Przejrzyj etapy projektu i sprawdź, jakie funkcje są dostępne w aplikacji.",
   },
 ] as const
 
