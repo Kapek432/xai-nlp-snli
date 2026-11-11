@@ -35,7 +35,7 @@ from api.schemas import (
     PredictIn,
     PredictOut,
 )
-from api.settings import AppSettings, ModelSpec, load_settings
+from api.settings import METRIC_FILES, AppSettings, ModelSpec, load_settings
 from common.interface import Explanation, PredictProbaModel
 from common.tasks import DATASETS, get_dataset
 
@@ -43,17 +43,6 @@ logger = logging.getLogger(__name__)
 
 ModelInput = str | tuple[str, str]
 Explainer = Callable[[PredictProbaModel, ModelInput, int], Explanation]
-
-METRIC_FILES = (
-    "en_majority_metrics.csv",
-    "baseline_metrics.csv",
-    "bilstm_metrics.csv",
-    "polemo2_baseline_metrics.csv",
-    "cdsc_e_baseline_metrics.csv",
-    "polemo2_bilstm_metrics.csv",
-    "cdsc_e_bilstm_metrics.csv",
-    "stage3_final_model_metrics.csv",
-)
 
 
 def _explain_linear(model: PredictProbaModel, item: ModelInput, top_k: int) -> Explanation:

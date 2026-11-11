@@ -9,6 +9,17 @@ from typing import Any, Literal
 from common.config import PROJECT_ROOT, load_config
 from common.tasks import DatasetSpec, get_dataset
 
+METRIC_FILES = (
+    "en_majority_metrics.csv",
+    "baseline_metrics.csv",
+    "bilstm_metrics.csv",
+    "polemo2_baseline_metrics.csv",
+    "cdsc_e_baseline_metrics.csv",
+    "polemo2_bilstm_metrics.csv",
+    "cdsc_e_bilstm_metrics.csv",
+    "stage3_final_model_metrics.csv",
+)
+
 FeatureStatus = Literal["live", "locked"]
 
 

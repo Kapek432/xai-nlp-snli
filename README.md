@@ -36,6 +36,30 @@ Otwórz [aplikację](http://localhost:5173/) lub adres wypisany przez frontend, 
 
 Zakładki **Wierność**, **Artefakty NLI**, **Zgodność z e-SNLI** i **Ablacje** korzystają z zapisanych eksportów w [`web/public/`](web/public/). Pokazują wyniki od razu po sklonowaniu repozytorium. Zakładka **Wyniki modeli** odczytuje zapisane metryki i dostępne wykresy z API. **Eksplorator** i **Porównanie metod** do obliczeń na własnym tekście potrzebują checkpointu wybranego modelu. Ścieżki modeli i wykresów ustala [`configs/config.yaml`](configs/config.yaml).
 
+## Przeniesienie kompletu zasobów aplikacji
+
+Obie osoby powinny mieć tę samą wersję projektu i zależności z instrukcji uruchomienia. Nadawca uruchamia w katalogu projektu:
+
+```bash
+uv run python scripts/export_ui_assets.py
+```
+
+Powstaje `output/ui_assets.zip`. Paczka zawiera wszystkie modele wskazane w `app.models`, razem z tokenizerami Transformerów, metryki CSV, skonfigurowane wykresy galerii oraz zasoby `web/public`, w tym eksporty XAI i logo. Zachowuje ścieżki względem katalogu projektu, również dla modeli zapisanych w `results/experiments/` i `results/large/`. Aktualny zestaw obejmuje 26 modeli i około 4,73 GB danych przed kompresją. Podgląd listy plików i rozmiaru daje `uv run python scripts/export_ui_assets.py --list`. Inne miejsce zapisu można wybrać przez `--output /sciezka/ui_assets.zip`. Ponowny eksport wymaga nowej nazwy pliku lub usunięcia poprzedniego ZIP-a.
+
+Odbiorca kopiuje ZIP na swój komputer i uruchamia w katalogu swojej kopii projektu:
+
+```bash
+uv run python scripts/import_ui_assets.py /sciezka/do/ui_assets.zip
+```
+
+Import sprawdza sumy SHA-256, kompletność paczki oraz zgodność ścieżek modeli i galerii z konfiguracją projektu. Następnie zapisuje pliki pod właściwymi ścieżkami i pokazuje postęp. Identyczne pliki są pomijane, więc po przerwaniu można ponowić tę samą komendę. Jeśli istnieją inne wersje zasobów, skrypt wskazuje konflikt przed rozpoczęciem zapisu. Aby świadomie zastąpić je zawartością otrzymanej paczki, dodaj `--replace`:
+
+```bash
+uv run python scripts/import_ui_assets.py /sciezka/do/ui_assets.zip --replace
+```
+
+Po imporcie uruchom backend i frontend zgodnie z wcześniejszą instrukcją. Modele Transformerów mają lokalne tokenizery i wagi. Pliki BiLSTM zawierają wyuczone embeddingi oraz słownik. Wystarczają one do predykcji i wyjaśnień na własnym tekście. Ponowne treningi i odtwarzanie eksperymentów korzystają dodatkowo z danych opisanych poniżej.
+
 ## Dane, checkpointy i archiwa XAI
 
 W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy. Przetworzone dane, wagi oraz pełne historie treningów i ewaluacji są w lokalnych katalogach `data/processed/`, `models/`, `results/experiments/` i `results/large/`. Do odtworzenia raportowanych wyników przywróć wersje danych i artefaktów z odpowiadających im archiwów. Odtworzenie plików przez ponowny trening tworzy nowy przebieg.
