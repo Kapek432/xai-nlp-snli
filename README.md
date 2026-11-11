@@ -8,6 +8,8 @@ Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz Transformery DistilBER
 - [Prezentacja na spotkanie 4](report/prezentacje/spotkanie4/spotkanie4.pdf) i [plan mówienia](report/prezentacje/spotkanie4/Spotkanie4%20-%20plan%20m%C3%B3wienia.md)
 - [Dokumentacja eksperymentów i komendy odtwarzania](docs/Spotkanie4%20-%20start%20ewaluacji.md)
 
+Raport PDF powstaje lokalnie z aktualnych źródeł. Po zmianach w raporcie uruchom z katalogu projektu `cd report && tectonic main.tex`, a następnie otwórz `report/main.pdf` z głównego katalogu projektu.
+
 ## Uruchomienie aplikacji
 
 Wymagania to Python 3.11-3.13 (zalecany 3.12), [uv](https://github.com/astral-sh/uv), Node.js 22.12+ i npm.

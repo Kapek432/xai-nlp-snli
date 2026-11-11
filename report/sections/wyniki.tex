@@ -235,7 +235,7 @@ Dla rankingu IG ze znakiem średnia korelacja rollout z IG wynosi od 0,173 do 0,
 
 Wybór czołowych słów daje podobny obraz. Średni indeks Jaccarda dla rollout i IG ze znakiem mieści się w przedziale 0,226--0,246, a rollout uzyskuje wyższą średnią od surowej uwagi tylko dla SNLI przy seedzie 42. Po zmianie rankingu na bezwzględne wartości IG w SNLI rollout zyskuje 0,062--0,076 punktu korelacji w każdym z trzech checkpointów, a wszystkie trzy przedziały różnicy leżą powyżej zera. W SST-2 różnice średnich pozostają ujemne ($-0{,}121$ do $-0{,}012$). Wyższa korelacja całego rankingu SNLI według wartości bezwzględnych nie przekłada się na systematycznie większy zbiór wspólnych słów w czołowych 20\%.
 
-\subsection{Artefakty hipotezy w NLI}
+\subsection{Artefakty hipotezy w NLI}\label{sec:wyniki-h4}
 Podmiana przesłanki zmieniła prawdopodobieństwo w kontrolnym modelu TF-IDF widzącym tylko hipotezę o mniej niż $10^{-7}$. Dla DistilBERT na SNLI średni spadek dla seedów 42, 43 i 44 wyniósł 53,1, 50,4 i 54,5~p.p., a dla HerBERT na CDSC-E 23,0, 22,4 i 22,0~p.p. Najmniejszy średni spadek we wszystkich trzech treningach dotyczył sprzeczności w SNLI i neutralności w CDSC-E.
 
 \begin{table}[H]
