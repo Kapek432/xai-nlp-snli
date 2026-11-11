@@ -20,6 +20,7 @@ class DatasetSpec:
         source: Dataset identifier on the source Hub.
         has_rationales: Whether a corresponding resource provides human rationales.
     """
+
     id: str
     title: str
     task_type: TaskType
