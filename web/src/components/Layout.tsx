@@ -97,20 +97,6 @@ export function Layout() {
           "flex flex-col gap-2 border-b border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0",
           compact ? "p-2 lg:w-16" : "p-4 lg:w-60",
         )}>
-          <button
-            type="button"
-            aria-label={toggleLabel}
-            aria-expanded={!compact}
-            aria-controls="app-navigation"
-            title={toggleLabel}
-            onClick={() => setCompact(value => !value)}
-            className={cn(
-              "grid size-9 place-items-center rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
-              compact ? "self-center" : "self-end",
-            )}
-          >
-            <ToggleIcon aria-hidden className="size-4" />
-          </button>
           <nav
             id="app-navigation"
             aria-label="Zakładki aplikacji"
@@ -118,8 +104,24 @@ export function Layout() {
           >
             {NAV_ITEMS.map(item => <NavEntry key={item.to} item={item} compact={compact} />)}
           </nav>
-          <div className={compact ? "sr-only" : "mt-auto"}>
-            <CurrentStage />
+          <div className="mt-auto flex flex-col gap-2">
+            <div className={compact ? "sr-only" : undefined}>
+              <CurrentStage />
+            </div>
+            <button
+              type="button"
+              aria-label={toggleLabel}
+              aria-expanded={!compact}
+              aria-controls="app-navigation"
+              title={toggleLabel}
+              onClick={() => setCompact(value => !value)}
+              className={cn(
+                "grid size-9 place-items-center rounded-lg hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+                compact ? "self-center" : "self-start",
+              )}
+            >
+              <ToggleIcon aria-hidden className="size-4" />
+            </button>
           </div>
         </aside>
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
