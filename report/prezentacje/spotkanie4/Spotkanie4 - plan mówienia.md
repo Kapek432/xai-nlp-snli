@@ -28,13 +28,13 @@ Najpierw wróć do pytania H4. Jeśli wyjaśnienie koncentruje się na hipotezie
 
 Liczymy Spearmana, żeby sprawdzić, czy wyjaśnienie skupione na hipotezie pozwala oczekiwać słabszej reakcji modelu na zmianę przesłanki. Dla każdej pary mamy dwie liczby: udział atrybucji hipotezy i średni spadek po pięciu podmianach przesłanki. Spearman porównuje kolejność par według tych dwóch wielkości. Dzięki temu sprawdzamy, czy zależność ma oczekiwany kierunek, nawet jeśli spadek nie zmienia się proporcjonalnie do udziału hipotezy. Ujemny wynik oznacza, że pary z wysokim udziałem hipotezy zwykle mają mniejszy spadek. Pokaż dwa przykłady z pełnych prób. Po podziale na klasy przedziały dla sprzeczności obejmują zero. Na CDSC-E słabszą ujemną korelację miała też kontrola losowa.
 
-### 8. Co zmienia perturbacja samej hipotezy?
+### 8. Jak silnie model reaguje na zmianę każdego zdania?
 
-W każdym segmencie wybieramy słowa według IG, a liczba zmienianych słów jest taka sama. W tabeli jest różnica między spadkiem po zmianie hipotezy a spadkiem po zmianie przesłanki. Dodatnie wartości oznaczają silniejszą reakcję na zmianę hipotezy. Porównujemy wybrane słowa przy równym budżecie, podczas gdy wcześniejszy slajd o podmianie dotyczy całej przesłanki.
+Dla każdej pary ustal klasę z oryginalnej predykcji. Liczymy dwa spadki jej prawdopodobieństwa i odejmujemy spadek po zmianie przesłanki od spadku po zmianie hipotezy. Na przykład +22,5 p.p. to różnica między tymi dwoma spadkami. Budżet to 20% słów całej pary zaokrąglone w górę, z ograniczeniem do liczby dostępnych słów w krótszym segmencie. Liczba zmienianych słów jest w obu warunkach taka sama.
 
-### 9. Ranking słów a model widzący tylko hipotezę
+### 9. Czy IG i model z samą hipotezą wskazują te same słowa?
 
-Odrębna kontrola porównuje ważne słowa z rankingu IG z rankingiem współczynników modelu TF-IDF widzącego samą hipotezę. Rankingi porównujemy dla klasy przewidzianej przez Transformera. Wspólny top 3 liczymy tylko przy dostatecznej wspólnej puli. Wynik IG był zbliżony do kontroli losowej na SNLI, a na CDSC-E niższy od zakresu kontroli losowej. To opis porównania na ograniczonej puli, bez tezy o przewadze.
+Transformer widzi oba zdania, TF-IDF tylko hipotezę. Dla tej samej klasy i tych samych dostępnych słów porównujemy top 3 według bezwzględnej atrybucji IG i bezwzględnej wagi TF-IDF. Następnie zastępujemy ranking IG losowym i powtarzamy porównanie z TF-IDF dla trzech seedów. Zbieżność w tej próbie jest na poziomie kontroli losowej lub niżej.
 
 ### 10. Jak porównujemy wskazania ludzi i metod?
 
@@ -50,37 +50,35 @@ W zdaniu o lecie i śniegu człowiek wskazał summertime oraz snow. SHAP i atten
 
 ### 13. Co zmieniamy w Integrated Gradients?
 
-Ablacja polega na zmianie jednej opcji przy niezmienionych pozostałych. Dla każdej konfiguracji używamy tych samych przykładów i tej samej pierwotnej klasy. Średni embedding ważymy wystąpieniami tokenów treści w treningu. Średnia lub maksimum dotyczą łączenia atrybucji podsłów po przypisaniu ich do słowa. Przy zmianie logitu na prawdopodobieństwo zmienia się wielkość, którą wyjaśnia IG. Comp. i suff. zawsze mierzą różnice prawdopodobieństwa predykcji.
+Zacznij od punktu odniesienia i rzeczywistego wejścia. Skala wyjścia wybiera wynik klasy, którego zmiany śledzimy. Kroki określają, w ilu punktach na ścieżce liczymy gradient. Po obliczeniu wkładów łączymy części tego samego słowa. Każda ablacja zmienia tylko jedną decyzję.
 
 ### 14. 128 kroków zmniejsza błąd zupełności
 
 Oś pionowa jest logarytmiczna, bo wartości różnią się o rzędy wielkości. Błąd zupełności to bezwzględna różnica między sumą atrybucji a zmianą logitu od baseline'u do wejścia. Na wszystkich czterech zbiorach średni błąd dla 128 kroków był mniejszy niż dla 50. Na SNLI zmniejszył się z około 0,405 do 0,019 logitu, a średnie comp. i suff. przy usuwaniu 20% pozycji pozostały takie same.
 
-### 15. Wpływ baseline'u osłabł po rozszerzeniu próby
+### 15. Czy wybór punktu odniesienia zmienia wynik po usunięciu słów?
 
-W pilotażu wzięliśmy po dwa wejścia na klasę, w większej próbie po osiem. Większa próba zawiera wszystkie wejścia z pilotażu. Widać, że duża różnica baseline'u z pilotażu nie utrzymała się na SST-2, a na SNLI zmalała. Oba punktowe przedziały dla większej próby obejmowały zero.
+Podkreśl, że zmieniamy punkt startowy IG. Potem usuwamy słowa wybrane z każdego rankingu i porównujemy dwa spadki prawdopodobieństwa. Minus oznacza mniejszy spadek po usunięciu słów wybranych przez IG z zerem. Po dołączeniu przykładów efekt na SST-2 był bliski zeru, a na SNLI osłabł. To rozszerzenie tej samej próby walidacyjnej.
 
-### 16. Skala wyjścia i agregacja zmieniają ranking słów
+### 16. Jak skala wyjścia i łączenie podsłów wpływają na wierność?
 
-Na PolEmo2.0-IN i CDSC-E po zmianie skali comp. spadło przy tym ustawieniu i przedziały dla sparowanych różnic nie obejmowały zera. Na SST-2 przejście z sumy na średnią podsłów dało większą zmianę comp. niż na SNLI. Porównanie dotyczy walidacji i jednego checkpointu na zbiór. Redukcja wymiarów embeddingu to osobna decyzja, której tu nie zmienialiśmy.
+Logit jest surowym wynikiem jednej klasy. Prawdopodobieństwo uwzględnia też konkurencję pozostałych klas. W drugim eksperymencie zmieniamy sposób liczenia wyniku dla słowa z kilku podsłów. Przy zmianie rankingu test usuwania może objąć inny zestaw słów. Około 0 p.p. na SNLI dotyczy średniego comp., a nie identyczności rankingów.
 
-### 17. H1: redukcja embeddingu zmienia wybór słów
+### 17. H1. Jak z wektora wkładów powstaje ranking?
 
-Dla każdego tokenu dostajemy wektor wkładów. Możemy zsumować wszystkie składowe lub wziąć tę o największej wartości bezwzględnej ze znakiem. To odrębne od późniejszego łączenia podsłów. Na teście zestaw czołowych 20% słów zmienia się w 94 z 96 wejść. Comp. przy usuwaniu 20% słów w CDSC-E spada o 33,4 p.p. Kompletność obliczamy z pełnego wektora, więc sam sposób tworzenia rankingu jej nie zmienia. Porównanie PAD z zerem daje różne wyniki w zależności od zbioru i próby.
+Pokaż, jak dodatnie i ujemne wkłady mogą się znosić w sumie. Najsilniejsza składowa zachowuje swój znak i może zmienić pozycję tokenu. To operacja po wymiarach jednego tokenu. Na poprzednim slajdzie łączyliśmy wkłady różnych podsłów. Błąd zupełności liczymy z pełnych wkładów przed budową rankingu.
 
-### 18. H2: czy rollout jest bliżej IG niż surowa uwaga?
+### 18. H2. Czy rollout jest bliżej IG niż surowa uwaga?
 
-Porównujemy kolejność słów na 250 tych samych wejściach na zbiór, osobno w każdym z trzech treningów DistilBERT. Surowa uwaga to wagi od tokenu klasyfikacyjnego z ostatniej warstwy, uśrednione po głowach. Rollout składa uwagę z wszystkich warstw. Korelacja rang Spearmana mówi, czy obie metody ustawiają słowa w podobnej kolejności.
-
-Przy IG ze znakiem na początku rankingu są słowa najsilniej wspierające przewidzianą klasę. Rollout ma niską średnią zgodność z tym rankingiem. Jest wyżej od surowej uwagi tylko w SNLI przy seedzie 42. W czterech z sześciu porównań przedziały obejmują zero. Dla SST-2 przy seedzie 44 rollout wypada wyraźnie słabiej. Gdy sortujemy po sile wkładu IG niezależnie od znaku, w SNLI rollout ma wyższą średnią korelację dla wszystkich trzech seedów. To częściowe wsparcie H2 i wynik dotyczący zgodności rankingów.
+Najpierw objaśnij trzy rankingi. Surowa uwaga korzysta z wag ostatniej warstwy od tokenu klasyfikacyjnego. Rollout śledzi przepływ uwagi przez warstwy. Dla każdego wejścia liczymy dwie korelacje rang z IG, a potem uśredniamy je dla danego checkpointu. Zgodność rankingów i wierność po perturbacji są dwoma różnymi pomiarami.
 
 ### 19. H3: czy nietypowość tekstu wyjaśnia reakcję modelu?
 
 Uczymy model kolejności słów wyłącznie na oryginalnych tekstach treningowych. Jeśli sekwencja słów staje się trudniejsza do przewidzenia po perturbacji, wynik nietypowości rośnie. Maskowanie dawało większy wzrost niż usuwanie w każdym zbiorze. Następnie na każdym wejściu porównujemy siedem metod i pytamy, czy większy wzrost nietypowości idzie w parze z większą zmianą prawdopodobieństwa. Korelacje są bliskie zera albo ujemne. Ten test nie potwierdza przewidywanego mechanizmu przy zastosowanej mierze.
 
-### 20. Kontrola numeryczna przed porównaniem IG
+### 20. Kiedy wyjaśnienie IG przechodzi kontrolę numeryczną?
 
-Na spotkaniu 3 pokazywaliśmy diagnostykę B na małej próbie walidacyjnej. Teraz liczymy adaptacyjne IG dla obu wariantów na tych samych parach testowych. W CDSC-E kontrolę przeszło 246 par w obu modelach, w SNLI wszystkie 250.
+A koduje parę jako jeden ciąg, a B koduje zdania osobno. IG przybliża całkę skończoną liczbą punktów. Za mała rozdzielczość może dać rozbieżność między sumą wkładów a zmianą logitu lub duże zmiany wkładów po zagęszczeniu siatki. Przykłady są ilustracyjne. Na CDSC-E do porównania weszło 246 wspólnych par, na SNLI 250.
 
 ### 21. BiLSTM B ma wyższe comp. przy obu perturbacjach
 
@@ -104,19 +102,19 @@ Pokaż nowe zakładki: Artefakty NLI, Zgodność e-SNLI i Ablacje. Porównaj rea
 
 ### 26. H1. Wrażliwość Integrated Gradients
 
-Czy wybór punktu odniesienia i sposób łączenia składowych atrybucji w obrębie embeddingu zmieniają wyjaśnienia IG? Wsparta w zakresie wrażliwości na ustawienia. Zmiana sposobu łączenia składowych atrybucji zmieniła zestaw czołowych słów w 94 z 96 wejść testowych. Efekt zmiany punktu odniesienia zależał od zbioru i próby. Wyjaśnij, że punkt odniesienia wyznacza początek ścieżki całkowania. Łączenie składowych odbywa się już po obliczeniu atrybucji i wpływa na wybór słów.
+Przypomnij przykład z trzema składowymi atrybucji. Zmiana sposobu ich łączenia często zmieniała słowa wybrane do testu. Efekt zmiany punktu odniesienia osłabł po powiększeniu próby walidacyjnej.
 
 ### 27. H2. Rollout a surowa uwaga
 
-Jak silna jest zgodność rollout z IG na DistilBERT i czy rollout jest bliższy IG niż surowa uwaga? Częściowo wsparta. Zgodność rollout z IG ze znakiem była słaba. Rollout wypadał lepiej od surowej uwagi w 1 z 6 porównań. W SNLI po uszeregowaniu słów według wartości bezwzględnych IG rollout uzyskał wyższą zgodność we wszystkich trzech checkpointach. Przy IG ze znakiem kolejność odzwierciedla wsparcie przewidzianej klasy. Wartość bezwzględna uwzględnia też silne wkłady przeciwko tej klasie.
+Powiedz, że porównujemy kolejność słów. IG ze znakiem premiuje wkłady wspierające klasę, a wartość bezwzględna uwzględnia także silne wkłady przeciwko niej. Wniosek o przewadze rollout zależy od wyboru rankingu.
 
 ### 28. H3. Usuwanie i maskowanie słów
 
-Czy sposób perturbacji zmienia kolejność metod i czy większa nietypowość tekstu wiąże się z silniejszą reakcją modelu? Częściowo wsparta. Usuwanie i maskowanie zmieniały kolejność metod. Maskowanie silniej zwiększało nietypowość leksykalną. Na tych samych wejściach test nie wykazał systematycznego związku większej nietypowości z silniejszą reakcją predykcji. Oddziel obserwowaną zmianę kolejności metod od mechanizmu zaproponowanego w hipotezie. Nietypowość mierzyliśmy modelem bigramowym.
+Wyjaśnij nietypowość jako trudniejszą do przewidzenia kolejność słów dla modelu uczonego na oryginalnych tekstach. Oddziel zmianę rankingu metod od pytania o przyczynę tej zmiany.
 
 ### 29. H4. Udział hipotezy w wyjaśnieniu NLI
 
-Czy w obrębie danej klasy większy udział atrybucji hipotezy wiąże się ze słabszą reakcją na podmianę przesłanki? Częściowo wsparta. Ujemna zależność wystąpiła w części konfiguracji, a wyniki różniły się między klasami. W osobnym teście przy równej liczbie zmienianych słów modele na SNLI i CDSC-E silniej reagowały na zmianę hipotezy. Pierwszy test wiąże rozkład atrybucji z reakcją na podmianę całej przesłanki. Drugi porównuje reakcję na zmianę tej samej liczby słów w obu segmentach.
+Pierwszy test porównuje udział atrybucji hipotezy z reakcją na podmianę całej przesłanki. Drugi mierzy reakcję na zmianę tej samej liczby słów w obu zdaniach. Zaznacz, że to dwa różne pomiary.
 
 ### 30. Wnioski z nowych eksperymentów
 

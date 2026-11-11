@@ -96,37 +96,42 @@ CDSC-E / HerBERT & Okluzja & $-0{,}57$ \\
 \smallnote{Po 250 par testowych, seed treningu 42. W samej klasie sprzeczności przedziały 95\% obejmują zero w obu konfiguracjach.}
 \end{frame}
 
-\begin{frame}{Co zmienia perturbacja samej hipotezy?}
+\begin{frame}{Jak silnie model reaguje na zmianę każdego zdania?}
 \small
-Usuwamy lub maskujemy tę samą liczbę słów wysoko ocenionych przez IG. Zmieniamy tylko jeden segment pary.
+W każdej parze IG wskazuje ważne słowa osobno w przesłance i hipotezie. Zmieniamy tyle samo słów, raz tylko w przesłance, raz tylko w hipotezie.
+
+\medskip
+\textbf{Co mierzymy?} Spadek prawdopodobieństwa klasy przewidzianej dla oryginalnej pary. Tabela pokazuje, o ile większy jest ten spadek po zmianie hipotezy.
 \begin{center}
 \begin{tabular}{lrr}
 \toprule
-Zbiór & Usuwanie (p.p.) & Maskowanie (p.p.) \\
+Zbiór i model & Usuwanie (p.p.) & Maskowanie (p.p.) \\
 \midrule
-SNLI & $+22{,}5$ & $+22{,}2$ \\
-CDSC-E & $+17{,}1$ & $+7{,}8$ \\
+SNLI / DistilBERT & $+22{,}5$ & $+22{,}2$ \\
+CDSC-E / HerBERT & $+17{,}1$ & $+7{,}8$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Wynik.} W obu zbiorach model mocniej reagował na perturbację wybranych słów hipotezy niż na perturbację słów przesłanki.
-\smallnote{Tabela pokazuje różnicę spadku prawdopodobieństwa klasy, hipoteza minus przesłanka. Po 250 par i jeden checkpoint na zbiór.}
+\smallnote{Na SNLI usuwanie słów hipotezy obniżyło prawdopodobieństwo pierwotnej klasy średnio o 22,5 p.p. więcej niż usuwanie słów przesłanki. Po 250 par testowych na zbiór.}
 \end{frame}
 
-\begin{frame}{Ranking słów a model widzący tylko hipotezę}
-\begin{block}{Porównujemy top 3}
-Obie metody oceniają słowa dla tej samej klasy. Wspólna pula obejmuje pełne słowa hipotezy obecne w słowniku unigramów TF-IDF.
-\end{block}
-\centering
+\begin{frame}{Czy IG i model z samą hipotezą wskazują te same słowa?}
+\small
+\textbf{Po co?} Sprawdzamy, czy IG dla Transformera widzącego całą parę wyróżnia te same słowa hipotezy co model TF-IDF, który widzi tylko hipotezę.
+
+\medskip
+Dla klasy wskazanej przez Transformer bierzemy po trzy najwyżej ocenione słowa z tej samej puli. Dwa wspólne słowa dają $2/3$ zgodności. Wynik uśredniamy po parach.
+\begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Zbiór & Pary & IG & Ranking losowy \\
+Zbiór & Pary & IG vs TF-IDF & Losowy ranking vs TF-IDF \\
 \midrule
 SNLI & 227 & 53,2\% & 51,1--53,2\% \\
 CDSC-E & 244 & 36,2\% & 37,7--39,1\% \\
 \bottomrule
 \end{tabular}
-\smallnote{Zgodność zestawów top 3 na ograniczonej wspólnej puli. Zakres rankingu losowego obejmuje trzy seedy.}
+\end{center}
+\smallnote{IG nie daje większej zgodności niż kontrola losowa w tych porównaniach. Pula obejmuje co najmniej cztery pełne słowa hipotezy ze słownika TF-IDF.}
 \end{frame}
 
 \section{Zgodność z e-SNLI}
@@ -182,16 +187,15 @@ Attention rollout & summertime, snow & 100\% \\
 \section{Ablacje Integrated Gradients}
 
 \begin{frame}{Co zmieniamy w Integrated Gradients?}
-\begin{block}{Referencja}
-PAD, suma atrybucji podsłów, logit, 50 kroków całkowania.
-\end{block}
+\small
+IG mierzy wkład tokenów, śledząc zmianę wyniku klasy od punktu odniesienia do rzeczywistego wejścia.
 \begin{itemize}
-\item Punkt odniesienia: wektor zerowy lub średni embedding z treningu.
-\item Agregacja podsłów: średnia lub największa wartość bezwzględna z zachowaniem znaku.
-\item Skala: prawdopodobieństwo zamiast logitu.
-\item Liczba kroków: 16, 32, 64 lub 128.
+\item \textbf{Punkt odniesienia.} Od jakiej reprezentacji zaczynamy? Porównujemy embedding PAD, wektor zerowy i średni embedding z treningu.
+\item \textbf{Wynik klasy.} Co wyjaśniamy? Logit, czyli surowy wynik klasy, lub jej prawdopodobieństwo.
+\item \textbf{Kroki.} Jak gęsto próbkujemy ścieżkę? Porównujemy 16, 32, 50, 64 i 128 kroków.
+\item \textbf{Łączenie podsłów.} Jak oceniamy całe słowo? Sumujemy wkłady jego części, uśredniamy je albo bierzemy najsilniejszy wkład ze znakiem.
 \end{itemize}
-\smallnote{Zmieniamy po jednym ustawieniu. Próba walidacyjna ma 96 wejść, po osiem na klasę w każdym zbiorze.}
+\smallnote{Zmieniamy po jednym ustawieniu względem konfiguracji PAD, logit, 50 kroków i suma podsłów. Walidacja: 96 wejść, po osiem na klasę w każdym zbiorze.}
 \end{frame}
 
 \begin{frame}{128 kroków zmniejsza błąd zupełności}
@@ -199,8 +203,13 @@ PAD, suma atrybucji podsłów, logit, 50 kroków całkowania.
 \smallnote{Mniejszy błąd mówi o dokładniejszym odtworzeniu różnicy logitu. Na SNLI przy usuwaniu 20\% pozycji przejście z 50 do 128 kroków nie zmieniło średniego comp. ani suff.}
 \end{frame}
 
-\begin{frame}{Wpływ baseline'u osłabł po rozszerzeniu próby}
-\centering
+\begin{frame}{Czy wybór punktu odniesienia zmienia wynik po usunięciu słów?}
+\small
+Liczymy IG od embeddingu PAD, a następnie od wektora zerowego. Dla każdego rankingu usuwamy jego własne 20\% najwyżej ocenionych słów.
+
+\medskip
+\textbf{W tabeli:} zmiana comprehensiveness po przejściu z PAD na zero. Plus oznacza, że po usunięciu słów wybranych przez IG z zerem prawdopodobieństwo klasy spadło mocniej.
+\begin{center}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Zbiór & Pilotaż (p.p.) & Większa próba (p.p.) \\
@@ -209,49 +218,54 @@ SST-2 & $+20{,}7$ ($n=4$) & $\approx 0$ ($n=16$) \\
 SNLI & $-49{,}4$ ($n=6$) & $-15{,}1$ ($n=24$) \\
 \bottomrule
 \end{tabular}
-\smallnote{Zmiana średniego comp. po przejściu z PAD na zero, usuwanie 20\% pozycji. Oba przedziały 95\% z większej próby obejmowały zero. Większe próby zawierają wejścia z pilotażu.}
+\end{center}
+\smallnote{Większa próba obejmuje wejścia z pilotażu. Różnice zmalały, a oba przedziały 95\% obejmowały zero.}
 \end{frame}
 
-\begin{frame}{Skala wyjścia i agregacja zmieniają ranking słów}
-\begin{itemize}
-\item Prawdopodobieństwo zamiast logitu obniżyło comp. o 12,5 p.p. na PolEmo2.0-IN i o 8,7 p.p. na CDSC-E.
-\item Średnia zamiast sumy podsłów zmieniła comp. o $-10{,}1$ p.p. na SST-2 i około 0 p.p. na SNLI.
-\end{itemize}
-\smallnote{Usuwanie 20\% pozycji, jeden checkpoint na zbiór, wejścia walidacyjne. Agregacja podsłów to osobna operacja względem redukcji wymiaru embeddingu.}
-\end{frame}
-
-\begin{frame}{H1: redukcja embeddingu zmienia wybór słów}
-\begin{block}{Co porównujemy}
-Dla każdego tokenu IG zwraca wektor wkładów. Sumę jego wymiarów zastępujemy najsilniejszą składową z zachowaniem znaku. Pozostałe ustawienia są stałe.
+\begin{frame}{Jak skala wyjścia i łączenie podsłów wpływają na wierność?}
+\small
+\begin{block}{Logit lub prawdopodobieństwo}
+Prawdopodobieństwo zależy też od wyników pozostałych klas. Wyjaśniając je, możemy wskazać inne słowa. Po ich usunięciu comp. było niższe o 12,5 p.p. na PolEmo2.0-IN i o 8,7 p.p. na CDSC-E.
 \end{block}
+\begin{block}{Suma lub średnia wkładów podsłów}
+Jeśli tokenizer dzieli słowo na części o wkładach 0,3 i 0,5, suma daje 0,8, a średnia 0,4. Po przejściu na średnią comp. spadło o 10,1 p.p. na SST-2, a na SNLI zmieniło się o około 0 p.p.
+\end{block}
+\smallnote{Comp. to spadek prawdopodobieństwa pierwotnej klasy po usunięciu 20\% słów z danego rankingu. Wyniki z walidacji, jeden checkpoint na zbiór.}
+\end{frame}
+
+\begin{frame}{H1. Jak z wektora wkładów powstaje ranking?}
+\small
+IG daje dla tokenu po jednym wkładzie na wymiar embeddingu. Ranking wymaga jednej liczby na token.
+\begin{exampleblock}{Przykład: składowe $+0{,}7$, $-0{,}6$ i $+0{,}1$}
+Suma daje $+0{,}2$, bo wkłady częściowo się znoszą. Najsilniejsza składowa ze znakiem daje $+0{,}7$. To może przesunąć token w rankingu.
+\end{exampleblock}
 \begin{itemize}
-\item Zmienił się zestaw czołowych 20\% słów w \textbf{94 z 96 wejść testowych}.
-\item Na CDSC-E comp. przy usuwaniu 20\% słów zmieniło się o $-33{,}4$ p.p.
-\item Błąd zupełności był identyczny. Redukcja dotyczy rankingu słów po obliczeniu IG.
+\item Zestaw czołowych 20\% słów zmienił się w 94 z 96 wejść testowych.
+\item Na CDSC-E po usunięciu słów z nowego rankingu spadek prawdopodobieństwa klasy był średnio o 33,4 p.p. mniejszy.
 \end{itemize}
-\smallnote{Po osiem wejść na klasę w każdym zbiorze. Punkt odniesienia IG testujemy oddzielnie. Jego efekt zależy od zbioru i próby.}
+\smallnote{W obu wariantach pełny wektor IG jest ten sam, więc błąd zupełności jest identyczny. Przykład liczb służy ilustracji.}
 \end{frame}
 
 \section{Surowa uwaga i skutki perturbacji}
 
-\begin{frame}{H2: czy rollout jest bliżej IG niż surowa uwaga?}
+\begin{frame}{H2. Czy rollout jest bliżej IG niż surowa uwaga?}
 \small
-\textbf{Porównanie.} DistilBERT, po 250 tych samych wejść testowych na zbiór, trzy checkpointy. Surowa uwaga pochodzi z ostatniej warstwy, rollout łączy wszystkie warstwy.
+Dla każdego tekstu układamy trzy rankingi słów: z IG, z uwagi ostatniej warstwy oraz z rollout, który łączy uwagę przez kolejne warstwy.
+
+\medskip
+\textbf{Co liczymy?} Spearman mierzy podobieństwo kolejności słów. Osobno porównujemy z IG surową uwagę i rollout. Wyższe $\rho$ oznacza większą zgodność z IG.
 \begin{center}
-\begin{tabular}{lrrr}
+\begin{tabular}{lrr}
 \toprule
-Średnia $\rho$ z IG ze znakiem & Surowa uwaga & Rollout & $\Delta$ rollout minus surowa \\
+Średnie $\rho$ z IG ze znakiem & Surowa uwaga & Rollout \\
 \midrule
-SST-2 & 0,180--0,292 & 0,173--0,201 & $-0{,}117$ do $-0{,}008$ \\
-SNLI & 0,086--0,135 & 0,115--0,127 & $-0{,}012$ do $+0{,}029$ \\
+SST-2 & 0,180--0,292 & 0,173--0,201 \\
+SNLI & 0,086--0,135 & 0,115--0,127 \\
 \bottomrule
 \end{tabular}
 \end{center}
-\begin{itemize}
-\item \textbf{IG ze znakiem.} Rollout ma wyższą średnią korelację tylko w 1 z 6 porównań.
-\item \textbf{IG bez znaku.} W SNLI rollout zyskuje 0,062--0,076 punktu korelacji we wszystkich trzech checkpointach.
-\end{itemize}
-\smallnote{Zakresy obejmują wyniki dla seedów 42, 43 i 44. $\rho$ mierzy zgodność kolejności słów, a wierność mierzymy osobno przez perturbacje.}
+Rollout wygrywa 1 z 6 porównań z IG ze znakiem. W SNLI wygrywa we wszystkich trzech treningach, gdy IG szereguje słowa według siły wkładu bez względu na znak.
+\smallnote{DistilBERT, po 250 wejść na zbiór. Zakresy pokazują średnie z seedów 42, 43 i 44.}
 \end{frame}
 
 \begin{frame}{H3: czy nietypowość tekstu wyjaśnia reakcję modelu?}
@@ -267,11 +281,13 @@ Model bigramowy uczymy na oryginalnych tekstach. Sprawdzamy, jak zmienia się pr
 
 \section{BiLSTM A/B i koszt wyjaśnień}
 
-\begin{frame}{Kontrola numeryczna przed porównaniem IG}
-\begin{block}{Które pary trafiają do porównania?}
-A koduje parę jako jeden ciąg, B koduje zdania osobno. Oba warianty używają fastText i seedu 42. Do porównania bierzemy pary, dla których IG przeszedł kontrolę zupełności i stabilności w obu modelach.
-\end{block}
-\centering
+\begin{frame}{Kiedy wyjaśnienie IG przechodzi kontrolę numeryczną?}
+\small
+\begin{itemize}
+\item \textbf{Zupełność.} Suma wkładów ma odtwarzać zmianę wyniku klasy od punktu odniesienia do wejścia. Przykład niezaliczenia: logit zmienił się o 2,0, a wkłady sumują się do 1,2.
+\item \textbf{Stabilność.} Po dodaniu punktów całkowania wkłady powinny zmieniać się niewiele. Przykład niezaliczenia: ważne słowo po zagęszczeniu obliczeń zmienia wkład z $+0{,}8$ na $-0{,}2$.
+\end{itemize}
+\begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Zbiór & A zaakceptowane & B zaakceptowane & Wspólne pary \\
@@ -280,7 +296,8 @@ SNLI & 250/250 & 250/250 & 250 \\
 CDSC-E & 246/250 & 250/250 & 246 \\
 \bottomrule
 \end{tabular}
-\smallnote{Porównanie wierności obejmuje pary z zaakceptowanym IG dla obu modeli.}
+\end{center}
+\smallnote{Przykłady liczb są ilustracyjne. Wierność porównujemy na parach, które przeszły obie kontrole w obu BiLSTM. FastText, seed 42.}
 \end{frame}
 
 \begin{frame}{BiLSTM B ma wyższe comp. przy obu perturbacjach}
@@ -358,37 +375,37 @@ Wyniki modeli zawierają zapisane metryki i wykresy. Osobne widoki pokazują wie
 
 \begin{frame}{H1. Wrażliwość Integrated Gradients}
 \begin{block}{Pytanie}
-Czy wybór punktu odniesienia i sposób łączenia składowych atrybucji w obrębie embeddingu zmieniają wyjaśnienia IG?
+Czy IG wskaże inne słowa, jeśli zmienimy punkt startowy lub sposób liczenia jednego wyniku dla tokenu?
 \end{block}
 \begin{exampleblock}{Wsparta w zakresie wrażliwości na ustawienia}
-Zmiana sposobu łączenia składowych atrybucji zmieniła zestaw czołowych słów w 94 z 96 wejść testowych. Efekt zmiany punktu odniesienia zależał od zbioru i próby.
+Wybór najsilniejszej składowej zamiast sumy zmienił zestaw najważniejszych słów w 94 z 96 przykładów. Efekt zmiany punktu startowego zależał od zbioru i próby.
 \end{exampleblock}
 \end{frame}
 
 \begin{frame}{H2. Rollout a surowa uwaga}
 \begin{block}{Pytanie}
-Jak silna jest zgodność rollout z IG na DistilBERT i czy rollout jest bliższy IG niż surowa uwaga?
+Czy połączenie uwagi z wielu warstw daje kolejność słów bliższą IG niż użycie samej ostatniej warstwy?
 \end{block}
 \begin{exampleblock}{Częściowo wsparta}
-Zgodność rollout z IG ze znakiem była słaba. Rollout wypadał lepiej od surowej uwagi w 1 z 6 porównań. W SNLI po uszeregowaniu słów według wartości bezwzględnych IG rollout uzyskał wyższą zgodność we wszystkich trzech checkpointach.
+Gdy IG porządkuje słowa od wkładów wspierających klasę do wkładów działających przeciw niej, rollout jest bliższy IG w 1 z 6 porównań. Gdy liczy się siła wkładu bez względu na znak, rollout wypada lepiej na SNLI we wszystkich trzech treningach.
 \end{exampleblock}
 \end{frame}
 
 \begin{frame}{H3. Usuwanie i maskowanie słów}
 \begin{block}{Pytanie}
-Czy sposób perturbacji zmienia kolejność metod i czy większa nietypowość tekstu wiąże się z silniejszą reakcją modelu?
+Czy metoda wypada inaczej, gdy słowa zastępujemy maską zamiast je usuwać? Czy zmiana wynika z tego, że tekst staje się mniej typowy?
 \end{block}
 \begin{exampleblock}{Częściowo wsparta}
-Usuwanie i maskowanie zmieniały kolejność metod. Maskowanie silniej zwiększało nietypowość leksykalną. Na tych samych wejściach test nie wykazał systematycznego związku większej nietypowości z silniejszą reakcją predykcji.
+Kolejność metod zmieniała się między usuwaniem a maskowaniem. Maska silniej zwiększała nietypowość tekstu według modelu bigramowego. Większa nietypowość nie szła jednak systematycznie w parze z większą zmianą prawdopodobieństwa klasy.
 \end{exampleblock}
 \end{frame}
 
 \begin{frame}{H4. Udział hipotezy w wyjaśnieniu NLI}
 \begin{block}{Pytanie}
-Czy w obrębie danej klasy większy udział atrybucji hipotezy wiąże się ze słabszą reakcją na podmianę przesłanki?
+Czy w danej klasie model słabiej reaguje na podmianę przesłanki, gdy większa część bezwzględnych atrybucji przypada na hipotezę?
 \end{block}
 \begin{exampleblock}{Częściowo wsparta}
-Ujemna zależność wystąpiła w części konfiguracji, a wyniki różniły się między klasami. W osobnym teście przy równej liczbie zmienianych słów modele na SNLI i CDSC-E silniej reagowały na zmianę hipotezy.
+Taki związek pojawiał się w części konfiguracji. Jego siła zależała od klasy i metody. W osobnym teście zmiana tylu samych słów w hipotezie obniżała prawdopodobieństwo klasy bardziej niż zmiana słów w przesłance, zarówno w SNLI, jak i CDSC-E.
 \end{exampleblock}
 \end{frame}
 
