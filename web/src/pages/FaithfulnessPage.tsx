@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import {
@@ -157,6 +158,7 @@ function SavedResults({ datasets }: { datasets: DatasetResults[] }) {
   const [seed, setSeed] = useState(101)
   const [removal, setRemoval] = useState<RemovalStrategy>("delete")
   const dataset = datasets.find(item => item.id === datasetId)
+  useTourDemo("faithfulness-filters", Boolean(dataset), () => setRemoval("mask"))
   if (!dataset) return <p role="alert">Brak zapisanych wyników dla wybranego zbioru.</p>
   const points = SERIES.flatMap(({ id }) => dataset.jobs
     .filter(job => job.method === id && job.training_seed === training && (job.method_seed === null || job.method_seed === seed))
@@ -192,7 +194,7 @@ function SavedResults({ datasets }: { datasets: DatasetResults[] }) {
           </p>
         </CardContent>
       </Card>
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div data-tour-target="faithfulness-chart" className="grid gap-4 xl:grid-cols-2">
         <FaithfulnessChart metric="comprehensiveness" points={points} />
         <FaithfulnessChart metric="sufficiency" points={points} />
       </div>

@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from "react"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { Loader2Icon } from "lucide-react"
@@ -148,7 +149,14 @@ function NliDemo({ dataset }: { dataset: NliDataset }) {
     ? 100 * (original.probabilities[original.predicted_index] - changed.probabilities[changedIndex])
     : null
 
-  function submit() {
+  useTourDemo("nli-models", Boolean(pair && !compare.isPending), () => {
+    const example = WALKTHROUGH_EXAMPLES[dataset]
+    setInput(example.input)
+    setReplacement(example.replacement)
+    submit(example.input, example.replacement)
+  })
+
+  function submit(input: ModelInput, replacement: string) {
     if (!pair || !input.premise?.trim() || !input.hypothesis?.trim()) return
     const runs: ComparisonRun[] = [{ role: "original", label: "Oryginalna para", model: pair, input }]
     if (replacement.trim()) {
@@ -198,7 +206,7 @@ function NliDemo({ dataset }: { dataset: NliDataset }) {
               onChange={event => { setReplacement(event.target.value); compare.reset() }} />
           </label>
           <div className="flex flex-wrap items-center gap-3">
-            <Button disabled={compare.isPending || !pair || !input.premise?.trim() || !input.hypothesis?.trim()} onClick={submit}>
+            <Button disabled={compare.isPending || !pair || !input.premise?.trim() || !input.hypothesis?.trim()} onClick={() => submit(input, replacement)}>
               {compare.isPending && <Loader2Icon className="animate-spin" />}
               Porównaj predykcje
             </Button>
@@ -206,7 +214,7 @@ function NliDemo({ dataset }: { dataset: NliDataset }) {
           </div>
         </fieldset>
         {results && (
-          <div className="mt-4 space-y-3">
+          <div data-tour-target="nli-result" className="mt-4 space-y-3">
             <div className={results.length === 3 ? "grid gap-3 lg:grid-cols-3" : "grid gap-3 sm:grid-cols-2"}>
               {results.map(item => <ComparedCard key={item.role} item={item} />)}
             </div>

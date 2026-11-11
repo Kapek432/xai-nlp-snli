@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 
@@ -113,6 +114,11 @@ function Examples({ results }: { results: Results }) {
   )
   const index = Math.max(0, matching.findIndex(example => example.example_id === exampleId))
   const example = matching[index]
+  useTourDemo("esnli-pair", results.examples.length > 1, () => {
+    setQuery("")
+    setLabel("all")
+    setExampleId(results.examples[1].example_id)
+  })
   const methodRows = methods.flatMap(id => example?.methods.filter(method =>
     method.method === id && (method.method_seed === null || method.method_seed === seed),
   ) ?? [])
@@ -183,7 +189,7 @@ function Examples({ results }: { results: Results }) {
               </span>
               {methodRows.length > 0 && <span>Czerwony obrys oznacza słowo wskazane tylko przez metodę.</span>}
             </p>
-            <div className="rounded-lg border border-l-4 border-l-primary bg-accent/65 p-3">
+            <div data-tour-target="esnli-highlights" className="rounded-lg border border-l-4 border-l-primary bg-accent/65 p-3">
               <h3 className="mb-1 font-semibold text-accent-foreground">Zaznaczenia człowieka</h3>
               <Pair example={example} selected={example.human} human />
             </div>

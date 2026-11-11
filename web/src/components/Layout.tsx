@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react"
+import { useCallback, useRef, useState, type ReactNode } from "react"
 import {
   BarChart3Icon,
   FlaskConicalIcon,
@@ -18,6 +18,7 @@ import { AppTour, TOUR_STEPS } from "@/components/AppTour"
 import { Button } from "@/components/ui/button"
 import { StageBadge } from "@/components/StageBadge"
 import { useCapabilities, useFeature } from "@/lib/queries"
+import { TourDemoContext, type TourDemo } from "@/lib/tour-demo"
 import { cn } from "@/lib/utils"
 
 interface NavItem {
@@ -86,7 +87,11 @@ export function Layout() {
   const contentRef = useRef<HTMLElement>(null)
   const tourButton = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, key: locationKey } = useLocation()
+  const [demo, setDemo] = useState<{ locationKey: string; action: TourDemo } | null>(null)
+  const demonstrate = useCallback((target: string) => {
+    setDemo({ locationKey, action: { target, started: false } })
+  }, [locationKey])
   const tourIndex = TOUR_STEPS.findIndex(step => step.path === pathname.replace(/\/$/, "") || step.path === pathname)
   const showTour = tourActive && tourIndex >= 0
 
@@ -97,6 +102,7 @@ export function Layout() {
 
   function closeTour() {
     setTourActive(false)
+    setDemo(null)
     tourButton.current?.focus()
   }
 
@@ -160,12 +166,14 @@ export function Layout() {
           </div>
         </aside>
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          {showTour && <AppTour index={tourIndex} contentRef={contentRef} onStep={goToStep} onClose={closeTour} />}
+          {showTour && <AppTour index={tourIndex} contentRef={contentRef} onStep={goToStep} onClose={closeTour} onDemonstrate={demonstrate} />}
           <main ref={contentRef} className={cn("min-w-0 flex-1 scroll-py-4 p-4 sm:p-6 lg:overflow-y-auto lg:p-8",
             showTour && "overflow-y-auto",
           )}>
             <div className="mx-auto max-w-6xl">
-              <Outlet />
+              <TourDemoContext.Provider value={showTour && demo?.locationKey === locationKey ? demo.action : null}>
+                <Outlet />
+              </TourDemoContext.Provider>
             </div>
           </main>
         </div>

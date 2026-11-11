@@ -5,31 +5,38 @@ import { Button } from "@/components/ui/button"
 export const TOUR_STEPS = [
   {
     path: "/", target: "explorer-example", title: "Wyjaśnij predykcję",
-    description: "Wybierz przykładowy tekst i kliknij „Wyjaśnij”. W wyniku zobaczysz przewidzianą klasę i słowa, którym metoda przypisała największą wagę.",
+    result: "explorer-result",
+    description: "Przewodnik wczytuje przykład i uruchamia wyjaśnienie. Wynik pokazuje przewidzianą klasę oraz słowa, którym metoda przypisała największą wagę.",
   },
   {
     path: "/wyniki", target: "results-filters", title: "Porównaj jakość modeli",
-    description: "Zmień zbiór i sprawdź tabelę pod filtrami. Accuracy to odsetek trafnych predykcji. Macro-F1 liczy F1 osobno dla każdej klasy i uśrednia wyniki.",
+    result: "results-table",
+    description: "Przewodnik zmienia zbiór na SNLI i pokazuje tabelę wyników. Accuracy to odsetek trafnych predykcji. Macro-F1 uśrednia F1 obliczone osobno dla każdej klasy.",
   },
   {
     path: "/porownanie", target: "comparison-methods", title: "Zestaw różne wyjaśnienia",
-    description: "Zaznacz dwie metody dla tego samego tekstu i modelu. Możesz porównać podświetlenia słów oraz obliczyć comp/suff, by sprawdzić reakcję modelu na usunięcie lub pozostawienie wskazanych słów. LIME i SHAP mogą liczyć dłużej.",
+    result: "comparison-result",
+    description: "Przewodnik wybiera szybkie metody i porównuje ich wyjaśnienia dla tego samego tekstu. Comp/suff pokazuje reakcję modelu na usunięcie lub pozostawienie wskazanych słów.",
   },
   {
     path: "/wiernosc", target: "faithfulness-filters", title: "Sprawdź wierność wyjaśnienia",
-    description: "Przełącz strategię z usuwania na maskowanie i porównaj zapisane wyniki. Wyższe comp oznacza większy spadek prawdopodobieństwa klasy po usunięciu ważnych słów. Niższe suff oznacza mniejszy spadek po pozostawieniu tylko ważnych słów.",
+    result: "faithfulness-chart",
+    description: "Przewodnik przełącza usuwanie na maskowanie i pokazuje zapisane wyniki. Wyższe comp oznacza większy spadek po ukryciu ważnych słów. Niższe suff oznacza mniejszy spadek po pozostawieniu ważnych słów.",
   },
   {
     path: "/artefakty", target: "nli-models", title: "Sprawdź, czy model potrzebuje przesłanki",
-    description: "Porównaj model widzący oba zdania z modelem widzącym samą hipotezę. Podmień przesłankę i sprawdź, czy model pary zmienia predykcję.",
+    result: "nli-result",
+    description: "Przewodnik wczytuje parę, podmienia przesłankę i uruchamia porównanie predykcji. Model samej hipotezy jest uwzględniany, jeśli jest dostępny.",
   },
   {
     path: "/esnli", target: "esnli-pair", title: "Porównaj wyjaśnienie z adnotacją człowieka",
-    description: "Wybierz parę i porównaj zaznaczenia pod listą. IoU to odsetek wspólnie wskazanych pozycji wśród wszystkich pozycji wskazanych przez człowieka lub metodę.",
+    result: "esnli-highlights",
+    description: "Przewodnik zmienia parę i pokazuje zaznaczenia człowieka oraz metod. IoU mierzy udział wspólnych zaznaczeń wśród wszystkich wskazanych pozycji.",
   },
   {
     path: "/ablacje", target: "ablation-filters", title: "Sprawdź wpływ ustawień Integrated Gradients",
-    description: "Zmień próg wyboru słów i porównaj wyniki wariantów w tabeli. Ablacja zmienia jedno ustawienie względem konfiguracji odniesienia.",
+    result: "ablation-table",
+    description: "Przewodnik zmienia próg na 10% i pokazuje tabelę. Ablacja polega na zmianie jednego ustawienia względem konfiguracji odniesienia.",
   },
   {
     path: "/postep", target: "project-stages", title: "Zobacz etapy projektu",
@@ -42,9 +49,10 @@ interface AppTourProps {
   contentRef: RefObject<HTMLElement | null>
   onStep: (index: number) => void
   onClose: () => void
+  onDemonstrate: (target: string) => void
 }
 
-export function AppTour({ index, contentRef, onStep, onClose }: AppTourProps) {
+export function AppTour({ index, contentRef, onStep, onClose, onDemonstrate }: AppTourProps) {
   const step = TOUR_STEPS[index]
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -55,25 +63,44 @@ export function AppTour({ index, contentRef, onStep, onClose }: AppTourProps) {
 
     content.scrollTop = 0
     let highlighted: HTMLElement | null = null
+    let timer: number | undefined
+    let showResult = false
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
     const syncHighlight = () => {
-      const target = content.querySelector<HTMLElement>(`[data-tour-target="${step.target}"]`)
-      if (target === highlighted) return
+      const targetId = showResult && "result" in step ? step.result : step.target
+      const target = content.querySelector<HTMLElement>(`[data-tour-target="${targetId}"]`)
+      if (!target || target === highlighted) return
+
       highlighted?.removeAttribute("data-tour-highlight")
       highlighted = target
-      if (!target) return
       target.setAttribute("data-tour-highlight", "")
-      target.scrollIntoView({ block: "nearest", inline: "nearest" })
+      target.scrollIntoView({
+        block: target.offsetHeight > content.clientHeight ? "start" : "center",
+        inline: "nearest",
+        behavior: reduceMotion ? "instant" : "smooth",
+      })
+
+      if (!showResult && "result" in step && timer === undefined) {
+        timer = window.setTimeout(() => {
+          onDemonstrate(step.target)
+          timer = window.setTimeout(() => {
+            showResult = true
+            syncHighlight()
+          }, 500)
+        }, 850)
+      }
     }
 
     syncHighlight()
-    // Some targets appear only after data loads or after a model is selected.
     const observer = new MutationObserver(syncHighlight)
     observer.observe(content, { childList: true, subtree: true })
     return () => {
+      window.clearTimeout(timer)
       observer.disconnect()
       highlighted?.removeAttribute("data-tour-highlight")
     }
-  }, [contentRef, step])
+  }, [contentRef, onDemonstrate, step])
 
   return (
     <section aria-labelledby="app-tour-heading" className="max-h-[40svh] shrink-0 overflow-y-auto border-b border-primary/30 bg-accent px-4 py-3 sm:px-6">

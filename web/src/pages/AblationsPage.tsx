@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
@@ -101,6 +102,7 @@ function SavedResults({ results }: { results: Results }) {
   const [datasetId, setDatasetId] = useState("sst2")
   const [removal, setRemoval] = useState<Removal>("delete")
   const [threshold, setThreshold] = useState(20)
+  useTourDemo("ablation-filters", true, () => setThreshold(10))
   const dataset = results.datasets.find(item => item.id === datasetId)
   if (!dataset) return <p role="alert">Brak wyników dla wybranego zbioru.</p>
 
@@ -141,13 +143,15 @@ function SavedResults({ results }: { results: Results }) {
               onChange={value => setThreshold(Number(value))}
               options={[1, 5, 10, 20, 50].map(k => ({ value: String(k), label: `${k}%` }))} />
           </div>
-          <SimpleTable rows={dataset.conditions} columns={[
-            { header: "Wariant", cell: row => LABELS[row.id] ?? `${row.settings.n_steps} kroków` },
-            { header: "Comp. ↑ (p.p.)", cell: row => mean(row, "comprehensiveness"), numeric: true },
-            { header: "Δ Comp. [95%]", cell: row => delta(row, "comprehensiveness"), numeric: true },
-            { header: "Suff. ↓ (p.p.)", cell: row => mean(row, "sufficiency"), numeric: true },
-            { header: "Δ Suff. [95%]", cell: row => delta(row, "sufficiency"), numeric: true },
-          ]} />
+          <div data-tour-target="ablation-table">
+            <SimpleTable rows={dataset.conditions} columns={[
+              { header: "Wariant", cell: row => LABELS[row.id] ?? `${row.settings.n_steps} kroków` },
+              { header: "Comp. ↑ (p.p.)", cell: row => mean(row, "comprehensiveness"), numeric: true },
+              { header: "Δ Comp. [95%]", cell: row => delta(row, "comprehensiveness"), numeric: true },
+              { header: "Suff. ↓ (p.p.)", cell: row => mean(row, "sufficiency"), numeric: true },
+              { header: "Δ Suff. [95%]", cell: row => delta(row, "sufficiency"), numeric: true },
+            ]} />
+          </div>
           <p className="text-sm text-muted-foreground">
             Nawiasy pokazują punktowe przedziały bootstrap 95% dla różnic liczonych na tych samych wejściach.
           </p>
