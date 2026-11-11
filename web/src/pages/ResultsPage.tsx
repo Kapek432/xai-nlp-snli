@@ -100,22 +100,22 @@ function LeadingModel({ model, runnerUp, dataset, split }: {
   const gap = runnerUp && model.n === runnerUp.n ? model.f1.mean - runnerUp.f1.mean : null
   return (
     <section aria-live="polite"
-      className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary/35 bg-linear-to-r from-[#2f1c4b] to-[#4a215f] px-4 py-4 sm:px-6">
+      className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-primary text-primary-foreground px-4 py-4 sm:px-6">
       <div className="min-w-0">
-        <p className="flex items-center gap-2 text-sm font-medium text-violet-200">
+        <p className="flex items-center gap-2 text-sm font-medium text-primary-foreground/90">
           <TrophyIcon aria-hidden className="size-4" />
           {runnerUp ? "Najwyższe macro-F1 w tym widoku" : "Macro-F1 wybranego modelu"}
         </p>
         <h2 className="mt-1 text-xl font-semibold">{model.model}</h2>
         {gap !== null && gap >= 0.005 && runnerUp && (
-          <p className="mt-1 text-sm text-violet-200">+{metricDecimal.format(gap)} p.p. względem {runnerUp.model}</p>
+          <p className="mt-1 text-sm text-primary-foreground/90">+{metricDecimal.format(gap)} p.p. względem {runnerUp.model}</p>
         )}
       </div>
       <div className="sm:text-right">
-        <p className="text-3xl font-semibold tracking-tight text-violet-100 tabular-nums sm:text-4xl">
+        <p className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
           {metricDecimal.format(model.f1.mean)}%
         </p>
-        <p className="mt-1 text-xs text-violet-200">
+        <p className="mt-1 text-xs text-primary-foreground/90">
           {dataset} · {SPLIT_TITLES[split]} · {model.n.toLocaleString("pl")} wejść
         </p>
       </div>

@@ -71,12 +71,9 @@ function estimate(value: Estimate, pairN: number) {
 }
 
 function Pair({ example, selected, human = false }: { example: Example; selected: number[]; human?: boolean }) {
-  const markClass = human
-    ? "rounded bg-teal-900/70 px-0.5 font-semibold text-teal-100 underline decoration-teal-300 underline-offset-2"
-    : "rounded bg-violet-400/45 px-0.5 font-semibold text-violet-50 inset-ring inset-ring-violet-300/60"
   const attributions: Attribution[] = selected.map(index => {
     const { text, ...position } = example.words[index]
-    return { ...position, word: text, kind: "token", importance: 1 }
+    return { ...position, word: text, kind: "token", importance: human || example.human.includes(index) ? 1 : 2 }
   })
   return (
     <div className="grid gap-2 sm:grid-cols-2">
@@ -86,7 +83,11 @@ function Pair({ example, selected, human = false }: { example: Example; selected
           <p lang="en" className="leading-relaxed">
             {highlightParts(example[segment], attributions, segment).map((part, index) =>
               part.score === undefined ? <span key={index}>{part.text}</span> : (
-                <mark key={index} className={markClass}>
+                <mark key={index} className={human
+                  ? "rounded bg-accent px-0.5 font-semibold text-accent-foreground underline decoration-primary underline-offset-2"
+                  : part.score === 2
+                    ? "rounded bg-destructive/10 px-0.5 font-semibold text-destructive inset-ring inset-ring-destructive"
+                    : "rounded bg-muted px-0.5 font-semibold text-foreground inset-ring inset-ring-muted-foreground"}>
                   {part.text}
                 </mark>
               ),
@@ -180,8 +181,16 @@ function Examples({ results }: { results: Results }) {
                 </select>
               </label>
             </div>
-            <div className="rounded-lg border border-teal-400/35 bg-teal-950/30 p-3">
-              <h3 className="mb-1 font-semibold text-teal-100">Zaznaczenia człowieka</h3>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <span className={example.label === "contradiction"
+                ? "rounded bg-destructive/10 px-1.5 font-semibold text-destructive"
+                : "rounded bg-muted px-1.5 font-semibold text-foreground"}>
+                {LABELS[example.label]}
+              </span>
+              {methodRows.length > 0 && <span>Czerwony obrys oznacza słowo wskazane tylko przez metodę.</span>}
+            </p>
+            <div className="rounded-lg border border-l-4 border-l-primary bg-accent/65 p-3">
+              <h3 className="mb-1 font-semibold text-accent-foreground">Zaznaczenia człowieka</h3>
               <Pair example={example} selected={example.human} human />
             </div>
             {methodRows.map(method => (

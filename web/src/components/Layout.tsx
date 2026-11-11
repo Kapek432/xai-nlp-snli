@@ -43,8 +43,8 @@ function NavEntry({ item }: { item: NavItem }) {
       end
       className={({ isActive }) =>
         cn(
-          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors",
-          isActive ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+          isActive ? "bg-sidebar-primary font-semibold text-sidebar-primary-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         )
       }
     >
@@ -60,12 +60,12 @@ function NavEntry({ item }: { item: NavItem }) {
 function CurrentStage() {
   const { data, isError } = useCapabilities()
   if (isError) {
-    return <p className="text-xs text-destructive">API niedostępne</p>
+    return <p className="text-xs text-red-200">API niedostępne</p>
   }
   const current = data?.stages.find((stage) => stage.status === "current")
   if (!current) return null
   return (
-    <p className="text-xs text-muted-foreground">
+    <p className="text-xs text-sidebar-foreground">
       Obecnie: Etap {current.id} ({current.title})
     </p>
   )
@@ -73,31 +73,28 @@ function CurrentStage() {
 
 export function Layout() {
   return (
-    <div className="min-h-svh border-t-4 border-transparent [border-image:linear-gradient(90deg,#7542ea,#d859e8)_1] lg:flex">
-      <aside className="flex flex-col gap-4 border-b border-sidebar-border bg-sidebar p-4 text-sidebar-foreground lg:sticky lg:top-0 lg:h-svh lg:w-60 lg:shrink-0 lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-b-0">
-        <div className="flex items-center gap-3">
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-linear-to-br from-violet-600 to-fuchsia-700 text-white">
-            <LayersIcon className="size-4" />
-          </span>
-          <div>
-            <p className="font-heading text-lg font-semibold">XAI w NLP</p>
-            <p className="text-xs text-muted-foreground">Sentyment i NLI · EN / PL</p>
+    <div className="flex min-h-svh flex-col">
+      <header className="flex min-h-16 items-center gap-4 border-t-4 border-t-destructive border-b bg-card px-4 sm:px-6">
+        <span aria-hidden className="border-r pr-4 text-lg font-bold tracking-tight text-primary">XAI</span>
+        <p className="font-heading font-semibold">XAI w analizie tekstu</p>
+      </header>
+      <div className="flex flex-1 flex-col lg:flex-row">
+        <aside className="flex flex-col gap-4 border-b border-sidebar-border bg-sidebar p-4 text-sidebar-foreground lg:sticky lg:top-0 lg:max-h-svh lg:w-60 lg:shrink-0 lg:gap-6 lg:overflow-y-auto lg:border-r lg:border-b-0">
+          <nav aria-label="Zakładki aplikacji" className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
+            {NAV_ITEMS.map((item) => (
+              <NavEntry key={item.to} item={item} />
+            ))}
+          </nav>
+          <div className="mt-auto">
+            <CurrentStage />
           </div>
-        </div>
-        <nav aria-label="Zakładki aplikacji" className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-1">
-          {NAV_ITEMS.map((item) => (
-            <NavEntry key={item.to} item={item} />
-          ))}
-        </nav>
-        <div className="mt-auto">
-          <CurrentStage />
-        </div>
-      </aside>
-      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-        <div className="mx-auto max-w-6xl">
-          <Outlet />
-        </div>
-      </main>
+        </aside>
+        <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+          <div className="mx-auto max-w-6xl">
+            <Outlet />
+          </div>
+        </main>
+      </div>
     </div>
   )
 }
