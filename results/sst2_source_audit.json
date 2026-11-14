@@ -1,0 +1,109 @@
+{
+  "source_url": "https://nlp.stanford.edu/sentiment/trainDevTestTrees_PTB.zip",
+  "mirror_url_template": "https://allennlp.s3.amazonaws.com/datasets/sst/{split}.txt",
+  "source_note": "Official Stanford host unavailable; AllenNLP mirror, pinned by SHA-256",
+  "input_fingerprints": {
+    "data/processed/sst2/train.parquet": {
+      "sha256": "65d89a2366b0f9d4fb4132c20f48762ffcd3c241e2569e81d601b3b27d70f6d4",
+      "size": 2312764
+    },
+    "data/processed/sst2/val.parquet": {
+      "sha256": "f07f76fba6219f45742b4683654fc35f0ad76e82972a9707030ac483cf3316a1",
+      "size": 266514
+    },
+    "data/processed/sst2/test.parquet": {
+      "sha256": "8eeec29798f44a1e7f176cefc958a83268ca92778759d9ea7f00611db23191dd",
+      "size": 67040
+    },
+    "/Users/klipiec/Desktop/xai-nlp-snli/data/raw/trees/train.txt": {
+      "sha256": "e2f3f41b0b1e6d4dddc0effe3bfc2d27ed8928079aa9a03d652311614fc5feb7",
+      "size": 2160058
+    },
+    "/Users/klipiec/Desktop/xai-nlp-snli/data/raw/trees/dev.txt": {
+      "sha256": "0e9336aed6e4730e19f58d00a77b3f0297efdb755f7b5e598c98a05e3f97ea40",
+      "size": 280825
+    },
+    "/Users/klipiec/Desktop/xai-nlp-snli/data/raw/trees/test.txt": {
+      "sha256": "6e54806dee95cf80cd918e7dfb3f6770f6df24bf826f289a4d1f709e1c8f6761",
+      "size": 559614
+    }
+  },
+  "normalization": "PTB brackets/escaped slash/star mapping; lowercase; whitespace collapse",
+  "unchanged_protocol": "Local train/val from GLUE train text groups; test=GLUE validation",
+  "local_rows": {
+    "train": 60610,
+    "val": 6739,
+    "test": 872
+  },
+  "status": "completed",
+  "source_overlap_counts": {
+    "splits": {
+      "train": {
+        "n": 60610,
+        "matched_rows": 60388,
+        "unmatched_rows": 222,
+        "ambiguous_rows": 4440,
+        "expected_split_matched_rows": 60388,
+        "expected_split_ambiguous_rows": 3668,
+        "unique_candidate_source_trees": 8296,
+        "candidate_membership_rows_by_source_split": {
+          "train": 60388,
+          "dev": 1614,
+          "test": 2418
+        },
+        "full_root_matches_by_source_split": {
+          "train": 6177,
+          "dev": 0,
+          "test": 1
+        }
+      },
+      "val": {
+        "n": 6739,
+        "matched_rows": 6722,
+        "unmatched_rows": 17,
+        "ambiguous_rows": 507,
+        "expected_split_matched_rows": 6722,
+        "expected_split_ambiguous_rows": 419,
+        "unique_candidate_source_trees": 5248,
+        "candidate_membership_rows_by_source_split": {
+          "train": 6722,
+          "dev": 159,
+          "test": 287
+        },
+        "full_root_matches_by_source_split": {
+          "train": 695,
+          "dev": 0,
+          "test": 0
+        }
+      },
+      "test": {
+        "n": 872,
+        "matched_rows": 872,
+        "unmatched_rows": 0,
+        "ambiguous_rows": 0,
+        "expected_split_matched_rows": 872,
+        "expected_split_ambiguous_rows": 0,
+        "unique_candidate_source_trees": 872,
+        "candidate_membership_rows_by_source_split": {
+          "train": 0,
+          "dev": 872,
+          "test": 0
+        },
+        "full_root_matches_by_source_split": {
+          "train": 0,
+          "dev": 872,
+          "test": 0
+        }
+      }
+    },
+    "shared_original_train_candidate_trees": 5204,
+    "shared_trees_supported_by_globally_unique_membership": 3821,
+    "shared_original_train_trees_supported_by_unique_membership": 3853,
+    "interpretation": "Candidate memberships, not resolved provenance for ambiguous phrases; cross-split subtree matches alone do not establish test leakage."
+  },
+  "source_tree_counts": {
+    "train": 8544,
+    "dev": 1101,
+    "test": 2210
+  }
+}
