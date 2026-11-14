@@ -26,6 +26,7 @@ def _integrate(
     backend: IgBackend,
     n_steps: int,
     integration_batch_size: int = 1,
+    integration_method: str = "riemann_middle",
 ) -> Tensor:
     if backend == "captum":
         from captum.attr import IntegratedGradients
@@ -36,7 +37,7 @@ def _integrate(
                 actual,
                 baselines=baseline,
                 n_steps=n_steps,
-                method="riemann_middle",
+                method=integration_method,
                 internal_batch_size=integration_batch_size,
             )
             .detach()
@@ -64,6 +65,7 @@ def _explain_one(
     aggregation: Aggregation,
     embedding_reduction: Literal["sum", "signed_max"],
     integration_batch_size: int,
+    integration_method: str,
 ) -> Explanation:
     started = perf_counter()
     batch = model.encode_for_attribution([item])  # type: ignore[arg-type]
@@ -86,6 +88,7 @@ def _explain_one(
         backend=backend,
         n_steps=n_steps,
         integration_batch_size=integration_batch_size,
+        integration_method=integration_method,
     )
     with torch.no_grad():
         output_delta = float((forward(actual) - forward(baseline)).item())
@@ -116,7 +119,7 @@ def _explain_one(
             "backend": backend,
             "n_steps": n_steps,
             "baseline": "pad",
-            "integration_method": "riemann_middle",
+            "integration_method": integration_method,
             "target_index": target_index,
             "score": score,
             "aggregation": aggregation,
@@ -145,6 +148,7 @@ def explain_ig(
     aggregation: Aggregation = "sum",
     embedding_reduction: Literal["sum", "signed_max"] = "sum",
     integration_batch_size: int = 1,
+    integration_method: str = "riemann_middle",
 ) -> list[Explanation]:
     """Explain a fixed original class using embedding-space Integrated Gradients.
 
@@ -160,6 +164,7 @@ def explain_ig(
         aggregation: Word aggregation; completeness always uses raw embedding attribution.
         embedding_reduction: Reduce dimensions by sum or signed largest absolute coordinate.
         integration_batch_size: Captum path batch size for adapters supporting repeated inputs.
+        integration_method: Midpoint rule, or Captum Gauss-Legendre for convergence audits.
 
     Returns:
         Explanations with visible source spans, fixed target and completeness diagnostics.
@@ -170,6 +175,10 @@ def explain_ig(
     """
     if backend not in {"own", "captum"} or type(n_steps) is not int or n_steps < 1:
         raise ValueError("Invalid IG backend or number of steps")
+    if integration_method not in {"riemann_middle", "gausslegendre"} or (
+        backend == "own" and integration_method != "riemann_middle"
+    ):
+        raise ValueError("Unsupported integration method for this backend")
     if target is not None and (type(target) is not int or target < 0):
         raise ValueError("Target must be a nonnegative class index")
     if score not in {"logit", "probability"} or aggregation not in {"sum", "mean", "max"}:
@@ -193,6 +202,7 @@ def explain_ig(
             aggregation=aggregation,
             embedding_reduction=embedding_reduction,
             integration_batch_size=integration_batch_size,
+            integration_method=integration_method,
         )
         for item in texts
     ]

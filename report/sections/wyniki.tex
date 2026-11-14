@@ -380,7 +380,7 @@ Efekt baseline'u zależał od próby. W pilotażu przejście z PAD na zero zwię
 
 \subsection{Ablacje IG na niezależnej próbie testowej}\label{sec:wyniki-h1}
 
-Na teście porównaliśmy 11 ustawień IG na 96 wejściach, po osiem na klasę. Przejście z sumy wymiarów embeddingu na największą składową bezwzględną z zachowaniem znaku zmieniło zestaw czołowych 20\% słów w 94 z 96 wejść. Comp. zmalało we wszystkich ośmiu porównaniach (cztery zbiory, dwie perturbacje), a w 5 z nich górna granica punktowego przedziału 95\% leżała poniżej zera. Błąd zupełności pozostał identyczny, bo obie redukcje korzystają z tego samego tensora atrybucji. Wszystkie kontrasty dla 11 ustawień IG, obu perturbacji i czterech zbiorów podano w dodatku~\ref{sec:appendix-h1-full}.
+Na teście porównaliśmy 11 ustawień IG na 96 wejściach, po osiem na klasę. Przejście z sumy wymiarów embeddingu na największą składową bezwzględną z zachowaniem znaku zmieniło zestaw czołowych 20\% słów w 94 z 96 wejść. Comp. zmalało we wszystkich ośmiu porównaniach (cztery zbiory, dwie perturbacje), a w 5 z nich górna granica punktowego przedziału 95\% leżała poniżej zera. Błąd zupełności pełnego tensora pozostał identyczny, bo obie redukcje korzystają z tych samych obliczeń IG. Redukcja przez najsilniejszą składową jest jednak heurystyką: wynikowe ważności słów nie zachowują na ogół zupełności. Porównanie dotyczy wrażliwości rankingu na sposób redukcji, a nie dwóch równoważnych aksjomatycznie reprezentacji IG. Wszystkie kontrasty dla 11 ustawień IG, obu perturbacji i czterech zbiorów podano w dodatku~\ref{sec:appendix-h1-full}.
 
 \begin{table}[H]
 \centering\small
@@ -400,3 +400,59 @@ CDSC-E & 24/24 & $-33{,}4$ & $+42{,}2$ & $-35{,}0$ & $+33{,}8$ \\
 \end{table}
 
 Efekt zmiany baseline'u z PAD na zero dla comp. przy usuwaniu 20\% słów wyniósł $+14{,}9$~p.p. w SST-2 i $-22{,}2$~p.p. w SNLI. W obu przypadkach punktowe przedziały 95\% obejmowały zero. Kierunek oszacowania zależał od zbioru, a wielkość efektu zmieniała się między próbami. Przejście z 50 do 128 kroków zmniejszyło średni błąd zupełności we wszystkich czterech zbiorach testowych. Raportujemy błąd zupełności oddzielnie od wierności, którą mierzymy na słowach po redukcji i agregacji.
+
+\subsection{Kontrola numeryczna historycznego IG na głównej próbie}\label{sec:ig-main-audit}
+
+Kontrola zapisanych metadanych obejmuje wszystkie 3000 przypadków checkpoint--wejście w głównym porównaniu Transformerów. Błędy z tabeli~\ref{tab:ig-historical-numerics} pochodzą z rzeczywistych publikacji, nie z próby ablacyjnej. Warunek dotyczy jednocześnie błędu bezwzględnego najwyżej 0,01 logitu i względnego najwyżej 1\%, z mianownikiem ograniczonym od dołu przez 0,01. Spełnienie tego warunku nie oznacza sprawdzenia stabilności poszczególnych atrybucji.
+
+\begin{table}[H]
+\centering\small
+\caption{Błędy zupełności historycznego IG z 50 krokami na wspólnych próbach. Średnia i percentyl 95 dotyczą modułu błędu w jednostkach logitu. Ostatnia kolumna oznacza spełnienie wyłącznie warunku błędu sumy.}\label{tab:ig-historical-numerics}
+\begin{tabular}{lrrrr}
+\toprule
+Zbiór & Seed & Średnia & Percentyl 95 & Warunek błędu \\
+\midrule
+SST-2 & 42 & 0{,}009 & 0{,}032 & 182/250 \\
+SST-2 & 43 & 0{,}071 & 0{,}330 & 91/250 \\
+SST-2 & 44 & 0{,}027 & 0{,}097 & 134/250 \\
+SNLI & 42 & 0{,}146 & 0{,}579 & 72/250 \\
+SNLI & 43 & 0{,}049 & 0{,}198 & 104/250 \\
+SNLI & 44 & 0{,}158 & 0{,}841 & 68/250 \\
+PolEmo2.0-IN & 42 & 1{,}755 & 4{,}669 & 1/250 \\
+PolEmo2.0-IN & 43 & 1{,}725 & 5{,}021 & 2/250 \\
+PolEmo2.0-IN & 44 & 1{,}964 & 5{,}657 & 1/250 \\
+CDSC-E & 42 & 0{,}791 & 3{,}049 & 7/250 \\
+CDSC-E & 43 & 0{,}693 & 2{,}477 & 0/250 \\
+CDSC-E & 44 & 0{,}868 & 3{,}064 & 2/250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W polskich zadaniach warunek błędu spełnia najwyżej 7 z 250 wejść na checkpoint. Główne rankingi pozostają opisem historycznych konfiguracji, w tym IG z 50 krokami. Nie stanowią rozstrzygnięcia przewagi nad numerycznie ustabilizowanym IG. Ablacje baseline'u, redukcji i skali oraz analizy wykorzystujące te atrybucje dziedziczą ograniczenie dokładności obliczeń. Przygotowana kontrola GPU ma sprawdzić stabilność słów i ponownie policzyć sparowane kontrasty; jej pełnych wyników jeszcze nie ma.
+
+\subsection{H4 po kontroli długości i klasy}\label{sec:h4-length-control}
+
+W SNLI średni udział odniesienia wynikający z długości hipotezy wynosi 0,3708, a w CDSC-E 0,4981. Historyczne IG przypisuje hipotezie odpowiednio 0,5006 i 0,5574 masy, czyli nadwyżki 0,1299 i 0,0593. Nie należy porównywać samego $M_H$ z wartością 0,5, gdy segmenty mają różne długości.
+
+\begin{table}[H]
+\centering\small
+\caption{Zależność udziału hipotezy od reakcji na podmianę przesłanki, przed kontrolą oraz po kontroli długości i klasy. Checkpoint 42, po 250 wejść; dla LIME i SHAP seed metody 101. Przedziały 95\% po 1000 losowaniach wejść.}\label{tab:h4-length}
+\begin{tabular}{llrrl}
+\toprule
+Zbiór & Metoda & Surowe $\rho$ & Częściowe $\rho$ & Przedział 95\% \\
+\midrule
+SNLI & IG & $-0{,}145$ & $-0{,}052$ & $[-0{,}177;\ 0{,}084]$ \\
+SNLI & LIME & $-0{,}442$ & $-0{,}324$ & $[-0{,}451;\ -0{,}198]$ \\
+SNLI & SHAP & $-0{,}387$ & $-0{,}212$ & $[-0{,}349;\ -0{,}084]$ \\
+SNLI & Okluzja & $-0{,}376$ & $-0{,}195$ & $[-0{,}328;\ -0{,}061]$ \\
+SNLI & Losowa & $-0{,}004$ & $-0{,}019$ & $[-0{,}145;\ 0{,}104]$ \\
+CDSC-E & IG & $-0{,}299$ & $-0{,}220$ & $[-0{,}352;\ -0{,}084]$ \\
+CDSC-E & LIME & $-0{,}335$ & $-0{,}124$ & $[-0{,}287;\ 0{,}044]$ \\
+CDSC-E & SHAP & $-0{,}471$ & $-0{,}387$ & $[-0{,}505;\ -0{,}255]$ \\
+CDSC-E & Okluzja & $-0{,}571$ & $-0{,}440$ & $[-0{,}552;\ -0{,}317]$ \\
+CDSC-E & Losowa & $-0{,}133$ & $-0{,}069$ & $[-0{,}208;\ 0{,}073]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Po kontroli długości i klasy zależność IG na SNLI słabnie, a przedział obejmuje zero. W CDSC-E pozostaje ujemna. Dla LIME na SNLI, SHAP i okluzji w obu zbiorach punktowe przedziały pozostają poniżej zera. Dla LIME na CDSC-E zależy to od seeda metody: przedziały dla 101 i 103 obejmują zero. Kontrola losowa nie ma przedziału leżącego w całości poniżej zera w żadnym z dwóch zbiorów i trzech seedów. Korekta rangowa nie usuwa wszystkich możliwych zależności nieliniowych; wyniki pozostają asocjacyjne i nie dowodzą ignorowania przesłanki. Wiersze IG opisują historyczne atrybucje i wymagają ponownej kontroli po ustabilizowaniu całkowania.

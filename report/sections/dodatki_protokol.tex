@@ -54,7 +54,7 @@ Metoda & Konfiguracja \\
 Integrated Gradients & Captum, 50 kroków reguły punktu środkowego, wynik klasy w skali logitu. Punkt odniesienia PAD na pozycjach treści; tokeny specjalne i maska uwagi pozostają ustalone. Sumowanie wymiarów embeddingu oraz wkładów podsłów danego słowa. \\
 Gradient $\times$ wejście & Gradient logitu pierwotnie przewidzianej klasy razy embedding wejścia; sumowanie wkładów do poziomu słów. \\
 Okluzja & Usunięcie pojedynczego wystąpienia słowa i pomiar spadku prawdopodobieństwa pierwotnej klasy. W diagnostyce BiLSTM B badano również okluzję z maskowaniem. \\
-LIME & 500 perturbacji przez usuwanie słów, szerokość jądra 25, regularyzacja Ridge $\alpha=1$. Seedy 101/102/103. \\
+LIME & 500 perturbacji przez usuwanie słów, szerokość jądra 25, regularyzacja Ridge $\alpha=1$. Wszystkie widoczne wystąpienia słów, bez selekcji cech. Seedy 101/102/103. \\
 SHAP & PermutationExplainer, budżet 2049 ewaluacji, perturbacje przez usuwanie słów; seedy 101/102/103. \\
 Attention rollout & Średnia uwaga po głowach, połączenia resztkowe i złożenie macierzy przez warstwy. Odczyt z pozycji klasyfikacyjnej; suma do poziomu słów. \\
 Ranking losowy & Seedy 101/102/103. Wspólna pula widocznych wystąpień słów i te same progi wyboru co dla pozostałych metod. \\

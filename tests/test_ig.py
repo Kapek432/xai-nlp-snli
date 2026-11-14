@@ -73,6 +73,24 @@ def test_midpoint_completeness_error_decreases_and_matches_captum():
     np.testing.assert_allclose(fine.importances(), captum.importances(), atol=1e-12)
 
 
+def test_gauss_quadrature_integrates_quartic_model_with_three_nodes():
+    result = explain_ig(
+        AnalyticalModel(power=4),
+        ["1 2"],
+        backend="captum",
+        n_steps=3,
+        integration_method="gausslegendre",
+    )[0]
+    np.testing.assert_allclose(result.importances(), [2, 32], rtol=1e-6)
+    assert abs(result.metadata["convergence_delta"]) < 1e-5
+    assert result.metadata["integration_method"] == "gausslegendre"
+
+
+def test_own_backend_rejects_unimplemented_quadrature():
+    with pytest.raises(ValueError, match="integration"):
+        explain_ig(AnalyticalModel(), ["1"], backend="own", integration_method="gausslegendre")
+
+
 @pytest.mark.parametrize("backend", ["own", "captum"])
 def test_probability_scale_and_no_grad_caller_are_supported(backend):
     model = AnalyticalModel()
