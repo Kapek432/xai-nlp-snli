@@ -22,8 +22,8 @@ uv run python -m scripts.summarize_historical_ig
 
 Notebook: `notebooks/10_colab_transformer_ig_audit.ipynb`. Paczka: `results/large/transformer_ig_audit_input.zip`. Zawiera 12 checkpointów, zamrożone kohorty, zweryfikowane referencje historyczne 156 konfiguracji i źródła obliczeń. Nie wymaga ponownego treningu ani pobierania modeli z Hugging Face.
 
-1. Przygotuj lokalny plik `results/large/transformer_ig_audit_input.zip`.
-2. Otwórz notebook na Colabie, wybierz GPU i wykonaj komórki od początku. Pierwsza komórka kodu wyświetli wybór pliku: wskaż ZIP z komputera. Google Drive przechowuje postęp i wyniki; nie trzeba wcześniej umieszczać tam paczki wejściowej.
+1. Wgraj lokalny plik `results/large/transformer_ig_audit_input.zip` do dowolnego folderu na MyDrive, zachowując nazwę pliku.
+2. Otwórz notebook na Colabie, wybierz GPU i wykonaj komórki od początku. Pierwsza komórka kodu zamontuje Drive i wyszuka paczkę we wszystkich folderach MyDrive. Przy braku pliku lub kilku kopiach pokaże komunikat z instrukcją; nie wybiera dowolnej kopii. Google Drive przechowuje również postęp i wyniki.
 3. Po testach i pilocie uruchom pełne obliczenia. Postęp jest zapisywany po każdym przykładzie na Drive. Przy restarcie ponów konfigurację, przygotowanie i obliczenia; zgodne rekordy będą pominięte.
 4. Ostatnia komórka tworzy i sprawdza ZIP wyników na Drive. Pełny protokół to 12 checkpointów razy 250 wejść razy dwie skale, łącznie 6000 warunków. Kryteria i wersje środowiska są zapisywane z wynikami.
 
