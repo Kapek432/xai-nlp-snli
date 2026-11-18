@@ -22,12 +22,16 @@ Wykres podmiany wymaga lokalnych podsumowań w `results/large/premise_attributio
 
 ## Źródła liczb
 
-- Slajdy 4-7 i 9 korzystają z zapisanych wyników podmiany przesłanki i porównania z modelem widzącym tylko hipotezę. Opis i komendy są w notatkach na spotkanie 4.
-- Slajd 8 korzysta z `results/nli_segment_perturbation.json`.
-- Slajdy 10-12 korzystają z `web/public/xai-esnli-agreement.json`. Wartości uwzględniają wykluczenie kropek dołączonych do końca słowa.
-- Slajdy 13-16 zestawiają pilotaż oraz rozszerzoną walidację z `results/large/transformer_ig_ablations/`. Większa próba zawiera wejścia z pilotażu.
-- Slajdy 17-19 korzystają kolejno z `results/transformer_ig_test_ablations.json`, `results/attention_agreement.json` i `results/perturbation_shift.json`.
+- Slajdy 4-6 i 9 korzystają z historycznych wyników podmiany i porównania z modelem widzącym tylko hipotezę. Slajd 7 używa kontroli długości `results/{snli,cdsc_e}_h4_length_controls.json` i powtórzenia na zaakceptowanym nowym IG `results/transformer_ig_audit_h4.json`.
+- Slajd 8 korzysta z historycznego `results/nli_segment_perturbation.json`, z rankingami IG-50.
+- Slajdy 10-11 korzystają z `results/transformer_ig_audit_esnli.json`: wspólna próba 197 par po akceptacji nowego IG, a nie historyczne 212. Slajd 12 pozostaje historyczną ilustracją z `web/public/xai-esnli-agreement.json`, z pominięciem dołączonych kropek.
+- Slajd 14 pokazuje historyczną walidacyjną diagnostykę 50/128 kroków z `results/large/transformer_ig_ablations/`. Slajdy 13, 15-17 i 26 opisują końcowe H1 z `results/h1_convergence_summary.json` oraz `results/h1_convergence_analysis.json`: 672 warunki, 527 zaakceptowanych, kontrasty na sparowanych przecięciach.
+- Slajd 18 używa `results/transformer_ig_audit_h2.json` dla zaakceptowanych nowych logitów IG; slajd 19 zachowuje historyczną diagnostykę H3 z `results/perturbation_shift.json`.
 - Slajdy 20-22 korzystają z `results/large/bilstm_ab_ig_full/{snli,cdsc_e}/faithfulness.json` oraz zestawień LIME i SHAP w notatkach na spotkanie 4.
 - Slajd 23 korzysta z `results/xai_cost_vs_faithfulness.csv`. Czas i wierność odnoszą się do różnych prób wskazanych na slajdzie.
-- Slajdy 24-25 opisują funkcje aplikacji i przebieg demonstracji. Plan mówienia wskazuje slajdy zastępcze na wypadek problemu z demonstracją.
+- Slajdy 24-25 opisują funkcje aplikacji i demonstrację jej historycznych eksportów. Nowe kontrole są dostępne w raporcie; nie dodawano ich automatycznie do interfejsu. Plan wskazuje slajdy zastępcze.
 - Slajdy 26-29 podsumowują H1-H4 zgodnie z sekcją „Wnioski” raportu.
+
+## Końcowa kontrola materiałów
+
+Prezentacja zachowuje 33 slajdy i motyw AGH. Zaktualizowano kohorty e-SNLI, kontrasty H1, porównania H2, kontrolę długości H4 oraz ograniczenia SST-2. Historyczne figury i przykłady są jawnie oznaczone. Wszystkie końcowe liczby odnoszą się do właściwych wspólnych ID po selekcji; nie porównujemy średnich z historycznych i nowych kohort jako efektu metody. Raport jest źródłem pełnych przedziałów i wykazów wykluczeń.

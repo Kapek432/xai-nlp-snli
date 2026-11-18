@@ -12,9 +12,9 @@ Liczba wejść zależy od celu eksperymentu. Jakość predykcji mierzymy na peł
 Eksperyment & Split i liczebność & Modele i powtórzenia \\
 \midrule
 Jakość predykcji & Test: 872 / 9824 / 722 / 1000 & TF-IDF, BiLSTM i Transformery. Rozszerzone warianty: trzy treningi, seedy 42/43/44. \\
-Wierność Transformerów & Test: 250 na zbiór & DistilBERT dla EN, HerBERT dla PL; trzy seedy treningu i trzy seedy metod losowych (101/102/103). \\
+Pierwotna wierność Transformerów & Test: 250 na zbiór & DistilBERT dla EN, HerBERT dla PL; trzy seedy treningu i trzy seedy metod losowych (101/102/103). \\
 Koszt wyjaśnień & Walidacja: 10 na zbiór & Jeden checkpoint (42), seed metod losowych 101, Tesla T4. Metryki wierności w zestawieniu kosztu pochodzą z osobnych prób testowych po 250 wejść. \\
-Uwaga a IG (H2) & Test: 250 SST-2 i 250 SNLI & DistilBERT, seedy 42/43/44. Te same wejścia dla IG, surowej uwagi i rollout. \\
+Pierwotne H2 & Test: 250 SST-2 i 250 SNLI & DistilBERT, seedy 42/43/44. Te same wejścia dla IG, surowej uwagi i rollout. \\
 Nietypowość perturbacji (H3) & Test: 250 na zbiór & Jeden checkpoint (42), siedem metod, seed metod losowych 101, próg 20\%. \\
 \bottomrule
 \end{tabular}
@@ -32,8 +32,29 @@ Diagnostyka BiLSTM B & Pięć wariantów NLI, trzy seedy i po sześć celowo dob
 IG dla BiLSTM A/B & Test: po 250 par SNLI i CDSC-E, fastText, seed 42. Wspólne zaakceptowane IG: 250 par SNLI i 246 CDSC-E. Osobne porównanie LIME i SHAP obejmuje po 250 par, seed metody 101. \\
 Podmiana przesłanki (H4) & Test: po 250 par SNLI i CDSC-E; pięć podmian na parę. Analiza udziału hipotezy obejmuje trzy treningi Transformerów. Analizy według klas i grup pewności wykorzystują seed 42. \\
 Perturbacja segmentu & Te same próby NLI po 250 par, IG i checkpoint 42. Liczba zmienianych słów jest równa w przesłance i hipotezie. \\
-Zgodność z e-SNLI & Z 250 par SNLI wykluczono trzy bez dopasowania i 35 z inną predykcją niż etykieta adnotacji. Pozostało 212 par. DistilBERT, seed 42; trzy seedy metod losowych. \\
-Ablacje IG (H1) & Walidacja: pilotaż po dwa wejścia na klasę (24 łącznie), następnie po osiem (96 łącznie, z wejściami pilotażu). Osobna próba testowa: po osiem na klasę, 96 łącznie. Jeden checkpoint (42) na zbiór. \\
+Pierwotne e-SNLI & Z 250 par SNLI wykluczono trzy bez dopasowania i 35 z inną predykcją niż etykieta adnotacji. Pozostało 212 par. DistilBERT, seed 42; trzy seedy metod losowych. \\
+Pierwotne H1 & Walidacja: pilotaż po dwa wejścia na klasę (24 łącznie), następnie po osiem (96 łącznie, z wejściami pilotażu). Osobna próba testowa: po osiem na klasę, 96 łącznie. Jeden checkpoint (42) na zbiór. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Próby po kontroli zbieżności Transformerów}
+
+Poniższe liczebności uzupełniają historyczne kohorty; nie zastępują ich bez wskazania kryterium selekcji. Każdy kontrast stosuje identyczne ID po obu stronach. Powtórne użycie tego samego tekstu w checkpointach nie tworzy niezależnych obserwacji.
+
+\begin{table}[H]
+\centering\small
+\caption{Wykonane kontrole i porównania na zaakceptowanych podzbiorach.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\toprule
+Eksperyment & Zakres po selekcji \\
+\midrule
+Główna kontrola IG & Cztery zbiory, trzy checkpointy, dwie skale, po 250 wejść: 6000 warunków. Akceptacja 2365/3000 logitów i 2023/3000 prawdopodobieństw; przecięcie skal 1937 przypadków checkpoint--wejście. \\
+H1 & Te same 96 testowych wejść, siedem ustawień, checkpointy 42: 672 warunki, 527 zaakceptowanych. Referencja: 16/16 SST-2, 23/24 SNLI, 15/32 PolEmo2 i 18/24 CDSC-E. Poszczególne kontrasty mają własne przecięcia akceptacji. \\
+H2 & SST-2: 249/244/249 wejść; SNLI: 234/244/228, dla checkpointów 42/43/44. Porównanie surowej uwagi i rollout z nowym logitem IG oraz ze starym IG na tych samych ID. \\
+e-SNLI & 197 par historycznie dopasowanych i poprawnie sklasyfikowanych z zaakceptowanym nowym IG logitu, checkpoint 42. Z pierwotnych 212 par odrzucono 15; wszystkie metody porównano na wspólnych 197. \\
+H4 z nowym IG & SNLI 234 i CDSC-E 218 zaakceptowanych par, checkpoint 42. Historyczne podmiany oraz wspólne ID starego i nowego IG; kontrola długości i klasy. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -41,7 +62,7 @@ Ablacje IG (H1) & Walidacja: pilotaż po dwa wejścia na klasę (24 łącznie), 
 \clearpage
 \section{Konfiguracja metod wyjaśniania}\label{sec:appendix-xai-settings}
 
-Tabela~\ref{tab:appendix-xai-settings} opisuje główne porównanie XAI Transformerów. Wszystkie metody wyjaśniają ten sam widoczny fragment wejścia dla ustalonego checkpointu. W NLI obejmuje on oba zdania. Pozycje specjalne pomijamy przy budowie rankingu słów.
+Tabela~\ref{tab:appendix-xai-settings} opisuje pierwotne porównanie XAI Transformerów z IG-50. Oddzielne kontrole zbieżności i ich kohorty opisano powyżej oraz w metodologii. Wszystkie metody wyjaśniają ten sam widoczny fragment wejścia dla ustalonego checkpointu. W NLI obejmuje on oba zdania. Pozycje specjalne pomijamy przy budowie rankingu słów.
 
 \begin{table}[H]
 \centering\small
@@ -65,4 +86,4 @@ Wkłady liniowe & Dla TF-IDF z regresją logistyczną dokładne $w_i x_i$ w skal
 
 \paragraph{Wspólna ocena wierności.} Dla oryginalnego wejścia ustalamy przewidzianą klasę. Słowa szeregujemy według atrybucji ze znakiem i wybieramy czołowe 1, 5, 10, 20 lub 50\% widocznych wystąpień, z zaokrągleniem liczby pozycji w górę. Rankingi oceniamy przez usuwanie oraz maskowanie. Comprehensiveness mierzy spadek prawdopodobieństwa po zmianie wskazanych słów, a sufficiency po zmianie reszty wejścia. Ujemne różnice zachowujemy. Punktowe przedziały 95\% dla Transformerów korzystają z 1000 replik bootstrapu po wejściach.
 
-\paragraph{Osobne ustawienia diagnostyczne.} Adaptacyjne IG dla BiLSTM korzysta z float64 i kontroli opisanych w metodologii. W diagnostyce B wymagamy na dwóch kolejnych poziomach błędu zupełności najwyżej 0,01 logitu i maksymalnej zmiany atrybucji słowa najwyżej 0,001. Drabina Gaussa obejmuje 256/512/1024/2048/4096 punktów, z limitem 180 sekund na przypadek. Kontrola zgodności własnego IG z Captum dotyczy 256 punktów Gaussa. Ablacje H1 zmieniają po jednym ustawieniu względem PAD, logitu, 50 kroków i sumowania. Porównanie uwagi z IG w H2 obejmuje też ranking według wartości bezwzględnych wkładów. Dokładne wyniki H1 zawiera dodatek~\ref{sec:appendix-h1-full}.
+\paragraph{Osobne ustawienia diagnostyczne.} Adaptacyjne IG dla BiLSTM korzysta z float64 i kontroli opisanych w metodologii. W diagnostyce B wymagamy na dwóch kolejnych poziomach błędu zupełności najwyżej 0,01 logitu i maksymalnej zmiany atrybucji słowa najwyżej 0,001. Drabina Gaussa obejmuje 256/512/1024/2048/4096 punktów, z limitem 180 sekund na przypadek. Kontrola zgodności własnego IG z Captum dotyczy 256 punktów Gaussa. Historyczne ablacje H1 zmieniają po jednym ustawieniu względem PAD, logitu, 50 kroków i sumowania. Nowe H1 zachowuje te same wejścia i checkpointy, kontrolując osobno zbieżność siedmiu konfiguracji. Porównanie uwagi z IG w H2 obejmuje też ranking według wartości bezwzględnych wkładów. Dokładne historyczne wyniki H1 zawiera dodatek~\ref{sec:appendix-h1-full}, a kontrasty po kontroli zbieżności dodatek~\ref{sec:appendix-h1-converged}.

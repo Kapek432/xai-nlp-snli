@@ -3,8 +3,13 @@
 H2 i e-SNLI przeliczono z zaakceptowanym nowym logitem IG. Wyniki są w `results/transformer_ig_audit_h2.json` oraz `results/transformer_ig_audit_esnli.json`. Surową uwagę H2 policzono ponownie na CPU z tych samych wag; historyczny rollout i adnotacje e-SNLI pozostają stałe. Wszystkie kontrasty wykorzystują identyczne zaakceptowane ID obu stron, z jawnymi wykluczeniami. H2 obejmuje SST-2 i SNLI oraz trzy checkpointy, e-SNLI jeden checkpoint i 197 par. Średnie IoU starego i nowego IG w e-SNLI wynoszą po 21,10%, a przedział zmiany jest zerowy. Jakościowa interpretacja H2 również pozostaje: wynik zależy od signed/absolute i zadania.
 
 ```bash
-uv run python -m scripts.analyze_ig_audit_agreement
+uv run python -m scripts.analyze_ig_audit_agreement --task h2
+uv run python -m scripts.analyze_ig_audit_agreement --task esnli
 ```
+
+## Zależności odtwarzania H2 i e-SNLI
+
+Do odtworzenia potrzebne są odebrane wyniki głównego audytu w `results/large/ig_audit_received/20261118/full`, referencje `results/large/transformer_ig_audit_inputs/{sst2,snli}.json`, wersjonowane kohorty `data/processed/xai/full_v1/{sst2,snli}` i komplet historycznych publikacji XAI wskazany przez `results/{sst2,snli}_xai_import_verification.json`. H2 wymaga sześciu checkpointów DistilBERT 42/43/44 dla SST-2 i SNLI, z dokładnych ścieżek `app.models` w konfiguracji. e-SNLI wymaga też `results/large/esnli_agreement/report.json`, zawierającego historyczne dopasowania, zaznaczenia i wybory metod. Sam eksport z `web/public` lub paczka zasobów UI nie zastępuje tych historii i adnotacji. Ich przywrócenie opisuje instrukcja „Etap3 - ewaluacja XAI Colab.md”.
 
 ## Nowy przebieg H1
 
@@ -30,13 +35,41 @@ Referencja PAD/logit uzyskała akceptację dla 16/16 SST-2, 23/24 SNLI, 15/32 Po
 
 Przy progu 20% odtworzone 50 kroków wybierało te same zestawy słów co historyczny przebieg; największa różnica metryk wyniosła 0,0013 p.p. Przy progu 10% jeden przypadek signed_max PolEmo2 jest wrażliwy na niemal remisujące ważności dwóch słów między CPU i GPU, z różnicą metryki do 33,10 p.p. Oddzielny wynik `results/h1_rounding_diagnostic.json` dokumentuje odtworzenie historycznego wyboru na CPU. To ograniczenie twardego top-k przy niskiej precyzji granicy rankingu, nie dowód wpływu samej liczby kroków. Nowe kontrasty z wariantem 50 kroków wykorzystują jego odtworzenie w tym samym nowym środowisku GPU.
 
+Przed odtworzeniem przywróć oryginalną paczkę wejściową `results/large/h1_convergence_input.zip` oraz pobrany ZIP wyników. Rozpakowanie zweryfikowanej paczki wejściowej do osobnego katalogu pozwala odzyskać dokładne referencje z `results/large/h1_convergence_inputs` bez zastępowania kodu projektu. Samo ponowne wygenerowanie wejścia na innej wersji danych, wag lub biblioteki może dać inny odcisk niż oryginalny; odbiór wtedy zatrzyma się. Do nowego eksperymentu paczkę tworzy `uv run python -m scripts.package_h1_convergence --output results/large/nowe_h1_convergence_input.zip`, przy dostępnych historycznych danych treningowych, testowych, checkpointach i plikach `results/large/transformer_ig_ablations/test_per_class_8/{dataset}.json`.
+
+Oryginalne referencje można odzyskać następująco:
+
+```python
+from pathlib import Path
+import shutil
+from common.archives import extract_verified
+
+staging = Path("results/large/h1_original_input_restored")
+extract_verified("results/large/h1_convergence_input.zip", "h1_convergence_input_manifest.json", staging)
+source = staging / "results/large/h1_convergence_inputs"
+target = Path("results/large/h1_convergence_inputs")
+target.mkdir(parents=True, exist_ok=True)
+for path in source.glob("*.json"):
+    destination = target / path.name
+    if destination.exists() and destination.read_bytes() != path.read_bytes():
+        raise ValueError(f"Konflikt oryginalnej referencji: {destination}")
+    if not destination.exists():
+        shutil.copyfile(path, destination)
+extract_verified("/sciezka/h1_convergence_outputs.zip", "h1_convergence_output_manifest.json", "results/large/h1_convergence_received/20261118")
+```
+
 Odtwarzanie z odebranych plików:
 
 ```bash
 uv run python -m scripts.summarize_h1_convergence --root results/large/h1_convergence_received/20261118/full --output results/h1_convergence_summary.json
-uv run python -m scripts.analyze_received_h1
-uv run python -m scripts.diagnose_h1_rounding
+uv run python -m scripts.analyze_received_h1 --archive-path /sciezka/h1_convergence_outputs.zip --received results/large/h1_convergence_received/20261118 --input-archive results/large/h1_convergence_input.zip
 uv run python report/analysis/h1_convergence_tables.py
+```
+
+Diagnostyka remisu jest opcjonalna i wymaga dodatkowo przywróconego checkpointu HerBERT PolEmo2 z referencji `results/large/h1_convergence_inputs/polemo2.json`. Izolowane odzyskanie samych referencji nie kopiuje wag do projektu. Przywróć checkpoint do wskazanej w referencji ścieżki, korzystając z oryginalnej paczki wejściowej; skrypt sprawdza każdy plik względem `checkpoint_files`, zanim uruchomi obliczenia CPU.
+
+```bash
+uv run python -m scripts.diagnose_h1_rounding
 ```
 
 Generator dodatku przepisuje wszystkie sparowane kontrasty obu miar i perturbacji z lokalnego podsumowania. Nie łączy danych checkpointu 42 z seedami innych eksperymentów. Starsza siatka stałych 16/32/64/128 kroków pozostaje historyczną diagnostyką, a nie zestawem dodatkowych konfiguracji uznanych za numerycznie zaakceptowane.

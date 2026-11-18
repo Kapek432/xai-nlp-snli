@@ -2,7 +2,7 @@
 
 ### 1. Strona tytułowa
 
-Dziś pokazujemy, co udało się ustalić o wyjaśnieniach modeli w czterech zadaniach oraz jak te wyniki można obejrzeć w aplikacji. Do porównania predykcji ze spotkania 3 dołączamy pełną ewaluację IG dla BiLSTM A/B, wyniki podmiany przesłanki, zgodność z e-SNLI i ablacje Transformerów.
+Pokazujemy końcową wersję wyników po kontrolach zbieżności IG. H1 obejmuje 672 warunki, z których 527 zaakceptowano; H2, e-SNLI i kontrolę długości H4 przeliczono na wspólnych zaakceptowanych podzbiorach. Historyczne pomiary podmiany, BiLSTM i kosztu pozostają oznaczone osobno.
 
 ### 2. Plan prezentacji
 
@@ -24,53 +24,53 @@ Lewy panel pokazuje DistilBERT na SNLI, a prawy HerBERT na CDSC-E. Porównujemy 
 
 Najpierw wróć do pytania H4. Jeśli wyjaśnienie koncentruje się na hipotezie, czy podmiana przesłanki wywołuje słabszą reakcję modelu? W przykładzie 6 jednostek bezwzględnej atrybucji przypada na hipotezę i 4 na przesłankę, więc udział hipotezy wynosi 60%. To opis wyjaśnienia dla danej pary. Reakcję modelu mierzymy osobno przez podmianę przesłanki.
 
-### 7. Większy udział hipotezy, słabsza reakcja na podmianę
+### 7. Udział hipotezy po kontroli długości i klasy
 
-Liczymy Spearmana, żeby sprawdzić, czy wyjaśnienie skupione na hipotezie pozwala oczekiwać słabszej reakcji modelu na zmianę przesłanki. Dla każdej pary mamy dwie liczby: udział atrybucji hipotezy i średni spadek po pięciu podmianach przesłanki. Spearman porównuje kolejność par według tych dwóch wielkości. Dzięki temu sprawdzamy, czy zależność ma oczekiwany kierunek, nawet jeśli spadek nie zmienia się proporcjonalnie do udziału hipotezy. Ujemny wynik oznacza, że pary z wysokim udziałem hipotezy zwykle mają mniejszy spadek. Pokaż dwa przykłady z pełnych prób. Po podziale na klasy przedziały dla sprzeczności obejmują zero. Na CDSC-E słabszą ujemną korelację miała też kontrola losowa.
+Surowy udział hipotezy zależy od jej długości. Kontrolujemy rangi widocznych długości obu segmentów i klasę. Dla LIME103 na SNLI częściowa korelacja wynosi -0,325, a dla okluzji na CDSC-E -0,440, na pełnych 250 parach. Nowe IG analizujemy osobno na zaakceptowanych podzbiorach: SNLI n=234, rho=-0,033 i przedział obejmujący zero; CDSC-E n=218, rho=-0,180 i przedział ujemny. Nie porównuj tych średnich wprost z pełną kohortą ani nie interpretuj jako dowodu przyczynowego.
 
 ### 8. Jak silnie model reaguje na zmianę każdego zdania?
 
-Dla każdej pary ustal klasę z oryginalnej predykcji. Liczymy dwa spadki jej prawdopodobieństwa i odejmujemy spadek po zmianie przesłanki od spadku po zmianie hipotezy. Na przykład +22,5 p.p. to różnica między tymi dwoma spadkami. Budżet to 20% słów całej pary zaokrąglone w górę, z ograniczeniem do liczby dostępnych słów w krótszym segmencie. Liczba zmienianych słów jest w obu warunkach taka sama.
+To osobna historyczna interwencja oparta na IG-50, a nie powtórzenie z nową kontrolą zbieżności. Dla każdej pary ustalona jest oryginalna klasa. Budżet wynosi 20% słów całej pary, ograniczone długością krótszego segmentu. Zmieniamy tę samą liczbę słów w obu zdaniach, co nie oznacza tego samego odsetka segmentu. Wynik opisuje wybraną perturbację.
 
 ### 9. Czy IG i model z samą hipotezą wskazują te same słowa?
 
-Transformer widzi oba zdania, TF-IDF tylko hipotezę. Dla tej samej klasy i tych samych dostępnych słów porównujemy top 3 według bezwzględnej atrybucji IG i bezwzględnej wagi TF-IDF. Następnie zastępujemy ranking IG losowym i powtarzamy porównanie z TF-IDF dla trzech seedów. Zbieżność w tej próbie jest na poziomie kontroli losowej lub niżej.
+Porównanie IG z TF-IDF jest historycznym wynikiem IG-50. Zbieżność top-3 wypada podobnie do kontroli losowej. Nie rozszerzaj tego wyniku na nową kohortę zaakceptowanego IG, której w tym eksperymencie nie przeliczano. Pozostałe szczegóły puli słów i klasy docelowej są w raporcie.
 
 ### 10. Jak porównujemy wskazania ludzi i metod?
 
-Zaznaczenia ludzi dotyczą etykiety e-SNLI. Dlatego do analizy bierzemy tylko pary, na których model przewidział tę etykietę. Gdy kropka jest częścią zaznaczonego tokenu, pomijamy ją w obu zbiorach pozycji oraz w rankingu metod. IoU równe jeden oznacza identyczne zestawy pozycji, a zero brak części wspólnej. W raporcie i aplikacji są też precision i recall.
+Z pierwotnych 250 par historycznie odpadły trzy bez dopasowania i 35 z inną predykcją niż adnotacja. Kontrola nowego IG usuwa 15 spośród 212 kwalifikujących się par. Wszystkie metody zestawiamy na wspólnej próbie n=197. Zachowujemy adnotacje oraz regułę pomijania dołączonych kropek. IoU mierzy wspólność zbiorów pozycji, a nie wierność predykcji.
 
 ### 11. Zgodność z zaznaczeniami ludzi na e-SNLI
 
-Zakresy LIME, SHAP i kontroli losowej obejmują seedy 101, 102 i 103. Najwyższe średnie IoU w zestawieniu ma LIME z seedem 102, 30,1%. Przedziały w raporcie dotyczą średnich poszczególnych ustawień. Wierność predykcji i zgodność z ludzkimi zaznaczeniami traktujemy jako osobne pomiary.
+Aktualne zakresy na 197 parach: LIME 28,6-30,2%, SHAP 28,4-29,6%, kontrola losowa 11,2-12,8%. Najwyższa średnia LIME102 to 30,2167%. Stare i nowe IG uzyskują identyczne średnie 21,10%, z zerowym sparowanym przedziałem zmiany. To nie dowód identyczności wektorów ani równoważności w populacji. Nie zestawiaj tych liczb jako zmiany względem wcześniejszych średnich n=212.
 
 ### 12. e-SNLI: które słowa wskazał człowiek, a które metody?
 
-W zdaniu o lecie i śniegu człowiek wskazał summertime oraz snow. SHAP i attention rollout wybierają oba słowa. LIME i IG wskazują beach i snow, więc część wspólna ma jedno słowo, a suma trzy i IoU wynosi 1/3. Wynik z jednej pary służy objaśnieniu metryki. W aplikacji jest też druga para, na której LIME odtwarza frazę just got married.
+Przykład summertime/snow jest historyczną ilustracją metryki, również dla IG-50. Nie jest nową średnią z zaakceptowanych 197 par. Jeden wspólny element przy sumie trzech daje IoU 1/3. Aplikacja zachowuje historyczny eksport i dodatkowy przykład just got married.
 
 ### 13. Co zmieniamy w Integrated Gradients?
 
-Zacznij od punktu odniesienia i rzeczywistego wejścia. Skala wyjścia wybiera wynik klasy, którego zmiany śledzimy. Kroki określają, w ilu punktach na ścieżce liczymy gradient. Po obliczeniu wkładów łączymy części tego samego słowa. Każda ablacja zmienia tylko jedną decyzję.
+Zmieniamy po jednej merytorycznej decyzji. Historyczna walidacja sprawdzała stałe 16-128 kroków. Nowe H1 działa na tych samych 96 wejściach testowych co pierwotne H1 i checkpointach 42: siedem konfiguracji razy 96 daje 672 warunki. Każda konfiguracja ma osobną kontrolę błędu sumy, zmian wektora słów i top-k w drabinie Gaussa. 527 warunków zaakceptowano.
 
-### 14. 128 kroków zmniejsza błąd zupełności
+### 14. Historyczna diagnostyka: 50 i 128 kroków
 
-Oś pionowa jest logarytmiczna, bo wartości różnią się o rzędy wielkości. Błąd zupełności to bezwzględna różnica między sumą atrybucji a zmianą logitu od baseline'u do wejścia. Na wszystkich czterech zbiorach średni błąd dla 128 kroków był mniejszy niż dla 50. Na SNLI zmniejszył się z około 0,405 do 0,019 logitu, a średnie comp. i suff. przy usuwaniu 20% pozycji pozostały takie same.
+Wykres przedstawia historyczną walidację i nie potwierdza zbieżności dla wszystkich wejść. Przejście z 50 na 128 obniżyło średni błąd w każdym zbiorze, ale mały błąd sumy nie gwarantuje stabilności słów. W nowszych kontrolach sprawdzamy obie własności oraz top-k.
 
 ### 15. Czy wybór punktu odniesienia zmienia wynik po usunięciu słów?
 
-Podkreśl, że zmieniamy punkt startowy IG. Potem usuwamy słowa wybrane z każdego rankingu i porównujemy dwa spadki prawdopodobieństwa. Minus oznacza mniejszy spadek po usunięciu słów wybranych przez IG z zerem. Po dołączeniu przykładów efekt na SST-2 był bliski zeru, a na SNLI osłabł. To rozszerzenie tej samej próby walidacyjnej.
+Tabela pokazuje końcowe kontrasty zero minus PAD po kontroli zbieżności obu wariantów. Te same zaakceptowane ID po obu stronach: SST-2 16, SNLI 22, PolEmo2 10, CDSC-E 18. Różnice comp. delete wynoszą +14,87, -24,33, +9,13 i -3,02 p.p. Wszystkie punktowe przedziały obejmują zero. Nie wnioskuj o jednym kierunku efektu baseline'u ani o reprezentatywności dla populacji.
 
 ### 16. Jak skala wyjścia i łączenie podsłów wpływają na wierność?
 
-Logit jest surowym wynikiem jednej klasy. Prawdopodobieństwo uwzględnia też konkurencję pozostałych klas. W drugim eksperymencie zmieniamy sposób liczenia wyniku dla słowa z kilku podsłów. Przy zmianie rankingu test usuwania może objąć inny zestaw słów. Około 0 p.p. na SNLI dotyczy średniego comp., a nie identyczności rankingów.
+Nowe H1 porównuje logit i prawdopodobieństwo na własnym przecięciu akceptacji. Prawdopodobieństwo zależy również od innych klas. Zmiana skali zmienia top-20 w 8/16 SST-2, 17/22 SNLI, 13/13 PolEmo2 i 9/12 CDSC-E. Średnia podsłów ma inny mianownik dla słów z różną liczbą części; nie należy mylić jej ze stałym dzieleniem sumy po wymiarach embeddingu.
 
 ### 17. H1. Jak z wektora wkładów powstaje ranking?
 
-Pokaż, jak dodatnie i ujemne wkłady mogą się znosić w sumie. Najsilniejsza składowa zachowuje swój znak i może zmienić pozycję tokenu. To operacja po wymiarach jednego tokenu. Na poprzednim slajdzie łączyliśmy wkłady różnych podsłów. Błąd zupełności liczymy z pełnych wkładów przed budową rankingu.
+Wynik po kontroli zbieżności to 68/70 zmienionych zestawów top-20, a nie historyczne 94/96. Każdy wariant ma osobno dobraną rozdzielczość na podstawie kryteriów numerycznych. Comp. jest niższe w ośmiu porównaniach średnich; trzy punktowe przedziały leżą poniżej zera. Signed-max nie zachowuje zupełności po redukcji; błąd sumy dotyczy pełnego tensora.
 
 ### 18. H2. Czy rollout jest bliżej IG niż surowa uwaga?
 
-Najpierw objaśnij trzy rankingi. Surowa uwaga korzysta z wag ostatniej warstwy od tokenu klasyfikacyjnego. Rollout śledzi przepływ uwagi przez warstwy. Dla każdego wejścia liczymy dwie korelacje rang z IG, a potem uśredniamy je dla danego checkpointu. Zgodność rankingów i wierność po perturbacji są dwoma różnymi pomiarami.
+Nowe H2 wykorzystuje zaakceptowane logity IG: SST-2 249/244/249, SNLI 234/244/228 dla checkpointów 42/43/44. Dla każdego wejścia mierzymy zgodność surowej uwagi i rollout z tym samym rankingiem IG. Dla IG ze znakiem rollout ma wyższą średnią tylko na SNLI42. Dla modułów IG przewaga rollout w SNLI utrzymuje się we wszystkich trzech checkpointach, z punktowymi przedziałami różnic powyżej zera. Korelacje nie są oceną wierności.
 
 ### 19. H3: czy nietypowość tekstu wyjaśnia reakcję modelu?
 
@@ -98,15 +98,15 @@ Pokaż dwa sposoby pracy. Dla własnego tekstu wybieramy model i liczymy predykc
 
 ### 25. Demonstracja aplikacji
 
-Pokaż nowe zakładki: Artefakty NLI, Zgodność e-SNLI i Ablacje. Porównaj reakcję na podmianę według klasy, przełącz parę e-SNLI i wybrane metody, a potem porównaj 50 i 128 kroków IG. W zakładce Wierność pokaż tabelę kosztu dla SNLI. W razie problemu z demo użyj slajdów 5, 12, 14 i 23.
+Widoki aplikacji korzystają z historycznych eksportów: pokaż je jako demonstrację wcześniejszych eksperymentów. Nowe kontrole zbieżności, zaakceptowane kohorty oraz komplet kontrastów są w końcowym raporcie. Nie oczekuj automatycznej aktualizacji interfejsu na podstawie nowych plików wynikowych. W razie problemu z demo użyj slajdów 5, 12, 14 i 23.
 
 ### 26. H1. Wrażliwość Integrated Gradients
 
-Przypomnij przykład z trzema składowymi atrybucji. Zmiana sposobu ich łączenia często zmieniała słowa wybrane do testu. Efekt zmiany punktu odniesienia osłabł po powiększeniu próby walidacyjnej.
+Końcowa ocena H1 wspiera wrażliwość na ustawienia na zaakceptowanych podzbiorach. Wybór wymiaru zmienił top-20 w 68/70 przypadków. Przedziały zero minus PAD dla comp. delete obejmują zero we wszystkich zbiorach. Akceptacja jest selektywna i szczególnie ogranicza liczebność PolEmo2, więc nie obiecujemy uniwersalnego efektu.
 
 ### 27. H2. Rollout a surowa uwaga
 
-Powiedz, że porównujemy kolejność słów. IG ze znakiem premiuje wkłady wspierające klasę, a wartość bezwzględna uwzględnia także silne wkłady przeciwko niej. Wniosek o przewadze rollout zależy od wyboru rankingu.
+Końcowa ocena H2 opiera się na nowym IG i zachowuje wcześniejszy jakościowy wynik. Rozróżnij ranking ze znakiem i moduł. Nie przedstawiaj słabej korelacji jako dowodu niewierności rollout ani dużej korelacji jako dowodu wierności.
 
 ### 28. H3. Usuwanie i maskowanie słów
 
@@ -114,19 +114,19 @@ Wyjaśnij nietypowość jako trudniejszą do przewidzenia kolejność słów dla
 
 ### 29. H4. Udział hipotezy w wyjaśnieniu NLI
 
-Pierwszy test porównuje udział atrybucji hipotezy z reakcją na podmianę całej przesłanki. Drugi mierzy reakcję na zmianę tej samej liczby słów w obu zdaniach. Zaznacz, że to dwa różne pomiary.
+Oddziel korelację udziału hipotezy po kontroli długości i klasy od interwencji perturbującej tyle samo słów. Dla nowego IG SNLI nie daje wyraźnego związku po kontroli, a CDSC-E pozostaje ujemne. Sparowane przedziały zmiany starego na nowe IG obejmują zero. Wyniki nie dowodzą przyczynowo ignorowania przesłanki.
 
 ### 30. Wnioski z nowych eksperymentów
 
-Podsumuj cztery wyniki. W NLI oddziel reakcję na podmianę całej przesłanki od zmiany tej samej liczby słów w każdym segmencie. W e-SNLI przypomnij, że IoU opisuje zbieżność z zaznaczeniami ludzi. W IG oddziel dokładność całkowania od wyboru słów. Dla BiLSTM B podkreśl zależność sufficiency od perturbacji.
+W podsumowaniu podawaj końcowe kohorty: e-SNLI n=197, H1 68/70 wspólnie zaakceptowanych przypadków dla zmiany top-20. Pomiar równego budżetu NLI pozostaje historyczną interwencją opartą na IG-50. Rozdziel wierność, zgodność z ludźmi i poprawność numeryczną.
 
 ### 31. Granice wniosków
 
-Podmiana może zmienić znaczenie relacji, a e-SNLI obejmuje poprawne predykcje jednego DistilBERT. Ablacje sprawdzają wrażliwość na walidacji i teście dla jednego checkpointu na zbiór. Miara H3 opisuje nietypowość leksykalną, której częścią jest obecność rzadkiego znacznika maski.
+Najważniejsze ograniczenia: selekcja numeryczna zmienia strukturę długości i klas, ablacje dotyczą jednego checkpointu oraz małych prób, a przedziały są punktowe bez korekty wielokrotności. SST-2 train/val współdzielą zdania źródłowe; audyt nie wykazał wspólności lokalnego testu z poddrzewami oryginalnego train. e-SNLI jest warunkowe względem poprawnej predykcji i akceptacji IG.
 
 ### 32. Co zamykamy po spotkaniu 4?
 
-Zepnij cały projekt w trzech krokach: porównanie modeli na czterech zbiorach, ocena wyjaśnień z kilku perspektyw i aplikacja, w której można odtworzyć najważniejsze porównania lub sprawdzić własny tekst. Po spotkaniu pozostaje oddanie raportu końcowego.
+Raport, kontrasty i kontrole H1/H2/e-SNLI są ukończone. Materiały pokazują wyniki oraz ich ograniczenia. Pozostaje oddanie projektu; dalsze zwiększanie akceptacji IG lub nowe treningi SST-2 to osobne rozszerzenia, których nie przedstawiamy jako wykonanych.
 
 ### 33. Pytania
 

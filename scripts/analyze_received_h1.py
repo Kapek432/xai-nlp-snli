@@ -1,5 +1,6 @@
 """Verify final H1 import binding and summarize numerical selection and replay."""
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -14,13 +15,18 @@ from eval.transformer_ig_audit import checked_record
 from scripts.package_h1_convergence import INPUT_DIR, MANIFEST
 
 RECEIVED = PROJECT_ROOT / "results/large/h1_convergence_received/20261118"
-ARCHIVE = Path("/Users/klipiec/Downloads/h1_convergence_outputs_20261118T205011968711Z.zip")
+ARCHIVE = Path.home() / "Downloads/h1_convergence_outputs_20261118T205011968711Z.zip"
 
 
-def main():
+def main(
+    *,
+    archive_path=ARCHIVE,
+    received=RECEIVED,
+    input_archive=PROJECT_ROOT / "results/large/h1_convergence_input.zip",
+):
     """Bind completed results to the verified input package; retain every exclusion."""
-    manifest = json.loads((RECEIVED / "h1_convergence_output_manifest.json").read_text())
-    with ZipFile(PROJECT_ROOT / "results/large/h1_convergence_input.zip") as archive:
+    manifest = json.loads((received / "h1_convergence_output_manifest.json").read_text())
+    with ZipFile(input_archive) as archive:
         inputs = json.loads(archive.read(MANIFEST))
     import hashlib
 
@@ -28,11 +34,11 @@ def main():
     if input_id != manifest["input_id"]:
         raise ValueError("Returned output belongs to another input package")
     summary = json.loads((PROJECT_ROOT / "results/h1_convergence_summary.json").read_text())
-    original_summary = json.loads((RECEIVED / "h1_convergence_summary.json").read_text())
+    original_summary = json.loads((received / "h1_convergence_summary.json").read_text())
     if digest(summary) != digest(original_summary):
         raise ValueError("Locally recomputed summary differs from exported summary")
     groups = []
-    for path in sorted((RECEIVED / "full").rglob("completed.json")):
+    for path in sorted((received / "full").rglob("completed.json")):
         completed = json.loads(path.read_text())
         identity = completed["identity"]
         dataset = identity["dataset"]
@@ -115,8 +121,10 @@ def main():
             {"dataset": dataset, "runtime": identity["runtime"], "conditions": conditions}
         )
     proof = {
-        "archive": ARCHIVE.name,
-        "archive_fingerprint": fingerprint_files([ARCHIVE], ARCHIVE.parent)[ARCHIVE.name],
+        "archive": archive_path.name,
+        "archive_fingerprint": fingerprint_files([archive_path], archive_path.parent)[
+            archive_path.name
+        ],
         "input_id": input_id,
         "input_manifest_sha256": digest(inputs),
         "verified_archive_file_count": len(manifest["files"]),
@@ -150,4 +158,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive-path", type=Path, default=ARCHIVE)
+    parser.add_argument("--received", type=Path, default=RECEIVED)
+    parser.add_argument(
+        "--input-archive",
+        type=Path,
+        default=PROJECT_ROOT / "results/large/h1_convergence_input.zip",
+    )
+    main(**vars(parser.parse_args()))

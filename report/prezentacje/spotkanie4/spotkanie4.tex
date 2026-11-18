@@ -77,23 +77,23 @@ Jeśli suma $|a_i|$ wynosi 6 w hipotezie i 4 w przesłance, to $M_H=6/(6+4)=60\%
 \end{exampleblock}
 \end{frame}
 
-\begin{frame}{Większy udział hipotezy, słabsza reakcja na podmianę}
-\textbf{Po co liczymy Spearmana?} Sprawdzamy, czy wskazanie hipotezy przez metodę XAI idzie w parze ze słabszą reakcją modelu na zmianę przesłanki.
-
-\medskip
-Porównujemy dwie kolejności tych samych par: według udziału atrybucji hipotezy ($M_H$) i według średniego spadku prawdopodobieństwa pierwotnie przewidzianej klasy po pięciu podmianach.
+\begin{frame}{Udział hipotezy po kontroli długości i klasy}
+\small
+Kontrolujemy liczbę widocznych słów obu segmentów i prawdziwą klasę. Udział $M_H$ zależy także od długości hipotezy.
 \begin{center}
-\begin{tabular}{@{}llr@{}}
+\begin{tabular}{@{}llrr@{}}
 \toprule
-Zbiór i model & Metoda & Spearman $\rho$ \\
+Zbiór & Metoda & Pary & Częściowe $\rho$ \\
 \midrule
-SNLI / DistilBERT & LIME (seed 103) & $-0{,}46$ \\
-CDSC-E / HerBERT & Okluzja & $-0{,}57$ \\
+SNLI & LIME (seed 103) & 250 & $-0{,}325$ \\
+CDSC-E & Okluzja & 250 & $-0{,}440$ \\
+SNLI & Nowe IG logitu & 234 & $-0{,}033$ \\
+CDSC-E & Nowe IG logitu & 218 & $-0{,}180$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Jak czytać wynik?} Ujemne $\rho$ oznacza, że pary z wyższym $M_H$ zwykle miały mniejszy spadek.
-\smallnote{Po 250 par testowych, seed treningu 42. W samej klasie sprzeczności przedziały 95\% obejmują zero w obu konfiguracjach.}
+\textbf{Nowe IG:} przedział SNLI obejmuje zero; CDSC-E pozostaje ujemne. Sparowane przedziały zmian względem starego IG obejmują zero.
+\smallnote{Checkpoint 42. Nowe IG: wspólnie zaakceptowane podzbiory, 95\% PU $[-0{,}168;0{,}100]$ oraz $[-0{,}337;-0{,}022]$. Zależność asocjacyjna.}
 \end{frame}
 
 \begin{frame}{Jak silnie model reaguje na zmianę każdego zdania?}
@@ -112,7 +112,7 @@ CDSC-E / HerBERT & $+17{,}1$ & $+7{,}8$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\smallnote{Na SNLI usuwanie słów hipotezy obniżyło prawdopodobieństwo pierwotnej klasy średnio o 22,5 p.p. więcej niż usuwanie słów przesłanki. Po 250 par testowych na zbiór.}
+\smallnote{Na SNLI usuwanie słów hipotezy obniżyło prawdopodobieństwo pierwotnej klasy średnio o 22,5 p.p. więcej niż usuwanie słów przesłanki. Po 250 par testowych na zbiór; historyczny ranking IG-50.}
 \end{frame}
 
 \begin{frame}{Czy IG i model z samą hipotezą wskazują te same słowa?}
@@ -131,16 +131,16 @@ CDSC-E & 244 & 36,2\% & 37,7--39,1\% \\
 \bottomrule
 \end{tabular}
 \end{center}
-\smallnote{IG nie daje większej zgodności niż kontrola losowa w tych porównaniach. Pula obejmuje co najmniej cztery pełne słowa hipotezy ze słownika TF-IDF.}
+\smallnote{IG nie daje większej zgodności niż kontrola losowa w tych porównaniach. Historyczne IG-50. Pula: co najmniej cztery pełne słowa hipotezy ze słownika TF-IDF.}
 \end{frame}
 
 \section{Zgodność z e-SNLI}
 
 \begin{frame}{Jak porównujemy wskazania ludzi i metod?}
 \begin{itemize}
-\item 250 par SNLI, 3 bez dokładnego dopasowania i 35 z inną predykcją niż etykieta adnotacji.
-\item Na pozostałych 212 parach porównujemy zaznaczenia ludzi z top 20\% pozycji wskazanych przez metodę.
-\item Kropki dołączone do końca słowa pomijamy po obu stronach.
+\item Z 250 par SNLI historycznie pozostało 212: trzy bez dopasowania i 35 z niezgodną predykcją odrzucono.
+\item Kontrola nowego IG wyklucza 15 kolejnych kwalifikujących się par. Porównujemy wszystkie metody na tych samych \textbf{197 parach}.
+\item Wybieramy top 20\% pozycji. Kropki dołączone do końca słowa pomijamy po obu stronach.
 \end{itemize}
 \begin{block}{IoU}
 Liczba wspólnych pozycji podzielona przez liczbę pozycji wskazanych przez co najmniej jedną stronę.
@@ -153,14 +153,15 @@ Liczba wspólnych pozycji podzielona przez liczbę pozycji wskazanych przez co n
 \toprule
 Metoda & Średnie IoU \\
 \midrule
-LIME & 28,8--30,1\% \\
-SHAP & 28,9--29,9\% \\
-Attention rollout & 26,7\% \\
-IG & 21,9\% \\
-Ranking losowy & 11,3--12,7\% \\
+LIME & 28,6--30,2\% \\
+SHAP & 28,4--29,6\% \\
+Okluzja & 29,5\% \\
+Attention rollout & 27,0\% \\
+IG: stare i nowe & 21,1\% \\
+Ranking losowy & 11,2--12,8\% \\
 \bottomrule
 \end{tabular}
-\smallnote{212 par, DistilBERT z seedem treningu 42, próg 20\%. Zakresy opisują różnice między trzema seedami metody. Najwyższa średnia LIME pochodzi z seedu 102.}
+\smallnote{197 wspólnych par, DistilBERT seed 42, próg 20\%. Zakresy: trzy seedy metody. Nowe minus stare IG: IoU bez zmiany, sparowany przedział $[0;0]$. Zgodność z ludźmi nie jest wiernością modelowi.}
 \end{frame}
 
 \begin{frame}{e-SNLI: które słowa wskazał człowiek, a które metody?}
@@ -181,7 +182,7 @@ IG & beach, snow & 33,3\% \\
 Attention rollout & summertime, snow & 100\% \\
 \bottomrule
 \end{tabular}
-\smallnote{LIME i SHAP: seed 101. Wartości dotyczą tej jednej pary.}
+\smallnote{Przykład historyczny: LIME/SHAP seed 101, IG-50. Wartości dotyczą jednej pary, nie średniej z 197.}
 \end{frame}
 
 \section{Ablacje Integrated Gradients}
@@ -192,45 +193,45 @@ IG mierzy wkład tokenów, śledząc zmianę wyniku klasy od punktu odniesienia 
 \begin{itemize}
 \item \textbf{Punkt odniesienia.} Od jakiej reprezentacji zaczynamy? Porównujemy embedding PAD, wektor zerowy i średni embedding z treningu.
 \item \textbf{Wynik klasy.} Co wyjaśniamy? Logit, czyli surowy wynik klasy, lub jej prawdopodobieństwo.
-\item \textbf{Kroki.} Jak gęsto próbkujemy ścieżkę? Porównujemy 16, 32, 50, 64 i 128 kroków.
+\item \textbf{Dokładność.} Historyczne 16--128 kroków uzupełniamy drabiną Gaussa 32--2048 oraz kontrolą sumy, wektora słów i top-$k$.
 \item \textbf{Łączenie podsłów.} Jak oceniamy całe słowo? Sumujemy wkłady jego części, uśredniamy je albo bierzemy najsilniejszy wkład ze znakiem.
 \end{itemize}
-\smallnote{Zmieniamy po jednym ustawieniu względem konfiguracji PAD, logit, 50 kroków i suma podsłów. Walidacja: 96 wejść, po osiem na klasę w każdym zbiorze.}
+\smallnote{Zmieniamy po jednym ustawieniu względem konfiguracji PAD, logit, 50 kroków i suma podsłów. Historia: 96 wejść walidacyjnych. Nowe H1: te same 96 wejść testowych co pierwotnie, siedem konfiguracji, 672 warunki; 527 zaakceptowanych.}
 \end{frame}
 
-\begin{frame}{128 kroków zmniejsza błąd zupełności}
+\begin{frame}{Historyczna diagnostyka: 50 i 128 kroków}
 \slideplot{kroki-ig.pdf}
-\smallnote{Mniejszy błąd mówi o dokładniejszym odtworzeniu różnicy logitu. Na SNLI przy usuwaniu 20\% pozycji przejście z 50 do 128 kroków nie zmieniło średniego comp. ani suff.}
+\smallnote{Historyczna walidacja IG-50/128, przed pełną kontrolą zbieżności. Mniejszy błąd mówi o odtworzeniu różnicy logitu. Na SNLI przy usuwaniu 20\% pozycji przejście z 50 do 128 kroków nie zmieniło średniego comp. ani suff.}
 \end{frame}
 
 \begin{frame}{Czy wybór punktu odniesienia zmienia wynik po usunięciu słów?}
 \small
-Liczymy IG od embeddingu PAD, a następnie od wektora zerowego. Dla każdego rankingu usuwamy jego własne 20\% najwyżej ocenionych słów.
-
-\medskip
-\textbf{W tabeli:} zmiana comprehensiveness po przejściu z PAD na zero. Plus oznacza, że po usunięciu słów wybranych przez IG z zerem prawdopodobieństwo klasy spadło mocniej.
+Porównujemy zero minus PAD po osobnej kontroli zbieżności obu konfiguracji. Z każdego rankingu usuwamy jego własne top 20\% słów.
 \begin{center}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrl@{}}
 \toprule
-Zbiór & Pilotaż (p.p.) & Większa próba (p.p.) \\
+Zbiór & Wspólne pary & $\Delta$ Comp. (p.p.) & 95\% PU \\
 \midrule
-SST-2 & $+20{,}7$ ($n=4$) & $\approx 0$ ($n=16$) \\
-SNLI & $-49{,}4$ ($n=6$) & $-15{,}1$ ($n=24$) \\
+SST-2 & 16 & $+14{,}87$ & $[-7{,}75;38{,}18]$ \\
+SNLI & 22 & $-24{,}33$ & $[-49{,}51;4{,}88]$ \\
+PolEmo2 & 10 & $+9{,}13$ & $[-1{,}64;23{,}86]$ \\
+CDSC-E & 18 & $-3{,}02$ & $[-19{,}16;11{,}28]$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\smallnote{Większa próba obejmuje wejścia z pilotażu. Różnice zmalały, a oba przedziały 95\% obejmowały zero.}
+Wszystkie przedziały obejmują zero. Zmiana baseline'u często zmienia słowa, ale nie daje jednego kierunku efektu comp.
+\smallnote{Te same zaakceptowane ID po obu stronach, checkpoint 42, małe podzbiory i punktowe przedziały bez korekty za wielokrotność.}
 \end{frame}
 
 \begin{frame}{Jak skala wyjścia i łączenie podsłów wpływają na wierność?}
 \small
 \begin{block}{Logit lub prawdopodobieństwo}
-Prawdopodobieństwo zależy też od wyników pozostałych klas. Wyjaśniając je, możemy wskazać inne słowa. Po ich usunięciu comp. było niższe o 12,5 p.p. na PolEmo2.0-IN i o 8,7 p.p. na CDSC-E.
+Prawdopodobieństwo zależy też od wyników innych klas. W nowym H1 zmienia top-20 w 8/16 SST-2, 17/22 SNLI, 13/13 PolEmo2 i 9/12 CDSC-E wspólnie zaakceptowanych wejść.
 \end{block}
-\begin{block}{Suma lub średnia wkładów podsłów}
-Jeśli tokenizer dzieli słowo na części o wkładach 0,3 i 0,5, suma daje 0,8, a średnia 0,4. Po przejściu na średnią comp. spadło o 10,1 p.p. na SST-2, a na SNLI zmieniło się o około 0 p.p.
+\begin{block}{Suma lub średnia podsłów}
+Dla wkładów 0,3 i 0,5 suma daje 0,8, a średnia 0,4. Na zaakceptowanych podzbiorach comp. delete zmienia się o $-4{,}30$ p.p. na SST-2 i $-9{,}46$ p.p. na PolEmo2. Na SNLI zmiana to $+0{,}11$ p.p.
 \end{block}
-\smallnote{Comp. to spadek prawdopodobieństwa pierwotnej klasy po usunięciu 20\% słów z danego rankingu. Wyniki z walidacji, jeden checkpoint na zbiór.}
+\smallnote{Nowe H1: kontrola zbieżności osobno dla ustawień; przecięcia akceptacji. Zmiana agregacji nie musi zachowywać zupełności słów. Pełne przedziały w raporcie.}
 \end{frame}
 
 \begin{frame}{H1. Jak z wektora wkładów powstaje ranking?}
@@ -240,10 +241,10 @@ IG daje dla tokenu po jednym wkładzie na wymiar embeddingu. Ranking wymaga jedn
 Suma daje $+0{,}2$, bo wkłady częściowo się znoszą. Najsilniejsza składowa ze znakiem daje $+0{,}7$. To może przesunąć token w rankingu.
 \end{exampleblock}
 \begin{itemize}
-\item Zestaw czołowych 20\% słów zmienił się w 94 z 96 wejść testowych.
-\item Na CDSC-E po usunięciu słów z nowego rankingu spadek prawdopodobieństwa klasy był średnio o 33,4 p.p. mniejszy.
+\item Po kontroli zbieżności zestaw top-20 zmienił się w 68 z 70 wspólnie zaakceptowanych wejść.
+\item Comp. maleje w ośmiu porównaniach średnich. Dla CDSC-E przy maskowaniu różnica wynosi $-25{,}10$ p.p. (95\% PU $[-50{,}14;-1{,}60]$), $n=18$.
 \end{itemize}
-\smallnote{W obu wariantach pełny wektor IG jest ten sam, więc błąd zupełności jest identyczny. Przykład liczb służy ilustracji.}
+\smallnote{Każda redukcja przechodzi osobną kontrolę stabilności. Zupełność dotyczy pełnego tensora; signed-max jej nie zachowuje po redukcji. Przykład liczb jest ilustracją.}
 \end{frame}
 
 \section{Surowa uwaga i skutki perturbacji}
@@ -259,13 +260,13 @@ Dla każdego tekstu układamy trzy rankingi słów: z IG, z uwagi ostatniej wars
 \toprule
 Średnie $\rho$ z IG ze znakiem & Surowa uwaga & Rollout \\
 \midrule
-SST-2 & 0,180--0,292 & 0,173--0,201 \\
-SNLI & 0,086--0,135 & 0,115--0,127 \\
+SST-2 & 0,182--0,293 & 0,174--0,199 \\
+SNLI & 0,083--0,135 & 0,117--0,124 \\
 \bottomrule
 \end{tabular}
 \end{center}
 Rollout wygrywa 1 z 6 porównań z IG ze znakiem. W SNLI wygrywa we wszystkich trzech treningach, gdy IG szereguje słowa według siły wkładu bez względu na znak.
-\smallnote{DistilBERT, po 250 wejść na zbiór. Zakresy pokazują średnie z seedów 42, 43 i 44.}
+\smallnote{Nowe IG logitu: SST-2 249/244/249, SNLI 234/244/228 zaakceptowanych wejść. Zakresy: średnie checkpointów 42/43/44; zgodność rankingów nie dowodzi wierności.}
 \end{frame}
 
 \begin{frame}{H3: czy nietypowość tekstu wyjaśnia reakcję modelu?}
@@ -366,7 +367,7 @@ Wyniki modeli zawierają zapisane metryki i wykresy. Osobne widoki pokazują wie
 \begin{enumerate}
 \item \textbf{Artefakty NLI:} porównanie reakcji na podmianę według klas na SNLI i CDSC-E.
 \item \textbf{Zgodność e-SNLI:} zaznaczenia człowieka, LIME i SHAP na jednej parze.
-\item \textbf{Ablacje:} zmiana zbioru i porównanie 50 z 128 krokami.
+\item \textbf{Ablacje:} historyczny eksport walidacyjny 50/128; nowe kontrole zbieżności są w raporcie.
 \item \textbf{Wierność:} porównanie czasu metod na SNLI.
 \end{enumerate}
 \end{frame}
@@ -378,7 +379,7 @@ Wyniki modeli zawierają zapisane metryki i wykresy. Osobne widoki pokazują wie
 Czy IG wskaże inne słowa, jeśli zmienimy punkt startowy lub sposób liczenia jednego wyniku dla tokenu?
 \end{block}
 \begin{exampleblock}{Wsparta w zakresie wrażliwości na ustawienia}
-Wybór najsilniejszej składowej zamiast sumy zmienił zestaw najważniejszych słów w 94 z 96 przykładów. Efekt zmiany punktu startowego zależał od zbioru i próby.
+Po osobnej kontroli obu konfiguracji najsilniejszy wymiar zmienił top-20 w 68/70 wspólnie zaakceptowanych przypadków. Comp. było niższe w ośmiu porównaniach. Efekty baseline'u zależały od zbioru; dla zero minus PAD przedziały comp. delete obejmują zero.
 \end{exampleblock}
 \end{frame}
 
@@ -405,15 +406,15 @@ Kolejność metod zmieniała się między usuwaniem a maskowaniem. Maska silniej
 Czy w danej klasie model słabiej reaguje na podmianę przesłanki, gdy większa część bezwzględnych atrybucji przypada na hipotezę?
 \end{block}
 \begin{exampleblock}{Częściowo wsparta}
-Taki związek pojawiał się w części konfiguracji. Jego siła zależała od klasy i metody. W osobnym teście zmiana tylu samych słów w hipotezie obniżała prawdopodobieństwo klasy bardziej niż zmiana słów w przesłance, zarówno w SNLI, jak i CDSC-E.
+Po kontroli długości i klasy zależność utrzymuje się w części konfiguracji. Nowe IG: $\rho=-0{,}033$ w SNLI (przedział obejmuje zero), $-0{,}180$ w CDSC-E (przedział ujemny). W osobnym teście zmiana tylu samych słów w hipotezie obniżała prawdopodobieństwo klasy bardziej niż zmiana słów w przesłance, zarówno w SNLI, jak i CDSC-E.
 \end{exampleblock}
 \end{frame}
 
 \begin{frame}{Wnioski z nowych eksperymentów}
 \begin{itemize}
 \item \textbf{NLI.} Przy równym budżecie zmiana słów hipotezy mocniej wpływała na predykcję w obu zbiorach. Reakcja na podmianę całej przesłanki zależała od klasy.
-\item \textbf{e-SNLI.} LIME i SHAP miały najwyższe średnie IoU z zaznaczeniami ludzi w badanej próbie.
-\item \textbf{IG.} Więcej kroków poprawiało zupełność. Redukcja wymiarów embeddingu zmieniła zestaw czołowych słów w 94 z 96 wejść testowych.
+\item \textbf{e-SNLI.} LIME102 ma najwyższe średnie IoU (30,2\%). Stare i nowe IG uzyskują po 21,1\% na wspólnych 197 parach.
+\item \textbf{IG.} Po kontroli zbieżności redukcja wymiarów zmieniła top-20 w 68/70 wspólnie zaakceptowanych przypadków. Wykluczenia ograniczają zakres wniosku.
 \item \textbf{BiLSTM.} Wariant B miał wyższe comprehensiveness przy obu perturbacjach. Wynik sufficiency zmieniał kierunek.
 \end{itemize}
 \end{frame}
@@ -422,7 +423,8 @@ Taki związek pojawiał się w części konfiguracji. Jego siła zależała od k
 \begin{itemize}
 \item Podmiana przesłanki może zmienić rzeczywistą relację zdań.
 \item e-SNLI obejmuje poprawne predykcje jednego modelu i mierzy zgodność z adnotacjami.
-\item Ablacje obejmują małe próby walidacyjne i testowe oraz jeden seed treningu na zbiór.
+\item Ablacje: jeden checkpoint, małe próby po selekcji; punktowe przedziały bez korekty za wielokrotność.
+\item SST-2: train/val współdzielą zdania źródłowe. Audyt nie wykazał ich wspólności z lokalnym testem.
 \item Zgodność z rankingiem IG zależy od tego, czy uwzględniamy znak wkładu.
 \end{itemize}
 \end{frame}
@@ -433,8 +435,8 @@ Taki związek pojawiał się w części konfiguracji. Jego siła zależała od k
 \item \textbf{Ewaluacja XAI.} Zestawiliśmy metody według wierności i kosztu. Osobno sprawdziliśmy zgodność z adnotacjami ludzi, poprawność obliczeń IG i zachowanie modeli po zmianie wejścia.
 \item \textbf{Rezultat projektu.} Aplikacja udostępnia wyniki i pozwala sprawdzać własne przykłady. Raport dokumentuje eksperymenty, odpowiedzi na hipotezy i ograniczenia.
 \end{itemize}
-\begin{exampleblock}{Ostatni krok}
-Dokończenie i oddanie raportu końcowego.
+\begin{exampleblock}{Stan końcowy}
+Raport po kontrolach H1/H2/e-SNLI jest ukończony; pozostaje oddanie materiałów.
 \end{exampleblock}
 \end{frame}
 
