@@ -428,7 +428,7 @@ CDSC-E & 44 & 0{,}868 & 3{,}064 & 2/250 \\
 \end{tabular}
 \end{table}
 
-W polskich zadaniach warunek błędu spełnia najwyżej 7 z 250 wejść na checkpoint. Główne rankingi pozostają opisem historycznych konfiguracji, w tym IG z 50 krokami. Nie stanowią rozstrzygnięcia przewagi nad numerycznie ustabilizowanym IG. Ablacje baseline'u, redukcji i skali oraz analizy wykorzystujące te atrybucje dziedziczą ograniczenie dokładności obliczeń. Przygotowana kontrola GPU ma sprawdzić stabilność słów i ponownie policzyć sparowane kontrasty; jej pełnych wyników jeszcze nie ma.
+W polskich zadaniach warunek błędu spełnia najwyżej 7 z 250 wejść na checkpoint. Główne rankingi pozostają opisem historycznych konfiguracji, w tym IG z 50 krokami. Nie stanowią rozstrzygnięcia przewagi nad numerycznie ustabilizowanym IG. Ablacje baseline'u, redukcji i skali oraz analizy wykorzystujące te atrybucje dziedziczą ograniczenie dokładności obliczeń. Wykonane później przeliczenie GPU sprawdza stabilność słów i sparowane kontrasty na zaakceptowanych podzbiorach (podrozdz.~\ref{sec:ig-gpu-results}).
 
 \subsection{H4 po kontroli długości i klasy}\label{sec:h4-length-control}
 
@@ -455,4 +455,64 @@ CDSC-E & Losowa & $-0{,}133$ & $-0{,}069$ & $[-0{,}208;\ 0{,}073]$ \\
 \end{tabular}
 \end{table}
 
-Po kontroli długości i klasy zależność IG na SNLI słabnie, a przedział obejmuje zero. W CDSC-E pozostaje ujemna. Dla LIME na SNLI, SHAP i okluzji w obu zbiorach punktowe przedziały pozostają poniżej zera. Dla LIME na CDSC-E zależy to od seeda metody: przedziały dla 101 i 103 obejmują zero. Kontrola losowa nie ma przedziału leżącego w całości poniżej zera w żadnym z dwóch zbiorów i trzech seedów. Korekta rangowa nie usuwa wszystkich możliwych zależności nieliniowych; wyniki pozostają asocjacyjne i nie dowodzą ignorowania przesłanki. Wiersze IG opisują historyczne atrybucje i wymagają ponownej kontroli po ustabilizowaniu całkowania.
+Po kontroli długości i klasy zależność IG na SNLI słabnie, a przedział obejmuje zero. W CDSC-E pozostaje ujemna. Dla LIME na SNLI, SHAP i okluzji w obu zbiorach punktowe przedziały pozostają poniżej zera. Dla LIME na CDSC-E zależy to od seeda metody: przedziały dla 101 i 103 obejmują zero. Kontrola losowa nie ma przedziału leżącego w całości poniżej zera w żadnym z dwóch zbiorów i trzech seedów. Korekta rangowa nie usuwa wszystkich możliwych zależności nieliniowych; wyniki pozostają asocjacyjne i nie dowodzą ignorowania przesłanki. Wiersze IG opisują historyczne atrybucje na pełnej kohorcie; osobne powtórzenie na zaakceptowanych nowych atrybucjach przedstawiono w podrozdz.~\ref{sec:ig-gpu-results}.
+
+\subsection{Wykonana kontrola GPU i sparowane porównania IG}\label{sec:ig-gpu-results}
+
+Archiwum kontroli obejmuje 6000 warunków, po 250 wejść dla każdej z dwóch skal i 12 checkpointów. Sprawdzono sumy kontrolne, tożsamość paczki i referencji, kompletność kohort oraz rachunek błędu zupełności i logikę akceptacji. Błąd odtworzenia historycznych metryk IG wynosi zero we wszystkich checkpointach. Zachowany ślad zawiera maksymalne zmiany wektora słów i zgodność top-$k$, ale nie pełne wektory z poziomów pośrednich; kontrola tych wielkości pozostaje kontrolą spójności zapisu. Końcowe atrybucje i wszystkie przypadki niezaakceptowane są zachowane.
+
+\begin{table}[H]
+\centering\small
+\caption{Akceptacja numeryczna kontroli GPU z limitami ustalonymi przed przebiegiem. Każda skala startuje z 250 wejść. „Zmiana top-20” oznacza zmianę zestawu słów względem historycznego IG-50 wśród zaakceptowanych logitów.}\label{tab:ig-gpu-acceptance}
+\begin{tabular}{llrrrr}
+\toprule
+Zbiór & Seed & Logit & Prawdop. & Wspólne & Zmiana top-20 \\
+\midrule
+SST-2 & 42 & 249 & 247 & 247 & 1 \\
+SST-2 & 43 & 244 & 211 & 210 & 2 \\
+SST-2 & 44 & 249 & 238 & 237 & 1 \\
+SNLI & 42 & 234 & 186 & 183 & 6 \\
+SNLI & 43 & 244 & 217 & 214 & 3 \\
+SNLI & 44 & 228 & 200 & 192 & 4 \\
+PolEmo2 & 42 & 159 & 126 & 115 & 152 \\
+PolEmo2 & 43 & 121 & 93 & 89 & 107 \\
+PolEmo2 & 44 & 80 & 53 & 50 & 73 \\
+CDSC-E & 42 & 218 & 155 & 150 & 75 \\
+CDSC-E & 43 & 125 & 109 & 62 & 46 \\
+CDSC-E & 44 & 214 & 188 & 188 & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Łącznie zaakceptowano 2365/3000 logitów (78,8\%) i 2023/3000 prawdopodobieństw (67,4\%). Porównanie skal obejmuje 1937 wspólnie zaakceptowanych przypadków checkpoint--wejście; nie są to niezależne teksty. Najniższa akceptacja dotyczy PolEmo2, a struktura wykluczeń zależy od długości i klasy. Dla PolEmo2, seed 44 i prawdopodobieństwa, zaakceptowano 5/41 wejść klasy 2 oraz 19/68 klasy 1. Wszystkie średnie porównawcze obliczano ponownie na tych samych zaakceptowanych ID po obu stronach kontrastu.
+
+Przy progu 20\% najwyższe comp. wśród porównywanych konfiguracji ma LIME w 20 z 24 ustawień zbiór--checkpoint--perturbacja dla podzbiorów logitu i 18 z 24 dla podzbiorów prawdopodobieństwa; pozostałe prowadzenia przypadają SHAP. Seedy metod losowych traktujemy jako oddzielne konfiguracje, a liczniki są opisowe. Nie są bezpośrednio porównywalne z historycznym zliczeniem 65/72, które używało pełnych kohort oraz innego sposobu zestawiania seedów. Lider suff. nadal zależy od zbioru i ustawienia; ustabilizowane IG dla logitu prowadzi w 5 z 24 ustawień.
+
+Zmiana średniej wierności logitu względem historycznego IG, na tych samych zaakceptowanych wejściach, mieści się od $-2{,}91$ do $+3{,}57$ p.p. w 48 kontrastach dwóch miar i perturbacji. Duży błąd sumy nie musi więc przekładać się na równie dużą zmianę metryki top-$k$. Dla SST-2 zmieniły się zestawy słów w 1/249, 2/244 i 1/249 przypadków, dla SNLI w 6/234, 3/244 i 4/228, a dla PolEmo2 w 152/159, 107/121 i 73/80. Ocena dotyczy zaakceptowanych wejść, nie pozostałych przypadków.
+
+\begin{table}[H]
+\centering\small
+\caption{Prawdopodobieństwo minus logit dla comp. po usunięciu 20\% słów na wspólnie zaakceptowanych wejściach. Wartości w p.p.; sparowany punktowy bootstrap 95\%, 1000 losowań.}\label{tab:ig-gpu-scale}
+\begin{tabular}{llrrl}
+\toprule
+Zbiór & Seed & Liczba & Różnica & Przedział 95\% \\
+\midrule
+SST-2 & 42 & 247 & $-0{,}09$ & $[-3{,}43;\ 3{,}26]$ \\
+SST-2 & 43 & 210 & $-2{,}49$ & $[-7{,}45;\ 2{,}31]$ \\
+SST-2 & 44 & 237 & $-4{,}78$ & $[-10{,}11;\ 0{,}35]$ \\
+SNLI & 42 & 183 & $4{,}43$ & $[-0{,}44;\ 9{,}66]$ \\
+SNLI & 43 & 214 & $0{,}03$ & $[-4{,}64;\ 4{,}72]$ \\
+SNLI & 44 & 192 & $-6{,}58$ & $[-12{,}77;\ -0{,}27]$ \\
+PolEmo2 & 42 & 115 & $-2{,}46$ & $[-7{,}38;\ 2{,}18]$ \\
+PolEmo2 & 43 & 89 & $-7{,}16$ & $[-13{,}30;\ -2{,}09]$ \\
+PolEmo2 & 44 & 50 & $-4{,}27$ & $[-14{,}24;\ 5{,}34]$ \\
+CDSC-E & 42 & 150 & $-3{,}28$ & $[-7{,}27;\ 0{,}57]$ \\
+CDSC-E & 43 & 62 & $-3{,}67$ & $[-8{,}57;\ -0{,}24]$ \\
+CDSC-E & 44 & 188 & $-3{,}57$ & $[-7{,}27;\ -0{,}21]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Zmiana celu z logitu na prawdopodobieństwo zmienia ranking nawet po kontroli dokładności. Efekt zależy od zbioru i checkpointu; tabela~\ref{tab:ig-gpu-scale} przedstawia jeden z czterech kontrastów na checkpoint. Wszystkie miary i perturbacje zapisano w podsumowaniu. Przedziały nie są korygowane za wielokrotne porównania. Kontrola nie rozstrzyga wpływu baseline'u i redukcji z H1, nie zastępuje ponownego porównania z uwagą w H2 ani dopasowania do adnotacji e-SNLI. Historyczne wyniki tych analiz pozostają oznaczone jako wyniki pierwotnego IG-50.
+
+\paragraph{Powtórzenie H4 dla zaakceptowanego IG logitu.} Dla seeda 42 ponowiono analizę udziału hipotezy, zachowując historyczne podmiany przesłanki, etykiety i kontrolę długości oraz klasy. Na 234 wspólnych zaakceptowanych parach SNLI częściowa korelacja dla starego i nowego IG wynosi odpowiednio $-0{,}0367$ oraz $-0{,}0333$ (95\% PU nowego: $[-0{,}1685;\ 0{,}1001]$). Na 218 parach CDSC-E wynosi $-0{,}1604$ i $-0{,}1804$ ($[-0{,}3373;\ -0{,}0221]$). Sparowane przedziały różnic nowy minus stary obejmują zero: $[-0{,}0003;\ 0{,}0078]$ dla SNLI i $[-0{,}0637;\ 0{,}0202]$ dla CDSC-E. Przedziały zmian średniej masy hipotezy również obejmują zero. Wykluczono 16 i 32 pary; wyniki dotyczą tych samych zaakceptowanych wejść po obu stronach porównania i nie zastępują estymacji dla pełnych kohort. Kontrola numeryczna nie zmienia więc jakościowej interpretacji H4 na zbadanych podzbiorach: brak wyraźnej zależności IG w SNLI po kontroli długości i klasy oraz ujemna zależność w CDSC-E, bez wniosku przyczynowego.

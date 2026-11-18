@@ -1,6 +1,6 @@
 # Korekty metodologiczne i kontrola IG
 
-W raporcie poprawiono opis addytywności atrybucji, pełnego rankingu LIME, heurystycznej redukcji signed_max i porównywania różnych skal wyjścia. Nowe wyniki obejmują kontrolę długości H4, audyt źródłowych zdań SST-2 oraz błędy zupełności historycznego IG na wszystkich 3000 przypadkach głównej próby. Historyczne checkpointy i publikacje pozostają punktem odniesienia. Pełne przeliczenie zbieżności IG na GPU jest przygotowane, ale jeszcze niewykonane.
+W raporcie poprawiono opis addytywności atrybucji, pełnego rankingu LIME, heurystycznej redukcji signed_max i porównywania różnych skal wyjścia. Nowe wyniki obejmują kontrolę długości H4, audyt źródłowych zdań SST-2 oraz błędy zupełności historycznego IG na wszystkich 3000 przypadkach głównej próby. Historyczne checkpointy i publikacje pozostają punktem odniesienia. Pełne przeliczenie GPU odebrano 2026-11-18: zweryfikowano 6042 pliki i 6000 warunków z 12 checkpointów. Zaakceptowano 2365/3000 logitów i 2023/3000 prawdopodobieństw. Odtworzenie historycznych metryk jest dokładne. Porównanie skal obejmuje 1937 wspólnie zaakceptowanych przypadków; wykluczenia zmieniają strukturę długości i klas.
 
 ## Wykonane analizy
 
@@ -38,4 +38,16 @@ uv run python -c 'from common.archives import extract_verified; extract_verified
 uv run python -m scripts.summarize_transformer_ig_audit --root results/large/ig_audit_received/full --output results/transformer_ig_convergence_summary.json
 ```
 
-Odbiór wymaga tych samych lokalnych plików referencyjnych z przygotowania paczki. Podsumowanie kontroluje tożsamość, pełny protokół, rekordy i odtworzenie historycznych metryk. W razie różnic środowiska nie należy automatycznie aktualizować raportu. Po uzyskaniu kompletnych wyników trzeba ponownie ocenić ranking IG, kontrasty skali i wszystkie wnioski korzystające z historycznego IG: H1, H2, H4 oraz zgodność z e-SNLI. Osobno należy porównać liczbę i strukturę wykluczeń między skalami. Samo ukończenie notebooka nie oznacza akceptacji numerycznej wszystkich wejść.
+Odbiór wymaga tych samych lokalnych plików referencyjnych z przygotowania paczki. Podsumowanie kontroluje tożsamość, pełny protokół, rekordy i odtworzenie historycznych metryk. W razie różnic środowiska nie należy automatycznie aktualizować raportu. Odebrane wyniki wykorzystano do ponownej oceny rankingu i kontrastów skali oraz H4 (seed 42, logit). H1, H2 i zgodność z e-SNLI nadal odnoszą się do historycznej konfiguracji IG-50: kontrola nie przelicza ich wszystkich czynników lub adnotacji. Osobno należy porównać liczbę i strukturę wykluczeń między skalami. Samo ukończenie notebooka nie oznacza akceptacji numerycznej wszystkich wejść.
+
+## Wyniki odebrane 2026-11-18
+
+Dowód odbioru: `results/transformer_ig_audit_import_verification.json`. Odtworzone podsumowanie: `results/transformer_ig_convergence_summary.json`. Kontrola śladów i zestawień: `results/transformer_ig_audit_analysis.json`. Powtórzenie H4: `results/transformer_ig_audit_h4.json`. Szczegóły pozostają w `results/large/ig_audit_received/20261118`, a oryginalny ZIP jest zachowany w Downloads.
+
+LIME prowadzi w comp. w 20/24 ustawień na zaakceptowanych podzbiorach logitu i 18/24 prawdopodobieństwa. Zliczenia są opisowe i różnią się sposobem zestawienia od historycznego 65/72. Na PolEmo2 akceptowane są częściej krótsze opinie; minimum to 53/250 przypadków dla prawdopodobieństwa seeda 44. Przedziały pozostają warunkowe i punktowe. Nowe wyniki nie uzasadniają rozszerzania wniosków na przypadki niespełniające kryteriów. Po kontroli długości i klasy nowe IG na wspólnych podzbiorach H4 zachowuje jakościowy wynik: przedział SNLI obejmuje zero, CDSC-E pozostaje ujemne; przedziały zmian względem starego IG obejmują zero.
+
+```bash
+uv run python -m scripts.summarize_transformer_ig_audit --root results/large/ig_audit_received/20261118/full --output results/transformer_ig_convergence_summary.json
+uv run python -m scripts.analyze_received_ig_audit
+uv run python -m scripts.analyze_ig_audit_h4
+```

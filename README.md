@@ -110,7 +110,7 @@ Szczegółowe wyniki wszystkich tych przebiegów trafiają do `results/large/`. 
 
 ## Kontrole metodologiczne
 
-[Wyniki kontroli i instrukcja Colaba](docs/Korekty%20metodologiczne%20-%20IG%20i%20kontrole.md) opisują korektę długości H4, audyt fraz SST-2 i diagnostykę historycznego IG. Notebook [10](notebooks/10_colab_transformer_ig_audit.ipynb) przygotowano do pełnej kontroli zbieżności IG na GPU. Pełne przeliczenie nie zostało jeszcze wykonane; obecny raport jawnie wskazuje to ograniczenie.
+[Wyniki kontroli i instrukcja Colaba](docs/Korekty%20metodologiczne%20-%20IG%20i%20kontrole.md) opisują korektę długości H4, audyt fraz SST-2 i diagnostykę historycznego IG. Notebook [10](notebooks/10_colab_transformer_ig_audit.ipynb) przygotowano do pełnej kontroli zbieżności IG na GPU. Pełne przeliczenie GPU ukończono i zweryfikowano: wyniki kontroli numerycznej, porównania skal oraz H4 na zaakceptowanych podzbiorach zawiera raport. Wykluczenia są systematyczne, więc nowe porównania nie reprezentują automatycznie pełnych kohort.
 
 ## Kompilacja materiałów
 

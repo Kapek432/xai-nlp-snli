@@ -1,0 +1,15 @@
+{
+  "archive": "transformer_ig_audit_outputs_20261118T103731499275Z.zip",
+  "archive_fingerprint": {
+    "sha256": "d53735dccbb2e3b6248516b1993781cb96682bcfe182f14d0a9e73b63355585d",
+    "size": 33668783
+  },
+  "input_id": "7ed62564890f2b8d05d9e9dbd481e7b0ff6f6f5c088556739b535916794bbad1",
+  "input_manifest_sha256": "ce37f25914bb40a25af63b943da31b0d49007517d0feb2c06cb8a3e18272ead8",
+  "files": 6042,
+  "records": 6000,
+  "groups": 12,
+  "verified_archive": true,
+  "local_summary_complete": true,
+  "historical_replay_max_error": 0.0
+}
