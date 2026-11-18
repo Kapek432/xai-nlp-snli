@@ -20,4 +20,23 @@ Konfiguracje to PAD/logit/suma, zero, średni embedding treningowy, średnia pod
 
 Dla każdego wariantu odtwarzane jest także 50 kroków pierwotnej reguły midpoint. Pozwala to oddzielić wpływ konfiguracji od dokładności na identycznych zaakceptowanych wejściach. Historyczna siatka 16/32/64/128 kroków pozostaje diagnostyką liczby kroków; nowy eksperyment zastępuje arbitralny wybór jednego limitu drabiną z kryteriami, nie interpretuje pojedynczego stałego limitu jako gwarancji zbieżności. Kontrasty wariant-minus-referencja wykorzystują przecięcie akceptacji obu ustawień. Wyniki dla różnych kontrastów mogą dotyczyć różnych podzbiorów i nie wolno porównywać ich jako jednej wspólnej populacji bez kontroli ID. Wykluczenia, liczebności i zmiany top-20 są zapisywane jawnie; przedziały są punktowe i warunkowe względem checkpointu 42.
 
-Pełny przebieg GPU H1 pozostaje do uruchomienia. Lokalny test na rzeczywistym checkpoincie sprawdził wszystkie siedem konfiguracji, zapis, odczyt i podsumowanie, ale nie zastępuje obliczeń na pełnej próbie. Po otrzymaniu ZIP-a należy zweryfikować archiwum i zaktualizować H1 w raporcie; do tego czasu raport jawnie odróżnia wykonane H2/e-SNLI od przygotowanego H1.
+Pełny przebieg GPU H1 wykonano i odebrano 2026-11-18. Wszystkie 672 warunki są kompletne, kryteria spełniło 527. Lokalnie odtworzono podsumowanie oraz ponownie wyliczono kryteria z zapisanych wektorów słów na kolejnych poziomach. Raport zawiera wyniki H1, H2 i e-SNLI po kontroli numerycznej oraz zachowuje historyczne zestawienia jako osobne wyniki.
+
+## Odbiór H1 i wykonane wyniki
+
+Oryginalny ZIP `h1_convergence_outputs_20261118T205011968711Z.zip` zachowano w Downloads. Zweryfikowane dane znajdują się w `results/large/h1_convergence_received/20261118`. Dowód integralności i zgodności paczki to `results/h1_convergence_import_verification.json`, lokalne podsumowanie to `results/h1_convergence_summary.json`, a selekcję według klas i długości oraz kontrolę odtworzenia zapisano w `results/h1_convergence_analysis.json`.
+
+Referencja PAD/logit uzyskała akceptację dla 16/16 SST-2, 23/24 SNLI, 15/32 PolEmo2 i 18/24 CDSC-E. Zmiana redukcji na najsilniejszy wymiar zmieniła top-20 w 68/70 wspólnie zaakceptowanych przypadków. Comp. malało we wszystkich ośmiu porównaniach średnich; trzy punktowe przedziały leżą poniżej zera. Dla zero minus PAD efekty comp. delete nie mają jednego kierunku, a wszystkie cztery przedziały obejmują zero. Przecięcia akceptacji w PolEmo2 mają tylko 10-15 wejść; wnioski dotyczą selektywnych podzbiorów i jednego checkpointu, bez korekty za wielokrotność.
+
+Przy progu 20% odtworzone 50 kroków wybierało te same zestawy słów co historyczny przebieg; największa różnica metryk wyniosła 0,0013 p.p. Przy progu 10% jeden przypadek signed_max PolEmo2 jest wrażliwy na niemal remisujące ważności dwóch słów między CPU i GPU, z różnicą metryki do 33,10 p.p. Oddzielny wynik `results/h1_rounding_diagnostic.json` dokumentuje odtworzenie historycznego wyboru na CPU. To ograniczenie twardego top-k przy niskiej precyzji granicy rankingu, nie dowód wpływu samej liczby kroków. Nowe kontrasty z wariantem 50 kroków wykorzystują jego odtworzenie w tym samym nowym środowisku GPU.
+
+Odtwarzanie z odebranych plików:
+
+```bash
+uv run python -m scripts.summarize_h1_convergence --root results/large/h1_convergence_received/20261118/full --output results/h1_convergence_summary.json
+uv run python -m scripts.analyze_received_h1
+uv run python -m scripts.diagnose_h1_rounding
+uv run python report/analysis/h1_convergence_tables.py
+```
+
+Generator dodatku przepisuje wszystkie sparowane kontrasty obu miar i perturbacji z lokalnego podsumowania. Nie łączy danych checkpointu 42 z seedami innych eksperymentów. Starsza siatka stałych 16/32/64/128 kroków pozostaje historyczną diagnostyką, a nie zestawem dodatkowych konfiguracji uznanych za numerycznie zaakceptowane.

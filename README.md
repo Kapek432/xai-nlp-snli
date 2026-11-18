@@ -66,7 +66,7 @@ Po imporcie uruchom backend i frontend zgodnie z wcześniejszą instrukcją. Mod
 
 W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy. Przetworzone dane, wagi oraz pełne historie treningów i ewaluacji są w lokalnych katalogach `data/processed/`, `models/`, `results/experiments/` i `results/large/`. Do odtworzenia raportowanych wyników przywróć wersje danych i artefaktów z odpowiadających im archiwów. Odtworzenie plików przez ponowny trening tworzy nowy przebieg.
 
-- **Dane i modele bazowe.** [Instrukcja EN](docs/Sprint1%20-%20uruchomienie.md) obejmuje SST-2, SNLI i trening baseline'ów. [Instrukcja PL](docs/PL%20-%20przygotowanie%20danych.md) opisuje przypięte rewizje PolEmo2.0-IN i CDSC-E oraz kierunek par CDSC-E. W SST-2 podział grupuje identyczne teksty. Kontrola obejmuje identyczność tekstów, bez audytu pochodzenia zdań.
+- **Dane i modele bazowe.** [Instrukcja EN](docs/Sprint1%20-%20uruchomienie.md) obejmuje SST-2, SNLI i trening baseline'ów. [Instrukcja PL](docs/PL%20-%20przygotowanie%20danych.md) opisuje przypięte rewizje PolEmo2.0-IN i CDSC-E oraz kierunek par CDSC-E. W SST-2 podział grupuje identyczne teksty. Wykonany audyt pochodzenia fraz wykazał wspólne zdania źródłowe train/val; szczegóły i ograniczenia opisują kontrole metodologiczne poniżej.
 - **BiLSTM i Transformery.** [Trening i odbiór BiLSTM](docs/Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) oraz [trening i odbiór Transformerów](docs/Etap3%20-%20trening%20transformerow%20Colab.md) opisują archiwa wag i dowody importu. Dla demonstracji przywróć checkpointy do ścieżek z rejestru `app.models`.
 - **Wyniki XAI.** [Instrukcja ewaluacji i wznawiania na Colabie](docs/Etap3%20-%20ewaluacja%20XAI%20Colab.md) opisuje paczki i [notebook 09](notebooks/09_colab_xai_drive_resume.ipynb). Do analiz lokalnych potrzebne są wersjonowane próby `data/processed/xai/full_v1/<dataset>` i publikacje XAI w układzie wskazanym przez `results/*_xai_import_verification.json`.
 
@@ -110,7 +110,7 @@ Szczegółowe wyniki wszystkich tych przebiegów trafiają do `results/large/`. 
 
 ## Kontrole metodologiczne
 
-[Domknięcie H1, H2 i e-SNLI](docs/H1%20-%20kontrola%20zbieznosci%20i%20domkniecie%20H2%20eSNLI.md) opisuje wykonane powtórzenia H2/e-SNLI i osobny [notebook 11](notebooks/11_colab_h1_convergence.ipynb) do brakujących kontrastów H1 na GPU.
+[Domknięcie H1, H2 i e-SNLI](docs/H1%20-%20kontrola%20zbieznosci%20i%20domkniecie%20H2%20eSNLI.md) opisuje wykonane powtórzenia H1/H2/e-SNLI oraz [notebook 11](notebooks/11_colab_h1_convergence.ipynb) odtwarzający kontrasty H1 na GPU. Wyniki wszystkich kontroli zostały odebrane i uwzględnione w raporcie, z jawną selekcją numeryczną i ograniczeniami.
 
 [Wyniki kontroli i instrukcja Colaba](docs/Korekty%20metodologiczne%20-%20IG%20i%20kontrole.md) opisują korektę długości H4, audyt fraz SST-2 i diagnostykę historycznego IG. Notebook [10](notebooks/10_colab_transformer_ig_audit.ipynb) przygotowano do pełnej kontroli zbieżności IG na GPU. Pełne przeliczenie GPU ukończono i zweryfikowano: wyniki kontroli numerycznej, porównania skal oraz H4 na zaakceptowanych podzbiorach zawiera raport. Wykluczenia są systematyczne, więc nowe porównania nie reprezentują automatycznie pełnych kohort.
 

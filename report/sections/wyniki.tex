@@ -543,3 +543,47 @@ Dla rankingu IG ze znakiem wyższa średnia korelacja rollout niż surowej uwagi
 \paragraph{Wspólna próba e-SNLI.} W checkpoincie 42 przecięcie 212 historycznie poprawnie sklasyfikowanych i dopasowanych par z zaakceptowanym nowym logitem IG obejmuje 197 par: 75 wynikań, 55 neutralności i 67 sprzeczności. Wśród 16 par odrzuconych numerycznie IG było 15 historycznie kwalifikujących się do e-SNLI. Zachowano wcześniejsze zaznaczenia, regułę usuwania końcowych kropek oraz wybór 20\% słów. Wszystkie 13 historycznych konfiguracji metod oraz nowe IG porównano na tych samych 197 wejściach; nie porównujemy nowych średnich bezpośrednio ze starymi średnimi z 212 par.
 
 Średnie IoU starego i nowego IG na wspólnej próbie są identyczne: 21,10\%, a sparowany przedział różnicy wynosi $[0;\ 0]$ p.p. Nie oznacza to identyczności wszystkich wektorów atrybucji, lecz brak zmiany miary dla wybranego zbioru słów i protokołu adnotacji. LIME, SHAP i okluzja zachowują wyższe średnie IoU niż nowe IG na tej próbie. Wynik jest warunkowy względem jednego checkpointu i selekcji poprawnych predykcji oraz numerycznej akceptacji. Nie jest dowodem wierności modelowi ani równoważności metod w populacji. Przedziały są punktowe, bez korekty za wielokrotność.
+
+\subsection{H1 po osobnej kontroli zbieżności każdej konfiguracji}\label{sec:h1-converged}
+
+Powtórzono H1 na tych samych 96 wejściach testowych, po osiem na klasę, przy tych samych checkpointach z seedem 42. Siedem konfiguracji obejmuje PAD/logit/sumę, zero, średni embedding treningowy, średnią i maksimum podsłów, prawdopodobieństwo oraz redukcję przez najsilniejszy wymiar. Każda przechodzi osobną drabinę Gaussa z kryteriami sumy, wektora słów i top-$k$ opisanymi w metodologii. Pełne wektory słów zapisano na każdym poziomie; lokalny odbiór ponownie wyliczył kryteria akceptacji. Wszystkie 672 warunki wykonano, a kryteria spełniło 527 (78,4\%). Niezaakceptowane wyniki pozostają w archiwum i nie są włączane do kontrastów.
+
+\begin{table}[H]
+\centering\small
+\caption{Akceptacja poszczególnych konfiguracji H1. Liczby odnoszą się do tej samej próby w danym zbiorze, ale przecięcia akceptacji mogą być mniejsze.}\label{tab:h1-convergence-acceptance}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Zbiór & Próba & PAD & Zero & Śr. emb. & Śr. podsł. & Maks. podsł. & Prawdop. & Wymiar \\
+\midrule
+SST-2 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 16 \\
+SNLI & 24 & 23 & 23 & 24 & 23 & 23 & 22 & 23 \\
+PolEmo2 & 32 & 15 & 17 & 26 & 16 & 15 & 16 & 14 \\
+CDSC-E & 24 & 18 & 24 & 24 & 18 & 18 & 15 & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Każdy kontrast wariant minus referencja korzysta wyłącznie ze wspólnie zaakceptowanych ID. Nie porównujemy średnich z różnych podzbiorów jako efektu ustawienia. Na PolEmo2 pozostaje 10 wejść dla zera, 11 dla średniego embeddingu i 13 dla prawdopodobieństwa oraz najsilniejszego wymiaru. Selekcja zależy od długości i klasy: referencja PolEmo2 akceptuje opinie o średnio 104,9 widocznych słowach, wobec 150,4 wśród odrzuconych, a referencja CDSC-E zachowuje 3/8 przykładów klasy 2 i 8/8 klasy 1. Próba była zbalansowana przed selekcją, lecz jej zaakceptowane części już takie nie są.
+
+\begin{table}[H]
+\centering\small
+\caption{Redukcja przez najsilniejszy wymiar minus suma po osobnej kontroli zbieżności. Zmiana top-20 dotyczy wspólnie zaakceptowanych wejść; comp. w p.p. i punktowe sparowane przedziały 95\%.}\label{tab:h1-converged-reduction}
+\begin{tabular}{lrrll}
+\toprule
+Zbiór & Wspólne $n$ & Zmiana top-20 & Comp. delete & Comp. mask \\
+\midrule
+SST-2 & 16 & 15 & $-24{,}09\;[-49{,}43;\ 0{,}91]$ & $-21{,}44\;[-43{,}96;\ 0{,}48]$ \\
+SNLI & 23 & 22 & $-23{,}40\;[-46{,}26;\ 2{,}14]$ & $-19{,}18\;[-41{,}25;\ 4{,}55]$ \\
+PolEmo2 & 13 & 13 & $-34{,}32\;[-58{,}89;\ -11{,}28]$ & $-33{,}13\;[-62{,}06;\ -10{,}93]$ \\
+CDSC-E & 18 & 18 & $-18{,}37\;[-37{,}97;\ 0{,}09]$ & $-25{,}10\;[-50{,}14;\ -1{,}60]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Redukcja przez najsilniejszy wymiar zmieniła zestaw top-20 w 68 z 70 wspólnie zaakceptowanych przypadków. Comp. było niższe w ośmiu porównaniach średnich (cztery zbiory i dwie perturbacje), a trzy punktowe przedziały leżały w całości poniżej zera: obie perturbacje PolEmo2 oraz maskowanie CDSC-E. Jest to potwierdzenie wrażliwości rankingu także po kontroli numerycznej, lecz redukcja signed-max pozostaje heurystyką bez zupełności na poziomie słów. Liczby 68/70 nie porównujemy bezpośrednio z historycznym 94/96, ponieważ zmieniły się kryteria selekcji wejść.
+
+Zmiana baseline'u z PAD na zero zmieniała zestaw top-20 w 14/16 przypadków SST-2, 22/22 SNLI, 10/10 PolEmo2 i 16/18 CDSC-E. Średnie różnice comp. po usuwaniu wynosiły odpowiednio $+14{,}87$, $-24{,}33$, $+9{,}13$ i $-3{,}02$ p.p.; wszystkie cztery punktowe przedziały obejmowały zero. Nie uzyskano więc jednego, precyzyjnie oszacowanego kierunku efektu baseline'u. Dla średniego embeddingu na PolEmo2, przy 11 wspólnie zaakceptowanych wejściach, różnica comp. delete wyniosła $-15{,}82$ p.p. z przedziałem $[-39{,}02;\ -0{,}38]$. Jest to pojedynczy kontrast z małej wyselekcjonowanej próby, bez korekty za wielokrotność.
+
+Porównanie z 50 krokami midpoint wykonano ponownie przy tych samych ustawieniach, modelu, wejściach i klasie docelowej w nowym środowisku GPU. Zmienia ono zarówno regułę całkowania, jak i budżet, więc nie izoluje samej liczby punktów. W referencji PAD/logit zmiana comp. mask na zaakceptowanych wejściach wyniosła 0 p.p. dla SST-2 i SNLI, $-16{,}19$ p.p. dla PolEmo2 (95\% PU $[-34{,}28;\ -1{,}78]$) oraz $+4{,}47$ p.p. dla CDSC-E ($[0{,}02;\ 10{,}37]$). Dokładność obliczeń może zatem zmienić ocenę ustawienia w różnym kierunku. Pełne kontrasty wszystkich ustawień, obu perturbacji i obu metryk zawiera dodatek~\ref{sec:appendix-h1-converged}.
+
+\paragraph{Kontrola odtworzenia i precyzji.} Przy progu 20\% odtworzone zestawy słów dla 50 kroków były identyczne z historycznymi we wszystkich konfiguracjach, a maksymalna różnica comp./suff. wyniosła 0,0013 p.p. Dla diagnostycznego progu 10\% w jednym wejściu PolEmo2, przy signed-max, dwa niemal równe wyniki słów (różnica na GPU około $2{,}7\cdot10^{-8}$) zamieniły kolejność na granicy wyboru. Powtórzenie na CPU odtworzyło historyczny wybór; comp./suff. dla tak zmienionego zestawu różniło się nawet o 33,10 p.p. Pokazuje to wrażliwość twardego top-$k$ na precyzję numeryczną przy remisach. Nie przypisujemy tej rozbieżności samej zmianie liczby kroków; główne kontrasty H1 dotyczą progu 20\% i odtworzenia 50 kroków w tym samym nowym przebiegu.
