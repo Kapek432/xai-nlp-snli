@@ -513,6 +513,33 @@ CDSC-E & 44 & 188 & $-3{,}57$ & $[-7{,}27;\ -0{,}21]$ \\
 \end{tabular}
 \end{table}
 
-Zmiana celu z logitu na prawdopodobieństwo zmienia ranking nawet po kontroli dokładności. Efekt zależy od zbioru i checkpointu; tabela~\ref{tab:ig-gpu-scale} przedstawia jeden z czterech kontrastów na checkpoint. Wszystkie miary i perturbacje zapisano w podsumowaniu. Przedziały nie są korygowane za wielokrotne porównania. Kontrola nie rozstrzyga wpływu baseline'u i redukcji z H1, nie zastępuje ponownego porównania z uwagą w H2 ani dopasowania do adnotacji e-SNLI. Historyczne wyniki tych analiz pozostają oznaczone jako wyniki pierwotnego IG-50.
+Zmiana celu z logitu na prawdopodobieństwo zmienia ranking nawet po kontroli dokładności. Efekt zależy od zbioru i checkpointu; tabela~\ref{tab:ig-gpu-scale} przedstawia jeden z czterech kontrastów na checkpoint. Wszystkie miary i perturbacje zapisano w podsumowaniu. Przedziały nie są korygowane za wielokrotne porównania. Kontrola głównej próby nie rozstrzyga wpływu baseline'u i redukcji z H1. Osobne powtórzenie H2 i e-SNLI na zaakceptowanych atrybucjach opisano w podrozdz.~\ref{sec:ig-h2-esnli}; historyczne wyniki pozostają oznaczone jako wyniki pierwotnego IG-50.
 
 \paragraph{Powtórzenie H4 dla zaakceptowanego IG logitu.} Dla seeda 42 ponowiono analizę udziału hipotezy, zachowując historyczne podmiany przesłanki, etykiety i kontrolę długości oraz klasy. Na 234 wspólnych zaakceptowanych parach SNLI częściowa korelacja dla starego i nowego IG wynosi odpowiednio $-0{,}0367$ oraz $-0{,}0333$ (95\% PU nowego: $[-0{,}1685;\ 0{,}1001]$). Na 218 parach CDSC-E wynosi $-0{,}1604$ i $-0{,}1804$ ($[-0{,}3373;\ -0{,}0221]$). Sparowane przedziały różnic nowy minus stary obejmują zero: $[-0{,}0003;\ 0{,}0078]$ dla SNLI i $[-0{,}0637;\ 0{,}0202]$ dla CDSC-E. Przedziały zmian średniej masy hipotezy również obejmują zero. Wykluczono 16 i 32 pary; wyniki dotyczą tych samych zaakceptowanych wejść po obu stronach porównania i nie zastępują estymacji dla pełnych kohort. Kontrola numeryczna nie zmienia więc jakościowej interpretacji H4 na zbadanych podzbiorach: brak wyraźnej zależności IG w SNLI po kontroli długości i klasy oraz ujemna zależność w CDSC-E, bez wniosku przyczynowego.
+
+\subsection{H2 i e-SNLI z zaakceptowanymi atrybucjami IG}\label{sec:ig-h2-esnli}
+
+\paragraph{Wspólne podzbiory H2.} Porównanie powtórzono dla zaakceptowanego logitu IG na SST-2 i SNLI, osobno w trzech checkpointach. Surową uwagę wyznaczono ponownie z tych samych zweryfikowanych wag, a opublikowany rollout zachowano jako stały punkt odniesienia. Sprawdzono zgodność wejść, klas docelowych i wystąpień słów. Stare i nowe IG porównano na identycznych zaakceptowanych podzbiorach. Każdy kontrast korzysta ze wspólnych ID z określoną wartością obu miar, bez łączenia checkpointów w jedną próbę.
+
+\begin{table}[H]
+\centering\small
+\caption{Zgodność uwagi z nowym IG ze znakiem po kontroli zbieżności. Przedział dotyczy sparowanej różnicy korelacji rollout minus surowa uwaga; 1000 losowań wejść.}\label{tab:ig-h2-converged}
+\begin{tabular}{llrrrrl}
+\toprule
+Zbiór & Seed & Liczba & Rollout & Surowa & Różnica & Przedział 95\% \\
+\midrule
+SST-2 & 42 & 249 & $0{,}174$ & $0{,}182$ & $-0{,}008$ & $[-0{,}047;\ 0{,}030]$ \\
+SST-2 & 43 & 244 & $0{,}199$ & $0{,}234$ & $-0{,}035$ & $[-0{,}076;\ 0{,}002]$ \\
+SST-2 & 44 & 249 & $0{,}174$ & $0{,}293$ & $-0{,}119$ & $[-0{,}155;\ -0{,}079]$ \\
+SNLI & 42 & 234 & $0{,}117$ & $0{,}083$ & $0{,}033$ & $[0{,}009;\ 0{,}059]$ \\
+SNLI & 43 & 244 & $0{,}124$ & $0{,}135$ & $-0{,}010$ & $[-0{,}041;\ 0{,}021]$ \\
+SNLI & 44 & 228 & $0{,}123$ & $0{,}131$ & $-0{,}008$ & $[-0{,}038;\ 0{,}022]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dla rankingu IG ze znakiem wyższa średnia korelacja rollout niż surowej uwagi występuje tylko w SNLI, seed 42. Punktowy przedział różnicy w tym ustawieniu leży powyżej zera; dla SST-2, seed 44, leży poniżej zera. Pozostałe cztery przedziały obejmują zero. Wszystkie przedziały zmian korelacji po zastąpieniu starego IG nowym, dla surowej uwagi i rollout ze znakiem, obejmują zero. Dla rankingu modułów IG przewaga rollout w SNLI utrzymuje się we wszystkich trzech checkpointach: różnice korelacji wynoszą 0,0698, 0,0737 i 0,0773, z punktowymi przedziałami powyżej zera. Zachowuje to jakościową interpretację H2 na zaakceptowanych podzbiorach: zgodność zależy od znaku rankingu i zadania. Korelacja z inną atrybucją nie jest samodzielną oceną wierności. Wyniki dla indeksu Jaccarda i wszystkie kontrasty stare--nowe zapisano w podsumowaniu.
+
+\paragraph{Wspólna próba e-SNLI.} W checkpoincie 42 przecięcie 212 historycznie poprawnie sklasyfikowanych i dopasowanych par z zaakceptowanym nowym logitem IG obejmuje 197 par: 75 wynikań, 55 neutralności i 67 sprzeczności. Wśród 16 par odrzuconych numerycznie IG było 15 historycznie kwalifikujących się do e-SNLI. Zachowano wcześniejsze zaznaczenia, regułę usuwania końcowych kropek oraz wybór 20\% słów. Wszystkie 13 historycznych konfiguracji metod oraz nowe IG porównano na tych samych 197 wejściach; nie porównujemy nowych średnich bezpośrednio ze starymi średnimi z 212 par.
+
+Średnie IoU starego i nowego IG na wspólnej próbie są identyczne: 21,10\%, a sparowany przedział różnicy wynosi $[0;\ 0]$ p.p. Nie oznacza to identyczności wszystkich wektorów atrybucji, lecz brak zmiany miary dla wybranego zbioru słów i protokołu adnotacji. LIME, SHAP i okluzja zachowują wyższe średnie IoU niż nowe IG na tej próbie. Wynik jest warunkowy względem jednego checkpointu i selekcji poprawnych predykcji oraz numerycznej akceptacji. Nie jest dowodem wierności modelowi ani równoważności metod w populacji. Przedziały są punktowe, bez korekty za wielokrotność.
