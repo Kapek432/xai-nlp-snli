@@ -2,8 +2,8 @@
 
 \subsection{Odpowiedzi na pytania badawcze}
 \begin{description}
-  \item[RQ1.] Przy progu 20\% słów LIME ma najwyższe comp. w 65 z 72 kombinacji zbioru, perturbacji i seedów Transformerów. Lider suff. częściej zmienia się między ustawieniami. Diagnostyka BiLSTM B również pokazuje zmianę kolejności metod po zmianie sposobu perturbacji.
-  \item[RQ2.] Kontrola analityczna sprawdza własne IG na modelu o znanych wkładach cech. Dla BiLSTM B potwierdzono zgodność z Captum przy 256 punktach Gaussa. Osobna kontrola zupełności i stabilności wkładów zakończyła się akceptacją 81 z 90 przypadków model--wejście.
+  \item[RQ1.] Przy progu 20\% słów LIME ma najwyższe comp. w 65 z 72 kombinacji zbioru, perturbacji i seedów Transformerów. Lider suff. częściej zmienia się między ustawieniami. Porównania obejmujące IG Transformerów dotyczą przybliżenia z 50 krokami bez kontroli zbieżności i pozostają wstępne. Diagnostyka BiLSTM B również pokazuje zmianę kolejności metod po zmianie sposobu perturbacji.
+  \item[RQ2.] Kontrola analityczna sprawdza własne IG na modelu o znanych wkładach cech. Dla BiLSTM B potwierdzono zgodność z Captum przy 256 punktach Gaussa. Osobna kontrola zupełności i stabilności wkładów zakończyła się akceptacją 81 z 90 przypadków model--wejście. Oba wyniki dotyczą BiLSTM B; nie potwierdzają zbieżności IG Transformerów z 50 krokami.
   \item[RQ3.] Pytanie pozostaje otwarte do czasu porównania udziału hipotezy w atrybucjach z wynikami interwencji na przesłance.
   \item[RQ4.] Zarówno w zadaniach EN, jak i PL LIME najczęściej uzyskuje najwyższe comp., a liderzy suff. zależą od zbioru i perturbacji. Porównanie ma charakter opisowy, ponieważ wraz z językiem zmieniają się domena, zestaw klas i model pretrenowany. Część dotycząca zależności od hipotezy pozostaje otwarta.
 \end{description}

@@ -61,3 +61,9 @@ Zakres odniesienia to slajdy aplikacji z `spotkanie2.tex`. API: `api/main.py`, `
 ## Slajdy 39-40: ograniczenia i dalsze prace
 
 Dalsze analizy dotyczą użycia przesłanki, zgodności z e-SNLI i pełnej macierzy ablacji.
+
+## Zakres doprecyzowań metodologicznych
+
+Kontrole numeryczne na slajdach 19-21 pozostają kontrolami BiLSTM B. Zapisane krzywe Transformerów korzystają z IG-50; `explain/ig.py` ustawia w Captum `riemann_middle`, a konfiguracja ewaluacji używa 50 kroków. Nie wykonano tu adaptacyjnej kontroli tych krzywych. Zastrzeżenie nie zmienia oryginalnych wartości ani fingerprintów wyników.
+
+Opis LIME odpowiada `explain/lime_expl.py`: `feature_selection="none"` i ważona regresja Ridge. Ograniczenie SST-2 wynika z grupowania identycznych tekstów zamiast źródłowych zdań. Doprecyzowanie A/B odpowiada opisowi osobnego strojenia i różnych głowic w metodologii raportu.

@@ -235,6 +235,7 @@ Na przykład IG i LIME mogą wskazać inne słowa jako najważniejsze.
 \begin{block}{3. Każdy ranking sprawdzamy tak samo}
 Usuwamy albo zostawiamy ten sam odsetek najwyżej ocenionych słów. Mierzymy zmianę prawdopodobieństwa ustalonej klasy.
 \end{block}
+\smallnote{IG i gradient $\times$ wejście wyjaśniają logit; LIME, SHAP i okluzja prawdopodobieństwo. IG Transformerów: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: ig-check
 \begin{frame}{IG: od punktu odniesienia do wkładu słowa}
@@ -263,7 +264,7 @@ Logit rośnie z 2 do 5, więc wkłady powinny sumować się do 3. Jeśli sumują
 \smallnote{Mały błąd sumy nie gwarantuje dobrego rankingu: błędy wkładów poszczególnych słów mogą się znosić. Dlatego potrzebne są dalsze kontrole.}
 \end{frame}
 % slide: ig-captum
-\begin{frame}{Kontrola 2: czy nasze IG zgadza się z Captum?}
+\begin{frame}{BiLSTM B: czy nasze IG zgadza się z Captum?}
 Porównujemy własne IG z implementacją w Captum dla tego samego modelu, wejścia, klasy docelowej i punktu odniesienia.
 \begin{block}{Czym jest kwadratura Gaussa-Legendre'a?}
 To sposób przybliżenia całki: liczymy gradienty w wybranych punktach drogi i sumujemy je z odpowiednimi wagami. Punkty i wagi wynikają z reguły matematycznej; nie są uczone przez sieć.
@@ -274,7 +275,7 @@ Maksymalna różnica surowych atrybucji: $3{,}98\cdot10^{-9}$. Implementacje daj
 \smallnote{256 punktów to 256 miejsc obliczania gradientu między odniesieniem a wejściem, nie tekstów ani epok. Zgodność dwóch implementacji nie dowodzi jeszcze zbieżności przybliżenia.}
 \end{frame}
 % slide: ig-convergence
-\begin{frame}{Kontrola 3: czy wynik stabilizuje się?}
+\begin{frame}{BiLSTM B: czy wynik IG stabilizuje się?}
 \begin{block}{Liczymy IG ponownie z większą liczbą punktów Gaussa}
 Próbkujemy gradient w większej liczbie miejsc na tej samej drodze od odniesienia do wejścia.
 
@@ -319,7 +320,7 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{exampleblock}{Wniosek na tej próbie przy 20\% słów}
 \footnotesize Wybrane przez LIME i SHAP słowa mocno wpływają na wynik: comp. ok. 63-64 p.p., suff. ok. 1 p.p. W obu miarach wypadają korzystniej niż ranking losowy.
 \end{exampleblock}
-\smallnote{Każda linia to metoda; X: odsetek wybranych słów. Wspólne $n=250$, trening 42, metody losowe 101. Pasma: punktowe, warunkowe przedziały 95\%.}
+\smallnote{Każda linia to metoda; X: odsetek wybranych słów. Wspólne $n=250$, trening 42, metody losowe 101. Pasma: punktowe, warunkowe przedziały 95\%. IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: sst-mask
 \begin{frame}{SST-2 / DistilBERT: maskowanie słów}
@@ -327,7 +328,7 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{exampleblock}{Wniosek: ocena zależy od sposobu perturbacji}
 \footnotesize Przy 20\% słów comp. LIME zmienia się z 63,68 p.p. (usuwanie) na 56,44 p.p. (maskowanie). Wynik wierności należy więc podawać razem z użytą interwencją.
 \end{exampleblock}
-\smallnote{Te same 250 wejść i rankingi co poprzednio; trening 42, metody losowe 101. Lewy panel: comp. (więcej = lepiej), prawy: suff. (mniej = lepiej).}
+\smallnote{Te same 250 wejść i rankingi co poprzednio; trening 42, metody losowe 101. Lewy panel: comp. (więcej = lepiej), prawy: suff. (mniej = lepiej). IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: polemo2-transformer-delete
 \begin{frame}{PolEmo2 / HerBERT: usuwanie słów}
@@ -335,7 +336,7 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{exampleblock}{Przy 20\% słów: różne metryki, różni liderzy}
 \footnotesize Największe comp. ma LIME (51,61 p.p.), a najmniejsze suff. SHAP (2,42 p.p.). Random: comp. 8,32 p.p. i suff. 35,77 p.p. Wybór metody zależy od kryterium.
 \end{exampleblock}
-\smallnote{Wspólne 250 tekstów testowych. Trening 42, metody losowe 101. Punktowe, warunkowe CI 95\%: bootstrap po tekstach (1000 losowań). Pełna analiza: 39 zadań.}
+\smallnote{Wspólne 250 tekstów testowych. Trening 42, metody losowe 101. Punktowe, warunkowe CI 95\%: bootstrap po tekstach (1000 losowań). Pełna analiza: 39 zadań. IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: polemo2-transformer-mask
 \begin{frame}{PolEmo2 / HerBERT: maskowanie słów}
@@ -343,7 +344,7 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{exampleblock}{Zmiana perturbacji zmienia porównanie}
 \footnotesize Przy 20\% najwyższe comp. ma okluzja (42,67 p.p.), przed LIME (41,44 p.p.). Suff. SHAP rośnie z 2,42 do 10,29 p.p. Ocena zależy od interwencji.
 \end{exampleblock}
-\smallnote{Te same 250 tekstów i rankingi co poprzednio. Trening 42, metody losowe 101. Comp.: więcej = lepiej, suff.: mniej = lepiej. CI warunkowe, bez zmienności treningów.}
+\smallnote{Te same 250 tekstów i rankingi co poprzednio. Trening 42, metody losowe 101. Comp.: więcej = lepiej, suff.: mniej = lepiej. CI warunkowe, bez zmienności treningów. IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: snli-transformer-delete
 \begin{frame}{SNLI / DistilBERT: usuwanie słów}
@@ -351,7 +352,7 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{exampleblock}{LIME i SHAP prowadzą w różnych metrykach}
 \footnotesize Przy 20\% słów LIME ma najwyższe comp. (92,03 p.p.), a SHAP najniższe suff. (7,75 p.p.). Losowy ranking osiąga odpowiednio 21,44 i 55,00 p.p.
 \end{exampleblock}
-\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par). IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: snli-transformer-mask
 \begin{frame}{SNLI / DistilBERT: maskowanie słów}
@@ -359,23 +360,23 @@ Niech $R_k$ oznacza najważniejsze $k\%$ widocznych słów, a $c$ pierwotnie prz
 \begin{exampleblock}{Maskowanie zbliża suff. LIME i SHAP}
 \footnotesize Przy 20\% słów comp. LIME spada z 92,03 do 87,52 p.p. Suff. LIME spada z 15,87 do 7,43 p.p. i jest bliskie SHAP (7,53 p.p.).
 \end{exampleblock}
-\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par). IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: cdsc-transformer-delete
 \begin{frame}{CDSC-E / HerBERT: usuwanie słów}
 \centering\includegraphics[width=.87\linewidth]{cdsc_e_delete.pdf}
-\begin{exampleblock}{LIME prowadzi w comp., IG w suff.}
-\footnotesize Przy 20\% słów LIME ma najwyższe comp. (64,95 p.p.), a IG najniższe suff. (9,96 p.p.). Ranking losowy osiąga odpowiednio 12,46 i 30,62 p.p.
+\begin{exampleblock}{LIME prowadzi w comp.; wynik IG jest wstępny}
+\footnotesize Przy 20\% słów LIME ma najwyższe comp. (64,95 p.p.), a IG-50 najniższe suff. (9,96 p.p.), bez potwierdzonej zbieżności. Ranking losowy osiąga odpowiednio 12,46 i 30,62 p.p.
 \end{exampleblock}
-\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\smallnote{250 wspólnych par testowych. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par). IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: cdsc-transformer-mask
 \begin{frame}{CDSC-E / HerBERT: maskowanie słów}
 \centering\includegraphics[width=.87\linewidth]{cdsc_e_mask.pdf}
 \begin{exampleblock}{Comp. LIME spada o 11,49 p.p.}
-\footnotesize Przy 20\% słów comp. LIME wynosi 53,46 p.p. IG nadal ma najniższe suff. (14,03 p.p.), choć przy usuwaniu wynosiło ono 9,96 p.p.
+\footnotesize Przy 20\% słów comp. LIME wynosi 53,46 p.p. IG-50 ma najniższe suff. (14,03 p.p.; usuwanie: 9,96 p.p.). To wynik przybliżenia bez kontroli zbieżności.
 \end{exampleblock}
-\smallnote{Te same 250 par i rankingi. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par).}
+\smallnote{Te same 250 par i rankingi. Trening 42, metody losowe 101. Pasma: punktowe, warunkowe CI 95\% (1000 losowań par). IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: transformer-enpl
 \begin{frame}{Transformery EN/PL: porównanie wierności}
@@ -393,7 +394,7 @@ CDSC-E & LIME (64,95) & IG (9,96) \\
 \begin{exampleblock}{LIME prowadzi w comp. przy usuwaniu 20\% słów}
 \footnotesize Metoda z najniższym suff. zależy od zbioru. Na CDSC-E jest to IG, na PolEmo2 i SNLI SHAP, a na SST-2 LIME.
 \end{exampleblock}
-\smallnote{250 wspólnych wejść osobno w każdym zbiorze. Trening 42, metody losowe 101. Zbiory różnią się także domeną, klasami i modelem.}
+\smallnote{250 wspólnych wejść osobno w każdym zbiorze. Trening 42, metody losowe 101. Zbiory różnią się także domeną, klasami i modelem. IG: 50 kroków, bez kontroli zbieżności.}
 \end{frame}
 % slide: transformer-perturbations
 \begin{frame}{Transformery: czy perturbacja zmienia ocenę metod?}
@@ -472,7 +473,7 @@ Gradient $\times$ wejście & 2/8 & 5/8 & 0/8 & 0/8 \\
 \begin{exampleblock}{LIME najczęściej prowadzi w comp., SHAP w suff.}
 \footnotesize Jedyny wyjątek w comp. to maskowanie na PolEmo2. Okluzja osiąga tam 42,67 p.p., a LIME 41,44 p.p.
 \end{exampleblock}
-\smallnote{8 ustawień = 4 zbiory $\times$ usuwanie lub maskowanie. Po 250 wspólnych wejść testowych na zbiór, próg 20\%, trening 42, metody losowe 101. Liczymy pozycje według średnich.}
+\smallnote{8 ustawień = 4 zbiory $\times$ usuwanie lub maskowanie. Po 250 wspólnych wejść testowych na zbiór, próg 20\%, trening 42, metody losowe 101. Pozycje według średnich; IG-50 bez kontroli zbieżności.}
 \end{frame}
 
 % slide: xai-bilstm-summary
@@ -514,18 +515,20 @@ W Eksploratorze wyjaśniamy predykcję dla własnego tekstu. W zakładce „Wier
 \begin{frame}{Ograniczenia interpretacji}
 \begin{itemize}
 \item BiLSTM B: mała próba walidacyjna i 9 niedostępnych IG.
+\item IG Transformerów: 50 kroków bez kontroli zbieżności.
+\item SST-2: frazy jednego zdania mogą łączyć trening i walidację.
 \item EN/PL różnią się też domeną, danymi i modelami pretrenowanymi.
 \item Przedziały po przykładach nie obejmują zmienności treningów.
 \item Udział hipotezy nie wystarcza do dowodu ignorowania przesłanki.
 \end{itemize}
 \begin{block}{Granice porównań}
-Wyniki testowe Transformerów i diagnostyka BiLSTM B mają różne próby i zakres wnioskowania. Zgodność z e-SNLI oraz interwencje NLI to oddzielne analizy.
+Kontrola IG BiLSTM B nie potwierdza zbieżności IG Transformerów. Ich rankingi z IG traktujemy jako wstępne.
 \end{block}
 \end{frame}
 % slide: conclusions
 \begin{frame}{Wnioski i następny krok}
 \begin{exampleblock}{Co już wiemy?}
-W NLI B - osobne kodowanie przesłanki i hipotezy - przewyższa A, gdzie para jest jednym ciągiem. Transformery podnoszą jakość predykcji. Poprawność IG wymaga kontroli numerycznej, a porównanie metod zależy od interwencji.
+W zbadanych konfiguracjach NLI wariant B przewyższa A. Różnią się też głowice i dobrane hiperparametry, więc nie izolujemy efektu kodowania zdań. Transformery mają wyższą jakość predykcji; rankingi metod zależą od interwencji.
 \end{exampleblock}
 \begin{enumerate}
 \item Domknąć diagnostykę użycia przesłanki i analizę e-SNLI.

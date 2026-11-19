@@ -10,7 +10,7 @@ Notatki odpowiadają 42 slajdom AGH 16:9 i obejmują wyniki XAI czterech zbioró
 
 **Główna myśl:** Przejście od fundamentu do pomiarów.
 
-Przypominamy temat projektu i autorów. W poprzedniej prezentacji przedstawialiśmy dane, literaturę i modele bazowe; teraz pokazujemy wytrenowane modele oraz rzeczywiste wyniki metod XAI. Materiał pozostaje prezentacją postępu, ponieważ trzy oceny XAI Transformerów są jeszcze otwarte.
+Przypominamy temat projektu i autorów. W poprzedniej prezentacji przedstawialiśmy dane, literaturę i modele bazowe; teraz pokazujemy wytrenowane modele oraz rzeczywiste wyniki metod XAI. Materiał jest prezentacją postępu: obejmuje ocenę XAI czterech zbiorów, a zakres kontroli numerycznych różni się między BiLSTM B i Transformerami.
 
 **Uwaga do interpretacji:** Zapowiadamy rozdzielenie jakości modelu, poprawności obliczeń i wierności wyjaśnienia.
 
@@ -216,7 +216,7 @@ Idealna własność IG dotyczy całki. W kodzie całkę przybliżamy skończoną
 
 **Uwaga do interpretacji:** Przykład 2 → 5 i suma 2,98 objaśniają wzór; nie są pomiarem z naszych modeli ani dowodem jakości wyjaśnień.
 
-## 19. Kontrola 2: czy nasze IG zgadza się z Captum?
+## 19. BiLSTM B: czy nasze IG zgadza się z Captum?
 
 **Główna myśl:** Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
 
@@ -238,7 +238,7 @@ Obie implementacje mogą zgodnie przybliżać całkę zbyt małą liczbą punkt�
 
 **Uwaga do interpretacji:** Zgodność implementacji nie oznacza jeszcze zbieżności przybliżenia ani wierności rankingu słów.
 
-## 20. Kontrola 3: czy wynik stabilizuje się?
+## 20. BiLSTM B: czy wynik IG stabilizuje się?
 
 **Główna myśl:** Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
 
@@ -471,3 +471,11 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 
 W NLI wariant A podaje całą parę zdań do jednego BiLSTM, a B osobno koduje przesłankę i hipotezę, po czym porównuje ich wektory w głowicy. Dlatego zdanie o przewadze B oznacza przewagę tego drugiego sposobu reprezentacji pary w zbadanych konfiguracjach, nie uniwersalną przewagę każdej architektury oznaczonej literą B. Zachowujemy też wnioski o Transformerach, kontroli IG i wrażliwości na perturbację. Przy usuwaniu 20% słów LIME ma najwyższe comp. w czterech zbiorach na pokazanych checkpointach. Najniższe suff. zależy od zbioru. Dalsze prace dotyczą użycia przesłanki, e-SNLI, ablacji i odpowiedzi na pytania badawcze w raporcie.
+
+## Doprecyzowania zakresu i ograniczeń
+
+Kontrole zgodności z Captum i adaptacyjnej zbieżności na slajdach 19-21 dotyczą BiLSTM B. IG Transformerów na slajdach 23-32 i 38 obliczono z 50 krokami, bez kontroli zbieżności na tych wejściach. Odczytujemy jego metryki jako wyniki tego przybliżenia, a nie potwierdzony ranking dokładnych atrybucji. Dotyczy to zwłaszcza najniższego suff. IG na CDSC-E. Nie przenosimy akceptacji 81/90 z BiLSTM na Transformery.
+
+W SST-2 grupowanie identycznych tekstów nie zapewnia rozdzielenia wszystkich fraz tego samego zdania źródłowego między trening i walidację. Mówimy o ograniczeniu podziału i strojenia, bez twierdzenia o wykazanym przenikaniu danych do lokalnego testu.
+
+Na slajdach 13 i 42 przewaga BiLSTM B dotyczy całych zbadanych konfiguracji: modele mają różne głowice i osobno wybrane hiperparametry. Wynik nie izoluje wpływu samego osobnego kodowania zdań. LIME używa ważonej regresji Ridge bez selekcji cech, więc daje pełny ranking. Zupełność IG może dotyczyć zarówno logitu, jak i prawdopodobieństwa; jednostka błędu zależy od wyjaśnianej funkcji.

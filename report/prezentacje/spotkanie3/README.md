@@ -75,3 +75,9 @@ Slajd 40 pokazuje 12 Transformerów EN/PL, BiLSTM A i B dla SNLI i CDSC-E (fastT
 Raport zachowuje stare baseline’y jako osobny etap i dodaje wyniki trzech seedów, diagnostykę IG, SST-2 oraz małe porównanie BiLSTM B. Główne zmiany: `report/sections/metodologia.tex`, `wyniki.tex`, `dyskusja.tex`, `wnioski.tex`; spójność opisu poprawiono też w `cel_zakres.tex` i `stan_wiedzy.tex`. Tabele i wykresy mają jedno wspólne źródło z prezentacją.
 
 Dowód sprawdzenia materiałów: `results/meeting3_materials_verification.json`. Obejmuje źródła liczb, liczbę slajdów, zgodność outline’u i notatek, kompilację oraz przegląd wizualny. Nie jest dowodem zakończenia brakujących eksperymentów.
+
+## Granice kontroli numerycznej i interpretacji
+
+Kontrole na slajdach 19-21 dotyczą wyłącznie BiLSTM B. Krzywe i zestawienia Transformerów zachowują oryginalne wyniki IG z 50 krokami, bez kontroli zbieżności na ocenianych wejściach; pozycja IG w rankingu jest wstępna. Nie zmieniono wartości eksperymentalnych ani wspólnych prób 250 wejść.
+
+Doprecyzowano ograniczenie podziału SST-2 względem fraz źródłowych zdań oraz fakt, że porównanie BiLSTM A/B nie izoluje samego sposobu kodowania. Raport opisuje LIME bez selekcji cech i odróżnia zupełność IG od liniowości wyjaśnianej funkcji.

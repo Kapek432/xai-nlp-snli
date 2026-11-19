@@ -114,13 +114,15 @@ W diagnostyce BiLSTM B zaakceptowano 81 z 90 przypadków IG. Pięć nie spełni�
 
 \subsubsection{Transformery na czterech zbiorach testowych}
 
+Wszystkie poniższe wyniki IG Transformerów odnoszą się do stałych 50 kroków, bez kontroli zbieżności na tych wejściach. Ich pozycja w tabelach i na wykresach opisuje to przybliżenie numeryczne, a nie zweryfikowany ranking dokładnych atrybucji.
+
 Zweryfikowano 156 zadań badawczych XAI, po 39 dla SST-2, PolEmo2, SNLI i CDSC-E. Dla każdego z trzech seedów treningu (42, 43, 44) uruchomiono cztery metody deterministyczne (IG, gradient $\times$ wejście, okluzję i attention rollout) oraz trzy metody losowe (LIME, SHAP i ranking losowy), każdą z seedami 101, 102 i 103. Wspólna analiza obejmuje 250 wejść testowych na zbiór. Spośród 39 zadań dla SST-2 18 wykonano na pełnym teście (872 wejścia), a w porównaniu wykorzystano z nich wyniki wspólnych 250 wejść. Te same wejścia wykorzystujemy w różnych metodach i seedach.
 
 Tabela~\ref{tab:stage3-xai-leaders} pokazuje najlepsze średnie przy progu 20\% słów. Wyższe comp. oznacza większy spadek prawdopodobieństwa pierwotnej klasy po usunięciu lub zamaskowaniu wskazanych słów. Niższe suff. oznacza mniejszy spadek, gdy wskazane słowa zachowujemy.
 
 \begin{table}[H]
 \centering\small
-\caption{Liderzy średniej wierności na wspólnych 250 wejściach testowych na zbiór. Próg 20\%, trening 42, metody losowe 101. Wartości w p.p. prawdopodobieństwa.}\label{tab:stage3-xai-leaders}
+\caption{Liderzy średniej wierności na wspólnych 250 wejściach testowych na zbiór. Próg 20\%, trening 42, metody losowe 101. Wartości w p.p. prawdopodobieństwa. IG: 50 kroków, bez kontroli zbieżności.}\label{tab:stage3-xai-leaders}
 \begin{tabular}{llcc}
 \toprule
 Zbiór & Sposób oceny & Najwyższe comp. & Najniższe suff. \\

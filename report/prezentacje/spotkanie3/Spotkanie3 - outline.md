@@ -22,8 +22,8 @@ Prezentacja: 42 slajdy w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zb
 16. **Jak porównujemy metody XAI?** - Dla tego samego modelu i tekstu każda metoda tworzy ranking słów. Każdy ranking oceniamy przez zmianę prawdopodobieństwa tej samej klasy po zmianie tekstu.
 17. **IG: od punktu odniesienia do wkładu słowa** - IG przypisuje wkłady do zmiany wyniku względem wybranego odniesienia.
 18. **Kontrola 1: czy suma wkładów się zgadza?** - Suma atrybucji powinna odtwarzać różnicę logitu między wejściem a odniesieniem.
-19. **Kontrola 2: czy nasze IG zgadza się z Captum?** - Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
-20. **Kontrola 3: czy wynik stabilizuje się?** - Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
+19. **BiLSTM B: czy nasze IG zgadza się z Captum?** - Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
+20. **BiLSTM B: czy wynik IG stabilizuje się?** - Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
 21. **BiLSTM B: dostępność zaakceptowanych IG** - Braki IG są częścią wyniku.
 22. **Jak mierzymy wierność wyjaśnień?** - Dwie metryki odpowiadają na różne pytania.
 23. **SST-2 / DistilBERT: usuwanie słów** - W tym ustawieniu LIME i SHAP wyraźnie przewyższają losowy ranking w obu metrykach.
@@ -32,7 +32,7 @@ Prezentacja: 42 slajdy w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zb
 26. **PolEmo2 / HerBERT: maskowanie słów** - Przy 20% okluzja wyprzedza LIME w comp. po zmianie interwencji na maskowanie.
 27. **SNLI / DistilBERT: usuwanie słów** - Przy 20% LIME ma najwyższe comp., a SHAP najniższe suff.
 28. **SNLI / DistilBERT: maskowanie słów** - Maskowanie zbliża średnie suff. LIME i SHAP na pokazanym checkpointcie.
-29. **CDSC-E / HerBERT: usuwanie słów** - Przy 20% LIME ma najwyższe comp., a IG najniższe suff.
+29. **CDSC-E / HerBERT: usuwanie słów** - Przy 20% LIME ma najwyższe comp., a IG-50 najniższe suff.; wynik IG nie ma kontroli zbieżności.
 30. **CDSC-E / HerBERT: maskowanie słów** - Comp. LIME spada, a IG utrzymuje najniższe suff.
 31. **Transformery EN/PL: porównanie wierności** - LIME prowadzi w comp. przy usuwaniu 20% słów na pokazanych checkpointach.
 32. **Transformery: czy perturbacja zmienia ocenę metod?** - Po maskowaniu comp. LIME spada w czterech zbiorach, a suff. zmienia się w obu kierunkach.
