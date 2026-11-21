@@ -418,13 +418,17 @@ Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne ko
 
 **Uwaga do interpretacji:** Obserwacja dotyczy sześciu par, nie reprezentatywnego testu CDSC-E. Nie wnioskujemy o samym efekcie języka z różnic względem SNLI. Dwa warianty okluzji w legendzie opisują sposób tworzenia rankingu; ewaluacja całego wykresu pozostaje delete.
 
-## 38. Wynik zależy od sposobu perturbacji
+## 38. BiLSTM B/fastText: ocena zależy od perturbacji
 
-**Główna myśl:** Sposób oceny może zmienić znak kontrastu.
+**Główna myśl:** Sposób zmiany tekstu podczas oceny może odwrócić wskazanie lepszej metody, mimo zachowania tych samych rankingów słów.
 
-W tabeli odejmujemy wynik occlusion/delete od IG dla tych samych wejść. Dla comp. dodatni znak sprzyja IG, dla suff. ujemny. W CDSC-E comp. zmienia się z -12,75 p.p. przy delete na +3,21 przy mask. Nie zmieniliśmy wyjaśnień, tylko interwencję ewaluacyjną.
+Na tym slajdzie model to BiLSTM w wariancie B, który osobno koduje przesłankę i hipotezę, z embeddingami fastText i seedem treningu 42. Osobno pokazujemy SNLI i CDSC-E, po sześć wspólnych par walidacyjnych na zbiór. Porównujemy dwie metody: Integrated Gradients (IG) oraz okluzję przez usuwanie słów. Okluzja przypisuje ważność na podstawie zmiany wyniku po usunięciu pojedynczego słowa. IG przypisuje wkłady przez całkowanie gradientów od punktu odniesienia do wejścia.
 
-**Uwaga do interpretacji:** Nazwa occlusion/delete dotyczy tworzenia atrybucji, a kolumna perturbacja sposobu mierzenia ich wierności. To dwa różne ustawienia.
+Każda komórka z deltą to wynik metryki dla rankingu Integrated Gradients minus wynik tej samej metryki dla rankingu okluzji. Nie odejmujemy samych atrybucji. Comprehensiveness (comp.) mierzy spadek prawdopodobieństwa przewidzianej klasy po zaburzeniu 20% najwyżej ocenionych słów; większa wartość jest korzystniejsza. Sufficiency (suff.) mierzy spadek po pozostawieniu tylko tych słów, czyli zaburzeniu pozostałych; mniejsza wartość jest korzystniejsza. Dlatego dodatnia delta comp. sprzyja IG, a ujemna delta suff. sprzyja IG.
+
+W CDSC-E delta comp. wynosi -12,75 p.p. przy usuwaniu: IG wypada gorzej od okluzji. Przy maskowaniu delta wynosi +3,21 p.p., więc IG wypada lepiej. Zmienił się znak różnicy i wskazanie lepszej metody według tej metryki. W SNLI delta comp. pozostaje ujemna dla obu sposobów oceny, choć zbliża się do zera po maskowaniu. Nie twierdzimy więc, że odwrócenie zachodzi zawsze.
+
+**Uwaga do interpretacji:** Trzeba rozdzielić tworzenie rankingu od jego oceny. W tej tabeli okluzja zawsze tworzy ranking przez usuwanie pojedynczych słów. Następnie oba ustalone rankingi oceniamy raz przez usuwanie, raz przez maskowanie. Nie uruchamiamy okluzji z maskowaniem jako nowej metody wyjaśnienia. To ilustracja na małej próbie, a nie ranking populacyjny.
 
 ## 39. Przykład EN: te same słowa, różne atrybucje
 

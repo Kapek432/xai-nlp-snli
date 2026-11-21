@@ -474,13 +474,15 @@ CDSC-E & -11,49 & +5,58 \\
 \smallnote{B/fastText, trening 42, metody losowe 101; usuwanie, wspólne $n=6$ z walidacji. Przewagi na tej małej próbie nie są dowodem efektu języka.}
 \end{frame}
 % slide: sensitivity
-\begin{frame}{Wynik zależy od sposobu perturbacji}
+\begin{frame}{BiLSTM B/fastText: ocena zależy od perturbacji}
 \centering\small
+Porównujemy \textbf{Integrated Gradients (IG)} i \textbf{okluzję przez usuwanie słów}. Tabela pokazuje różnicę: wynik IG minus wynik okluzji.\par
+\medskip
 \input{generated/sensitivity.tex}
-\begin{block}{Różnica IG minus occlusion/delete przy $k=20\%$}
-Dla comp. dodatnia różnica sprzyja IG; dla suff. ujemna. Nawet znak różnicy comp. zmienia się w CDSC-E po przejściu z delete na mask.
-\end{block}
-\smallnote{B/fastText, trening 42, po 6 tych samych wejść na zbiór. Occlusion/delete oznacza metodę budowy wyjaśnienia; kolumna perturbacja oznacza sposób jego oceny. To ilustracja, nie ranking populacyjny.}
+\begin{exampleblock}{CDSC-E: zmienia się wskazanie lepszej metody}
+Przy usuwaniu słów comp. IG jest o 12,75 p.p. niższe niż dla okluzji. Przy maskowaniu jest o 3,21 p.p. wyższe. Rankingi słów pozostają te same; zmieniamy sposób ich oceny.
+\end{exampleblock}
+\smallnote{BiLSTM B: osobne kodowanie zdań; embeddingi fastText, seed treningu 42. Po 6 wspólnych par walidacyjnych na zbiór, wybieramy 20\% słów. Delete = usuwanie; mask = maskowanie. Dodatnie $\Delta$ comp. sprzyja IG; ujemne $\Delta$ suff. sprzyja IG. Okluzja zawsze tworzy ranking przez usuwanie, niezależnie od sposobu oceny w wierszu tabeli.}
 \end{frame}
 % slide: example-en
 \begin{frame}{Przykład EN: te same słowa, różne atrybucje}
