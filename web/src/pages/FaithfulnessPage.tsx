@@ -1,3 +1,4 @@
+import { OptionSelect } from "@/components/OptionSelect"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import {
@@ -114,33 +115,20 @@ function SavedResults({ datasets }: { datasets: DatasetResults[] }) {
     .filter(job => job.method === id && job.training_seed === training && (job.method_seed === null || job.method_seed === seed))
     .flatMap(job => job.points.filter(p => p.removal === removal).map(p => ({ ...p, method: id }))))
 
-  const selectClass = "mt-1 block w-full rounded-md border bg-background px-3 py-2 text-sm"
   return (
     <div className="space-y-4">
       <Card>
         <CardContent className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-sm font-medium">Zbiór
-              <select className={selectClass} value={datasetId} onChange={e => setDatasetId(e.target.value)}>
-                {datasets.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-              </select>
-            </label>
-            <label className="text-sm font-medium">Strategia oceny
-              <select className={selectClass} value={removal} onChange={e => setRemoval(e.target.value === "mask" ? "mask" : "delete")}>
-                <option value="delete">{REMOVAL_LABELS.delete}</option>
-                <option value="mask">{REMOVAL_LABELS.mask}</option>
-              </select>
-            </label>
-            <label className="text-sm font-medium">Seed treningu
-              <select className={selectClass} value={training} onChange={e => setTraining(Number(e.target.value))}>
-                {[42, 43, 44].map(value => <option key={value}>{value}</option>)}
-              </select>
-            </label>
-            <label className="text-sm font-medium">Seed metod losowych
-              <select className={selectClass} value={seed} onChange={e => setSeed(Number(e.target.value))}>
-                {[101, 102, 103].map(value => <option key={value}>{value}</option>)}
-              </select>
-            </label>
+            <OptionSelect label="Zbiór" value={datasetId} onChange={setDatasetId}
+              options={datasets.map(item => ({ value: item.id, label: item.title }))} />
+            <OptionSelect label="Strategia oceny" value={removal}
+              onChange={value => setRemoval(value === "mask" ? "mask" : "delete")}
+              options={[{ value: "delete", label: REMOVAL_LABELS.delete }, { value: "mask", label: REMOVAL_LABELS.mask }]} />
+            <OptionSelect label="Seed treningu" value={String(training)} onChange={value => setTraining(Number(value))}
+              options={[42, 43, 44].map(value => ({ value: String(value), label: String(value) }))} />
+            <OptionSelect label="Seed metod losowych" value={String(seed)} onChange={value => setSeed(Number(value))}
+              options={[101, 102, 103].map(value => ({ value: String(value), label: String(value) }))} />
           </div>
           <p role="status" className="text-sm text-muted-foreground">
             {dataset.model} · {dataset.title} · {dataset.n} wspólnych wejść testowych · {REMOVAL_LABELS[removal]}

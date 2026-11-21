@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { TrophyIcon } from "lucide-react"
 import {
   Bar,
   BarChart,
@@ -11,8 +12,10 @@ import {
 } from "recharts"
 
 import { SimpleTable } from "@/components/SimpleTable"
+import { InfoPopover } from "@/components/InfoPopover"
 import { PageHeader } from "@/components/Layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
 import {
   Table,
   TableBody,
@@ -30,6 +33,8 @@ import { figuresForDataset } from "@/lib/datasets"
 import { useDatasets, useFigures, useMetrics } from "@/lib/queries"
 
 const SPLITS = ["test", "val", "train"] as const
+const SPLIT_TITLES: Record<string, string> = { test: "Test", val: "Walidacja", train: "Trening" }
+const metricDecimal = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 function modelLabel(row: MetricRow): string {
   if (row.display_name) return row.display_name
@@ -70,15 +75,58 @@ function summarizeMetrics(rows: MetricRow[]) {
 
 type ModelSummary = ReturnType<typeof summarizeMetrics>[number]
 
-function metricText({ mean, sd }: ModelSummary["accuracy"]) {
-  const decimal = (value: number) => value.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-  return sd === null ? `${decimal(mean)}%` : `${decimal(mean)}% ± ${decimal(sd)} p.p.`
+function ModelMetric({ metric, bar = false }: { metric: ModelSummary["accuracy"]; bar?: boolean }) {
+  return (
+    <div>
+      <span className="font-medium">{metricDecimal.format(metric.mean)}%</span>
+      {metric.sd !== null && (
+        <span className="ml-1 text-xs text-muted-foreground">± {metricDecimal.format(metric.sd)} p.p.</span>
+      )}
+      {bar && (
+        <div aria-hidden className="ml-auto mt-1.5 h-1 w-20 overflow-hidden rounded-full bg-muted">
+          <div className="h-full rounded-full bg-primary" style={{ width: `${metric.mean}%` }} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function LeadingModel({ model, runnerUp, dataset, split }: {
+  model: ModelSummary
+  runnerUp?: ModelSummary
+  dataset: string
+  split: string
+}) {
+  const gap = runnerUp && model.n === runnerUp.n ? model.f1.mean - runnerUp.f1.mean : null
+  return (
+    <section aria-live="polite"
+      className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-primary text-primary-foreground px-4 py-4 sm:px-6">
+      <div className="min-w-0">
+        <p className="flex items-center gap-2 text-sm font-medium text-primary-foreground/90">
+          <TrophyIcon aria-hidden className="size-4" />
+          {runnerUp ? "Najwyższe macro-F1 w tym widoku" : "Macro-F1 wybranego modelu"}
+        </p>
+        <h2 className="mt-1 text-xl font-semibold">{model.model}</h2>
+        {gap !== null && gap >= 0.005 && runnerUp && (
+          <p className="mt-1 text-sm text-primary-foreground/90">+{metricDecimal.format(gap)} p.p. względem {runnerUp.model}</p>
+        )}
+      </div>
+      <div className="sm:text-right">
+        <p className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+          {metricDecimal.format(model.f1.mean)}%
+        </p>
+        <p className="mt-1 text-xs text-primary-foreground/90">
+          {dataset} · {SPLIT_TITLES[split]} · {model.n.toLocaleString("pl")} wejść
+        </p>
+      </div>
+    </section>
+  )
 }
 
 function AccuracyChart({ rows }: { rows: ModelSummary[] }) {
   const data = rows.map(row => ({
-    model: row.model, "Trafność": Number(row.accuracy.mean.toFixed(2)),
-    "F1 macro": Number(row.f1.mean.toFixed(2)),
+    model: row.model, "Accuracy": Number(row.accuracy.mean.toFixed(2)),
+    "Macro-F1": Number(row.f1.mean.toFixed(2)),
   }))
   return (
     <ResponsiveContainer width="100%" height={Math.max(230, rows.length * 32 + 70)}>
@@ -88,8 +136,8 @@ function AccuracyChart({ rows }: { rows: ModelSummary[] }) {
         <YAxis type="category" dataKey="model" width={134} tick={{ fontSize: 12 }} interval={0} />
         <Tooltip formatter={(value) => `${value}%`} />
         <Legend />
-        <Bar isAnimationActive={false} dataKey="Trafność" fill="var(--color-chart-1)" radius={4} />
-        <Bar isAnimationActive={false} dataKey="F1 macro" fill="var(--color-chart-3)" radius={4} />
+        <Bar isAnimationActive={false} dataKey="Accuracy" fill="var(--color-chart-1)" radius={4} />
+        <Bar isAnimationActive={false} dataKey="Macro-F1" fill="var(--color-chart-3)" radius={4} />
       </BarChart>
     </ResponsiveContainer>
   )
@@ -102,8 +150,8 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
         <TableRow>
           <TableHead>Dataset</TableHead>
           <TableHead>Model</TableHead>
-          <TableHead className="text-right">Trafność</TableHead>
-          <TableHead className="text-right">F1 macro</TableHead>
+          <TableHead className="text-right">Accuracy</TableHead>
+          <TableHead className="text-right">Macro-F1</TableHead>
           <TableHead className="text-right">n</TableHead>
           <TableHead>Seed</TableHead>
           <TableHead>Przebieg</TableHead>
@@ -121,9 +169,9 @@ function MetricsTable({ rows }: { rows: MetricRow[] }) {
               {(row.f1_macro * 100).toFixed(1)}%
             </TableCell>
             <TableCell className="text-right tabular-nums">{row.n.toLocaleString("pl")}</TableCell>
-            <TableCell>{row.seed ?? "—"}</TableCell>
+            <TableCell>{row.seed ?? "-"}</TableCell>
             <TableCell className="max-w-40 truncate text-xs text-muted-foreground" title={row.run_id ?? undefined}>
-              {row.run_id ?? "Historyczny — bez identyfikatora"}
+              {row.run_id ?? "Historyczny - bez identyfikatora"}
             </TableCell>
           </TableRow>
         ))}
@@ -185,10 +233,18 @@ export function ResultsPage() {
   const datasetRows = metrics.filter(row => row.dataset_id === dataset?.id)
   const [split, setSplit] = useState<string>("test")
   const splitRows = datasetRows.filter(row => row.split === split)
-  const runs = splitRows.flatMap(row => {
-    if (!row.run_id) return []
-    const label = row.seed == null ? row.run_id : `seed ${row.seed}`
-    return [{ value: row.run_id, label: `${modelLabel(row)} · ${label}` }]
+  const runGroups = new Map<string, MetricRow[]>()
+  for (const row of splitRows) {
+    if (!row.run_id) continue
+    const group = runGroups.get(row.run_id)
+    if (group) group.push(row)
+    else runGroups.set(row.run_id, [row])
+  }
+  const runs = Array.from(runGroups, ([value, group]) => {
+    const first = group[0]
+    const seedLabel = first.seed == null ? value : `seed ${first.seed}`
+    const otherModels = group.length > 1 ? ` (+${group.length - 1})` : ""
+    return { value, label: `${modelLabel(first)}${otherModels} · ${seedLabel}` }
   })
   const rows = splitRows.filter(row => runId === "all" || row.run_id === runId)
   const summary = summarizeMetrics(rows)
@@ -198,56 +254,49 @@ export function ResultsPage() {
       <PageHeader
         title="Wyniki modeli"
         featureId="results"
-        description="Trafność i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
+        description="Accuracy i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
       />
-      <div className="mb-4 flex flex-wrap items-end gap-4">
-        <Tabs value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
-          <TabsList aria-label="Język wyników"><TabsTrigger value="en">Angielski</TabsTrigger><TabsTrigger value="pl">Polski</TabsTrigger></TabsList>
+      <div className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
+        <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
+          <Label asChild><span id="results-language-label">Język</span></Label>
+          <TabsList aria-labelledby="results-language-label"><TabsTrigger value="en">Angielski</TabsTrigger><TabsTrigger value="pl">Polski</TabsTrigger></TabsList>
         </Tabs>
-        <OptionSelect label="Dataset" value={dataset?.id ?? ""} options={choices.map(d => ({ value: d.id, label: d.title }))}
+        <OptionSelect label="Zbiór" value={dataset?.id ?? ""} options={choices.map(d => ({ value: d.id, label: d.title }))}
           onChange={value => { setChosenDataset(value); setRunId("all") }} />
         <OptionSelect label="Przebieg" value={runId}
           options={[{ value: "all", label: "Wszystkie zapisane modele" }, ...runs]} onChange={setRunId} />
         <Button variant="outline" onClick={() => void refetch()}>Odśwież wyniki</Button>
+        <Tabs value={split} onValueChange={value => { setSplit(value); setRunId("all") }} className="w-full">
+          <TabsList aria-label="Podział danych">
+            {SPLITS.map(name => <TabsTrigger key={name} value={name}>{SPLIT_TITLES[name]}</TabsTrigger>)}
+          </TabsList>
+        </Tabs>
       </div>
       {isError && <Alert variant="destructive"><AlertDescription>{error.message}</AlertDescription></Alert>}
       {isPending && <p role="status">Ładowanie zapisanych metryk…</p>}
       {!isPending && !isError && !rows.length && <p className="mb-4 text-sm text-muted-foreground">Brak zapisanych metryk dla wybranego datasetu i podziału.</p>}
-      <Tabs value={split} onValueChange={value => { setSplit(value); setRunId("all") }} className="mb-4">
-        <TabsList>
-          {SPLITS.map((name) => (
-            <TabsTrigger key={name} value={name}>
-              {name}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
-      <p className="mb-4 text-sm text-muted-foreground">
-        Model większościowy zawsze wybiera klasę najczęstszą w danych treningowych, niezależnie od tekstu.
-        To punkt odniesienia: pokazuje, ile można osiągnąć samym zgadywaniem dominującej klasy.
-      </p>
-      <div className="mb-8 grid gap-4 2xl:grid-cols-2">
-        <Card>
+      {summary[0] && dataset && (
+        <LeadingModel model={summary[0]} runnerUp={summary[1]} dataset={dataset.title} split={split} />
+      )}
+      <div className="mb-8 grid grid-cols-1 gap-4 2xl:grid-cols-2">
+        <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>Trafność i F1 macro — {dataset?.title}</CardTitle>
-            <CardDescription>Podział: {split}</CardDescription>
+            <CardTitle className="flex items-center gap-1">
+              Tabela metryk
+              <InfoPopover label="Jak czytać tabelę metryk">
+                <p>Dla kilku treningów podajemy średnią ± odchylenie standardowe. Litera n oznacza liczbę przykładów w wybranym podziale.</p>
+                <p>Model większościowy wybiera najczęstszą klasę z danych treningowych.</p>
+              </InfoPopover>
+            </CardTitle>
+            {dataset?.id === "sst2" && split === "test" && (
+              <CardDescription>Test SST-2 to oficjalna walidacja GLUE.</CardDescription>
+            )}
           </CardHeader>
           <CardContent>
-            {summary.length > 0 && <AccuracyChart rows={summary} />}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Tabela metryk</CardTitle>
-            <CardDescription>
-              Dla kilku treningów podajemy średnią ± odchylenie standardowe. n to liczba przykładów w wybranym podziale. Test SST-2 to oficjalna walidacja GLUE.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <SimpleTable rows={summary} columns={[
+            <SimpleTable rows={summary} highlightFirstRow columns={[
               { header: "Model", cell: row => row.model },
-              { header: "Trafność", cell: row => metricText(row.accuracy), numeric: true },
-              { header: "F1 macro", cell: row => metricText(row.f1), numeric: true },
+              { header: "Accuracy", cell: row => <ModelMetric metric={row.accuracy} />, numeric: true },
+              { header: "Macro-F1", cell: row => <ModelMetric metric={row.f1} bar />, numeric: true },
               { header: "n", cell: row => row.n.toLocaleString("pl"), numeric: true },
               { header: "Treningi", cell: row => row.count, numeric: true },
             ]} />
@@ -257,9 +306,18 @@ export function ResultsPage() {
             </details>}
           </CardContent>
         </Card>
+        <Card className="min-w-0">
+          <CardHeader>
+            <CardTitle>Accuracy i macro-F1 · {dataset?.title}</CardTitle>
+            <CardDescription>{SPLIT_TITLES[split]}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {summary.length > 0 && <AccuracyChart rows={summary} />}
+          </CardContent>
+        </Card>
       </div>
       {dataset && <>
-        <h2 className="mb-2 font-heading text-lg font-semibold">Wykresy uzupełniające — {dataset.title}</h2>
+        <h2 className="mb-2 font-heading text-lg font-semibold">Wykresy uzupełniające - {dataset.title}</h2>
         <p className="mb-4 text-sm text-muted-foreground">
           W macierzy pomyłek każdy wiersz pokazuje, jak model sklasyfikował przykłady z danej klasy.
           Wykresy etapu 3 korzystają z zapisanych wyników testowych.

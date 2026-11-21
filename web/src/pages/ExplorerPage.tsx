@@ -47,14 +47,16 @@ export function ExplorerPage() {
       <PageHeader title="Eksplorator" featureId="explorer"
         description="Wybierz język danych, zadanie, dataset, model i metodę wyjaśnienia." />
       <div className="mb-4 flex flex-wrap gap-4">
-        <Tabs value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null) }}>
-          <TabsList aria-label="Język danych">
+        <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null) }}>
+          <Label asChild><span id="explorer-language-label">Język</span></Label>
+          <TabsList aria-labelledby="explorer-language-label">
             <TabsTrigger value="en">Angielski</TabsTrigger>
             <TabsTrigger value="pl">Polski</TabsTrigger>
           </TabsList>
         </Tabs>
-        <Tabs value={taskType} onValueChange={value => { setTaskType(value as TaskType); setChosenDataset(null) }}>
-          <TabsList aria-label="Zadanie">
+        <Tabs className="gap-1.5" value={taskType} onValueChange={value => { setTaskType(value as TaskType); setChosenDataset(null) }}>
+          <Label asChild><span id="explorer-task-label">Zadanie</span></Label>
+          <TabsList aria-labelledby="explorer-task-label">
             <TabsTrigger value="sentiment">Sentyment</TabsTrigger>
             <TabsTrigger value="nli">NLI</TabsTrigger>
           </TabsList>
@@ -113,7 +115,7 @@ function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: Model
         <div className="grid gap-4 md:grid-cols-2">
           <OptionSelect label="Metoda wyjaśnienia" value={method?.id ?? ""}
             options={methodOptions(modelMethods)} onChange={value => { setChosenMethodId(value); run.reset() }}
-            placeholder="Tylko predykcja — brak dostępnej metody" />
+            placeholder="Tylko predykcja - brak dostępnej metody" />
           <div className="flex flex-col gap-3"><Label>Top-k cech: {topK}</Label>
             <Slider min={5} max={30} step={1} value={[topK]} onValueChange={([value]) => setTopK(value)} disabled={!method} />
           </div>
