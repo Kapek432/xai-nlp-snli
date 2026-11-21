@@ -128,7 +128,7 @@ W tabelach wyników podajemy średnią i próbne odchylenie standardowe z trzech
 
 **Główna myśl:** W EN korzyść z B jest wyraźna w badanych wariantach.
 
-Dla SST-2 wyniki embeddingów są dość bliskie; fastText i scratch osiągają około 84% macro-F1. W SNLI najlepszy średni wynik zbadanych BiLSTM ma B/GloVe: 74,66%. Wszystkie warianty B przewyższają odpowiadające im A. Liczba parametrów uwzględnia embeddingi i może się różnić po doborze rozmiaru modelu.
+Dla SST-2 wyniki embeddingów są dość bliskie; fastText i scratch osiągają około 84% macro-F1. W SNLI najlepszy średni wynik zbadanych BiLSTM ma B/GloVe: 74,66%. Wszystkie warianty B przewyższają odpowiadające im A. Różnice średniego macro-F1 wynoszą 6,05 p.p. dla fastText, 9,41 p.p. dla GloVe i 7,54 p.p. dla scratch. To porównanie całych wariantów, których hiperparametry dobierano osobno w tym samym budżecie; nie izoluje wpływu pojedynczej operacji. Liczba parametrów uwzględnia embeddingi i może się różnić po doborze rozmiaru modelu.
 
 **Uwaga do interpretacji:** Nie wybieramy modelu po wyniku testu; tabela opisuje zaplanowane konfiguracje i ich końcowe pomiary.
 

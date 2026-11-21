@@ -212,6 +212,9 @@ Transformery & 4 & $4\times8=32$ & $4\times3=12$ \\
 \begin{frame}{BiLSTM: wyniki testowe EN}
 \centering\footnotesize
 \input{generated/bilstm_en.tex}
+\begin{exampleblock}{SNLI: B przewyższa A przy każdej inicjalizacji}
+Macro-F1 rośnie o \textbf{6,05 p.p. dla fastText}, \textbf{9,41 p.p. dla GloVe} i \textbf{7,54 p.p. dla scratch}. Najwyższą średnią osiąga B/GloVe: 74,66\%.
+\end{exampleblock}
 \smallnote{Średnia $\pm$ SD z seedów 42/43/44. Parametry obejmują embeddingi; wybrane rozmiary modeli mogą się różnić. SST-2: $n=872$, SNLI: $n=9824$.}
 \end{frame}
 % slide: bilstm-pl
