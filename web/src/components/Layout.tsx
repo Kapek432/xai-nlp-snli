@@ -58,7 +58,8 @@ function NavEntry({ item, compact }: { item: NavItem; compact: boolean }) {
         compact ? "max-w-0 opacity-0 max-lg:sr-only" : "max-w-48 opacity-100",
       )}>{item.label}</span>
       {!compact && feature && feature.status === "locked" && (
-        <StageBadge stage={feature.stage} status={feature.status} />
+        <StageBadge stage={feature.stage} status={feature.status}
+          className="shrink-0 border-current/40 bg-white/5 text-inherit" />
       )}
     </NavLink>
   )
