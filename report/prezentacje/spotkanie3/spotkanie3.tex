@@ -108,7 +108,7 @@ W każdym zbiorze wszystkie metody porównujemy na tych samych \textbf{250 wejś
 
 % slide: ig-diagnostic-purpose
 \begin{frame}{Kontrola IG: czy możemy ufać policzonym wkładom?}
-IG przybliża całkę za pomocą skończonej liczby obliczeń gradientu. Zbyt mała dokładność może zmienić wkłady słów i ich kolejność.
+Wariant B osobno koduje oba zdania i porównuje ich wektory. Sprawdzamy, czy IG dla tej konstrukcji liczy stabilne wkłady, zanim ocenimy ich wierność.
 \begin{enumerate}
 \item \textbf{Sprawdzamy implementację:} nasze IG i Captum powinny dać zgodne atrybucje przy identycznych ustawieniach.
 \item \textbf{Sprawdzamy sumę:} wkłady powinny odtwarzać zmianę logitu między odniesieniem a wejściem.
@@ -328,6 +328,18 @@ Gdy warunki są spełnione, bierzemy wynik z większej liczby punktów. W przeci
 5 przypadków nie spełniło kryteriów numerycznych, 4 przekroczyły limit czasu. Nie zastępujemy braków zerami.
 \end{alertblock}
 \smallnote{12 różnych par walidacyjnych ocenianych przez wiele modeli. Porównania metod ograniczamy do tych samych zaakceptowanych wejść danego modelu.}
+\end{frame}
+% slide: ig-failure-causes
+\begin{frame}{Dlaczego kontrola IG może się nie powieść?}
+\begin{itemize}
+\item \textbf{Za mało punktów całkowania:} gradient może szybko zmieniać się na drodze od odniesienia do wejścia. Przybliżenie pomija te zmiany; suma lub wkłady słów nie spełniają progów.
+\item \textbf{Załamania pochodnej w B:} głowica używa $|u-v|$. Gdy składowa $u-v$ zmienia znak, pochodna może się gwałtownie zmienić i utrudnić całkowanie.
+\item \textbf{Wyczerpany budżet:} dokładniejsze obliczenia, zwłaszcza dla długich par, mogą przekroczyć 180 s. Timeout oznacza brak rozstrzygnięcia w tym czasie.
+\end{itemize}
+\begin{alertblock}{Co wiemy, a czego nie rozstrzygnęliśmy?}
+Odnotowaliśmy 5 niezaliczonych kontroli numerycznych i 4 timeouty. Powyższe mechanizmy są możliwymi przyczynami, nie diagnozą każdego przypadku.
+\end{alertblock}
+\smallnote{Nie oznacza to błędnej predykcji ani braku możliwości wyjaśnienia modelu. Nie mamy zaakceptowanego IG przy tych ustawieniach i limitach.}
 \end{frame}
 % slide: metrics
 \begin{frame}{Jak mierzymy wierność wyjaśnień?}

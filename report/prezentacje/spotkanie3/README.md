@@ -1,11 +1,11 @@
 # Spotkanie 3 - materiały
 
-Prezentacja postępu badań: 44 slajdy w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
+Prezentacja postępu badań: 45 slajdów w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
 
 - `spotkanie3.pdf` - wersja do wyświetlenia.
 - `spotkanie3.tex` - edytowalne źródło prezentacji.
 - `Spotkanie3 - outline.md` - kolejność i główna myśl każdego slajdu.
-- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 44 slajdów, interpretacje liczb i granice wniosków.
+- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 45 slajdów, interpretacje liczb i granice wniosków.
 - `Spotkanie3 - źródła i mapa kodu.md` - powiązanie slajdów z wynikami i implementacją.
 - `generated/` - wspólne tabele prezentacji i raportu, mapy atrybucji oraz manifest źródeł.
 - `figures/slides/` - wykresy porównawcze do slajdów (PDF i PNG).
@@ -28,13 +28,13 @@ Slajdy 19-22 tworzą osobną sekwencję: punkt odniesienia i intuicja IG, zupeł
 
 Pełna ocena XAI Transformerów jest dostępna dla SST-2, PolEmo2, SNLI i CDSC-E. Dowody importu oraz analizy są w `results/`.
 
-BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele daje 90 przypadków model-wejście, z których 81 spełniło kryteria IG. Nie jest to reprezentatywny test jakości XAI. Slajdy 35-39 są ilustracją na jednym seedzie treningu i jawnie wskazanej próbie. SST-2: slajdy 25-26 korzystają z tych samych 250 wejść, a pasma są warunkowymi, punktowymi przedziałami bootstrap. Pozostałe seedy pozostają dostępne w pełnych źródłach.
+BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele daje 90 przypadków model-wejście, z których 81 spełniło kryteria IG. Nie jest to reprezentatywny test jakości XAI. Slajdy 36-40 są ilustracją na jednym seedzie treningu i jawnie wskazanej próbie. SST-2: slajdy 26-27 korzystają z tych samych 250 wejść, a pasma są warunkowymi, punktowymi przedziałami bootstrap. Pozostałe seedy pozostają dostępne w pełnych źródłach.
 
 ## Wyniki Transformerów i synteza
 
-Slajdy 25-32 pokazują wyniki Transformerów. Slajdy 33-34 zestawiają liderów metryk przy usuwaniu oraz zmianę średnich LIME po maskowaniu. Pokazane ustawienie to 250 wspólnych wejść na zbiór, trening 42, seed metod losowych 101 i próg 20% dla tabel.
+Slajdy 26-33 pokazują wyniki Transformerów. Slajdy 34-35 zestawiają liderów metryk przy usuwaniu oraz zmianę średnich LIME po maskowaniu. Pokazane ustawienie to 250 wspólnych wejść na zbiór, trening 42, seed metod losowych 101 i próg 20% dla tabel.
 
-Slajdy 40-41 podsumowują metody XAI po pokazaniu wyników i map atrybucji. Slajd 40 liczy wyniki lepsze od rankingu losowego oraz pierwsze miejsca w ośmiu ustawieniach testowych Transformerów. Slajd 41 pokazuje liderów na czterech ustawieniach diagnostycznych BiLSTM B/fastText, po sześć par walidacyjnych na zbiór. W obu tabelach próg to 20%, trening 42 i seed metod losowych 101.
+Slajdy 41-42 podsumowują metody XAI po pokazaniu wyników i map atrybucji. Slajd 41 liczy wyniki lepsze od rankingu losowego oraz pierwsze miejsca w ośmiu ustawieniach testowych Transformerów. Slajd 42 pokazuje liderów na czterech ustawieniach diagnostycznych BiLSTM B/fastText, po sześć par walidacyjnych na zbiór. W obu tabelach próg to 20%, trening 42 i seed metod losowych 101.
 
 ## Odtworzenie
 
@@ -64,11 +64,11 @@ Slajd 17 porównuje średnie testowe macro-F1 Transformera i najwyższy raportow
 
 ## Opisy wykresów i wnioski
 
-Slajdy 25-26 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`.
+Slajdy 26-27 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określające próbę i ustawienia. Plan mówienia rozdziela czytanie osi, odczyt danych, wniosek i ograniczenia. Wnioski liczbowe odnoszą się do wspólnego progu 20%, treningu 42 i seeda metod losowych 101; nie są rankingiem całych populacji ani wyborem optymalnego progu na teście. SST-2 zachowuje warunkowe przedziały po 250 tekstach, a BiLSTM B opis małej próby sześciu par. Liczby i fingerprinty źródeł: `generated/plot_commentary.json`.
 
 ## Aktualizacja aplikacji
 
-Slajd 42 pokazuje 12 Transformerów EN/PL, BiLSTM A i B dla SNLI i CDSC-E (fastText, seed 42), porównanie metod oraz comp./suff. pojedynczego przykładu przez usuwanie lub maskowanie słów. Zakładka „Wierność” pokazuje zapisane krzywe testowe Transformerów na czterech zbiorach. „Wyniki modeli” obejmują 57 treningów końcowych i nowe wykresy. Stan rejestru aplikacji zapisano w `generated/application_status.json`.
+Slajd 43 pokazuje 12 Transformerów EN/PL, BiLSTM A i B dla SNLI i CDSC-E (fastText, seed 42), porównanie metod oraz comp./suff. pojedynczego przykładu przez usuwanie lub maskowanie słów. Zakładka „Wierność” pokazuje zapisane krzywe testowe Transformerów na czterech zbiorach. „Wyniki modeli” obejmują 57 treningów końcowych i nowe wykresy. Stan rejestru aplikacji zapisano w `generated/application_status.json`.
 
 ## Raport i weryfikacja
 
@@ -85,3 +85,5 @@ Doprecyzowano ograniczenie podziału SST-2 względem fraz źródłowych zdań or
 ## Cel diagnostyki IG i dobór sześciu par
 
 Slajdy 7-8 wyjaśniają cel kontroli obliczeń IG oraz dobór sześciu par walidacyjnych według rang długości, bez selekcji po klasie lub wyniku. Liczba sześć jest wyborem budżetu diagnostycznego, nie gwarancją reprezentatywności. Notatki rozdzielają 12 różnych par, 90 ocen model-wejście i 81 zaakceptowanych obliczeń.
+
+Slajd 7 uzasadnia osobną diagnostykę wariantu B przed oceną wierności. Slajd 24 rozdziela możliwe trudności całkowania, załamania pochodnej w abs(u-v) i przekroczenie czasu; nie przypisuje niepotwierdzonej przyczyny poszczególnym przypadkom.
