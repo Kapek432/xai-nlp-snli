@@ -106,6 +106,34 @@ W każdym zbiorze wszystkie metody porównujemy na tych samych \textbf{250 wejś
 \smallnote{Na ilustracyjnych wykresach B/fastText, seed 42: $n=6$ osobno dla SNLI i CDSC-E.}
 \end{frame}
 
+% slide: ig-diagnostic-purpose
+\begin{frame}{Kontrola IG: czy możemy ufać policzonym wkładom?}
+IG przybliża całkę za pomocą skończonej liczby obliczeń gradientu. Zbyt mała dokładność może zmienić wkłady słów i ich kolejność.
+\begin{enumerate}
+\item \textbf{Sprawdzamy implementację:} nasze IG i Captum powinny dać zgodne atrybucje przy identycznych ustawieniach.
+\item \textbf{Sprawdzamy sumę:} wkłady powinny odtwarzać zmianę logitu między odniesieniem a wejściem.
+\item \textbf{Sprawdzamy stabilność:} po zwiększeniu liczby punktów całkowania wkłady słów powinny przestać wyraźnie się zmieniać.
+\end{enumerate}
+\begin{alertblock}{Co oznacza niezaliczona kontrola?}
+Wkłady są nadal niestabilne lub obliczenia nie skończyły się w limicie czasu. Nie używamy takiego IG do porównania metod na tej parze.
+\end{alertblock}
+\smallnote{To kontrola obliczeń dla BiLSTM B. Nie mierzy accuracy ani zgodności zaznaczeń z oceną człowieka. Szczegółowe progi i wyniki pokażemy dalej.}
+\end{frame}
+% slide: ig-six-pairs
+\begin{frame}{Dlaczego diagnostyka BiLSTM B obejmuje po 6 par?}
+\begin{block}{Mała próba o różnych długościach}
+Wybieramy 6 par walidacyjnych według równomiernie rozmieszczonych rang długości, od najkrótszej do najdłuższej. Dobór nie używa klasy, predykcji ani wyniku IG.
+\end{block}
+\begin{itemize}
+\item \textbf{Cel:} sprawdzić obliczenia na krótkich i długich wejściach. Liczba 6 jest wyborem budżetu, nie wynikiem analizy mocy statystycznej.
+\item \textbf{Koszt:} do 4096 punktów całkowania i 180 s na przypadek. Każdy model zbioru otrzymuje te same pary.
+\item \textbf{Zakres:} 5 wariantów $\times$ 3 seedy $\times$ 6 par $=90$ przypadków, ale tylko 12 różnych par: 6 SNLI i 6 CDSC-E.
+\end{itemize}
+\begin{exampleblock}{Jak czytać późniejsze wyniki?}
+81/90 oznacza zaakceptowane obliczenia IG. Porównanie metod na 3-6 wspólnych parach na model jest ilustracją, nie rankingiem dla całego zbioru.
+\end{exampleblock}
+\end{frame}
+
 \section{Modele i wyniki predykcji}
 % slide: architecture
 \begin{frame}{BiLSTM: reprezentacja tekstu i pary NLI}

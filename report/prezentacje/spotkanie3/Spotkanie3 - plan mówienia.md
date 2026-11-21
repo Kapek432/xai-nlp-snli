@@ -1,16 +1,10 @@
 # Spotkanie 3 - plan mówienia
 
-Notatki odpowiadają 42 slajdom AGH 16:9 i obejmują wyniki XAI czterech zbiorów.
-
-## Przed prezentacją
-
-- Sprawdzić wspólne wejścia, seedy, wielkości prób i niepewność; zachować polskie opisy wykresów.
-
 ## 1. Tytuł
 
 **Główna myśl:** Przejście od fundamentu do pomiarów.
 
-Przypominamy temat projektu i autorów. W poprzedniej prezentacji przedstawialiśmy dane, literaturę i modele bazowe; teraz pokazujemy wytrenowane modele oraz rzeczywiste wyniki metod XAI. Materiał jest prezentacją postępu: obejmuje ocenę XAI czterech zbiorów, a zakres kontroli numerycznych różni się między BiLSTM B i Transformerami.
+Przypominamy temat projektu i autorów. W poprzedniej prezentacji przedstawialiśmy dane, literaturę i modele bazowe; teraz pokazujemy wytrenowane modele oraz rzeczywiste wyniki metod XAI. Materiał obejmuje ocenę XAI czterech zbiorów.
 
 **Uwaga do interpretacji:** Zapowiadamy rozdzielenie jakości modelu, poprawności obliczeń i wierności wyjaśnienia.
 
@@ -19,8 +13,6 @@ Przypominamy temat projektu i autorów. W poprzedniej prezentacji przedstawiali�
 **Główna myśl:** Sześć części wystąpienia.
 
 Najpierw krótko przypominamy cel i stan prac. Następnie omawiamy jakość modeli, wspólny protokół metod XAI, kontrolę numeryczną IG i wyniki porównania. Następnie pokazujemy aktualizację aplikacji. Na końcu wskazujemy ograniczenia i zadania do domknięcia.
-
-**Uwaga do interpretacji:** Nie powtarzamy całego przeglądu literatury z poprzedniego spotkania.
 
 ## 3. Od jakości predykcji do wierności wyjaśnień
 
@@ -44,7 +36,7 @@ Przedstawiamy jakość modeli i ocenę ich wyjaśnień dla SST-2, PolEmo2, SNLI 
 
 Accuracy i macro-F1 każdego wytrenowanego modelu obliczamy na całym teście właściwego zbioru: SST-2 na 872 przykładach, SNLI na 9824, PolEmo2 na 722 i CDSC-E na 1000. SST-2 wykorzystuje publiczną walidację GLUE w roli testu. Podane liczby są liczebnościami testu na jeden model.
 
-Każdy z trzech końcowych seedów oceniamy na tych samych wejściach testowych. Potem liczymy średnią i SD z wyników trzech modeli. Nie oznacza to trzykrotnie większej liczby różnych tekstów. Przykładowo DistilBERT dla SST-2 oceniamy trzy razy na tych samych 872 wejściach, a nie na 2616 różnych wejściach.
+Każdy z trzech końcowych seedów oceniamy na tych samych wejściach testowych. Potem liczymy średnią i SD z wyników trzech modeli.
 
 **Uwaga do interpretacji:** Małe liczby 250 i 6 z kolejnego slajdu dotyczą oceny wyjaśnień, a nie obliczania jakości klasyfikacji na tym slajdzie.
 
@@ -60,7 +52,27 @@ IG spełniło kryteria w 81 z tych 90 przypadków, a 9 jest niedostępnych. Na d
 
 **Uwaga do interpretacji:** Nie oceniamy całego projektu „na sześciu przykładach”. To tylko mała diagnostyka B; jakość modeli pochodzi z pełnych testów, a porównania XAI SST-2, PolEmo2, SNLI i CDSC-E ze wspólnych 250 wejść w każdym zbiorze.
 
-## 7. BiLSTM: reprezentacja tekstu i pary NLI
+## 7. Kontrola IG: czy możemy ufać policzonym wkładom?
+
+**Główna myśl:** Zanim ocenimy wyjaśnienie, sprawdzamy, czy jego wartości zostały obliczone wystarczająco dokładnie.
+
+IG sumuje ważone gradienty na drodze od punktu odniesienia do wejścia. Liczymy tylko skończoną liczbę punktów tej drogi, więc otrzymujemy przybliżenie. Wkład słowa może wyglądać wiarygodnie na kolorowej mapie, a mimo to zmieniać się po dokładniejszym całkowaniu. Dlatego osobno sprawdzamy zgodność własnej implementacji z Captum, zupełność oraz stabilność wkładów przy zwiększaniu liczby punktów.
+
+Przykład rachunkowy: jeśli zmiana logitu wynosi 3, a suma wkładów 2,98, błąd sumy wynosi 0,02. To przekracza używany tutaj próg 0,01. Nawet suma równa 3 nie wystarcza: jeden wkład może być zawyżony, drugi zaniżony, a błędy mogą się znieść. Stąd dodatkowa kontrola zmian każdego słowa. Dokładne progi i drabinę punktów omawiamy w dalszej części prezentacji.
+
+Niezaliczenie kontroli nie oznacza błędnej klasyfikacji. Oznacza brak zaakceptowanego wyniku numerycznego IG w przyjętym budżecie. W tej diagnostyce 5 przypadków nie spełniło kryteriów numerycznych, a 4 przekroczyły czas. Dla danego modelu wszystkie metody porównujemy na tej samej pozostałej podpróbie. Sama poprawność numeryczna nie dowodzi wierności ani zgodności z człowiekiem.
+
+## 8. Dlaczego diagnostyka BiLSTM B obejmuje po 6 par?
+
+**Główna myśl:** Sześć to rozmiar celowej próby do kontroli obliczeń, nie liczba przykładów wystarczająca do ogólnej oceny metod XAI.
+
+Najpierw usuwamy powtórzone wejścia i porządkujemy niepuste pary walidacyjne według długości tokenizacji BiLSTM. Wybieramy sześć równomiernie rozmieszczonych rang, łącznie z najkrótszą i najdłuższą parą. Długość pary uwzględnia obie części i separator. Dobór nie korzysta z etykiety, poprawności predykcji ani wcześniejszego wyniku IG; nie wymusza też równowagi klas. Dzięki temu kontrola obejmuje różne długości, zamiast ograniczać się do kilku wygodnych krótkich zdań.
+
+Rozmiar próby jest wyborem budżetu diagnostycznego. Nie ma matematycznej reguły, że sześć par wystarcza, ani analizy mocy uzasadniającej reprezentatywność. Każdy przypadek może wymagać do 4096 punktów całkowania, a limit wynosi 180 sekund. Dla 90 przypadków sam ten limit daje łącznie do 4,5 godziny, bez dodatkowych kosztów przygotowania. To wyjaśnia koszt kontroli, a nie stanowi pomiaru rzeczywistego czasu.
+
+Trzy warianty SNLI i dwa CDSC-E, każdy z trzema seedami, dają 15 modeli. Każdy model otrzymuje te same sześć par swojego zbioru: 90 ocen, lecz 12 różnych par. Po akceptacji 81 ocen pozostaje od 3 do 6 wspólnych wejść na model. Wykresy B/fastText z seedem 42 pokazują po 6 par. Traktujemy je jako ilustrację zachowania tych modeli, bez uogólniania rankingu metod na populację. Główne porównania Transformerów nadal obejmują po 250 wspólnych wejść testowych w każdym zbiorze.
+
+## 9. BiLSTM: reprezentacja tekstu i pary NLI
 
 **Główna myśl:** Co faktycznie zmienia wariant B?
 
@@ -78,7 +90,7 @@ Porównujemy inicjalizacje scratch, GloVe i fastText. Hiperparametry A i B wybie
 
 **Uwaga do interpretacji:** Nie nazywamy B dowodem poprawnego rozumowania; lepszy wynik klasyfikacji nie wyklucza artefaktów.
 
-## 8. Skąd 15 wariantów BiLSTM?
+## 10. Skąd 15 wariantów BiLSTM?
 
 **Główna myśl:** Piętnaście to suma kombinacji zbioru, kodowania i embeddingów.
 
@@ -88,7 +100,7 @@ Każdy z tych 15 wariantów powtarzamy z trzema seedami treningu: 42, 43 i 44. O
 
 **Uwaga do interpretacji:** Wariant to nie pojedynczy trening i nie pojedynczy zestaw hiperparametrów z siatki strojenia. Każdy wariant najpierw przechodzi osobny dobór ustawień.
 
-## 9. Skąd 12 treningów Transformerów?
+## 11. Skąd 12 treningów Transformerów?
 
 **Główna myśl:** Cztery zadania ze zbiorami razy trzy seedy dają dwanaście dostrojonych modeli.
 
@@ -98,7 +110,7 @@ Seed ustawia generator losowy, który wpływa m.in. na inicjalizację uczonych p
 
 **Uwaga do interpretacji:** Dwa modele bazowe nie oznaczają dwóch wspólnych klasyfikatorów dla wszystkich zbiorów. Każdy zbiór ma własne dostrojone wagi.
 
-## 10. Strojenie a treningi końcowe
+## 12. Strojenie a treningi końcowe
 
 **Główna myśl:** Próby strojenia wybierają ustawienia, a treningi końcowe mierzą wynik po tym wyborze.
 
@@ -110,7 +122,7 @@ W tabelach wyników podajemy średnią i próbne odchylenie standardowe z trzech
 
 **Uwaga do interpretacji:** Jedna próba strojenia lub trening końcowy może obejmować wiele epok. Liczby 16, 8, 45 i 12 nie są liczbami epok ani zadań XAI.
 
-## 11. BiLSTM: wyniki testowe EN
+## 13. BiLSTM: wyniki testowe EN
 
 **Główna myśl:** W EN korzyść z B jest wyraźna w badanych wariantach.
 
@@ -118,7 +130,7 @@ Dla SST-2 wyniki embeddingów są dość bliskie; fastText i scratch osiągają 
 
 **Uwaga do interpretacji:** Nie wybieramy modelu po wyniku testu; tabela opisuje zaplanowane konfiguracje i ich końcowe pomiary.
 
-## 12. BiLSTM: wyniki testowe PL
+## 14. BiLSTM: wyniki testowe PL
 
 **Główna myśl:** Na CDSC-E wariant B wyraźnie przewyższa A przy obu inicjalizacjach embeddingów.
 
@@ -128,7 +140,7 @@ Dopiero potem omawiamy inicjalizację embeddingów. Na CDSC-E B/scratch ma wyżs
 
 **Uwaga do interpretacji:** To duża zaobserwowana różnica jakości wariantów po osobnym strojeniu w takim samym budżecie, a nie wynik testu istotności ani izolowany dowód korzyści z pojedynczego bloku cech. Nie przypisujemy różnicy samemu językowi polskiemu.
 
-## 13. NLI: różnica B minus A
+## 15. NLI: różnica B minus A
 
 **Główna myśl:** Różnice liczymy po tych samych seedach.
 
@@ -136,7 +148,7 @@ Od wyniku B odejmujemy wynik A osobno dla seedów 42, 43 i 44, a dopiero potem o
 
 **Uwaga do interpretacji:** Nie odejmujemy odchyleń standardowych i nie ogłaszamy istotności statystycznej na podstawie samych średnich.
 
-## 14. Transformery: wyniki testowe EN/PL
+## 16. Transformery: wyniki testowe EN/PL
 
 **Główna myśl:** Wszystkie modele transformerowe są już wytrenowane.
 
@@ -144,7 +156,7 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Uwaga do interpretacji:** Wyższa jakość predykcji nie oznacza automatycznie bardziej wiernych wyjaśnień.
 
-## 15. Transformer a najlepszy model bez Transformera
+## 17. Transformer a najlepszy model bez Transformera
 
 **Główna myśl:** Transformery przewyższają najwyższy odnotowany wynik bez Transformera w każdym zbiorze pod względem średniego macro-F1.
 
@@ -160,7 +172,7 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Przejście:** Lepsza jakość predykcji nie mówi jeszcze, czy metoda XAI wiernie opisuje model. Dlatego przechodzimy do wspólnego protokołu porównania wyjaśnień.
 
-## 16. Jak porównujemy metody XAI?
+## 18. Jak porównujemy metody XAI?
 
 **Główna myśl:** Każda metoda wskazuje ważne słowa. Sprawdzamy jej ranking, mierząc reakcję tego samego modelu po zmianie tekstu.
 
@@ -188,7 +200,7 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Uwaga do interpretacji:** Wspólny protokół umożliwia porównanie metod, ale nie gwarantuje, że ich rankingi są wierne. Szczególnie attention rollout nie jest sam w sobie wyjaśnieniem przyczynowym konkretnej klasy. Kontrolę poprawności obliczeń i pomiar wierności omawiamy oddzielnie.
 
-## 17. IG: od punktu odniesienia do wkładu słowa
+## 19. IG: od punktu odniesienia do wkładu słowa
 
 **Główna myśl:** IG przypisuje wkłady do zmiany wyniku względem wybranego odniesienia.
 
@@ -202,7 +214,7 @@ Wyjaśniamy ustaloną klasę c przewidzianą na oryginalnym wejściu. W tej diag
 
 **Uwaga do interpretacji:** To objaśnienie IG i wyboru odniesienia. Kontrole na kolejnych slajdach dotyczą konkretnej diagnostyki BiLSTM B.
 
-## 18. Kontrola 1: czy suma wkładów się zgadza?
+## 20. Kontrola 1: czy suma wkładów się zgadza?
 
 **Główna myśl:** Suma atrybucji powinna odtwarzać różnicę logitu między wejściem a odniesieniem.
 
@@ -216,7 +228,7 @@ Idealna własność IG dotyczy całki. W kodzie całkę przybliżamy skończoną
 
 **Uwaga do interpretacji:** Przykład 2 → 5 i suma 2,98 objaśniają wzór; nie są pomiarem z naszych modeli ani dowodem jakości wyjaśnień.
 
-## 19. BiLSTM B: czy nasze IG zgadza się z Captum?
+## 21. BiLSTM B: czy nasze IG zgadza się z Captum?
 
 **Główna myśl:** Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
 
@@ -238,7 +250,7 @@ Obie implementacje mogą zgodnie przybliżać całkę zbyt małą liczbą punkt�
 
 **Uwaga do interpretacji:** Zgodność implementacji nie oznacza jeszcze zbieżności przybliżenia ani wierności rankingu słów.
 
-## 20. BiLSTM B: czy wynik IG stabilizuje się?
+## 22. BiLSTM B: czy wynik IG stabilizuje się?
 
 **Główna myśl:** Akceptujemy wynik dopiero po sprawdzeniu sumy i stabilności poszczególnych wkładów.
 
@@ -256,7 +268,7 @@ Pozostałe kontrole obejmują zgodność wyjściowego logitu przy zmianie precyz
 
 **Uwaga do interpretacji:** Również zaakceptowany wynik numeryczny wymaga osobnej oceny wierności metodami perturbacyjnymi.
 
-## 21. BiLSTM B: dostępność zaakceptowanych IG
+## 23. BiLSTM B: dostępność zaakceptowanych IG
 
 **Główna myśl:** Braki IG są częścią wyniku.
 
@@ -264,7 +276,7 @@ Z 90 zaplanowanych przypadków model-wejście, opartych na 12 różnych parach w
 
 **Uwaga do interpretacji:** Nie zastępujemy braków zerowymi atrybucjami. Wyniki po wykluczeniu przypadków są warunkowe i wykluczenia mogą być systematyczne.
 
-## 22. Jak mierzymy wierność wyjaśnień?
+## 24. Jak mierzymy wierność wyjaśnień?
 
 **Główna myśl:** Dwie metryki odpowiadają na różne pytania.
 
@@ -272,7 +284,7 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Uwaga do interpretacji:** Delete usuwa słowa, a mask pozostawia znaczniki w ich miejscach. W modelu BiLSTM jest to <unk>, a nie specjalny token Transformerów.
 
-## 23. SST-2 / DistilBERT: usuwanie słów
+## 25. SST-2 / DistilBERT: usuwanie słów
 
 **Główna myśl:** W tym ustawieniu LIME i SHAP wyraźnie przewyższają losowy ranking w obu metrykach.
 
@@ -286,7 +298,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Uwaga do interpretacji:** Pasma to punktowe, warunkowe 95-procentowe przedziały bootstrap po tekstach. Nie obejmują zmienności między treningami i nie są testem całych krzywych. 20% jest wspólnym progiem ilustracyjnym, nie dobranym na teście optimum.
 
-## 24. SST-2 / DistilBERT: maskowanie słów
+## 26. SST-2 / DistilBERT: maskowanie słów
 
 **Główna myśl:** Ten sam ranking otrzymuje inne wartości wierności po zmianie usuwania na maskowanie.
 
@@ -300,7 +312,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Uwaga do interpretacji:** Również tutaj pasma są punktowe i warunkowe względem modelu oraz seeda metody. Nie wyprowadzamy uniwersalnego rankingu z jednego progu i checkpointu.
 
-## 25. PolEmo2 / HerBERT: usuwanie słów
+## 27. PolEmo2 / HerBERT: usuwanie słów
 
 **Główna myśl:** Przy usuwaniu 20% słów LIME ma najwyższe comp., a SHAP najniższe suff. na pokazanym checkpointcie.
 
@@ -312,7 +324,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 26. PolEmo2 / HerBERT: maskowanie słów
+## 28. PolEmo2 / HerBERT: maskowanie słów
 
 **Główna myśl:** Maskowanie zmienia wartości i kolejność metod nawet przy tych samych tekstach oraz rankingach słów.
 
@@ -324,7 +336,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
-## 27. SNLI / DistilBERT: usuwanie słów
+## 29. SNLI / DistilBERT: usuwanie słów
 
 **Główna myśl:** Przy usuwaniu 20% słów LIME ma najwyższe comp., a SHAP najniższe suff.
 
@@ -332,7 +344,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Odczyt przy 20%:** Po usunięciu słów wskazanych przez LIME prawdopodobieństwo pierwotnej klasy spada średnio o 92,03 p.p., dla SHAP o 86,40 p.p., a dla rankingu losowego o 21,44 p.p. Po zachowaniu wyłącznie wybranych słów spadek wynosi 7,75 p.p. dla SHAP, 15,87 p.p. dla LIME i 55,00 p.p. dla rankingu losowego. Przy tym progu LIME i SHAP prowadzą w swoich metrykach we wszystkich dziewięciu zestawieniach seedów. Zestawienia korzystają z tych samych par i współdzielą wyniki metod deterministycznych.
 
-## 28. SNLI / DistilBERT: maskowanie słów
+## 30. SNLI / DistilBERT: maskowanie słów
 
 **Główna myśl:** Przy maskowaniu LIME i SHAP mają niemal identyczne suff. dla pokazanego modelu i seeda.
 
@@ -340,29 +352,29 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Odczyt przy 20%:** Comp. LIME zmienia się z 92,03 na 87,52 p.p., a SHAP z 86,40 na 80,22 p.p. Suff. LIME spada z 15,87 do 7,43 p.p., podczas gdy suff. SHAP zmienia się z 7,75 na 7,53 p.p. Ranking losowy osiąga comp. 19,01 p.p. i suff. 51,00 p.p. LIME ma najwyższe comp. we wszystkich dziewięciu zestawieniach seedów. W suff. SHAP prowadzi w sześciu, a LIME w trzech. Różnica 0,10 p.p. na wykresie jest opisem średnich dla jednego ustawienia.
 
-## 29. CDSC-E / HerBERT: usuwanie słów
+## 31. CDSC-E / HerBERT: usuwanie słów
 
 **Odczyt przy 20%:** Na 250 wspólnych parach testowych comp. LIME wynosi 64,95 p.p., SHAP 59,09, a rankingu losowego 12,46. Suff. IG wynosi 9,96 p.p., SHAP 11,98, LIME 13,49 i rankingu losowego 30,62.
 
 **Seedy:** Wykres pokazuje trening 42 i seed metod losowych 101. W dziewięciu zestawieniach seedów LIME prowadzi w comp. za każdym razem, a w suff. prowadzi IG w sześciu i SHAP w trzech. Zestawienia współdzielą pary i wyniki metod deterministycznych. Pasma są punktowymi, warunkowymi CI 95% z 1000 losowań par.
 
-## 30. CDSC-E / HerBERT: maskowanie słów
+## 32. CDSC-E / HerBERT: maskowanie słów
 
 **Odczyt przy 20%:** Na tych samych parach i rankingach comp. LIME spada z 64,95 do 53,46 p.p., a comp. SHAP z 59,09 do 48,33. Suff. IG rośnie z 9,96 do 14,03 p.p., a LIME z 13,49 do 19,08. Ranking losowy daje 7,99 p.p. comp. i 31,47 p.p. suff. LIME oraz IG prowadzą w swoich metrykach we wszystkich dziewięciu zestawieniach seedów przy maskowaniu.
 
-## 31. Transformery EN/PL: porównanie wierności
+## 33. Transformery EN/PL: porównanie wierności
 
 **Jak czytać tabelę:** Pokazujemy metodę o najwyższej średniej comp. i metodę o najniższej średniej suff. przy usuwaniu 20% słów. Każdy wiersz korzysta z własnej próby 250 wejść. Pokazujemy trening 42 i seed metod losowych 101.
 
 **Wniosek:** LIME prowadzi w comp. we wszystkich czterech wierszach. W SST-2 SHAP przejmuje prowadzenie w dwóch z dziewięciu zestawień seedów. Lider suff. zmienia się pomiędzy zbiorami. Różnice między wierszami obejmują język, zadanie, domenę i model.
 
-## 32. Transformery: czy perturbacja zmienia ocenę metod?
+## 34. Transformery: czy perturbacja zmienia ocenę metod?
 
 **Jak czytać tabelę:** Na tych samych wejściach i rankingach odejmujemy wynik usuwania od wyniku maskowania. Dla comp. ujemna zmiana oznacza mniejszy spadek prawdopodobieństwa po zabraniu wskazanych słów. Dla suff. ujemna zmiana oznacza lepsze zachowanie wyniku pierwotnej klasy po pozostawieniu wskazanych słów. Pokazujemy opisowe różnice średnich dla treningu 42 i LIME 101. Odejmowanie wykonano przed zaokrągleniem.
 
 **Wniosek:** Comp. LIME maleje we wszystkich zbiorach, a suff. zmienia się w obu kierunkach. W PolEmo2 przy 20% okluzja wyprzedza LIME w comp. po przejściu na maskowanie.
 
-## 33. SNLI / BiLSTM B: porównanie na walidacji
+## 35. SNLI / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** Na tej próbie przy 20% IG przewyższa random, ale LIME, SHAP i okluzja/usuwanie mają korzystniejsze średnie od IG.
 
@@ -382,7 +394,7 @@ Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne ko
 
 **Uwaga do interpretacji:** Mała celowo dobrana próba, jeden checkpoint i seed metod 101 ograniczają zakres wniosku.
 
-## 34. CDSC-E / BiLSTM B: porównanie na walidacji
+## 36. CDSC-E / BiLSTM B: porównanie na walidacji
 
 **Główna myśl:** Na CDSC-E największy spadek po usunięciu i najmniejszy po pozostawieniu słów osiągają przy 20% różne metody.
 
@@ -394,7 +406,7 @@ Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne ko
 
 **Uwaga do interpretacji:** Obserwacja dotyczy sześciu par, nie reprezentatywnego testu CDSC-E. Nie wnioskujemy o samym efekcie języka z różnic względem SNLI. Dwa warianty okluzji w legendzie opisują sposób tworzenia rankingu; ewaluacja całego wykresu pozostaje delete.
 
-## 35. Wynik zależy od sposobu perturbacji
+## 37. Wynik zależy od sposobu perturbacji
 
 **Główna myśl:** Sposób oceny może zmienić znak kontrastu.
 
@@ -402,7 +414,7 @@ W tabeli odejmujemy wynik occlusion/delete od IG dla tych samych wejść. Dla co
 
 **Uwaga do interpretacji:** Nazwa occlusion/delete dotyczy tworzenia atrybucji, a kolumna perturbacja sposobu mierzenia ich wierności. To dwa różne ustawienia.
 
-## 36. Przykład EN: te same słowa, różne atrybucje
+## 38. Przykład EN: te same słowa, różne atrybucje
 
 **Główna myśl:** Krótki przykład EN ułatwia odczyt map.
 
@@ -410,7 +422,7 @@ Przesłanka brzmi „Trucks racing”, hipoteza „There are vehicles.”. Pokaz
 
 **Uwaga do interpretacji:** Przykład to najkrótsze wejście rangi 0 w zaplanowanej kohorcie walidacyjnej; nie wybieraliśmy go po atrakcyjności wyjaśnienia lub poprawności predykcji.
 
-## 37. Przykład PL: wyjaśnienie pary zdań
+## 39. Przykład PL: wyjaśnienie pary zdań
 
 **Główna myśl:** Polska para ujawnia także wkład interpunkcji.
 
@@ -418,7 +430,7 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
 
-## 38. XAI Transformerów: jak wypada każda metoda?
+## 40. XAI Transformerów: jak wypada każda metoda?
 
 **Jak czytać tabelę.** Każdy zbiór daje dwa ustawienia oceny, usuwanie i maskowanie. To osiem ustawień, każde z własną średnią na tych samych 250 wejściach danego zbioru. We wszystkich bierzemy 20% najwyżej ocenionych słów. W comp. korzystniejszy jest większy spadek prawdopodobieństwa po usunięciu lub zamaskowaniu wskazanych słów. W suff. korzystniejszy jest mniejszy spadek, kiedy zachowujemy wskazane słowa. Pierwsze dwie kolumny liczą ustawienia, w których średnia metody jest korzystniejsza od losowego rankingu. Ostatnie dwie liczą najwyższe comp. i najniższe suff. wśród wszystkich porównywanych metod.
 
@@ -430,7 +442,7 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Granice wniosku.** To opis kolejności średnich przy treningu 42, seedzie metod losowych 101 i progu 20%. Jedno pierwsze miejsce może oznaczać różnicę 0,10 p.p. albo dużo większą. Licznik traktuje obie sytuacje tak samo. Zbiory mają osobne próby, a dwa sposoby oceny w danym zbiorze korzystają z tych samych przykładów. Tabela nie jest testem istotności ani wynikiem uśrednionym po seedach.
 
-## 39. XAI BiLSTM B: liderzy zmieniają się po maskowaniu
+## 41. XAI BiLSTM B: liderzy zmieniają się po maskowaniu
 
 **Jak czytać tabelę.** Każdy wiersz wskazuje najwyższe comp. i najniższe suff. wśród metod na sześciu wspólnych parach walidacyjnych danego zbioru. Używamy B/fastText, treningu 42, seeda metod losowych 101 i progu 20%. Ujemne suff. oznacza, że po pozostawieniu wskazanych słów średnie prawdopodobieństwo pierwotnej klasy rośnie.
 
@@ -442,7 +454,7 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Wniosek wspólny.** Przy usuwaniu w tym ustawieniu LIME osiąga najwyższe comp. we wszystkich czterech testach Transformerów i obu próbach BiLSTM B. Wynik odpowiada na pytanie o usunięcie słów. Gdy pytamy, czy wskazane słowa same wystarczą do podtrzymania wyniku, kolejność metod się zmienia. Porównanie obu metryk i obu sposobów zmiany tekstu daje pełniejszy obraz niż wskazanie jednego zwycięzcy. Wyniki BiLSTM B opisują małe, celowo dobrane próby walidacyjne, więc nie porównujemy ich bezpośrednio z wynikami testowymi Transformerów.
 
-## 40. Aplikacja: co nowego jest dostępne?
+## 42. Aplikacja: co nowego jest dostępne?
 
 **Główna myśl:** W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
 
@@ -458,7 +470,7 @@ Ustawienia interaktywne są jawne: IG 50 kroków, LIME 500 perturbacji, SHAP bud
 
 **Uwaga do zakresu:** Eksplorator liczy predykcję i atrybucje na żywo dla jednego wejścia. „Wierność” wczytuje wyniki zbiorcze z wcześniejszej ewaluacji. Do korzystania z Eksploratora potrzebne są lokalne wagi wybranego modelu.
 
-## 41. Ograniczenia interpretacji
+## 43. Ograniczenia interpretacji
 
 **Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
@@ -466,7 +478,7 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 42. Wnioski i następny krok
+## 44. Wnioski i następny krok
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 
