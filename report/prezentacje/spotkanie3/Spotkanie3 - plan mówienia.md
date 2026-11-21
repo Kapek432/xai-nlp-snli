@@ -88,9 +88,7 @@ Dlaczego liczymy te dodatkowe bloki przed głowicą? W naszej implementacji gło
 
 To wybór konstrukcji modelu, nie matematyczny wymóg dla każdego NLI. Wymiary u i v są wyuczonymi cechami, a nie gotowymi nazwanymi pojęciami. Mała różnica lub duży iloczyn same w sobie nie oznaczają wynikania ani sprzeczności. Sprawdzamy przydatność całego wariantu empirycznie.
 
-Porównujemy inicjalizacje scratch, GloVe i fastText. Hiperparametry A i B wybieramy osobno w takim samym budżecie. Obserwowana różnica wyników dotyczy więc całego wariantu modelu, a nie dowodzi samodzielnej korzyści z jednego bloku cech.
-
-**Uwaga do interpretacji:** Nie nazywamy B dowodem poprawnego rozumowania; lepszy wynik klasyfikacji nie wyklucza artefaktów.
+Porównujemy inicjalizacje scratch, GloVe i fastText. Hiperparametry A i B wybieramy osobno w takim samym budżecie.
 
 ## 10. Skąd 15 wariantów BiLSTM?
 
@@ -98,7 +96,7 @@ Porównujemy inicjalizacje scratch, GloVe i fastText. Hiperparametry A i B wybie
 
 Dla SST-2 mamy jeden tekst i trzy inicjalizacje embeddingów: scratch, GloVe, fastText, więc 3 warianty. Dla SNLI mamy dwa sposoby kodowania pary, A i B, oraz te same trzy embeddingi: 2 × 3 = 6. PolEmo2 ma jeden tekst i dwa embeddingi, scratch oraz fastText: 2 warianty. CDSC-E ma A i B oraz dwa embeddingi: 2 × 2 = 4. Suma wynosi 3 + 6 + 2 + 4 = 15. GloVe wykorzystujemy tylko dla EN, dlatego PL nie ma trzeciej inicjalizacji.
 
-Każdy z tych 15 wariantów powtarzamy z trzema seedami treningu: 42, 43 i 44. Otrzymujemy 15 × 3 = 45 treningów końcowych. Trzy seedy to trzy powtórzenia tej samej konfiguracji; nie tworzą trzech nowych architektur. Scratch oznacza embeddingi uczone od zera, GloVe i fastText określają źródło inicjalizacji.
+Każdy z tych 15 wariantów powtarzamy z trzema seedami treningu: 42, 43 i 44. Otrzymujemy 15 × 3 = 45 treningów końcowych. Trzy seedy to trzy powtórzenia tej samej konfiguracji. Scratch oznacza embeddingi uczone od zera, GloVe i fastText określają źródło inicjalizacji.
 
 **Uwaga do interpretacji:** Wariant to nie pojedynczy trening i nie pojedynczy zestaw hiperparametrów z siatki strojenia. Każdy wariant najpierw przechodzi osobny dobór ustawień.
 
@@ -108,9 +106,7 @@ Każdy z tych 15 wariantów powtarzamy z trzema seedami treningu: 42, 43 i 44. O
 
 Dostrajanie wykonujemy osobno dla każdego zbioru: DistilBERT dla SST-2, DistilBERT dla SNLI, HerBERT dla PolEmo2 i HerBERT dla CDSC-E. To cztery niezależne konfiguracje zadania i modelu, mimo że są tylko dwie nazwy bazowych architektur. Po doborze ustawień każdą konfigurację trenujemy z seedami 42, 43 i 44: 4 × 3 = 12 treningów końcowych.
 
-Seed ustawia generator losowy, który wpływa m.in. na inicjalizację uczonych parametrów oraz tasowanie przykładów. Trzy powtórzenia pozwalają pokazać, czy wynik jest podobny przy innej losowości treningu. Nie są to trzy podziały cross-validation: zbiory treningowe, walidacyjne i testowe pozostają ustalone.
-
-**Uwaga do interpretacji:** Dwa modele bazowe nie oznaczają dwóch wspólnych klasyfikatorów dla wszystkich zbiorów. Każdy zbiór ma własne dostrojone wagi.
+Seed ustawia generator losowy, który wpływa m.in. na inicjalizację uczonych parametrów oraz tasowanie przykładów. Trzy powtórzenia pozwalają pokazać, czy wynik jest podobny przy innej losowości treningu.
 
 ## 12. Strojenie a treningi końcowe
 
@@ -140,15 +136,11 @@ Najpierw porównujemy A i B przy tym samym rodzaju embeddingów. Dla fastText ma
 
 Dopiero potem omawiamy inicjalizację embeddingów. Na CDSC-E B/scratch ma wyższe macro-F1 niż B/fastText. Na PolEmo2 przewagę ma fastText nad scratch. W PolEmo2 nie porównujemy A/B, ponieważ to klasyfikacja pojedynczego tekstu, a nie relacji dwóch zdań. Nie ma więc jednej najlepszej inicjalizacji we wszystkich zadaniach.
 
-**Uwaga do interpretacji:** To duża zaobserwowana różnica jakości wariantów po osobnym strojeniu w takim samym budżecie, a nie wynik testu istotności ani izolowany dowód korzyści z pojedynczego bloku cech. Nie przypisujemy różnicy samemu językowi polskiemu.
-
 ## 15. NLI: różnica B minus A
 
 **Główna myśl:** Różnice liczymy po tych samych seedach.
 
 Od wyniku B odejmujemy wynik A osobno dla seedów 42, 43 i 44, a dopiero potem obliczamy średnią i SD. Wszystkie pięć średnich różnic jest dodatnich. W SNLI to około 6-9 p.p., a w CDSC-E około 26 p.p. Pozostaje to porównaniem całych wariantów po strojeniach.
-
-**Uwaga do interpretacji:** Nie odejmujemy odchyleń standardowych i nie ogłaszamy istotności statystycznej na podstawie samych średnich.
 
 ## 16. Transformery: wyniki testowe EN/PL
 
@@ -200,8 +192,6 @@ DistilBERT wykorzystujemy dla EN, HerBERT dla PL. W każdym zadaniu ich średnie
 
 **Dlaczego nie porównujemy surowych liczb atrybucji?** W pokazanej konfiguracji IG i gradient × wejście odnoszą się do logitu, czyli wyniku przed przeliczeniem na prawdopodobieństwo. Metody perturbacyjne pracują na prawdopodobieństwie, a rollout ma własną skalę uwagi. Wartość 0,2 z jednej metody nie oznacza tego samego co 0,2 z innej. Porównujemy więc zachowanie modelu po zabraniu lub pozostawieniu wskazanych słów, przy tym samym odsetku słów i sposobie perturbacji. Do tego służą comp. i suff. wyjaśniane na slajdzie „Jak mierzymy wierność wyjaśnień?”.
 
-**Uwaga do interpretacji:** Wspólny protokół umożliwia porównanie metod, ale nie gwarantuje, że ich rankingi są wierne. Szczególnie attention rollout nie jest sam w sobie wyjaśnieniem przyczynowym konkretnej klasy. Kontrolę poprawności obliczeń i pomiar wierności omawiamy oddzielnie.
-
 ## 19. IG: od punktu odniesienia do wkładu słowa
 
 **Główna myśl:** IG przypisuje wkłady do zmiany wyniku względem wybranego odniesienia.
@@ -228,8 +218,6 @@ Idealna własność IG dotyczy całki. W kodzie całkę przybliżamy skończoną
 
 **Przejście:** Dlatego oprócz sumy porównujemy również atrybucje z drugim sposobem implementacji.
 
-**Uwaga do interpretacji:** Przykład 2 → 5 i suma 2,98 objaśniają wzór; nie są pomiarem z naszych modeli ani dowodem jakości wyjaśnień.
-
 ## 21. BiLSTM B: czy nasze IG zgadza się z Captum?
 
 **Główna myśl:** Zgodność z Captum sprawdza implementację w identycznie ustawionym obliczeniu.
@@ -249,8 +237,6 @@ Maksymalna różnica surowych atrybucji wyniosła około 3,98 × 10⁻⁹. Oznac
 Obie implementacje mogą zgodnie przybliżać całkę zbyt małą liczbą punktów. Dlatego zgodność przy 256 nie kończy kontroli. Nie twierdzimy też, że Captum porównywano na wszystkich 512, 1024, 2048 i 4096 punktach.
 
 **Przejście:** Teraz zwiększamy liczbę punktów i sprawdzamy, czy wynik przestaje się istotnie zmieniać.
-
-**Uwaga do interpretacji:** Zgodność implementacji nie oznacza jeszcze zbieżności przybliżenia ani wierności rankingu słów.
 
 ## 22. BiLSTM B: czy wynik IG stabilizuje się?
 
@@ -318,11 +304,8 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Co widać:** Przy 20% comp. LIME spada z 63,68 do 56,44 p.p., a SHAP z 63,27 do 55,85. IG zmienia się z 51,40 do 49,53, a okluzja z 53,51 do 47,48. Dla IG i okluzji zmienia się nawet kolejność średnich comp. w tym progu. Nadal widzimy korzystniejsze średnie LIME i SHAP niż random, ale wielkości efektów są inne.
 
-**Jak rozumieć ujemną sufficiency:** Przy 20% średnia suff. wynosi -0,30 p.p. dla LIME, -0,80 dla SHAP i -0,25 dla IG. To nie ujemne prawdopodobieństwo. Oznacza, że po pozostawieniu wybranych słów i zamaskowaniu reszty prawdopodobieństwo pierwotnej klasy jest średnio nieco wyższe niż na pełnym wejściu. Sama mała ujemna średnia nie jest dowodem przewagi statystycznej ani naturalności perturbowanego tekstu.
-
 **Wniosek:** Wynik comp./suff. należy raportować razem ze sposobem perturbacji. Nie traktujemy delete i mask jako dwóch zamiennych etykiet tego samego pomiaru; badamy reakcję modelu na dwie różne interwencje.
 
-**Uwaga do interpretacji:** Również tutaj pasma są punktowe i warunkowe względem modelu oraz seeda metody. Nie wyprowadzamy uniwersalnego rankingu z jednego progu i checkpointu.
 
 ## 28. PolEmo2 / HerBERT: usuwanie słów
 
@@ -333,8 +316,6 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 **Odczyt przy 20%:** Comp. LIME wynosi 51,61 p.p., SHAP 45,94, okluzji 45,48, IG 37,96 i random 8,32. Dla suff. kolejność jest inna: SHAP 2,42 p.p., LIME 7,11, IG 7,63, okluzja 13,57 i random 35,77. LIME oraz SHAP mają korzystniejsze średnie obu miar niż random. Gradient × wejście ma comp. 8,09 p.p., a attention rollout 9,00, czyli średnie bliskie random w tym progu.
 
 **Wniosek:** Ranking zależy od pytania: LIME wskazuje słowa, których usunięcie najmocniej obniża wynik, a fragmenty wybrane przez SHAP najlepiej zachowują go po odrzuceniu reszty. Dotyczy to tego modelu i progu. Nakładanie się przedziałów i wielokrotne porównania ograniczają wnioski o drobnych różnicach.
-
-**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
 ## 29. PolEmo2 / HerBERT: maskowanie słów
 
@@ -428,8 +409,6 @@ Każda komórka z deltą to wynik metryki dla rankingu Integrated Gradients minu
 
 W CDSC-E delta comp. wynosi -12,75 p.p. przy usuwaniu: IG wypada gorzej od okluzji. Przy maskowaniu delta wynosi +3,21 p.p., więc IG wypada lepiej. Zmienił się znak różnicy i wskazanie lepszej metody według tej metryki. W SNLI delta comp. pozostaje ujemna dla obu sposobów oceny, choć zbliża się do zera po maskowaniu. Nie twierdzimy więc, że odwrócenie zachodzi zawsze.
 
-**Uwaga do interpretacji:** Trzeba rozdzielić tworzenie rankingu od jego oceny. W tej tabeli okluzja zawsze tworzy ranking przez usuwanie pojedynczych słów. Następnie oba ustalone rankingi oceniamy raz przez usuwanie, raz przez maskowanie. Nie uruchamiamy okluzji z maskowaniem jako nowej metody wyjaśnienia. To ilustracja na małej próbie, a nie ranking populacyjny.
-
 ## 39. Przykład EN: te same słowa, różne atrybucje
 
 **Główna myśl:** Krótki przykład EN ułatwia odczyt map.
@@ -444,8 +423,6 @@ Przesłanka brzmi „Trucks racing”, hipoteza „There are vehicles.”. Pokaz
 
 Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych spodenkach biegnie po bieżni .”. Model przewiduje neutral, więc wyjaśniamy właśnie tę klasę. Zwracamy uwagę na różnice znaków i rozłożenia atrybucji, także przy kropkach. Nie usuwamy interpunkcji tylko dlatego, że nie pasuje do intuicji.
 
-**Uwaga do interpretacji:** To wyjaśnienie decyzji modelu, nie uzasadnienie etykiety wzorcowej. Różne skale metod wykluczają porównanie surowego wkładu po samym kolorze.
-
 ## 41. XAI Transformerów: jak wypada każda metoda?
 
 **Jak czytać tabelę.** Każdy zbiór daje dwa ustawienia oceny, usuwanie i maskowanie. To osiem ustawień, każde z własną średnią na tych samych 250 wejściach danego zbioru. We wszystkich bierzemy 20% najwyżej ocenionych słów. W comp. korzystniejszy jest większy spadek prawdopodobieństwa po usunięciu lub zamaskowaniu wskazanych słów. W suff. korzystniejszy jest mniejszy spadek, kiedy zachowujemy wskazane słowa. Pierwsze dwie kolumny liczą ustawienia, w których średnia metody jest korzystniejsza od losowego rankingu. Ostatnie dwie liczą najwyższe comp. i najniższe suff. wśród wszystkich porównywanych metod.
@@ -455,8 +432,6 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 **IG i okluzja.** Obie metody wypadają lepiej od rankingu losowego w każdej metryce i każdym z ośmiu ustawień. IG ma najniższe suff. na CDSC-E przy usuwaniu i maskowaniu. Okluzja osiąga najwyższe comp. przy maskowaniu na PolEmo2, 42,67 p.p. wobec 41,44 p.p. dla LIME. Okluzja wybiera słowa na podstawie reakcji modelu na zakłócenie, a usuwanie i maskowanie w tabeli określają sposób późniejszej oceny rankingu.
 
 **Attention rollout i gradient × wejście.** Rollout ma korzystniejsze średnie od losowych w sześciu ustawieniach dla każdej metryki. W obu ustawieniach CDSC-E jego średnie są gorsze od losowych. Gradient × wejście wyprzedza losowy ranking w comp. tylko na SST-2, przy obu sposobach oceny. W suff. wypada lepiej w pięciu ustawieniach, więc słabsze wyniki w comp. nie przenoszą się automatycznie na drugą metrykę.
-
-**Granice wniosku.** To opis kolejności średnich przy treningu 42, seedzie metod losowych 101 i progu 20%. Jedno pierwsze miejsce może oznaczać różnicę 0,10 p.p. albo dużo większą. Licznik traktuje obie sytuacje tak samo. Zbiory mają osobne próby, a dwa sposoby oceny w danym zbiorze korzystają z tych samych przykładów. Tabela nie jest testem istotności ani wynikiem uśrednionym po seedach.
 
 ## 42. XAI BiLSTM B: liderzy zmieniają się po maskowaniu
 
