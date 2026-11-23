@@ -28,7 +28,7 @@ porównanie metod XAI i artefaktów NLI w języku angielskim i polskim}
 \maketitle
 
 \begin{abstract}
-Porównujemy modele sentymentu i rozpoznawania wynikania tekstowego dla języka angielskiego i polskiego oraz oceniamy wierność ich lokalnych wyjaśnień. W czterech zadaniach Transformery osiągnęły wyższe średnie macro-F1 niż zbadane warianty BiLSTM. W ocenie wyjaśnień Transformerów na 250 wspólnych wejściach testowych na zbiór przy progu 20\% słów LIME osiągnął najwyższe comprehensiveness w 65 z 72 kombinacji zbioru, perturbacji i seedów. Najniższe sufficiency zależało od zbioru i sposobu perturbacji. Wyniki IG Transformerów dotyczą stałego budżetu 50 kroków bez kontroli zbieżności i są wstępne pod względem dokładności numerycznej. W osobnej diagnostyce BiLSTM badamy wariant B, w którym ten sam enkoder przetwarza osobno przesłankę i hipotezę. W tym wariancie metoda Integrated Gradients spełniła kryteria numeryczne w 81 z 90 przypadków model--wejście.
+Porównujemy modele sentymentu i rozpoznawania wynikania tekstowego dla języka angielskiego i polskiego oraz oceniamy wierność ich lokalnych wyjaśnień. W czterech zadaniach Transformery osiągnęły wyższe średnie macro-F1 niż zbadane warianty BiLSTM. W ocenie wyjaśnień Transformerów na 250 wspólnych wejściach testowych na zbiór przy progu 20\% słów LIME osiągnął najwyższe comprehensiveness w 65 z 72 kombinacji zbioru, perturbacji i seedów. Najniższe sufficiency zależało od zbioru i sposobu perturbacji. Wyniki dotyczą pierwotnych konfiguracji; kontrola numeryczna ujawniła duże błędy zupełności IG z 50 krokami, zwłaszcza dla modeli polskich, a późniejsza kontrola GPU zaakceptowała 2365 z 3000 przypadków dla logitu i 2023 dla prawdopodobieństwa. LIME pozostał najczęstszym liderem comprehensiveness na zaakceptowanych podzbiorach, które nie są reprezentatywne dla całej próby. W osobnej diagnostyce BiLSTM badamy wariant B, w którym ten sam enkoder przetwarza osobno przesłankę i hipotezę. W tym wariancie metoda Integrated Gradients spełniła kryteria numeryczne w 81 z 90 przypadków model--wejście. W ablacjach Transformerów z osobną kontrolą zbieżności zmiana redukcji wymiarów embeddingu zmieniła wybór czołowych słów IG w 68 z 70 wspólnie zaakceptowanych wejść testowych.
 \end{abstract}
 
 \input{sections/wstep}
@@ -45,5 +45,8 @@ Porównujemy modele sentymentu i rozpoznawania wynikania tekstowego dla języka 
 \clearpage
 \appendix
 \input{sections/dodatek_xai}
+\input{sections/dodatki_protokol}
+\input{sections/dodatki_h1}
+\input{sections/dodatki_h1_konwergencja}
 
 \end{document}

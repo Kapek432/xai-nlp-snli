@@ -6,6 +6,7 @@ Only saved aggregate results are read, with no model inference.
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 from pathlib import Path
@@ -83,9 +84,56 @@ def _export_job(job):
     }
 
 
+def _load_costs():
+    """Read the committed comparison CSV produced by the verified cost exporter."""
+    path = ROOT / "results/xai_cost_vs_faithfulness.csv"
+    with path.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    if len(rows) != len(DATASETS) * len(METHODS) or {
+        (row["dataset"], row["method"]) for row in rows
+    } != {(dataset, method) for dataset in DATASETS for method in METHODS}:
+        raise ValueError("Unexpected Transformer timing matrix")
+    return rows
+
+
+def _export_cost(rows, jobs):
+    """Check each timing row against the matching published fidelity estimates."""
+    timings = []
+    for row in rows:
+        method = row["method"]
+        seed = 101 if method in STOCHASTIC else None
+        if (
+            row["training_seed"] != "42"
+            or row["method_seed"] != (str(seed) if seed is not None else "")
+            or row["device"] != "Tesla T4"
+            or row["validation_n"] != "10"
+            or row["test_n"] != "250"
+        ):
+            raise ValueError("Unexpected timing configuration")
+        (job,) = (
+            job
+            for job in jobs
+            if (job["method"], job["training_seed"], job["method_seed"]) == (method, 42, seed)
+        )
+        for point in job["points"]:
+            if point["k"] == 20:
+                metric = "comp" if point["metric"] == "comprehensiveness" else "suff"
+                if float(row[f"{metric}_{point['removal']}_20"]) != point["estimate"]:
+                    raise ValueError("Timing CSV and fidelity estimates differ")
+        explanation = float(row["explanation_seconds_mean"])
+        grid = float(row["comp_suff_grid_seconds_mean"])
+        if not all(math.isfinite(value) and value >= 0 for value in (explanation, grid)):
+            raise ValueError("Invalid Transformer timing")
+        timings.append(dict(method=method, explanation_seconds=explanation, grid_seconds=grid))
+    return dict(
+        device="Tesla T4", validation_n=10, training_seed=42, method_seed=101, timings=timings
+    )
+
+
 def main():
     """Validate all saved runs and write the dashboard's static data."""
     datasets = []
+    costs = _load_costs()
     for dataset, (title, model) in DATASETS.items():
         data, source = _load_source(dataset)
         jobs = [_export_job(job) for job in data["jobs"]]
@@ -95,8 +143,17 @@ def main():
             or {(j["training_seed"], j["method"], j["method_seed"]) for j in jobs} != EXPECTED_JOBS
         ):
             raise ValueError(f"Unexpected common-cohort run matrix for {dataset}")
+        cost = _export_cost([row for row in costs if row["dataset"] == dataset], jobs)
         datasets.append(
-            dict(id=dataset, title=title, model=model, n=data["common_n"], source=source, jobs=jobs)
+            dict(
+                id=dataset,
+                title=title,
+                model=model,
+                n=data["common_n"],
+                source=source,
+                jobs=jobs,
+                cost=cost,
+            )
         )
     target = ROOT / "web/public/xai-faithfulness.json"
     target.write_text(

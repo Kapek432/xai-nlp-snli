@@ -12,8 +12,11 @@ Domyślnie różniczkujemy logit, opcjonalnie softmax probability. Współrzędn
 from explain.grad_x_input import explain_grad_x_input
 
 explanations = explain_grad_x_input(
-    model, texts, task=model.dataset_id,
-    score="logit", aggregation="sum",
+    model,
+    texts,
+    task=model.dataset_id,
+    score="logit",
+    aggregation="sum",
 )
 ```
 
@@ -33,10 +36,15 @@ Losowanie korzysta z lokalnego MT19937/RandomState z 32-bitowym seedem wyprowadz
 from explain.lime_expl import explain_lime
 
 explanations = explain_lime(
-    model, texts, task=model.dataset_id,
-    seed=101, num_samples=500,
-    kernel_width=25, ridge_alpha=1,
-    mode="delete", batch_size=32,
+    model,
+    texts,
+    task=model.dataset_id,
+    seed=101,
+    num_samples=500,
+    kernel_width=25,
+    ridge_alpha=1,
+    mode="delete",
+    batch_size=32,
 )
 ```
 

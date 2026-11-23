@@ -13,13 +13,13 @@ Porównujemy lokalne wyjaśnienia modeli sentymentu i NLI w zadaniach angielskic
 \end{enumerate}
 
 \paragraph{Hipotezy robocze.}
-Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez roboczych. Ich stan po tym etapie przedstawiamy w rozdziale~\ref{sec:wnioski}.
+Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez roboczych. Ich ocenę po zakończeniu eksperymentów przedstawiamy w rozdziale~\ref{sec:wnioski}.
 \begin{enumerate}[label=\textbf{H\arabic*.}, widest=H4., leftmargin=*]
   \item (RQ1) Wyniki IG zależą wyraźnie od baseline'u \cite{enguehard2023,bastings2022}, a przez analogię do metod gradientowych \cite{atanasova2020,bastings2022} także od agregacji po wymiarze embeddingu. Wcześniejsze wyniki dotyczą klasyfikacji pojedynczych tekstów, więc sprawdzamy, czy utrzymuje się to dla DistilBERT i dla NLI.
-  \item (RQ1) Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention. Abnar i~Zuidema \cite{abnar2020} raportują to dla zgodności z gradientami wejścia (DistilBERT na SST-2), a plan obejmuje sprawdzenie tej zależności dla IG i NLI.
+  \item (RQ1) Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention. Abnar i~Zuidema \cite{abnar2020} zaobserwowali wyższą zgodność rollout niż surowej uwagi z gradientami wejścia w SST-2. Sprawdzamy analogiczną zależność dla IG na SST-2 i SNLI.
   \item (RQ1) Rankingi metod z metryk usuwania zależą od sposobu usuwania słów, bo usunięcie lub zamaskowanie słów daje wejścia spoza rozkładu treningowego \cite{hooker2019,bastings2020}, a perturbacje LIME i SHAP bywają rozpoznawalne jako takie \cite{slack2020}.
   \item (RQ3) W NLI udział hipotezy w wyjaśnieniach (liczony osobno w każdej klasie) jest tym wyższy, im mniej model korzysta z przesłanki. Artefakty hipotezy w danych dokumentują \cite{poliak2018,gururangan2018}, a wpływ na model bywa mniejszy, niż wynika z korelacji w danych \cite{belinkov2019}.
 \end{enumerate}
 
 \subsection{Zakres i założenia}
-Badanie obejmuje SST-2 i SNLI dla języka angielskiego oraz PolEmo2.0-IN i CDSC-E dla języka polskiego. Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz modele transformerowe: DistilBERT i HerBERT. Analiza BiLSTM uwzględnia wspólne i osobne kodowanie zdań NLI oraz embeddingi uczone od zera, GloVe dla EN i fastText dla EN/PL. Metody XAI stosujemy do modeli, dla których są zdefiniowane. PolEmo zachowuje cztery klasy, a oba zbiory NLI --- trzy. Planowana ocena zgodności z zaznaczeniami e-SNLI dotyczy wyłącznie EN. Protokół przewiduje analizę wrażliwości na parametry metod, pełne zaplanowane próby i powtórzenia treningów oraz metod losowych.
+Badanie obejmuje SST-2 i SNLI dla języka angielskiego oraz PolEmo2.0-IN i CDSC-E dla języka polskiego. Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz modele transformerowe: DistilBERT i HerBERT. Analiza BiLSTM uwzględnia wspólne i osobne kodowanie zdań NLI oraz embeddingi uczone od zera, GloVe dla EN i fastText dla EN/PL. Metody XAI stosujemy do modeli, dla których są zdefiniowane. PolEmo zachowuje cztery klasy, a oba zbiory NLI --- trzy. Ocenę zgodności z zaznaczeniami e-SNLI przeprowadzamy dla angielskiego zadania NLI. Porównanie obejmuje analizę wrażliwości na parametry metod oraz powtórzenia treningów i metod losowych.

@@ -46,6 +46,7 @@ class Metrics:
         f1_weighted: Mean of per-class F1 scores weighted by class support.
         n: Number of evaluated examples.
     """
+
     accuracy: float
     f1_macro: float
     f1_weighted: float

@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from "react"
 import { TrophyIcon } from "lucide-react"
 import {
@@ -230,6 +231,14 @@ export function ResultsPage() {
   const [runId, setRunId] = useState("all")
   const choices = datasets.filter(d => d.language === language)
   const dataset = choices.find(d => d.id === chosenDataset) ?? choices[0]
+  const demoDataset = datasets.find(item => item.id === "snli")
+  useTourDemo("results-filters", Boolean(demoDataset), () => {
+    if (!demoDataset) return
+    setLanguage(demoDataset.language)
+    setChosenDataset(demoDataset.id)
+    setRunId("all")
+    setSplit("test")
+  })
   const datasetRows = metrics.filter(row => row.dataset_id === dataset?.id)
   const [split, setSplit] = useState<string>("test")
   const splitRows = datasetRows.filter(row => row.split === split)
@@ -256,7 +265,7 @@ export function ResultsPage() {
         featureId="results"
         description="Accuracy i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych EN/PL."
       />
-      <div className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
+      <div data-tour-target="results-filters" className="mb-4 flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4">
         <Tabs className="gap-1.5" value={language} onValueChange={value => { setLanguage(value as Language); setChosenDataset(null); setRunId("all") }}>
           <Label asChild><span id="results-language-label">Język</span></Label>
           <TabsList aria-labelledby="results-language-label"><TabsTrigger value="en">Angielski</TabsTrigger><TabsTrigger value="pl">Polski</TabsTrigger></TabsList>
@@ -279,7 +288,7 @@ export function ResultsPage() {
         <LeadingModel model={summary[0]} runnerUp={summary[1]} dataset={dataset.title} split={split} />
       )}
       <div className="mb-8 grid grid-cols-1 gap-4 2xl:grid-cols-2">
-        <Card className="min-w-0">
+        <Card data-tour-target="results-table" className="min-w-0">
           <CardHeader>
             <CardTitle className="flex items-center gap-1">
               Tabela metryk

@@ -196,7 +196,7 @@ app:
     - {id: 1, title: Harmonogram, meeting: "Spotkanie 1", status: done}
     - {id: 2, title: Fundament, meeting: "Spotkanie 2", status: done}
     - {id: 3, title: Metody XAI, meeting: "Spotkanie 3", status: done}
-    - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: planned}
+    - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: done}
     - {id: 5, title: Oddanie, meeting: "Spotkanie 4", status: planned}
   features:
     - id: explorer
@@ -208,7 +208,7 @@ app:
       stage: 2
       status: live
       title: Wyniki modeli
-      description: Trafność i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych.
+      description: Accuracy i macro-F1 Transformerów, wariantów BiLSTM i modeli bazowych.
     - id: progress
       stage: 2
       status: live
@@ -316,17 +316,17 @@ app:
       description: Zapisane wyniki comp/suff dla usuwania i maskowania na czterech zbiorach testowych.
     - id: artifacts
       stage: 4
-      status: locked
-      title: Artefakty NLI — EN/PL
-      description: SNLI i CDSC-E — udział hipotezy M_H, podmiana przesłanki, przykłady łatwe i trudne.
+      status: live
+      title: Artefakty NLI - EN/PL
+      description: Udział hipotezy, podmiana przesłanki i grupy pewności w SNLI i CDSC-E.
     - id: esnli_agreement
       stage: 5
-      status: locked
+      status: live
       title: Zgodność z e-SNLI
       description: Precision/recall/IoU wyjaśnień względem ludzkich zaznaczeń.
     - id: ablations
       stage: 5
-      status: locked
+      status: live
       title: Ablacje
       description: Agregacja podsłów, baseline IG, logit vs prob, liczba kroków IG.
   models:
@@ -393,11 +393,11 @@ app:
     - {name: sst2_class_distribution.png, title: "SST-2: rozkład klas", language: en, dataset_ids: [sst2]}
     - {name: sst2_model_comparison.png, title: "SST-2: accuracy i macro-F1 modeli", language: en, dataset_ids: [sst2]}
     - {name: sst2_baseline_metrics.png, title: "SST-2: metryki baseline", language: en, dataset_ids: [sst2]}
-    - {name: sst2_confusion_matrices.png, title: "SST-2: macierze pomyłek — test", language: en, dataset_ids: [sst2]}
+    - {name: sst2_confusion_matrices.png, title: "SST-2: macierze pomyłek - test", language: en, dataset_ids: [sst2]}
     - {name: snli_class_distribution.png, title: "SNLI: rozkład klas", language: en, dataset_ids: [snli]}
     - {name: snli_model_comparison.png, title: "SNLI: accuracy i macro-F1 modeli", language: en, dataset_ids: [snli]}
     - {name: snli_baseline_metrics.png, title: "SNLI: metryki baseline", language: en, dataset_ids: [snli]}
-    - {name: snli_confusion_matrices.png, title: "SNLI: macierze pomyłek — test", language: en, dataset_ids: [snli]}
+    - {name: snli_confusion_matrices.png, title: "SNLI: macierze pomyłek - test", language: en, dataset_ids: [snli]}
     - {name: en_bilstm_splits.png, title: "BiLSTM EN: train / val / test", language: en, dataset_ids: [sst2, snli]}
     - {name: en_bilstm_vs_tfidf_delta.png, title: "EN: różnica BiLSTM − TF-IDF", language: en, dataset_ids: [sst2, snli]}
     - {name: sst2_class_features.png, title: "SST-2: cechy obu klas", language: en, dataset_ids: [sst2]}
@@ -406,10 +406,10 @@ app:
     - {name: snli_pair_vs_hypothesis_metrics.png, title: "SNLI: para vs tylko hipoteza", language: en, dataset_ids: [snli]}
     - {name: polemo2_class_distribution.png, title: "PolEmo2.0-IN: rozkład klas", language: pl, dataset_ids: [polemo2]}
     - {name: polemo2_model_comparison.png, title: "PolEmo2.0-IN: accuracy i macro-F1 modeli", language: pl, dataset_ids: [polemo2]}
-    - {name: polemo2_confusion_matrices.png, title: "PolEmo2.0-IN: macierze pomyłek — test", language: pl, dataset_ids: [polemo2]}
+    - {name: polemo2_confusion_matrices.png, title: "PolEmo2.0-IN: macierze pomyłek - test", language: pl, dataset_ids: [polemo2]}
     - {name: cdsc_e_class_distribution.png, title: "CDSC-E: rozkład klas", language: pl, dataset_ids: [cdsc_e]}
     - {name: cdsc_e_model_comparison.png, title: "CDSC-E: accuracy i macro-F1 modeli", language: pl, dataset_ids: [cdsc_e]}
-    - {name: cdsc_e_confusion_matrices.png, title: "CDSC-E: macierze pomyłek — test", language: pl, dataset_ids: [cdsc_e]}
+    - {name: cdsc_e_confusion_matrices.png, title: "CDSC-E: macierze pomyłek - test", language: pl, dataset_ids: [cdsc_e]}
     - {name: pl_bilstm_splits.png, title: "BiLSTM PL: train / val / test", language: pl, dataset_ids: [polemo2, cdsc_e]}
     - {name: pl_bilstm_vs_tfidf_delta.png, title: "PL: różnica BiLSTM − TF-IDF", language: pl, dataset_ids: [polemo2, cdsc_e]}
     - {name: polemo2_class_features.png, title: "PolEmo2.0-IN: cechy czterech klas", language: pl, dataset_ids: [polemo2]}

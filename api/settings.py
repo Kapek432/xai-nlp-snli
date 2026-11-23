@@ -9,12 +9,24 @@ from typing import Any, Literal
 from common.config import PROJECT_ROOT, load_config
 from common.tasks import DatasetSpec, get_dataset
 
+METRIC_FILES = (
+    "en_majority_metrics.csv",
+    "baseline_metrics.csv",
+    "bilstm_metrics.csv",
+    "polemo2_baseline_metrics.csv",
+    "cdsc_e_baseline_metrics.csv",
+    "polemo2_bilstm_metrics.csv",
+    "cdsc_e_bilstm_metrics.csv",
+    "stage3_final_model_metrics.csv",
+)
+
 FeatureStatus = Literal["live", "locked"]
 
 
 @dataclass(frozen=True)
 class Feature:
     """Describe a feature flag and its project stage."""
+
     id: str
     stage: int
     status: FeatureStatus
@@ -25,6 +37,7 @@ class Feature:
 @dataclass(frozen=True)
 class ModelSpec:
     """Describe a configured model, its dataset and checkpoint location."""
+
     id: str
     task: str
     family: str
@@ -44,6 +57,7 @@ class ModelSpec:
 @dataclass(frozen=True)
 class MethodSpec:
     """Describe an explanation method and its supported model families."""
+
     id: str
     feature: str
     families: tuple[str, ...]

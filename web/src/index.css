@@ -147,3 +147,10 @@
 .recharts-tooltip-cursor {
     fill: var(--muted);
 }
+
+[data-tour-highlight] {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--primary) 15%, transparent);
+    border-radius: var(--radius);
+}
