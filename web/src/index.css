@@ -140,6 +140,10 @@
     color: var(--popover-foreground);
 }
 
+.recharts-default-tooltip .recharts-tooltip-item {
+    color: var(--popover-foreground) !important;
+}
+
 .recharts-tooltip-cursor {
     fill: var(--muted);
 }
