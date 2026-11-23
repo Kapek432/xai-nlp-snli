@@ -226,17 +226,13 @@ Captum jest biblioteką zawierającą implementację IG. Porównujemy ją z nasz
 
 **Co oznacza tu „Gauss”?** Chodzi o kwadraturę Gaussa-Legendre’a, czyli matematyczną metodę przybliżania całki. IG wymaga zebrania gradientów wzdłuż całej drogi od wektorów odniesienia do rzeczywistych embeddingów. Komputer nie oblicza gradientu w nieskończenie wielu miejscach tej drogi, więc wybieramy skończoną liczbę punktów i przybliżamy całkę ich ważoną sumą.
 
-Można myśleć o tym jak o szacowaniu pola pod krzywą: zamiast znać każdy punkt krzywej, odczytujemy wartości w wybranych miejscach i nadajemy im odpowiedni udział w wyniku. W metodzie Gaussa-Legendre’a miejsca pomiarów oraz współczynniki ich ważenia wynikają z ustalonej reguły matematycznej. Punkty nie tworzą zwykłej równomiernej siatki. Przy tej samej liczbie punktów obie implementacje korzystają z odpowiadających sobie miejsc i wag, dzięki czemu porównujemy ten sam sposób przybliżenia całki.
+W metodzie Gaussa-Legendre’a miejsca pomiarów oraz współczynniki ich ważenia wynikają z ustalonej reguły matematycznej. Punkty nie tworzą zwykłej równomiernej siatki. Przy tej samej liczbie punktów obie implementacje korzystają z odpowiadających sobie miejsc i wag, dzięki czemu porównujemy ten sam sposób przybliżenia całki.
 
-W naszym porównaniu 256 punktów oznacza 256 miejsc na drodze od odniesienia do wejścia, w których liczymy gradient. Współczynnik wagi mówi, z jakim udziałem dany gradient trafia do sumy. Są to wagi reguły całkowania, a nie uczone parametry sieci. Nie trenujemy modelu, nie zmieniamy jego wag i nie dodajemy 256 tekstów: obliczamy wyjaśnienie pojedynczego wejścia dla ustalonego modelu.
+W naszym porównaniu 256 punktów oznacza 256 miejsc na drodze od odniesienia do wejścia, w których liczymy gradient. Współczynnik wagi mówi, z jakim udziałem dany gradient trafia do sumy.
 
 Dlaczego używamy takiego schematu? Pozwala przybliżyć całkę z określonym budżetem obliczeń. Nie zakładamy jednak, że sam wybór Gaussa zapewnia dokładny wynik w każdej sieci. Dlatego dalej sprawdzamy zupełność i stabilność przy zwiększaniu liczby punktów.
 
-Maksymalna różnica surowych atrybucji wyniosła około 3,98 × 10⁻⁹. Oznacza to praktycznie zgodne wyniki obu implementacji przy tym konkretnym ustawieniu. Nie mylimy tej różnicy z błędem zupełności z poprzedniego slajdu: tam porównywaliśmy sumę z różnicą logitów, tutaj porównujemy atrybucje dwóch implementacji.
-
-Obie implementacje mogą zgodnie przybliżać całkę zbyt małą liczbą punktów. Dlatego zgodność przy 256 nie kończy kontroli. Nie twierdzimy też, że Captum porównywano na wszystkich 512, 1024, 2048 i 4096 punktach.
-
-**Przejście:** Teraz zwiększamy liczbę punktów i sprawdzamy, czy wynik przestaje się istotnie zmieniać.
+Maksymalna różnica surowych atrybucji wyniosła około 3,98 × 10⁻⁹. Oznacza to praktycznie zgodne wyniki obu implementacji przy tym konkretnym ustawieniu.
 
 ## 22. BiLSTM B: czy wynik IG stabilizuje się?
 
@@ -252,17 +248,11 @@ Przykładowo para 512/1024 może być pierwszą akceptowaną parą, bo protokó�
 
 Pozostałe kontrole obejmują zgodność wyjściowego logitu przy zmianie precyzji obliczeń oraz sprawdzenie gradientu przez małe zaburzenie wejścia. Ich zadaniem jest wychwycenie dodatkowych problemów numerycznych. Progi i drabina są naszym ustalonym protokołem diagnostycznym dla BiLSTM B, nie uniwersalną receptą dla dowolnego modelu. Stabilność między dwoma przybliżeniami jest kontrolą empiryczną, nie ścisłym dowodem błędu całki.
 
-**Przejście:** Po tych kontrolach możemy pokazać, dla ilu przypadków mamy zaakceptowane wyjaśnienie: 81 z 90 par model-wejście.
-
-**Uwaga do interpretacji:** Również zaakceptowany wynik numeryczny wymaga osobnej oceny wierności metodami perturbacyjnymi.
-
 ## 23. BiLSTM B: dostępność zaakceptowanych IG
 
 **Główna myśl:** Braki IG są częścią wyniku.
 
 Z 90 zaplanowanych przypadków model-wejście, opartych na 12 różnych parach walidacyjnych, zaakceptowano 81. Pięć nie przeszło kryteriów numerycznych, cztery przekroczyły limit 180 sekund. Dostępność jest nierówna między wariantami, szczególnie dla SNLI/scratch. Porównania ograniczamy do tych samych zaakceptowanych wejść dla wszystkich metod danego modelu.
-
-**Uwaga do interpretacji:** Nie zastępujemy braków zerowymi atrybucjami. Wyniki po wykluczeniu przypadków są warunkowe i wykluczenia mogą być systematyczne.
 
 ## 24. Dlaczego kontrola IG może się nie powieść?
 
@@ -280,7 +270,7 @@ Trzecia sytuacja to przekroczenie limitu 180 sekund. Więcej punktów oznacza wi
 
 Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopodobieństwo pierwotnej klasy. Sufficiency: zostawiamy wybrane słowa i pytamy, czy wystarczą do podtrzymania decyzji. Dla pierwszej metryki wyżej jest lepiej, dla drugiej niżej. Nie zmieniamy celu po perturbacji i nie obcinamy ujemnych wartości.
 
-**Uwaga do interpretacji:** Delete usuwa słowa, a mask pozostawia znaczniki w ich miejscach. W modelu BiLSTM jest to <unk>, a nie specjalny token Transformerów.
+**Uwaga do interpretacji:** Delete usuwa słowa, a mask pozostawia znaczniki w ich miejscach. W modelu BiLSTM jest to <unk>.
 
 ## 26. SST-2 / DistilBERT: usuwanie słów
 
@@ -288,13 +278,11 @@ Comprehensiveness: zabieramy wybrane słowa i pytamy, jak mocno spadło prawdopo
 
 **Jak czytać wykres:** Każda linia oznacza jedną metodę. Na osi X jest odsetek słów wybranych według jej rankingu: 1, 5, 10, 20 albo 50%. Na osi Y jest średnia różnica prawdopodobieństwa pierwotnej klasy w punktach procentowych, a nie accuracy ani macro-F1. Lewy panel pokazuje spadek po usunięciu wybranych słów: większy comp. jest pożądany. Prawy pokazuje spadek po pozostawieniu tylko tych słów: mniejsza suff. jest pożądana. Porównujemy metody przy tym samym k, a nie np. jedną przy 5%, a inną przy 50%.
 
-Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu tekstów. W bootstrapie 1000 razy losujemy ze zwracaniem z tej samej próby i przeliczamy średnią. Nie trenujemy przy tym nowych modeli. Przedział dotyczy osobnego punktu krzywej, a nie jednoczesnej gwarancji dla całej linii.
+Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu tekstów. W bootstrapie 1000 razy losujemy ze zwracaniem z tej samej próby i przeliczamy średnią.
 
 **Co widać:** Przy 20% comp. LIME wynosi 63,68 p.p., SHAP 63,27, okluzji 53,51, IG 51,40, a random 12,75. Suff. LIME i SHAP wynosi odpowiednio 0,78 i 0,94 p.p., IG 1,97, a random 32,66. To korzystniejszy układ dla LIME i SHAP: usunięcie wskazanych przez nie słów mocno obniża prawdopodobieństwo, a pozostawienie tylko ich odtwarza je z małym średnim spadkiem. Zestawienie z random pokazuje, że nie chodzi wyłącznie o efekt usunięcia dowolnego fragmentu tekstu.
 
-**Wniosek:** Dla pokazanego checkpointu i wspólnych 250 tekstów LIME oraz SHAP dają przy 20% korzystniejsze średnie obu metryk niż ranking losowy. Mała różnica LIME-SHAP nie uzasadnia ogłoszenia jednej z nich ogólnie najlepszą. Sam wzrost comp. przy usuwaniu coraz większej liczby słów również nie dowodzi poprawy jakości metody: zmienia się siła interwencji.
-
-**Uwaga do interpretacji:** Pasma to punktowe, warunkowe 95-procentowe przedziały bootstrap po tekstach. Nie obejmują zmienności między treningami i nie są testem całych krzywych. 20% jest wspólnym progiem ilustracyjnym, nie dobranym na teście optimum.
+**Wniosek:** Dla pokazanego checkpointu i wspólnych 250 tekstów LIME oraz SHAP dają przy 20% korzystniejsze średnie obu metryk niż ranking losowy.
 
 ## 27. SST-2 / DistilBERT: maskowanie słów
 
@@ -315,7 +303,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Odczyt przy 20%:** Comp. LIME wynosi 51,61 p.p., SHAP 45,94, okluzji 45,48, IG 37,96 i random 8,32. Dla suff. kolejność jest inna: SHAP 2,42 p.p., LIME 7,11, IG 7,63, okluzja 13,57 i random 35,77. LIME oraz SHAP mają korzystniejsze średnie obu miar niż random. Gradient × wejście ma comp. 8,09 p.p., a attention rollout 9,00, czyli średnie bliskie random w tym progu.
 
-**Wniosek:** Ranking zależy od pytania: LIME wskazuje słowa, których usunięcie najmocniej obniża wynik, a fragmenty wybrane przez SHAP najlepiej zachowują go po odrzuceniu reszty. Dotyczy to tego modelu i progu. Nakładanie się przedziałów i wielokrotne porównania ograniczają wnioski o drobnych różnicach.
+**Wniosek:** Ranking zależy od pytania: LIME wskazuje słowa, których usunięcie najmocniej obniża wynik, a fragmenty wybrane przez SHAP najlepiej zachowują go po odrzuceniu reszty. Dotyczy to tego modelu i progu.
 
 ## 29. PolEmo2 / HerBERT: maskowanie słów
 
@@ -326,8 +314,6 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 **Odczyt przy 20%:** Comp. okluzji wynosi 42,67 p.p., LIME 41,44, SHAP 39,99, IG 35,32 i random 5,58. LIME spada z 51,61 do 41,44 p.p., a okluzja z 45,48 do 42,67, więc kolejność tych dwóch średnich odwraca się. Suff. SHAP rośnie z 2,42 do 10,29 p.p., IG z 7,63 do 10,91, a LIME z 7,11 do 18,34. IG wyprzedza teraz LIME w suff. Random ma 53,89 p.p.
 
 **Wniosek:** Wartości wierności i kolejność średnich zależą od perturbacji. Nie ma jednej metody prowadzącej w obu metrykach i obu interwencjach przy tym progu. Pasma są punktowe i warunkowe, więc niewielka różnica SHAP-IG nie wystarcza do wniosku o ogólnej przewadze.
-
-**Uwaga do interpretacji:** Nie kopiujemy wyniku lub wniosku z SST-2. Przy zestawieniu delete/mask zachowujemy te same wyjaśnienia, wejścia i checkpoint.
 
 ## 30. SNLI / DistilBERT: usuwanie słów
 
@@ -349,7 +335,7 @@ Półprzezroczyste pasma opisują niepewność średniej przy ponownym losowaniu
 
 **Odczyt przy 20%:** Na 250 wspólnych parach testowych comp. LIME wynosi 64,95 p.p., SHAP 59,09, a rankingu losowego 12,46. Suff. IG wynosi 9,96 p.p., SHAP 11,98, LIME 13,49 i rankingu losowego 30,62.
 
-**Seedy:** Wykres pokazuje trening 42 i seed metod losowych 101. W dziewięciu zestawieniach seedów LIME prowadzi w comp. za każdym razem, a w suff. prowadzi IG w sześciu i SHAP w trzech. Zestawienia współdzielą pary i wyniki metod deterministycznych. Pasma są punktowymi, warunkowymi CI 95% z 1000 losowań par.
+**Seedy:** Wykres pokazuje trening 42 i seed metod losowych 101. W dziewięciu zestawieniach seedów LIME prowadzi w comp. za każdym razem, a w suff. prowadzi IG w sześciu i SHAP w trzech. Zestawienia współdzielą pary i wyniki metod deterministycznych.
 
 ## 33. CDSC-E / HerBERT: maskowanie słów
 
@@ -377,15 +363,11 @@ Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne ko
 
 **Co widać:** Przy 20% comp. wynosi 46,73 p.p. dla IG i 11,32 dla random. Suff. IG wynosi 17,81 p.p., a random 29,21. IG ma więc korzystniejsze średnie obu miar niż losowe wskazania. LIME, SHAP i okluzja/usuwanie osiągają jednak comp. około 60 p.p. oraz ujemną suff. (odpowiednio -17,70, -21,07 i -14,97 p.p.). W tym progu pozostawione przez nie fragmenty zwiększają średnie prawdopodobieństwo pierwotnej klasy względem pełnego wejścia.
 
-**Wniosek:** Numerycznie zaakceptowane IG nie jest automatycznie najwierniejszą metodą. Na tych sześciu parach inne rankingi dają korzystniejsze średnie obu metryk przy 20%. To konkretny wynik diagnostyczny, nie ogólna ocena całego SNLI.
-
-**Ważne rozróżnienie legendy:** Okluzja/usuwanie i okluzja/maskowanie oznaczają dwie metody tworzenia rankingu. Na tym wykresie obie oceniamy przez usuwanie słów. Tryb budowy wyjaśnienia i interwencja ewaluacyjna są oddzielnymi ustawieniami.
+**Ważne rozróżnienie legendy:** Okluzja/usuwanie i okluzja/maskowanie oznaczają dwie metody tworzenia rankingu. Na tym wykresie obie oceniamy przez usuwanie słów.
 
 **Jak rozumieć ujemną sufficiency:** Definicja to `suff(k) = p_c(x) - p_c(R_k)`, gdzie `R_k` zawiera tylko wskazane słowa, a `c` jest klasą przewidzianą dla pełnego wejścia. Wartość ujemna oznacza więc `p_c(R_k) > p_c(x)`: po pozostawieniu fragmentu model przypisał średnio wyższe prawdopodobieństwo tej samej klasie niż przed interwencją. Na tym slajdzie dotyczy to przy 20% okluzji/usuwanie (-14,97 p.p.), LIME (-17,70 p.p.) i SHAP (-21,07 p.p.). Nie jest to ujemne prawdopodobieństwo.
 
 **Granica wniosku z ujemnej wartości:** Pominięte słowa mogły osłabiać wynik klasy, ale skrócona para zdań jest też nowym, potencjalnie nienaturalnym wejściem dla modelu. Dlatego ujemna sufficiency jest obserwacją o reakcji modelu na tę konkretną interwencję, a nie dowodem, że pozostawione słowa są semantycznie wystarczające ani że metoda jest ogólnie najlepsza.
-
-**Uwaga do interpretacji:** Mała celowo dobrana próba, jeden checkpoint i seed metod 101 ograniczają zakres wniosku.
 
 ## 37. CDSC-E / BiLSTM B: porównanie na walidacji
 
@@ -395,9 +377,7 @@ Krzywe nie muszą być monotoniczne: model może reagować inaczej na różne ko
 
 **Co widać:** Przy 20% najwyższe comp. ma LIME: 76,33 p.p.; dalej okluzja/usuwanie 72,46, SHAP 64,99 i IG 59,72. Najniższą suff. ma natomiast SHAP: -2,45 p.p., podczas gdy LIME ma 6,29, a IG 10,57. Random daje comp. 26,11 i suff. 27,46. IG przewyższa więc losowy ranking w obu średnich, ale nie prowadzi w żadnej z nich w tym progu.
 
-**Wniosek:** Nie ma tu jednej metody, która przy 20% prowadzi w obu metrykach. LIME wskazuje fragmenty powodujące największy średni spadek po usunięciu, a fragmenty SHAP najlepiej podtrzymują prawdopodobieństwo po pozostawieniu. Ocena zależy od tego, który aspekt wierności porównujemy. Nie łączymy obu miar w arbitralny wynik zbiorczy.
-
-**Uwaga do interpretacji:** Obserwacja dotyczy sześciu par, nie reprezentatywnego testu CDSC-E. Nie wnioskujemy o samym efekcie języka z różnic względem SNLI. Dwa warianty okluzji w legendzie opisują sposób tworzenia rankingu; ewaluacja całego wykresu pozostaje delete.
+**Wniosek:** Nie ma tu jednej metody, która przy 20% prowadzi w obu metrykach. LIME wskazuje fragmenty powodujące największy średni spadek po usunięciu, a fragmenty SHAP najlepiej podtrzymują prawdopodobieństwo po pozostawieniu. Ocena zależy od tego, który aspekt wierności porównujemy.
 
 ## 38. BiLSTM B/fastText: ocena zależy od perturbacji
 
