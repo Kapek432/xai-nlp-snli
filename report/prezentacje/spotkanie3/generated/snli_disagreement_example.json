@@ -1,0 +1,646 @@
+{
+  "example": {
+    "example_id": "776b87e01e041b49b119dcf0d33dfc89ec831190969bf9974f400dbc8b994c42",
+    "source_position": 7281,
+    "input": [
+      "The group of people make single file lines on the field.",
+      "People outside in lines."
+    ],
+    "raw_token_count": 18,
+    "length_rank": 1967,
+    "pool_size": 9840,
+    "rank_fraction": 0.19991869092387438
+  },
+  "target": 0,
+  "maps": {
+    "IG": [
+      {
+        "word": "The",
+        "importance": 0.11561539324824953,
+        "segment": "premise",
+        "kind": "token",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "word": "group",
+        "importance": -0.021103098242613572,
+        "segment": "premise",
+        "kind": "token",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "word": "of",
+        "importance": -0.004204570632596084,
+        "segment": "premise",
+        "kind": "token",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "word": "people",
+        "importance": -0.061041077025506124,
+        "segment": "premise",
+        "kind": "token",
+        "start": 13,
+        "end": 19
+      },
+      {
+        "word": "make",
+        "importance": -0.19415341495805868,
+        "segment": "premise",
+        "kind": "token",
+        "start": 20,
+        "end": 24
+      },
+      {
+        "word": "single",
+        "importance": -0.33979356423032964,
+        "segment": "premise",
+        "kind": "token",
+        "start": 25,
+        "end": 31
+      },
+      {
+        "word": "file",
+        "importance": 0.2685048351891247,
+        "segment": "premise",
+        "kind": "token",
+        "start": 32,
+        "end": 36
+      },
+      {
+        "word": "lines",
+        "importance": 0.17572969292465812,
+        "segment": "premise",
+        "kind": "token",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "word": "on",
+        "importance": 0.15042395587183346,
+        "segment": "premise",
+        "kind": "token",
+        "start": 43,
+        "end": 45
+      },
+      {
+        "word": "the",
+        "importance": 0.05140243406435502,
+        "segment": "premise",
+        "kind": "token",
+        "start": 46,
+        "end": 49
+      },
+      {
+        "word": "field",
+        "importance": -0.3249036530760823,
+        "segment": "premise",
+        "kind": "token",
+        "start": 50,
+        "end": 55
+      },
+      {
+        "word": ".",
+        "importance": -0.03815298074353078,
+        "segment": "premise",
+        "kind": "token",
+        "start": 55,
+        "end": 56
+      },
+      {
+        "word": "People",
+        "importance": 0.7249004905367448,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "word": "outside",
+        "importance": 0.7850471201876508,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 7,
+        "end": 14
+      },
+      {
+        "word": "in",
+        "importance": 0.48430067088465684,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 15,
+        "end": 17
+      },
+      {
+        "word": "lines",
+        "importance": -0.11034689902036923,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 18,
+        "end": 23
+      },
+      {
+        "word": ".",
+        "importance": 0.39738334184706137,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 23,
+        "end": 24
+      }
+    ],
+    "Okluzja": [
+      {
+        "word": "The",
+        "importance": 0.009086191654205322,
+        "segment": "premise",
+        "kind": "token",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "word": "group",
+        "importance": 0.0005953311920166016,
+        "segment": "premise",
+        "kind": "token",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "word": "of",
+        "importance": -0.0004019737243652344,
+        "segment": "premise",
+        "kind": "token",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "word": "people",
+        "importance": 0.0011652112007141113,
+        "segment": "premise",
+        "kind": "token",
+        "start": 13,
+        "end": 19
+      },
+      {
+        "word": "make",
+        "importance": 0.001683354377746582,
+        "segment": "premise",
+        "kind": "token",
+        "start": 20,
+        "end": 24
+      },
+      {
+        "word": "single",
+        "importance": 0.0010352730751037598,
+        "segment": "premise",
+        "kind": "token",
+        "start": 25,
+        "end": 31
+      },
+      {
+        "word": "file",
+        "importance": 0.01674574613571167,
+        "segment": "premise",
+        "kind": "token",
+        "start": 32,
+        "end": 36
+      },
+      {
+        "word": "lines",
+        "importance": 0.010925531387329102,
+        "segment": "premise",
+        "kind": "token",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "word": "on",
+        "importance": 0.0028378963470458984,
+        "segment": "premise",
+        "kind": "token",
+        "start": 43,
+        "end": 45
+      },
+      {
+        "word": "the",
+        "importance": 0.0002415180206298828,
+        "segment": "premise",
+        "kind": "token",
+        "start": 46,
+        "end": 49
+      },
+      {
+        "word": "field",
+        "importance": -0.007309913635253906,
+        "segment": "premise",
+        "kind": "token",
+        "start": 50,
+        "end": 55
+      },
+      {
+        "word": ".",
+        "importance": -0.0024392008781433105,
+        "segment": "premise",
+        "kind": "token",
+        "start": 55,
+        "end": 56
+      },
+      {
+        "word": "People",
+        "importance": 0.010093510150909424,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "word": "outside",
+        "importance": 0.012355566024780273,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 7,
+        "end": 14
+      },
+      {
+        "word": "in",
+        "importance": -0.0032786130905151367,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 15,
+        "end": 17
+      },
+      {
+        "word": "lines",
+        "importance": 0.005604922771453857,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 18,
+        "end": 23
+      },
+      {
+        "word": ".",
+        "importance": 0.025548040866851807,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 23,
+        "end": 24
+      }
+    ],
+    "LIME": [
+      {
+        "word": "The",
+        "importance": 0.04391419472430846,
+        "segment": "premise",
+        "kind": "token",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "word": "group",
+        "importance": 0.00366359685485249,
+        "segment": "premise",
+        "kind": "token",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "word": "of",
+        "importance": 0.002411506034884197,
+        "segment": "premise",
+        "kind": "token",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "word": "people",
+        "importance": 0.005946837651317865,
+        "segment": "premise",
+        "kind": "token",
+        "start": 13,
+        "end": 19
+      },
+      {
+        "word": "make",
+        "importance": -0.005573030811288274,
+        "segment": "premise",
+        "kind": "token",
+        "start": 20,
+        "end": 24
+      },
+      {
+        "word": "single",
+        "importance": 0.053690576114285224,
+        "segment": "premise",
+        "kind": "token",
+        "start": 25,
+        "end": 31
+      },
+      {
+        "word": "file",
+        "importance": 0.09786921463284581,
+        "segment": "premise",
+        "kind": "token",
+        "start": 32,
+        "end": 36
+      },
+      {
+        "word": "lines",
+        "importance": 0.08795765672259445,
+        "segment": "premise",
+        "kind": "token",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "word": "on",
+        "importance": 0.010277046535824182,
+        "segment": "premise",
+        "kind": "token",
+        "start": 43,
+        "end": 45
+      },
+      {
+        "word": "the",
+        "importance": 0.02458284832806498,
+        "segment": "premise",
+        "kind": "token",
+        "start": 46,
+        "end": 49
+      },
+      {
+        "word": "field",
+        "importance": -0.000500159770829792,
+        "segment": "premise",
+        "kind": "token",
+        "start": 50,
+        "end": 55
+      },
+      {
+        "word": ".",
+        "importance": 0.01188577491416917,
+        "segment": "premise",
+        "kind": "token",
+        "start": 55,
+        "end": 56
+      },
+      {
+        "word": "People",
+        "importance": 0.14683110571374586,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "word": "outside",
+        "importance": 0.1563885516726601,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 7,
+        "end": 14
+      },
+      {
+        "word": "in",
+        "importance": 0.010869900138494372,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 15,
+        "end": 17
+      },
+      {
+        "word": "lines",
+        "importance": 0.052786818242313106,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 18,
+        "end": 23
+      },
+      {
+        "word": ".",
+        "importance": 0.13612696363186147,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 23,
+        "end": 24
+      }
+    ],
+    "SHAP": [
+      {
+        "word": "The",
+        "importance": 0.07555409544548983,
+        "segment": "premise",
+        "kind": "token",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "word": "group",
+        "importance": -0.03158925903222427,
+        "segment": "premise",
+        "kind": "token",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "word": "of",
+        "importance": 0.005182748584173106,
+        "segment": "premise",
+        "kind": "token",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "word": "people",
+        "importance": -0.027427409004805416,
+        "segment": "premise",
+        "kind": "token",
+        "start": 13,
+        "end": 19
+      },
+      {
+        "word": "make",
+        "importance": -0.015461358835856462,
+        "segment": "premise",
+        "kind": "token",
+        "start": 20,
+        "end": 24
+      },
+      {
+        "word": "single",
+        "importance": -0.04900283217510401,
+        "segment": "premise",
+        "kind": "token",
+        "start": 25,
+        "end": 31
+      },
+      {
+        "word": "file",
+        "importance": 0.08225520662481672,
+        "segment": "premise",
+        "kind": "token",
+        "start": 32,
+        "end": 36
+      },
+      {
+        "word": "lines",
+        "importance": 0.039707198682851316,
+        "segment": "premise",
+        "kind": "token",
+        "start": 37,
+        "end": 42
+      },
+      {
+        "word": "on",
+        "importance": -0.009092791295000192,
+        "segment": "premise",
+        "kind": "token",
+        "start": 43,
+        "end": 45
+      },
+      {
+        "word": "the",
+        "importance": 0.038322704751847375,
+        "segment": "premise",
+        "kind": "token",
+        "start": 46,
+        "end": 49
+      },
+      {
+        "word": "field",
+        "importance": -0.07180143415060794,
+        "segment": "premise",
+        "kind": "token",
+        "start": 50,
+        "end": 55
+      },
+      {
+        "word": ".",
+        "importance": -0.004978084459033762,
+        "segment": "premise",
+        "kind": "token",
+        "start": 55,
+        "end": 56
+      },
+      {
+        "word": "People",
+        "importance": 0.211628631383566,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 0,
+        "end": 6
+      },
+      {
+        "word": "outside",
+        "importance": 0.15349607151965128,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 7,
+        "end": 14
+      },
+      {
+        "word": "in",
+        "importance": 0.025996203919679953,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 15,
+        "end": 17
+      },
+      {
+        "word": "lines",
+        "importance": -0.03060599868105532,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 18,
+        "end": 23
+      },
+      {
+        "word": ".",
+        "importance": 0.203196285139962,
+        "segment": "hypothesis",
+        "kind": "token",
+        "start": 23,
+        "end": 24
+      }
+    ]
+  },
+  "tops": {
+    "IG": [
+      [
+        "hypothesis",
+        "outside",
+        0.785
+      ],
+      [
+        "hypothesis",
+        "People",
+        0.725
+      ],
+      [
+        "hypothesis",
+        "in",
+        0.484
+      ]
+    ],
+    "Okluzja": [
+      [
+        "premise",
+        "file",
+        0.017
+      ],
+      [
+        "hypothesis",
+        "outside",
+        0.012
+      ],
+      [
+        "premise",
+        "lines",
+        0.011
+      ]
+    ],
+    "LIME": [
+      [
+        "hypothesis",
+        "outside",
+        0.156
+      ],
+      [
+        "hypothesis",
+        "People",
+        0.147
+      ],
+      [
+        "premise",
+        "file",
+        0.098
+      ]
+    ],
+    "SHAP": [
+      [
+        "hypothesis",
+        "People",
+        0.212
+      ],
+      [
+        "hypothesis",
+        "outside",
+        0.153
+      ],
+      [
+        "premise",
+        "file",
+        0.082
+      ]
+    ]
+  },
+  "steps": 1024,
+  "completeness_errors": [
+    7.562140123784644e-05,
+    0.0006046567480013643
+  ],
+  "max_word_change": 0.0004889890287799736,
+  "run_id": "20261101T130645083445Z-bilstm_variant-04599407"
+}

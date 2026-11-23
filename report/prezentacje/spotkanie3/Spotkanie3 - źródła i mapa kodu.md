@@ -42,9 +42,11 @@ Slajdy 25-30 pokazują PolEmo2, SNLI i CDSC-E. Źródła CDSC-E to `results/cdsc
 
 Źródła: `results/bilstm_method_comparison_completion.json`, `results/bilstm_method_comparison_analysis.json`, `results/bilstm_method_figures_verification.json`. Dane krzywych: `results/figures/bilstm-methods-9554969945a38ad4/plot_data.json`, sprawdzane po SHA-256. Slajdy wykorzystują B/fastText, seed treningu 42, sześć wspólnych zaakceptowanych wejść każdego zbioru. Metody losowe: seed 101. Tabela wrażliwości pokazuje różnicę IG minus occlusion/delete dla k=20% w p.p. prawdopodobieństwa. Nazwa metody occlusion/delete i perturbacja użyta do jej oceny są oddzielnymi ustawieniami. Brak populacyjnych CI i testów istotności dla celowo dobranej próby B.
 
-## Slajdy 36-37: rzeczywiste mapy atrybucji
+## Slajdy 39-40: rzeczywiste mapy atrybucji
 
-Wybrano najkrótsze wejście rangi 0 z kohorty diagnostycznej dla SNLI i CDSC-E, przed interpretacją wyniku. SNLI: pozycja źródłowa 5363, CDSC-E: 78, oba podział `val`. Model B/fastText, trening 42. IG, occlusion/delete, LIME 101 i SHAP 101 korzystają z tej samej pierwotnej klasy docelowej. SNLI: model przewiduje contradiction dla „Trucks racing” i „There are vehicles.”; CDSC-E: neutral dla pokazanej polskiej pary. To predykcje modelu, nie twierdzenia o etykietach wzorcowych. Znak i słowa pochodzą bezpośrednio z zapisanych atrybucji. Natężenie kolorów normalizowane jest przez maksymalny moduł wkładu osobno dla każdej metody, wyłącznie wizualnie. Pełne konteksty, identyfikatory wejść i zadań zawiera manifest źródeł. `eval/bilstm_figure_data.py:verified_comparison` weryfikuje wszystkie surowe rekordy bez wykonywania modeli.
+SNLI: pozycja źródłowa 7281 w `val` z `results/bilstm_ig_validation_plan.json`. Wybrano ją jako ilustrację różnic między metodami. Ponowne obliczenie na zapisanym BiLSTM B/fastText z seedem 42 korzysta z jednej klasy docelowej (wynikanie). IG: logit, PAD, Gauss w float64, suma wkładów po wymiarach embeddingu. Dla 512 i 1024 punktów błąd zupełności wynosi najwyżej 0,01 logitu, a największa zmiana atrybucji słowa najwyżej 0,001. Okluzja usuwa pojedyncze słowa. LIME używa 500 perturbacji, a SHAP budżetu 2049 ocen (oba seed 101, usuwanie). Surowe atrybucje i parametry sprawdzenia są w `generated/snli_disagreement_example.json`.
+
+CDSC-E: najkrótsze wejście rangi 0, pozycja 78 w `val`, B/fastText, seed treningu 42. Zapisane IG, occlusion/delete, LIME 101 i SHAP 101 wyjaśniają przewidywaną klasę neutral. Kontekst podaje manifest źródeł, a surowe rekordy weryfikuje `eval/bilstm_figure_data.py:verified_comparison`. Na obu slajdach natężenie kolorów jest skalowane osobno dla każdej metody.
 
 ## Odczyt wykresów i wnioski na slajdach 23-24 oraz 33-34
 

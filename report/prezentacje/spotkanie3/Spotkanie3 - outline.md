@@ -42,7 +42,7 @@ Prezentacja: 46 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech 
 36. **SNLI / BiLSTM B: porównanie na walidacji** - Na tej próbie przy 20% IG przewyższa random, ale LIME, SHAP i okluzja/usuwanie mają korzystniejsze średnie od IG.
 37. **CDSC-E / BiLSTM B: porównanie na walidacji** - Na CDSC-E największy spadek po usunięciu i najmniejszy po pozostawieniu słów osiągają przy 20% różne metody.
 38. **BiLSTM B/fastText: ocena zależy od perturbacji** - Porównanie Integrated Gradients z okluzją może wskazać inną lepszą metodę po zmianie sposobu oceny.
-39. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
+39. **Przykład SNLI: metody wskazują różne słowa** - IG i LIME wyróżniają „outside”, SHAP „People”, a okluzja „file”.
 40. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
 41. **XAI Transformerów: jak wypada każda metoda?** - LIME prowadzi w comp. w siedmiu z ośmiu ustawień, a w suff. najczęściej prowadzi SHAP.
 42. **XAI Transformerów: ile trwa jedno wyjaśnienie?** - Zestawienie wierności uzupełniają czasy siedmiu metod.

@@ -485,10 +485,11 @@ Przy usuwaniu słów comp. IG jest o 12,75 p.p. niższe niż dla okluzji. Przy m
 \smallnote{BiLSTM B: osobne kodowanie zdań; embeddingi fastText, seed treningu 42. Po 6 wspólnych par walidacyjnych na zbiór, wybieramy 20\% słów. Delete = usuwanie; mask = maskowanie. Dodatnie $\Delta$ comp. sprzyja IG; ujemne $\Delta$ suff. sprzyja IG. Okluzja zawsze tworzy ranking przez usuwanie, niezależnie od sposobu oceny w wierszu tabeli.}
 \end{frame}
 % slide: example-en
-\begin{frame}{Przykład EN: te same słowa, różne atrybucje}
+\begin{frame}{Przykład SNLI: metody wskazują różne słowa}
 \centering
-\input{generated/snli_example.tex}
-\smallnote{SNLI, walidacja; B/fastText, seed 42; LIME/SHAP 101. P: przesłanka, H: hipoteza. Czerwony: wkład dodatni, niebieski: ujemny. Natężenie osobno dla każdej metody.}
+\input{generated/snli_disagreement_example.tex}
+\smallnote{P: przesłanka, H: hipoteza. Pogrubienie wskazuje słowo o największym dodatnim wkładzie. Czerwony: wkład dodatni, niebieski: ujemny. Natężenie osobno dla każdej metody.}
+\smallnote{BiLSTM B/fastText, seed treningu 42, LIME/SHAP 101. Para z walidacji SNLI dobrana jako przykład rozbieżności.}
 \end{frame}
 % slide: example-pl
 \begin{frame}{Przykład PL: wyjaśnienie pary zdań}

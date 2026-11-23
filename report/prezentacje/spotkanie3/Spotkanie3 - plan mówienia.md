@@ -409,13 +409,13 @@ Każda komórka z deltą to wynik metryki dla rankingu Integrated Gradients minu
 
 W CDSC-E delta comp. wynosi -12,75 p.p. przy usuwaniu: IG wypada gorzej od okluzji. Przy maskowaniu delta wynosi +3,21 p.p., więc IG wypada lepiej. Zmienił się znak różnicy i wskazanie lepszej metody według tej metryki. W SNLI delta comp. pozostaje ujemna dla obu sposobów oceny, choć zbliża się do zera po maskowaniu. Nie twierdzimy więc, że odwrócenie zachodzi zawsze.
 
-## 39. Przykład EN: te same słowa, różne atrybucje
+## 39. Przykład SNLI: metody wskazują różne słowa
 
-**Główna myśl:** Krótki przykład EN ułatwia odczyt map.
+Przesłanka brzmi „The group of people make single file lines on the field.”, a hipoteza „People outside in lines.”. BiLSTM B/fastText z seedem 42 przewiduje wynikanie (entailment). Wszystkie cztery metody wyjaśniają tę samą predykcję.
 
-Przesłanka brzmi „Trucks racing”, hipoteza „There are vehicles.”. Pokazujemy cztery metody na tym samym wejściu i dla tej samej pierwotnie przewidzianej klasy. Czerwony oznacza wkład dodatni, niebieski ujemny. Natężenie przeskalowano osobno dla każdej metody wyłącznie do wizualizacji.
+Pogrubienie wskazuje najwyższy dodatni wkład w każdej metodzie. Integrated Gradients i LIME wskazują „outside” w hipotezie, SHAP wybiera „People” w hipotezie, a okluzja wyróżnia „file” w przesłance, w wyrażeniu „single file”. Wspólna jest np. dodatnia rola „outside”, choć metody różnią się kolejnością słów. Czerwony oznacza wkład dodatni, niebieski ujemny. Nasycenie kolorów skalujemy osobno dla każdej metody.
 
-**Uwaga do interpretacji:** Przykład to najkrótsze wejście rangi 0 w zaplanowanej kohorcie walidacyjnej; nie wybieraliśmy go po atrakcyjności wyjaśnienia lub poprawności predykcji.
+Parę z walidacji SNLI wybraliśmy celowo jako ilustrację rozbieżności. Atrybucje odtworzyliśmy na tym samym checkpoincie. IG dla tej pary spełniło progi zupełności i stabilności słów przy porównaniu 512 i 1024 punktów Gaussa.
 
 ## 40. Przykład PL: wyjaśnienie pary zdań
 
