@@ -1,6 +1,6 @@
 # Spotkanie 3 - outline
 
-Prezentacja: 45 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zbiorów.
+Prezentacja: 46 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech zbiorów.
 
 ## Kolejność slajdów
 
@@ -45,7 +45,8 @@ Prezentacja: 45 slajdów w motywie AGH 16:9 z pełnym zestawieniem XAI czterech 
 39. **Przykład EN: te same słowa, różne atrybucje** - Krótki przykład EN ułatwia odczyt map.
 40. **Przykład PL: wyjaśnienie pary zdań** - Polska para ujawnia także wkład interpunkcji.
 41. **XAI Transformerów: jak wypada każda metoda?** - LIME prowadzi w comp. w siedmiu z ośmiu ustawień, a w suff. najczęściej prowadzi SHAP.
-42. **XAI BiLSTM B: liderzy zmieniają się po maskowaniu** - LIME prowadzi w comp. przy usuwaniu na obu próbach. Po maskowaniu na CDSC-E prowadzi okluzja z maską.
-43. **Aplikacja: co nowego jest dostępne?** - Modele EN/PL, porównanie metod i comp./suff. na żywo oraz zapisane krzywe wierności i wyniki modeli.
-44. **Ograniczenia interpretacji** - Omawiamy granice wniosków z użytych prób i ustawień.
-45. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
+42. **XAI Transformerów: ile trwa jedno wyjaśnienie?** - Zestawienie wierności uzupełniają czasy siedmiu metod.
+43. **XAI BiLSTM B: liderzy zmieniają się po maskowaniu** - LIME prowadzi w comp. przy usuwaniu na obu próbach. Po maskowaniu na CDSC-E prowadzi okluzja z maską.
+44. **Aplikacja: co nowego jest dostępne?** - Modele EN/PL, porównanie metod i comp./suff. na żywo oraz zapisane krzywe wierności i wyniki modeli.
+45. **Ograniczenia interpretacji** - Omawiamy granice wniosków z użytych prób i ustawień.
+46. **Wnioski i następny krok** - Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.

@@ -1,11 +1,11 @@
 # Spotkanie 3 - materiały
 
-Prezentacja postępu badań: 45 slajdów w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
+Prezentacja postępu badań: 46 slajdów w natywnym formacie LaTeX Beamer/PDF. Zachowuje motyw AGH, proporcje 16:9, autorów, stronę tytułową, nagłówki, stopki, bloki i tabele z `../spotkanie2/spotkanie2.tex`. Nie zmienia poprzedniej prezentacji ani wspólnego motywu. Nie zawiera dat kalendarzowych.
 
 - `spotkanie3.pdf` - wersja do wyświetlenia.
 - `spotkanie3.tex` - edytowalne źródło prezentacji.
 - `Spotkanie3 - outline.md` - kolejność i główna myśl każdego slajdu.
-- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 45 slajdów, interpretacje liczb i granice wniosków.
+- `Spotkanie3 - plan mówienia.md` - notatki do wszystkich 46 slajdów, interpretacje liczb i granice wniosków.
 - `Spotkanie3 - źródła i mapa kodu.md` - powiązanie slajdów z wynikami i implementacją.
 - `generated/` - wspólne tabele prezentacji i raportu, mapy atrybucji oraz manifest źródeł.
 - `figures/slides/` - wykresy porównawcze do slajdów (PDF i PNG).
@@ -34,7 +34,9 @@ BiLSTM B: 12 celowo dobranych par walidacyjnych ocenianych przez różne modele 
 
 Slajdy 26-33 pokazują wyniki Transformerów. Slajdy 34-35 zestawiają liderów metryk przy usuwaniu oraz zmianę średnich LIME po maskowaniu. Pokazane ustawienie to 250 wspólnych wejść na zbiór, trening 42, seed metod losowych 101 i próg 20% dla tabel.
 
-Slajdy 41-42 podsumowują metody XAI po pokazaniu wyników i map atrybucji. Slajd 41 liczy wyniki lepsze od rankingu losowego oraz pierwsze miejsca w ośmiu ustawieniach testowych Transformerów. Slajd 42 pokazuje liderów na czterech ustawieniach diagnostycznych BiLSTM B/fastText, po sześć par walidacyjnych na zbiór. W obu tabelach próg to 20%, trening 42 i seed metod losowych 101.
+Slajdy 41 i 43 podsumowują metody XAI po pokazaniu wyników i map atrybucji. Slajd 41 liczy wyniki lepsze od rankingu losowego oraz pierwsze miejsca w ośmiu ustawieniach testowych Transformerów. Slajd 43 pokazuje liderów na czterech ustawieniach diagnostycznych BiLSTM B/fastText, po sześć par walidacyjnych na zbiór. W obu tabelach próg to 20%, trening 42 i seed metod losowych 101.
+
+Slajd 42 zestawia średni czas jednego wyjaśnienia dla siedmiu metod na podstawie `results/cost_pilot_summary.json`. Czasy dotyczą pilotażu CPU na po 10 wejściach walidacyjnych i nie obejmują liczenia comp./suff.
 
 ## Odtworzenie
 
@@ -68,7 +70,7 @@ Slajdy 26-27 i 33-34 mają widoczne wnioski pod wykresem oraz podpisy określaj�
 
 ## Aktualizacja aplikacji
 
-Slajd 43 pokazuje 12 Transformerów EN/PL, BiLSTM A i B dla SNLI i CDSC-E (fastText, seed 42), porównanie metod oraz comp./suff. pojedynczego przykładu przez usuwanie lub maskowanie słów. Zakładka „Wierność” pokazuje zapisane krzywe testowe Transformerów na czterech zbiorach. „Wyniki modeli” obejmują 57 treningów końcowych i nowe wykresy. Stan rejestru aplikacji zapisano w `generated/application_status.json`.
+Slajd 44 pokazuje 12 Transformerów EN/PL, BiLSTM A i B dla SNLI i CDSC-E (fastText, seed 42), porównanie metod oraz comp./suff. pojedynczego przykładu przez usuwanie lub maskowanie słów. Zakładka „Wierność” pokazuje zapisane krzywe testowe Transformerów na czterech zbiorach. „Wyniki modeli” obejmują 57 treningów końcowych i nowe wykresy. Stan rejestru aplikacji zapisano w `generated/application_status.json`.
 
 ## Raport i weryfikacja
 

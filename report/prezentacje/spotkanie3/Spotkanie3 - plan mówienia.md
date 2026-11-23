@@ -433,7 +433,13 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Attention rollout i gradient × wejście.** Rollout ma korzystniejsze średnie od losowych w sześciu ustawieniach dla każdej metryki. W obu ustawieniach CDSC-E jego średnie są gorsze od losowych. Gradient × wejście wyprzedza losowy ranking w comp. tylko na SST-2, przy obu sposobach oceny. W suff. wypada lepiej w pięciu ustawieniach, więc słabsze wyniki w comp. nie przenoszą się automatycznie na drugą metrykę.
 
-## 42. XAI BiLSTM B: liderzy zmieniają się po maskowaniu
+## 42. XAI Transformerów: ile trwa jedno wyjaśnienie?
+
+Na poprzednim slajdzie LIME najczęściej prowadziło w comprehensiveness, a SHAP w sufficiency. Tutaj pokazujemy, ile kosztuje uzyskanie rankingu słów. Każda komórka to średni czas jednego wyjaśnienia na 10 parach lub tekstach walidacyjnych dobranych według długości, na procesorze Apple M1 Pro z czterema wątkami PyTorch. Użyliśmy DistilBERT dla SST-2 i SNLI oraz HerBERT dla PolEmo2 i CDSC-E, wszędzie z seedem treningu 42. Dla metod losowych użyliśmy seeda 101. Pomiar czasu comp./suff. był osobny. Średnie pochodzą z ilorazu łącznego czasu wyjaśnień i liczby wejść w `results/cost_pilot_summary.json`.
+
+Na PolEmo2 SHAP zajmował średnio 38,88 s, a LIME 14,89 s, czyli SHAP wymagał ok. 2,6 razy więcej czasu. Attention rollout zajmował 0,15 s, ale w szerszym porównaniu rzadziej wypadał lepiej od rankingu losowego. Wierność i czas mierzyliśmy na osobnych próbach. Ten przykład pokazuje, dlaczego przy wyborze metody warto uwzględnić metrykę wierności, rodzaj wejścia i czas oczekiwania. Czasy odnoszą się do użytego sprzętu i ustawień: IG 50 kroków, LIME 500 perturbacji, SHAP z budżetem 2049 ocen.
+
+## 43. XAI BiLSTM B: liderzy zmieniają się po maskowaniu
 
 **Jak czytać tabelę.** Każdy wiersz wskazuje najwyższe comp. i najniższe suff. wśród metod na sześciu wspólnych parach walidacyjnych danego zbioru. Używamy B/fastText, treningu 42, seeda metod losowych 101 i progu 20%. Ujemne suff. oznacza, że po pozostawieniu wskazanych słów średnie prawdopodobieństwo pierwotnej klasy rośnie.
 
@@ -445,7 +451,7 @@ Przesłanka: „Mężczyzna biegnie .”. Hipoteza: „Mężczyzna w sportowych 
 
 **Wniosek wspólny.** Przy usuwaniu w tym ustawieniu LIME osiąga najwyższe comp. we wszystkich czterech testach Transformerów i obu próbach BiLSTM B. Wynik odpowiada na pytanie o usunięcie słów. Gdy pytamy, czy wskazane słowa same wystarczą do podtrzymania wyniku, kolejność metod się zmienia. Porównanie obu metryk i obu sposobów zmiany tekstu daje pełniejszy obraz niż wskazanie jednego zwycięzcy. Wyniki BiLSTM B opisują małe, celowo dobrane próby walidacyjne, więc nie porównujemy ich bezpośrednio z wynikami testowymi Transformerów.
 
-## 43. Aplikacja: co nowego jest dostępne?
+## 44. Aplikacja: co nowego jest dostępne?
 
 **Główna myśl:** W aplikacji można już rzeczywiście wyjaśniać własne wejścia i porównywać metody XAI.
 
@@ -461,7 +467,7 @@ Ustawienia interaktywne są jawne: IG 50 kroków, LIME 500 perturbacji, SHAP bud
 
 **Uwaga do zakresu:** Eksplorator liczy predykcję i atrybucje na żywo dla jednego wejścia. „Wierność” wczytuje wyniki zbiorcze z wcześniejszej ewaluacji. Do korzystania z Eksploratora potrzebne są lokalne wagi wybranego modelu.
 
-## 44. Ograniczenia interpretacji
+## 45. Ograniczenia interpretacji
 
 **Główna myśl:** Omawiamy ograniczenia badania, a nie status pobierania wyników.
 
@@ -469,7 +475,7 @@ Próba diagnostyczna BiLSTM B pozostaje mała i celowo dobrana. Braki IG oraz r�
 
 **Uwaga do interpretacji:** Pełne wyniki czterech zbiorów nie usuwają ograniczeń planu badawczego.
 
-## 45. Wnioski i następny krok
+## 46. Wnioski i następny krok
 
 **Główna myśl:** Podsumowujemy potwierdzone wyniki i wyznaczamy dalsze analizy.
 

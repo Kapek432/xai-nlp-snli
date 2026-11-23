@@ -521,6 +521,29 @@ Gradient $\times$ wejście & 2/8 & 5/8 & 0/8 & 0/8 \\
 \smallnote{8 ustawień = 4 zbiory $\times$ usuwanie lub maskowanie. Po 250 wspólnych wejść testowych na zbiór, próg 20\%, trening 42, metody losowe 101. Pozycje według średnich; IG-50 bez kontroli zbieżności.}
 \end{frame}
 
+% slide: transformer-explanation-time
+\begin{frame}{XAI Transformerów: ile trwa jedno wyjaśnienie?}
+\centering\footnotesize
+Średni czas wygenerowania jednego wyjaśnienia [s].\par\smallskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Metoda & SST-2 & SNLI & PolEmo2 & CDSC-E \\
+\midrule
+Ranking losowy & 0,02 & 0,02 & 0,07 & 0,03 \\
+Gradient $\times$ wejście & 0,03 & 0,03 & 0,13 & 0,06 \\
+Attention rollout & 0,04 & 0,04 & 0,15 & 0,07 \\
+Okluzja & 0,09 & 0,25 & 8,12 & 0,37 \\
+Integrated Gradients & 1,58 & 1,50 & 5,80 & 3,06 \\
+LIME & 1,07 & 2,36 & 14,89 & 4,86 \\
+SHAP & 3,11 & 7,91 & 38,88 & 16,41 \\
+\bottomrule
+\end{tabular}
+\begin{exampleblock}{Wierność i czas wpływają na wybór metody}
+Na PolEmo2 SHAP zajmuje średnio 38,88 s, a LIME 14,89 s. W zestawieniu wierności SHAP częściej prowadzi w sufficiency, a LIME w comprehensiveness.
+\end{exampleblock}
+\smallnote{Pilotaż CPU na Apple M1 Pro, po 10 wejść walidacyjnych na zbiór. DistilBERT: SST-2 i SNLI. HerBERT: PolEmo2 i CDSC-E. Seed treningu 42. Czas samego wyjaśnienia, bez comp./suff. Źródło: zapis pomiarów etapu 3.}
+\end{frame}
+
 % slide: xai-bilstm-summary
 \begin{frame}{XAI BiLSTM B: liderzy zmieniają się po maskowaniu}
 \centering
