@@ -1,0 +1,15 @@
+{
+  "archive": "h1_convergence_outputs_20261118T205011968711Z.zip",
+  "archive_fingerprint": {
+    "sha256": "bd7a45a090fd0880bb40e4c7d92933db297bceb7df6e12199f4b1ee7c79a8f3f",
+    "size": 8094844
+  },
+  "input_id": "d6465f19f2d7aa8dc92ad8e6fa7c3597b1c38521f13741a8cd7e2a88e9d74735",
+  "input_manifest_sha256": "6259f0702c07fe3dac495c82a49dbab36ae39f31d725baf91e9eb1e31321db40",
+  "verified_archive_file_count": 718,
+  "full_conditions": 672,
+  "datasets": 4,
+  "local_summary_matches_export": true,
+  "execution_sources_match_input": true,
+  "complete": true
+}

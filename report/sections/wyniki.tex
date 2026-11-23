@@ -167,8 +167,425 @@ Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referen
 
 W BiLSTM B/fastText przy usuwaniu 20\% słów LIME ma najwyższe comp. na SNLI i CDSC-E (60,94 i 76,33 p.p.), a SHAP najniższe suff. ($-21{,}07$ i $-2{,}45$ p.p.). Przy maskowaniu na CDSC-E najwyższe comp. osiąga okluzja z maską (38,88 p.p.), a najniższe suff. LIME ($-5{,}57$ p.p.). W SNLI po maskowaniu prowadzą LIME w comp. (64,22 p.p.) i okluzja z maską w suff. ($-9{,}15$ p.p.). Ujemne suff. oznacza wzrost średniego prawdopodobieństwa pierwotnej klasy po zachowaniu wskazanych słów. To wyniki opisowe dla sześciu wspólnych par walidacyjnych na zbiór, treningu 42 i seeda metod losowych 101.
 
-\subsection{Artefakty hipotezy w NLI}
-Na tym etapie dostępne są wyniki bazowe modeli pary i samej hipotezy. Analiza udziału hipotezy w atrybucjach oraz test podmiany przesłanki pozostają do wykonania.
+\subsubsection{Adaptacyjne IG dla wariantów A i B na teście}
 
-\subsection{Ablacje i analiza dodatkowa}
-Wyniki ablacji i analizy zgodności z zaznaczeniami ludzkimi nie są jeszcze dostępne.
+Na 250 wspólnych parach testowych z każdego zbioru porównujemy BiLSTM A i B z fastText (seed 42). Używamy punktu odniesienia PAD i adaptacyjnego całkowania w float64 dla logitu pierwotnie przewidzianej klasy. Na SNLI kryteria numeryczne spełniły wszystkie przypadki obu modeli. Na CDSC-E zaakceptowano 246 z 250 przypadków A i 250 z 250 przypadków B. Wierność porównujemy na 246 parach CDSC-E z zaakceptowanymi wyjaśnieniami obu wariantów.
+
+\begin{table}[H]
+\centering\small
+\caption{Adaptacyjne IG na teście. Sparowane różnice B minus A przy $k=20\%$, w p.p. W nawiasach punktowe przedziały 95\% z 1000 losowań par.}
+\label{tab:bilstm-ab-ig-test}
+\begin{tabular}{llrrr}
+\toprule
+Zbiór & Perturbacja & Pary & $\Delta$ Comp. & $\Delta$ Suff. \\
+\midrule
+SNLI & Usuwanie & 250 & 11,4 [7,3; 15,2] & 8,6 [3,4; 13,8] \\
+SNLI & Maskowanie & 250 & 11,2 [8,5; 13,8] & -10,0 [-14,0; -5,8] \\
+CDSC-E & Usuwanie & 246 & 17,9 [13,8; 22,3] & 19,3 [14,3; 24,8] \\
+CDSC-E & Maskowanie & 246 & 26,5 [21,6; 31,5] & -34,3 [-38,0; -30,5] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B uzyskał wyższe comp. na obu zbiorach przy obu perturbacjach. Znak różnicy suff. zależał od perturbacji. Po usunięciu pozostałych słów prawdopodobieństwo klasy spadało w B bardziej niż w A, a po ich zamaskowaniu spadało mniej. Ten kierunek różnic utrzymał się po ograniczeniu porównania do par, dla których oba modele przewidziały tę samą klasę (178 par SNLI i 184 pary CDSC-E). Przedziały są warunkowe względem ustalonych checkpointów i par z zaakceptowanym IG.
+
+\subsection{Perturbacje a odchylenie od danych treningowych}\label{sec:wyniki-h3}
+
+Usuwanie i maskowanie zwiększały średnią nietypowość leksykalną względem oryginalnych wejść we wszystkich zbiorach, przy czym wzrost dla maskowania był większy. Nadwyżka wynosiła 1,80--2,37 nata na token dla comp. i 3,88--5,57 dla suff. Wszystkie przedziały dla tej różnicy leżały powyżej zera. Większe odchylenie maskowania względem usuwania nie wiązało się jednak systematycznie z większą bezwzględną zmianą predykcji. Średnie korelacje wewnątrz wejścia były bliskie zera lub ujemne (tab.~\ref{tab:perturbation-shift}).
+
+\begin{table}[H]
+\centering\small
+\caption{Maskowanie minus usuwanie przy progu 20\%. Po lewej różnica nietypowości leksykalnej w natach na token. Po prawej średnia korelacja tej różnicy z różnicą w sile reakcji modelu na perturbację, z punktowym przedziałem 95\%. Po 250 wejść na zbiór.}
+\label{tab:perturbation-shift}
+\begin{tabular}{lrrll}
+\toprule
+& \multicolumn{2}{c}{Różnica nietypowości} & \multicolumn{2}{c}{Korelacja z reakcją} \\
+Zbiór & Comp. & Suff. & Comp. & Suff. \\
+\midrule
+SST-2 & 1,89 & 5,20 & $-0{,}01$ [$-0{,}07$; $0{,}06$] & $0{,}04$ [$-0{,}02$; $0{,}11$] \\
+SNLI & 2,37 & 5,57 & $-0{,}06$ [$-0{,}11$; $-0{,}001$] & $0{,}00$ [$-0{,}06$; $0{,}05$] \\
+PolEmo2.0-IN & 1,87 & 4,87 & $-0{,}06$ [$-0{,}11$; $-0{,}001$] & $-0{,}08$ [$-0{,}13$; $-0{,}03$] \\
+CDSC-E & 1,80 & 3,88 & $-0{,}01$ [$-0{,}07$; $0{,}04$] & $-0{,}14$ [$-0{,}19$; $-0{,}09$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W odwróconych parach metod zgodność kierunku odchylenia z kierunkiem różnicy metryki po maskowaniu wynosiła od 46,5\% do 56,6\%. Dla suff. w SST-2 przedział punktowy wyniósł 51,3--61,6\%, czyli w tym przypadku zgodność była częstsza niż 50\%. Wynik zależał od zadania i metryki, bez jednolitej przewagi takiego kierunku w całym porównaniu.
+
+\subsection{Zgodność rollout i surowej uwagi z IG}\label{sec:wyniki-h2}
+
+Dla rankingu IG ze znakiem średnia korelacja rollout z IG wynosi od 0,173 do 0,201 w SST-2 oraz od 0,115 do 0,127 w SNLI. W pięciu z sześciu porównań rollout uzyskał niższą średnią niż surowa uwaga. Przedziały różnicy leżą w całości poniżej zera dla SST-2 przy seedzie 44 i powyżej zera dla SNLI przy seedzie 42. W czterech pozostałych porównaniach obejmują zero (tab.~\ref{tab:h2-attention}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Średnia korelacja rang Spearmana z IG ze znakiem. $\Delta$ oznacza rollout minus surowa uwaga. Każdy wiersz obejmuje 250 tych samych wejść w obrębie zbioru.}
+  \label{tab:h2-attention}
+  \begin{tabular}{lrrrrl}
+    \toprule
+    Zbiór & Seed & Surowa uwaga & Rollout & $\Delta$ & 95\% PU dla $\Delta$ \\
+    \midrule
+    SST-2 & 42 & 0,180 & 0,173 & $-0{,}008$ & $[-0{,}049;\;0{,}031]$ \\
+    SST-2 & 43 & 0,237 & 0,201 & $-0{,}035$ & $[-0{,}078;\;0{,}004]$ \\
+    SST-2 & 44 & 0,292 & 0,175 & $-0{,}117$ & $[-0{,}156;\;-0{,}081]$ \\
+    SNLI  & 42 & 0,086 & 0,115 & $+0{,}029$ & $[0{,}005;\;0{,}052]$ \\
+    SNLI  & 43 & 0,135 & 0,122 & $-0{,}012$ & $[-0{,}044;\;0{,}020]$ \\
+    SNLI  & 44 & 0,134 & 0,127 & $-0{,}007$ & $[-0{,}037;\;0{,}023]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wybór czołowych słów daje podobny obraz. Średni indeks Jaccarda dla rollout i IG ze znakiem mieści się w przedziale 0,226--0,246, a rollout uzyskuje wyższą średnią od surowej uwagi tylko dla SNLI przy seedzie 42. Po zmianie rankingu na bezwzględne wartości IG w SNLI rollout zyskuje 0,062--0,076 punktu korelacji w każdym z trzech checkpointów, a wszystkie trzy przedziały różnicy leżą powyżej zera. W SST-2 różnice średnich pozostają ujemne ($-0{,}121$ do $-0{,}012$). Wyższa korelacja całego rankingu SNLI według wartości bezwzględnych nie przekłada się na systematycznie większy zbiór wspólnych słów w czołowych 20\%.
+
+\subsection{Artefakty hipotezy w NLI}\label{sec:wyniki-h4}
+Podmiana przesłanki zmieniła prawdopodobieństwo w kontrolnym modelu TF-IDF widzącym tylko hipotezę o mniej niż $10^{-7}$. Dla DistilBERT na SNLI średni spadek dla seedów 42, 43 i 44 wyniósł 53,1, 50,4 i 54,5~p.p., a dla HerBERT na CDSC-E 23,0, 22,4 i 22,0~p.p. Najmniejszy średni spadek we wszystkich trzech treningach dotyczył sprzeczności w SNLI i neutralności w CDSC-E.
+
+\begin{table}[H]
+\centering\small
+\caption{Średni spadek prawdopodobieństwa pierwotnej klasy po podmianie przesłanki według rzeczywistej klasy, w p.p. Seed treningu 42, po pięć podmian na parę.}
+\label{tab:rq3-premise-drop}
+\begin{tabular}{llrrl}
+\toprule
+Zbiór & Klasa & $n$ & Średnia & Przedział 95\% \\
+\midrule
+SNLI & Wynikanie   & 86 & 76,8 & [69,4; 83,5] \\
+     & Neutralność & 82 & 66,4 & [58,0; 73,5] \\
+     & Sprzeczność & 82 & 15,0 & [8,9; 21,8] \\
+CDSC-E & Wynikanie   & 48  & 76,2 & [63,9; 87,7] \\
+       & Neutralność & 186 & 4,1  & [1,2; 7,4] \\
+       & Sprzeczność & 16  & 83,8 & [63,6; 98,2] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Przy seedzie treningu 42 większy udział hipotezy w atrybucjach wiązał się z mniejszym spadkiem po podmianie m.in. dla LIME (seed metody 103) w SNLI ($\rho=-0{,}46$, przedział 95\% od $-0{,}54$ do $-0{,}36$) i dla okluzji w CDSC-E ($\rho=-0{,}57$, od $-0{,}66$ do $-0{,}46$). Dla seedów treningu 43 i 44 korelacje pozostały ujemne w obu tych konfiguracjach. Dla par sprzecznych oba przedziały obejmowały zero. W CDSC-E kontrolny ranking losowy z seedem 101 także miał ujemną korelację zbiorczą ($\rho=-0{,}13$).
+
+W SNLI trafność modelu widzącego tylko hipotezę wyniosła 79,2\% w grupie wyższej pewności i 44,8\% w grupie niższej. Średni spadek prawdopodobieństwa DistilBERT wyniósł odpowiednio 49,1 i 57,1~p.p. W CDSC-E trafność TF-IDF wyniosła 75,2\% i 72,8\%, a spadek dla HerBERT 26,2 i 19,9~p.p. Każda grupa liczyła 125 par.
+
+Średnia zgodność top 3 dla IG z rankingiem TF-IDF wyniosła 53,2\% na 227 parach SNLI i 36,2\% na 244 parach CDSC-E. Dla rankingu losowego zakresy między seedami wyniosły 51,1--53,2\% oraz 37,7--39,1\%. Na tej wspólnej puli słów IG nie wykazało wyraźnej przewagi nad kontrolą losową.
+
+\paragraph{Perturbowanie pojedynczego segmentu.}
+Dla tych samych 250 par na zbiór i checkpointu z seedem 42 wybieramy najwyżej ocenione przez IG słowa osobno w przesłance i w hipotezie. Budżet to 20\% widocznych słów całej pary, zaokrąglone w górę i ograniczone długością krótszego widocznego segmentu. Perturbujemy tylko wybrany segment i mierzymy spadek prawdopodobieństwa pierwotnej klasy. W SNLI perturbacja hipotezy dawała średnio większy spadek niż perturbacja przesłanki o 22,5~p.p. przy usuwaniu (95\% PU 13,6--31,5) i o 22,2~p.p. przy maskowaniu (13,4--31,0). W CDSC-E różnice wyniosły odpowiednio 17,1~p.p. (9,6--24,7) i 7,8~p.p. (1,4--14,6). Wynik opisuje reakcję na perturbacje wybranych słów przy zrównanym budżecie. Podmiana całej przesłanki mierzy reakcję na inną interwencję.
+
+\subsection{Zgodność z ludzkimi zaznaczeniami w e-SNLI}
+
+Z 250 wspólnych par SNLI trzy nie miały dokładnego dopasowania w e-SNLI. Dla kolejnych 35 DistilBERT przewidział klasę inną niż ta, której dotyczyły zaznaczenia ludzi. Wszystkie 13 konfiguracji porównujemy na pozostałych 212 parach (77 przypadków wynikania, 62 neutralności i 73 sprzeczności).
+
+\begin{table}[H]
+\centering\small
+\caption{Średnia zgodność z ludzkimi zaznaczeniami dla całej pary, w procentach. DistilBERT z seedem treningu 42, 212 par i próg 20\%. Przedział 95\% dotyczy IoU.}
+\label{tab:esnli-agreement}
+\begin{tabular}{lrrrrl}
+\toprule
+Metoda & Seed metody & Precision & Recall & IoU & Przedział 95\% \\
+\midrule
+Integrated Gradients & n/d & 32,3 & 44,7 & 21,9 & [19,8, 24,1] \\
+Gradient $\times$ wejście & n/d & 24,4 & 27,1 & 14,6 & [12,8, 16,6] \\
+Okluzja & n/d & 41,7 & 57,2 & 29,6 & [27,4, 31,9] \\
+LIME & 101 & 40,5 & 56,7 & 28,8 & [26,2, 31,1] \\
+LIME & 102 & 42,0 & 58,6 & 30,1 & [27,7, 32,3] \\
+LIME & 103 & 40,7 & 57,1 & 29,0 & [26,6, 31,1] \\
+SHAP & 101 & 40,1 & 57,0 & 28,9 & [26,4, 31,3] \\
+SHAP & 102 & 41,5 & 58,4 & 29,7 & [27,3, 32,0] \\
+SHAP & 103 & 41,7 & 58,9 & 29,9 & [27,7, 32,3] \\
+Attention rollout & n/d & 37,6 & 54,6 & 26,7 & [24,6, 28,9] \\
+Ranking losowy & 101 & 19,3 & 20,6 & 11,3 & [9,6, 13,2] \\
+Ranking losowy & 102 & 19,8 & 21,4 & 11,6 & [10,1, 13,3] \\
+Ranking losowy & 103 & 21,6 & 23,2 & 12,7 & [10,9, 14,4] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Najwyższe średnie IoU osiągnęło LIME z seedem 102 (30,1\%). Wśród trzech seedów LIME uzyskało od 28,8 do 30,1\%, SHAP od 28,9 do 29,9\%, a ranking losowy od 11,3 do 12,7\%. Przedziały w tabeli opisują niepewność pojedynczych średnich. Do oceny różnic między metodami potrzebne byłyby przedziały dla sparowanych kontrastów.
+
+Dla attention rollout średnie IoU wyniosło 10,1\% w przesłance ($n=182$) i 36,4\% w hipotezie ($n=212$). Oba wyniki pochodzą z jednego rankingu całej pary, więc zależą także od tego, ile miejsc z puli 20\% przypada na każdy segment.
+
+\paragraph{Przykłady zaznaczeń.} W tabelach~\ref{tab:esnli-example-contradiction} i~\ref{tab:esnli-example-neutral} pogrubienie wskazuje wybrane słowa. Pokazujemy dwie pary dobrane dla zilustrowania różnic między metodami. Predykcja DistilBERT zgadza się w obu przypadkach z etykietą e-SNLI. Każda metoda wybiera najwyżej ocenione 20\% pozycji z całej pary, z zaokrągleniem w górę. LIME i SHAP korzystają z seedu 101. Kropki dołączone do końca słowa pomijamy przy porównaniu.
+
+% SNLI snli:test:8896:a5c545580eca62b4; ERASER 21687074.jpg#4r1c
+\begin{table}[H]
+\centering\small
+\caption{Przykład sprzeczności. W hipotezie pojawia się śnieg, a przesłanka opisuje lato.}
+\label{tab:esnli-example-contradiction}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}r@{}}
+\toprule
+Źródło & Przesłanka & Hipoteza & IoU \\
+\midrule
+Człowiek & A beach boardwalk during \textbf{summertime}. & A path covered by \textbf{snow}. & n/d \\
+LIME & A \textbf{beach} boardwalk during summertime. & A path covered by \textbf{snow}. & 33,3\% \\
+SHAP & A beach boardwalk during \textbf{summertime}. & A path covered by \textbf{snow}. & 100,0\% \\
+IG & A \textbf{beach} boardwalk during summertime. & A path covered by \textbf{snow}. & 33,3\% \\
+Attention rollout & A beach boardwalk during \textbf{summertime}. & A path covered by \textbf{snow}. & 100,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SNLI snli:test:7286:476606ca7aa68487; ERASER 3162940296.jpg#4r1n
+\begin{table}[H]
+\centering\small
+\caption{Przykład neutralności. Przesłanka opisuje rzucanie płatków róż, a hipoteza mówi o ślubie.}
+\label{tab:esnli-example-neutral}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}r@{}}
+\toprule
+Źródło & Przesłanka & Hipoteza & IoU \\
+\midrule
+Człowiek & Rose petals being thrown at an asian couple. & A couple \textbf{just} \textbf{got} \textbf{married}. & n/d \\
+LIME & Rose petals being thrown at an asian couple. & A couple \textbf{just} \textbf{got} \textbf{married}. & 100,0\% \\
+SHAP & \textbf{Rose} petals being thrown at an asian couple. & A couple just \textbf{got} \textbf{married}. & 50,0\% \\
+IG & Rose petals \textbf{being} thrown at an asian \textbf{couple}. & A couple just got \textbf{married}. & 20,0\% \\
+Attention rollout & Rose petals being thrown at an asian couple. & \textbf{A} couple \textbf{just} got \textbf{married}. & 50,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W pierwszym przykładzie SHAP i attention rollout wybierają \emph{summertime} oraz \emph{snow}, dokładnie pokrywając zaznaczenie człowieka. W drugim przykładzie LIME pokrywa całą zaznaczoną frazę \emph{just got married}. SHAP wybiera \emph{got married} i słowo \emph{Rose} z przesłanki.
+
+\subsection{Ablacje IG na próbie walidacyjnej}
+
+Rozszerzona próba obejmuje po osiem wejść z każdej klasy. Zawiera też wszystkie wejścia z pilotażu (po dwa na klasę). Używamy jednego checkpointu na zbiór (seed 42). Referencja to baseline PAD, suma atrybucji podsłów, logit i 50 kroków reguły punktu środkowego. W każdym z dziewięciu wariantów zmieniamy jeden parametr. Porównujemy wektor zerowy i średni embedding tokenów treści z treningu jako alternatywne baseline'y, średnią i maksimum według wartości bezwzględnej z zachowaniem znaku jako alternatywne agregacje podsłów, prawdopodobieństwo zamiast logitu oraz 16, 32, 64 i 128 kroków. Każdy kontrast liczymy na identycznych wejściach i dla tej samej pierwotnie przewidzianej klasy.
+
+\begin{table}[H]
+\centering\small
+\caption{Średni bezwzględny błąd zupełności IG w jednostkach logitu na rozszerzonej próbie walidacyjnej. Porównanie zmienia tylko liczbę kroków.}
+\label{tab:transformer-ig-ablation}
+\begin{tabular}{lrrr}
+\toprule
+Zbiór & Wejścia & 50 kroków & 128 kroków \\
+\midrule
+SST-2 & 16 & 0,0075 & 0,0027 \\
+SNLI & 24 & 0,4047 & 0,0188 \\
+PolEmo2.0-IN & 32 & 1,9103 & 0,1971 \\
+CDSC-E & 24 & 1,4247 & 0,1748 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W obu próbach błąd zupełności był mniejszy przy 128 krokach we wszystkich zbiorach. Na rozszerzonym SNLI średnie comp. i suff. dla 50 i 128 kroków przy usuwaniu 20\% pozycji pozostały takie same. Na CDSC-E różnica suff. wyniosła 8,1~p.p. Mniejszy błąd całkowania może więc zmienić wynik perturbacji, ale zależy to od tego, czy zmieni się wybór słów.
+
+\begin{table}[H]
+\centering\small
+\caption{Zmiana średniego comp. względem referencji po usunięciu 20\% pozycji, w p.p. Każda kolumna zmienia jedno ustawienie.}
+\label{tab:transformer-ig-ablation-contrasts}
+\begin{tabular}{lrrrrr}
+\toprule
+Zbiór & Zero & Śr. embedding & Śr. podsłów & Maks. podsłów & Prawdop. \\
+\midrule
+SST-2 & 0,0 & -5,2 & -10,1 & -5,8 & -4,3 \\
+SNLI & -15,1 & -9,9 & 0,0 & 0,0 & -6,2 \\
+PolEmo2.0-IN & 0,3 & 8,3 & -3,5 & -3,5 & -12,5 \\
+CDSC-E & 1,0 & -12,4 & 0,2 & 0,0 & -8,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Efekt baseline'u zależał od próby. W pilotażu przejście z PAD na zero zwiększyło comp. na SST-2 o 20,7~p.p., a na SNLI zmniejszyło je o 49,4~p.p. Po rozszerzeniu próby zmiany wyniosły odpowiednio około 0 i $-15{,}1$~p.p. W obu przypadkach punktowy przedział 95\% dla sparowanej różnicy obejmował zero. Zmiana skali z logitu na prawdopodobieństwo obniżyła comp. w tej konfiguracji na PolEmo2.0-IN o 12,5~p.p. (95\% od $-24{,}2$ do $-3{,}2$) i na CDSC-E o 8,7~p.p. (od $-18{,}8$ do $-0{,}9$). Przedziały pochodzą z 1000 losowań wejść z powtórzeniami i opisują pojedyncze kontrasty przy ustalonym checkpointcie. Próby są zbalansowane według klas i służą ocenie wrażliwości ustawień na walidacji.
+
+\subsection{Ablacje IG na niezależnej próbie testowej}\label{sec:wyniki-h1}
+
+Na teście porównaliśmy 11 ustawień IG na 96 wejściach, po osiem na klasę. Przejście z sumy wymiarów embeddingu na największą składową bezwzględną z zachowaniem znaku zmieniło zestaw czołowych 20\% słów w 94 z 96 wejść. Comp. zmalało we wszystkich ośmiu porównaniach (cztery zbiory, dwie perturbacje), a w 5 z nich górna granica punktowego przedziału 95\% leżała poniżej zera. Błąd zupełności pełnego tensora pozostał identyczny, bo obie redukcje korzystają z tych samych obliczeń IG. Redukcja przez najsilniejszą składową jest jednak heurystyką: wynikowe ważności słów nie zachowują na ogół zupełności. Porównanie dotyczy wrażliwości rankingu na sposób redukcji, a nie dwóch równoważnych aksjomatycznie reprezentacji IG. Wszystkie kontrasty dla 11 ustawień IG, obu perturbacji i czterech zbiorów podano w dodatku~\ref{sec:appendix-h1-full}.
+
+\begin{table}[H]
+\centering\small
+\caption{Zmiana wierności IG po zastąpieniu sumy wymiarów embeddingu najsilniejszą składową ze znakiem. W kolumnie „Zmiana słów” podano liczbę wejść, dla których zmienił się zestaw czołowych 20\% słów. Różnice comp. i suff. wyrażono w p.p. względem sumy.}
+\label{tab:embedding-reduction-test}
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+Zbiór & Zmiana słów & Comp. & Suff. & Comp. & Suff. \\
+\midrule
+SST-2 & 15/16 & $-24{,}1$ & $+27{,}9$ & $-21{,}4$ & $+27{,}5$ \\
+SNLI & 23/24 & $-22{,}7$ & $+5{,}2$ & $-22{,}5$ & $-0{,}4$ \\
+PolEmo2.0-IN & 32/32 & $-40{,}4$ & $+24{,}6$ & $-41{,}4$ & $+26{,}1$ \\
+CDSC-E & 24/24 & $-33{,}4$ & $+42{,}2$ & $-35{,}0$ & $+33{,}8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Efekt zmiany baseline'u z PAD na zero dla comp. przy usuwaniu 20\% słów wyniósł $+14{,}9$~p.p. w SST-2 i $-22{,}2$~p.p. w SNLI. W obu przypadkach punktowe przedziały 95\% obejmowały zero. Kierunek oszacowania zależał od zbioru, a wielkość efektu zmieniała się między próbami. Przejście z 50 do 128 kroków zmniejszyło średni błąd zupełności we wszystkich czterech zbiorach testowych. Raportujemy błąd zupełności oddzielnie od wierności, którą mierzymy na słowach po redukcji i agregacji.
+
+\subsection{Kontrola numeryczna historycznego IG na głównej próbie}\label{sec:ig-main-audit}
+
+Kontrola zapisanych metadanych obejmuje wszystkie 3000 przypadków checkpoint--wejście w głównym porównaniu Transformerów. Błędy z tabeli~\ref{tab:ig-historical-numerics} pochodzą z rzeczywistych publikacji, nie z próby ablacyjnej. Warunek dotyczy jednocześnie błędu bezwzględnego najwyżej 0,01 logitu i względnego najwyżej 1\%, z mianownikiem ograniczonym od dołu przez 0,01. Spełnienie tego warunku nie oznacza sprawdzenia stabilności poszczególnych atrybucji.
+
+\begin{table}[H]
+\centering\small
+\caption{Błędy zupełności historycznego IG z 50 krokami na wspólnych próbach. Średnia i percentyl 95 dotyczą modułu błędu w jednostkach logitu. Ostatnia kolumna oznacza spełnienie wyłącznie warunku błędu sumy.}\label{tab:ig-historical-numerics}
+\begin{tabular}{lrrrr}
+\toprule
+Zbiór & Seed & Średnia & Percentyl 95 & Warunek błędu \\
+\midrule
+SST-2 & 42 & 0{,}009 & 0{,}032 & 182/250 \\
+SST-2 & 43 & 0{,}071 & 0{,}330 & 91/250 \\
+SST-2 & 44 & 0{,}027 & 0{,}097 & 134/250 \\
+SNLI & 42 & 0{,}146 & 0{,}579 & 72/250 \\
+SNLI & 43 & 0{,}049 & 0{,}198 & 104/250 \\
+SNLI & 44 & 0{,}158 & 0{,}841 & 68/250 \\
+PolEmo2.0-IN & 42 & 1{,}755 & 4{,}669 & 1/250 \\
+PolEmo2.0-IN & 43 & 1{,}725 & 5{,}021 & 2/250 \\
+PolEmo2.0-IN & 44 & 1{,}964 & 5{,}657 & 1/250 \\
+CDSC-E & 42 & 0{,}791 & 3{,}049 & 7/250 \\
+CDSC-E & 43 & 0{,}693 & 2{,}477 & 0/250 \\
+CDSC-E & 44 & 0{,}868 & 3{,}064 & 2/250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W polskich zadaniach warunek błędu spełnia najwyżej 7 z 250 wejść na checkpoint. Główne rankingi pozostają opisem historycznych konfiguracji, w tym IG z 50 krokami. Nie stanowią rozstrzygnięcia przewagi nad numerycznie ustabilizowanym IG. Ablacje baseline'u, redukcji i skali oraz analizy wykorzystujące te atrybucje dziedziczą ograniczenie dokładności obliczeń. Wykonane później przeliczenie GPU sprawdza stabilność słów i sparowane kontrasty na zaakceptowanych podzbiorach (podrozdz.~\ref{sec:ig-gpu-results}).
+
+\subsection{H4 po kontroli długości i klasy}\label{sec:h4-length-control}
+
+W SNLI średni udział odniesienia wynikający z długości hipotezy wynosi 0,3708, a w CDSC-E 0,4981. Historyczne IG przypisuje hipotezie odpowiednio 0,5006 i 0,5574 masy, czyli nadwyżki 0,1299 i 0,0593. Nie należy porównywać samego $M_H$ z wartością 0,5, gdy segmenty mają różne długości.
+
+\begin{table}[H]
+\centering\small
+\caption{Zależność udziału hipotezy od reakcji na podmianę przesłanki, przed kontrolą oraz po kontroli długości i klasy. Checkpoint 42, po 250 wejść; dla LIME i SHAP seed metody 101. Przedziały 95\% po 1000 losowaniach wejść.}\label{tab:h4-length}
+\begin{tabular}{llrrl}
+\toprule
+Zbiór & Metoda & Surowe $\rho$ & Częściowe $\rho$ & Przedział 95\% \\
+\midrule
+SNLI & IG & $-0{,}145$ & $-0{,}052$ & $[-0{,}177;\ 0{,}084]$ \\
+SNLI & LIME & $-0{,}442$ & $-0{,}324$ & $[-0{,}451;\ -0{,}198]$ \\
+SNLI & SHAP & $-0{,}387$ & $-0{,}212$ & $[-0{,}349;\ -0{,}084]$ \\
+SNLI & Okluzja & $-0{,}376$ & $-0{,}195$ & $[-0{,}328;\ -0{,}061]$ \\
+SNLI & Losowa & $-0{,}004$ & $-0{,}019$ & $[-0{,}145;\ 0{,}104]$ \\
+CDSC-E & IG & $-0{,}299$ & $-0{,}220$ & $[-0{,}352;\ -0{,}084]$ \\
+CDSC-E & LIME & $-0{,}335$ & $-0{,}124$ & $[-0{,}287;\ 0{,}044]$ \\
+CDSC-E & SHAP & $-0{,}471$ & $-0{,}387$ & $[-0{,}505;\ -0{,}255]$ \\
+CDSC-E & Okluzja & $-0{,}571$ & $-0{,}440$ & $[-0{,}552;\ -0{,}317]$ \\
+CDSC-E & Losowa & $-0{,}133$ & $-0{,}069$ & $[-0{,}208;\ 0{,}073]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Po kontroli długości i klasy zależność IG na SNLI słabnie, a przedział obejmuje zero. W CDSC-E pozostaje ujemna. Dla LIME na SNLI, SHAP i okluzji w obu zbiorach punktowe przedziały pozostają poniżej zera. Dla LIME na CDSC-E zależy to od seeda metody: przedziały dla 101 i 103 obejmują zero. Kontrola losowa nie ma przedziału leżącego w całości poniżej zera w żadnym z dwóch zbiorów i trzech seedów. Korekta rangowa nie usuwa wszystkich możliwych zależności nieliniowych; wyniki pozostają asocjacyjne i nie dowodzą ignorowania przesłanki. Wiersze IG opisują historyczne atrybucje na pełnej kohorcie; osobne powtórzenie na zaakceptowanych nowych atrybucjach przedstawiono w podrozdz.~\ref{sec:ig-gpu-results}.
+
+\subsection{Wykonana kontrola GPU i sparowane porównania IG}\label{sec:ig-gpu-results}
+
+Archiwum kontroli obejmuje 6000 warunków, po 250 wejść dla każdej z dwóch skal i 12 checkpointów. Sprawdzono sumy kontrolne, tożsamość paczki i referencji, kompletność kohort oraz rachunek błędu zupełności i logikę akceptacji. Błąd odtworzenia historycznych metryk IG wynosi zero we wszystkich checkpointach. Zachowany ślad zawiera maksymalne zmiany wektora słów i zgodność top-$k$, ale nie pełne wektory z poziomów pośrednich; kontrola tych wielkości pozostaje kontrolą spójności zapisu. Końcowe atrybucje i wszystkie przypadki niezaakceptowane są zachowane.
+
+\begin{table}[H]
+\centering\small
+\caption{Akceptacja numeryczna kontroli GPU z limitami ustalonymi przed przebiegiem. Każda skala startuje z 250 wejść. „Zmiana top-20” oznacza zmianę zestawu słów względem historycznego IG-50 wśród zaakceptowanych logitów.}\label{tab:ig-gpu-acceptance}
+\begin{tabular}{llrrrr}
+\toprule
+Zbiór & Seed & Logit & Prawdop. & Wspólne & Zmiana top-20 \\
+\midrule
+SST-2 & 42 & 249 & 247 & 247 & 1 \\
+SST-2 & 43 & 244 & 211 & 210 & 2 \\
+SST-2 & 44 & 249 & 238 & 237 & 1 \\
+SNLI & 42 & 234 & 186 & 183 & 6 \\
+SNLI & 43 & 244 & 217 & 214 & 3 \\
+SNLI & 44 & 228 & 200 & 192 & 4 \\
+PolEmo2 & 42 & 159 & 126 & 115 & 152 \\
+PolEmo2 & 43 & 121 & 93 & 89 & 107 \\
+PolEmo2 & 44 & 80 & 53 & 50 & 73 \\
+CDSC-E & 42 & 218 & 155 & 150 & 75 \\
+CDSC-E & 43 & 125 & 109 & 62 & 46 \\
+CDSC-E & 44 & 214 & 188 & 188 & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Łącznie zaakceptowano 2365/3000 logitów (78,8\%) i 2023/3000 prawdopodobieństw (67,4\%). Porównanie skal obejmuje 1937 wspólnie zaakceptowanych przypadków checkpoint--wejście; nie są to niezależne teksty. Najniższa akceptacja dotyczy PolEmo2, a struktura wykluczeń zależy od długości i klasy. Dla PolEmo2, seed 44 i prawdopodobieństwa, zaakceptowano 5/41 wejść klasy 2 oraz 19/68 klasy 1. Wszystkie średnie porównawcze obliczano ponownie na tych samych zaakceptowanych ID po obu stronach kontrastu.
+
+Przy progu 20\% najwyższe comp. wśród porównywanych konfiguracji ma LIME w 20 z 24 ustawień zbiór--checkpoint--perturbacja dla podzbiorów logitu i 18 z 24 dla podzbiorów prawdopodobieństwa; pozostałe prowadzenia przypadają SHAP. Seedy metod losowych traktujemy jako oddzielne konfiguracje, a liczniki są opisowe. Nie są bezpośrednio porównywalne z historycznym zliczeniem 65/72, które używało pełnych kohort oraz innego sposobu zestawiania seedów. Lider suff. nadal zależy od zbioru i ustawienia; ustabilizowane IG dla logitu prowadzi w 5 z 24 ustawień.
+
+Zmiana średniej wierności logitu względem historycznego IG, na tych samych zaakceptowanych wejściach, mieści się od $-2{,}91$ do $+3{,}57$ p.p. w 48 kontrastach dwóch miar i perturbacji. Duży błąd sumy nie musi więc przekładać się na równie dużą zmianę metryki top-$k$. Dla SST-2 zmieniły się zestawy słów w 1/249, 2/244 i 1/249 przypadków, dla SNLI w 6/234, 3/244 i 4/228, a dla PolEmo2 w 152/159, 107/121 i 73/80. Ocena dotyczy zaakceptowanych wejść, nie pozostałych przypadków.
+
+\begin{table}[H]
+\centering\small
+\caption{Prawdopodobieństwo minus logit dla comp. po usunięciu 20\% słów na wspólnie zaakceptowanych wejściach. Wartości w p.p.; sparowany punktowy bootstrap 95\%, 1000 losowań.}\label{tab:ig-gpu-scale}
+\begin{tabular}{llrrl}
+\toprule
+Zbiór & Seed & Liczba & Różnica & Przedział 95\% \\
+\midrule
+SST-2 & 42 & 247 & $-0{,}09$ & $[-3{,}43;\ 3{,}26]$ \\
+SST-2 & 43 & 210 & $-2{,}49$ & $[-7{,}45;\ 2{,}31]$ \\
+SST-2 & 44 & 237 & $-4{,}78$ & $[-10{,}11;\ 0{,}35]$ \\
+SNLI & 42 & 183 & $4{,}43$ & $[-0{,}44;\ 9{,}66]$ \\
+SNLI & 43 & 214 & $0{,}03$ & $[-4{,}64;\ 4{,}72]$ \\
+SNLI & 44 & 192 & $-6{,}58$ & $[-12{,}77;\ -0{,}27]$ \\
+PolEmo2 & 42 & 115 & $-2{,}46$ & $[-7{,}38;\ 2{,}18]$ \\
+PolEmo2 & 43 & 89 & $-7{,}16$ & $[-13{,}30;\ -2{,}09]$ \\
+PolEmo2 & 44 & 50 & $-4{,}27$ & $[-14{,}24;\ 5{,}34]$ \\
+CDSC-E & 42 & 150 & $-3{,}28$ & $[-7{,}27;\ 0{,}57]$ \\
+CDSC-E & 43 & 62 & $-3{,}67$ & $[-8{,}57;\ -0{,}24]$ \\
+CDSC-E & 44 & 188 & $-3{,}57$ & $[-7{,}27;\ -0{,}21]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Zmiana celu z logitu na prawdopodobieństwo zmienia ranking nawet po kontroli dokładności. Efekt zależy od zbioru i checkpointu; tabela~\ref{tab:ig-gpu-scale} przedstawia jeden z czterech kontrastów na checkpoint. Wszystkie miary i perturbacje zapisano w podsumowaniu. Przedziały nie są korygowane za wielokrotne porównania. Kontrola głównej próby nie rozstrzyga wpływu baseline'u i redukcji z H1. Osobne powtórzenie H2 i e-SNLI na zaakceptowanych atrybucjach opisano w podrozdz.~\ref{sec:ig-h2-esnli}; historyczne wyniki pozostają oznaczone jako wyniki pierwotnego IG-50.
+
+\paragraph{Powtórzenie H4 dla zaakceptowanego IG logitu.} Dla seeda 42 ponowiono analizę udziału hipotezy, zachowując historyczne podmiany przesłanki, etykiety i kontrolę długości oraz klasy. Na 234 wspólnych zaakceptowanych parach SNLI częściowa korelacja dla starego i nowego IG wynosi odpowiednio $-0{,}0367$ oraz $-0{,}0333$ (95\% PU nowego: $[-0{,}1685;\ 0{,}1001]$). Na 218 parach CDSC-E wynosi $-0{,}1604$ i $-0{,}1804$ ($[-0{,}3373;\ -0{,}0221]$). Sparowane przedziały różnic nowy minus stary obejmują zero: $[-0{,}0003;\ 0{,}0078]$ dla SNLI i $[-0{,}0637;\ 0{,}0202]$ dla CDSC-E. Przedziały zmian średniej masy hipotezy również obejmują zero. Wykluczono 16 i 32 pary; wyniki dotyczą tych samych zaakceptowanych wejść po obu stronach porównania i nie zastępują estymacji dla pełnych kohort. Kontrola numeryczna nie zmienia więc jakościowej interpretacji H4 na zbadanych podzbiorach: brak wyraźnej zależności IG w SNLI po kontroli długości i klasy oraz ujemna zależność w CDSC-E, bez wniosku przyczynowego.
+
+\subsection{H2 i e-SNLI z zaakceptowanymi atrybucjami IG}\label{sec:ig-h2-esnli}
+
+\paragraph{Wspólne podzbiory H2.} Porównanie powtórzono dla zaakceptowanego logitu IG na SST-2 i SNLI, osobno w trzech checkpointach. Surową uwagę wyznaczono ponownie z tych samych zweryfikowanych wag, a opublikowany rollout zachowano jako stały punkt odniesienia. Sprawdzono zgodność wejść, klas docelowych i wystąpień słów. Stare i nowe IG porównano na identycznych zaakceptowanych podzbiorach. Każdy kontrast korzysta ze wspólnych ID z określoną wartością obu miar, bez łączenia checkpointów w jedną próbę.
+
+\begin{table}[H]
+\centering\small
+\caption{Zgodność uwagi z nowym IG ze znakiem po kontroli zbieżności. Przedział dotyczy sparowanej różnicy korelacji rollout minus surowa uwaga; 1000 losowań wejść.}\label{tab:ig-h2-converged}
+\begin{tabular}{llrrrrl}
+\toprule
+Zbiór & Seed & Liczba & Rollout & Surowa & Różnica & Przedział 95\% \\
+\midrule
+SST-2 & 42 & 249 & $0{,}174$ & $0{,}182$ & $-0{,}008$ & $[-0{,}047;\ 0{,}030]$ \\
+SST-2 & 43 & 244 & $0{,}199$ & $0{,}234$ & $-0{,}035$ & $[-0{,}076;\ 0{,}002]$ \\
+SST-2 & 44 & 249 & $0{,}174$ & $0{,}293$ & $-0{,}119$ & $[-0{,}155;\ -0{,}079]$ \\
+SNLI & 42 & 234 & $0{,}117$ & $0{,}083$ & $0{,}033$ & $[0{,}009;\ 0{,}059]$ \\
+SNLI & 43 & 244 & $0{,}124$ & $0{,}135$ & $-0{,}010$ & $[-0{,}041;\ 0{,}021]$ \\
+SNLI & 44 & 228 & $0{,}123$ & $0{,}131$ & $-0{,}008$ & $[-0{,}038;\ 0{,}022]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dla rankingu IG ze znakiem wyższa średnia korelacja rollout niż surowej uwagi występuje tylko w SNLI, seed 42. Punktowy przedział różnicy w tym ustawieniu leży powyżej zera; dla SST-2, seed 44, leży poniżej zera. Pozostałe cztery przedziały obejmują zero. Wszystkie przedziały zmian korelacji po zastąpieniu starego IG nowym, dla surowej uwagi i rollout ze znakiem, obejmują zero. Dla rankingu modułów IG przewaga rollout w SNLI utrzymuje się we wszystkich trzech checkpointach: różnice korelacji wynoszą 0,0698, 0,0737 i 0,0773, z punktowymi przedziałami powyżej zera. Zachowuje to jakościową interpretację H2 na zaakceptowanych podzbiorach: zgodność zależy od znaku rankingu i zadania. Korelacja z inną atrybucją nie jest samodzielną oceną wierności. Wyniki dla indeksu Jaccarda i wszystkie kontrasty stare--nowe zapisano w podsumowaniu.
+
+\paragraph{Wspólna próba e-SNLI.} W checkpoincie 42 przecięcie 212 historycznie poprawnie sklasyfikowanych i dopasowanych par z zaakceptowanym nowym logitem IG obejmuje 197 par: 75 wynikań, 55 neutralności i 67 sprzeczności. Wśród 16 par odrzuconych numerycznie IG było 15 historycznie kwalifikujących się do e-SNLI. Zachowano wcześniejsze zaznaczenia, regułę usuwania końcowych kropek oraz wybór 20\% słów. Wszystkie 13 historycznych konfiguracji metod oraz nowe IG porównano na tych samych 197 wejściach; nie porównujemy nowych średnich bezpośrednio ze starymi średnimi z 212 par.
+
+Średnie IoU starego i nowego IG na wspólnej próbie są identyczne: 21,10\%, a sparowany przedział różnicy wynosi $[0;\ 0]$ p.p. Nie oznacza to identyczności wszystkich wektorów atrybucji, lecz brak zmiany miary dla wybranego zbioru słów i protokołu adnotacji. LIME, SHAP i okluzja zachowują wyższe średnie IoU niż nowe IG na tej próbie. Wynik jest warunkowy względem jednego checkpointu i selekcji poprawnych predykcji oraz numerycznej akceptacji. Nie jest dowodem wierności modelowi ani równoważności metod w populacji. Przedziały są punktowe, bez korekty za wielokrotność.
+
+\subsection{H1 po osobnej kontroli zbieżności każdej konfiguracji}\label{sec:h1-converged}
+
+Powtórzono H1 na tych samych 96 wejściach testowych, po osiem na klasę, przy tych samych checkpointach z seedem 42. Siedem konfiguracji obejmuje PAD/logit/sumę, zero, średni embedding treningowy, średnią i maksimum podsłów, prawdopodobieństwo oraz redukcję przez najsilniejszy wymiar. Każda przechodzi osobną drabinę Gaussa z kryteriami sumy, wektora słów i top-$k$ opisanymi w metodologii. Pełne wektory słów zapisano na każdym poziomie; lokalny odbiór ponownie wyliczył kryteria akceptacji. Wszystkie 672 warunki wykonano, a kryteria spełniło 527 (78,4\%). Niezaakceptowane wyniki pozostają w archiwum i nie są włączane do kontrastów.
+
+\begin{table}[H]
+\centering\small
+\caption{Akceptacja poszczególnych konfiguracji H1. Liczby odnoszą się do tej samej próby w danym zbiorze, ale przecięcia akceptacji mogą być mniejsze.}\label{tab:h1-convergence-acceptance}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Zbiór & Próba & PAD & Zero & Śr. emb. & Śr. podsł. & Maks. podsł. & Prawdop. & Wymiar \\
+\midrule
+SST-2 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 16 \\
+SNLI & 24 & 23 & 23 & 24 & 23 & 23 & 22 & 23 \\
+PolEmo2 & 32 & 15 & 17 & 26 & 16 & 15 & 16 & 14 \\
+CDSC-E & 24 & 18 & 24 & 24 & 18 & 18 & 15 & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Każdy kontrast wariant minus referencja korzysta wyłącznie ze wspólnie zaakceptowanych ID. Nie porównujemy średnich z różnych podzbiorów jako efektu ustawienia. Na PolEmo2 pozostaje 10 wejść dla zera, 11 dla średniego embeddingu i 13 dla prawdopodobieństwa oraz najsilniejszego wymiaru. Selekcja zależy od długości i klasy: referencja PolEmo2 akceptuje opinie o średnio 104,9 widocznych słowach, wobec 150,4 wśród odrzuconych, a referencja CDSC-E zachowuje 3/8 przykładów klasy 2 i 8/8 klasy 1. Próba była zbalansowana przed selekcją, lecz jej zaakceptowane części już takie nie są.
+
+\begin{table}[H]
+\centering\small
+\caption{Redukcja przez najsilniejszy wymiar minus suma po osobnej kontroli zbieżności. Zmiana top-20 dotyczy wspólnie zaakceptowanych wejść; comp. w p.p. i punktowe sparowane przedziały 95\%.}\label{tab:h1-converged-reduction}
+\begin{tabular}{lrrll}
+\toprule
+Zbiór & Wspólne $n$ & Zmiana top-20 & Comp. delete & Comp. mask \\
+\midrule
+SST-2 & 16 & 15 & $-24{,}09\;[-49{,}43;\ 0{,}91]$ & $-21{,}44\;[-43{,}96;\ 0{,}48]$ \\
+SNLI & 23 & 22 & $-23{,}40\;[-46{,}26;\ 2{,}14]$ & $-19{,}18\;[-41{,}25;\ 4{,}55]$ \\
+PolEmo2 & 13 & 13 & $-34{,}32\;[-58{,}89;\ -11{,}28]$ & $-33{,}13\;[-62{,}06;\ -10{,}93]$ \\
+CDSC-E & 18 & 18 & $-18{,}37\;[-37{,}97;\ 0{,}09]$ & $-25{,}10\;[-50{,}14;\ -1{,}60]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Redukcja przez najsilniejszy wymiar zmieniła zestaw top-20 w 68 z 70 wspólnie zaakceptowanych przypadków. Comp. było niższe w ośmiu porównaniach średnich (cztery zbiory i dwie perturbacje), a trzy punktowe przedziały leżały w całości poniżej zera: obie perturbacje PolEmo2 oraz maskowanie CDSC-E. Jest to potwierdzenie wrażliwości rankingu także po kontroli numerycznej, lecz redukcja signed-max pozostaje heurystyką bez zupełności na poziomie słów. Liczby 68/70 nie porównujemy bezpośrednio z historycznym 94/96, ponieważ zmieniły się kryteria selekcji wejść.
+
+Zmiana baseline'u z PAD na zero zmieniała zestaw top-20 w 14/16 przypadków SST-2, 22/22 SNLI, 10/10 PolEmo2 i 16/18 CDSC-E. Średnie różnice comp. po usuwaniu wynosiły odpowiednio $+14{,}87$, $-24{,}33$, $+9{,}13$ i $-3{,}02$ p.p.; wszystkie cztery punktowe przedziały obejmowały zero. Nie uzyskano więc jednego, precyzyjnie oszacowanego kierunku efektu baseline'u. Dla średniego embeddingu na PolEmo2, przy 11 wspólnie zaakceptowanych wejściach, różnica comp. delete wyniosła $-15{,}82$ p.p. z przedziałem $[-39{,}02;\ -0{,}38]$. Jest to pojedynczy kontrast z małej wyselekcjonowanej próby, bez korekty za wielokrotność.
+
+Porównanie z 50 krokami midpoint wykonano ponownie przy tych samych ustawieniach, modelu, wejściach i klasie docelowej w nowym środowisku GPU. Zmienia ono zarówno regułę całkowania, jak i budżet, więc nie izoluje samej liczby punktów. W referencji PAD/logit zmiana comp. mask na zaakceptowanych wejściach wyniosła 0 p.p. dla SST-2 i SNLI, $-16{,}19$ p.p. dla PolEmo2 (95\% PU $[-34{,}28;\ -1{,}78]$) oraz $+4{,}47$ p.p. dla CDSC-E ($[0{,}02;\ 10{,}37]$). Dokładność obliczeń może zatem zmienić ocenę ustawienia w różnym kierunku. Pełne kontrasty wszystkich ustawień, obu perturbacji i obu metryk zawiera dodatek~\ref{sec:appendix-h1-converged}.
+
+\paragraph{Kontrola odtworzenia i precyzji.} Przy progu 20\% odtworzone zestawy słów dla 50 kroków były identyczne z historycznymi we wszystkich konfiguracjach, a maksymalna różnica comp./suff. wyniosła 0,0013 p.p. Dla diagnostycznego progu 10\% w jednym wejściu PolEmo2, przy signed-max, dwa niemal równe wyniki słów (różnica na GPU około $2{,}7\cdot10^{-8}$) zamieniły kolejność na granicy wyboru. Powtórzenie na CPU odtworzyło historyczny wybór; comp./suff. dla tak zmienionego zestawu różniło się nawet o 33,10 p.p. Pokazuje to wrażliwość twardego top-$k$ na precyzję numeryczną przy remisach. Nie przypisujemy tej rozbieżności samej zmianie liczby kroków; główne kontrasty H1 dotyczą progu 20\% i odtworzenia 50 kroków w tym samym nowym przebiegu.

@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { Loader2Icon } from 'lucide-react'
@@ -15,7 +16,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { api, type DatasetInfo, type MethodInfo, type ModelInfo, type ModelInput, type RemovalStrategy } from '@/lib/api'
 import { comparisonKey, comparisonMatches, defaultComparisonMethods, REMOVAL_LABELS } from '@/lib/comparison'
 import { modelsForDataset } from '@/lib/datasets'
-import { useCapabilities, useDatasets, useFeature, useMethods, useModels } from '@/lib/queries'
+import { useCapabilities, useDatasets, useExamples, useFeature, useMethods, useModels } from '@/lib/queries'
 
 const usable = (model: ModelInfo) => model.status === 'live' && model.available
 
@@ -65,12 +66,26 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
   const key = comparisonKey(model.id,input,selected,includeFaithfulness,removal)
   const run = useMutation({mutationFn:(args:{input:ModelInput;methods:string[];includeFaithfulness:boolean;removal:RemovalStrategy;key:string}) =>
     api.compare(model.id,args.input,args.methods,args.includeFaithfulness,args.removal)})
+  const { data: examples } = useExamples()
+  const example = examples?.[dataset.id]?.[0]
+  const quickMethods = defaultComparisonMethods(liveMethods
+    .filter(method => method.id !== "lime" && method.id !== "shap").map(method => method.id)).slice(0, 2)
+  useTourDemo("comparison-methods", Boolean(example && quickMethods.length && !run.isPending), () => {
+    if (!example) return
+    const demoInput = typeof example === "string" ? { text: example } : example
+    setInput(demoInput)
+    setSelected(quickMethods)
+    run.mutate({
+      input: demoInput, methods: quickMethods, includeFaithfulness, removal,
+      key: comparisonKey(model.id, demoInput, quickMethods, includeFaithfulness, removal),
+    })
+  })
   const current = run.data && run.variables?.key === key
     && comparisonMatches(run.data,model.id,input,selected,includeFaithfulness,removal)
   return <div className="space-y-5">
     <Card><CardContent>
       <fieldset disabled={run.isPending} className="space-y-4 disabled:opacity-70">
-        <fieldset>
+        <fieldset data-tour-target="comparison-methods">
           <legend className="mb-3 text-sm font-medium">
             <span className="inline-flex items-center gap-1">
               Metody do porównania
@@ -113,8 +128,10 @@ function ComparisonWorkbench({dataset,model,methods}: {dataset:DatasetInfo;model
         </div>
       </fieldset>
     </CardContent></Card>
-    {run.isError && <Alert variant="destructive"><AlertDescription>{run.error.message}</AlertDescription></Alert>}
+    {run.isError && <Alert data-tour-target="comparison-result" variant="destructive"><AlertDescription>{run.error.message}</AlertDescription></Alert>}
     {run.isSuccess && run.variables?.key === key && !current && <Alert variant="destructive"><AlertDescription>Odpowiedź nie pasuje do wybranego modelu lub wejścia. Uruchom porównanie ponownie.</AlertDescription></Alert>}
-    {current && run.data && <ComparisonResults result={run.data} methods={methods} hypothesisOnly={model.hypothesis_only} />}
+    {current && run.data && <div data-tour-target="comparison-result">
+      <ComparisonResults result={run.data} methods={methods} hypothesisOnly={model.hypothesis_only} />
+    </div>}
   </div>
 }

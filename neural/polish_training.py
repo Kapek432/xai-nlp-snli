@@ -30,7 +30,7 @@ def input_length_report(frame: pd.DataFrame, *, task_type: str, max_len: int) ->
         Example count, truncation counts/fraction and length quantiles.
     """
     if task_type == "sentiment":
-        lengths = frame.text.map(lambda text: len(tokenize(text))) # type: ignore
+        lengths = frame.text.map(lambda text: len(tokenize(text)))  # type: ignore
     else:
         lengths = frame.apply(
             lambda row: len(tokenize(row.premise)) + len(tokenize(row.hypothesis)) + 1,

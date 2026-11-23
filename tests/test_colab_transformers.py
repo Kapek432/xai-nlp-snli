@@ -248,9 +248,7 @@ def test_interrupted_tuning_can_export_completed_trials_before_selection(tmp_pat
     selection = json.loads((directory / "selection.json").read_text())
     trials = selection["trials"][:2]
     if stale_selection:
-        new_trial, _ = history(
-            tmp_path, "new-trial", "transformer_tuning_trial", dict(trials[0])
-        )
+        new_trial, _ = history(tmp_path, "new-trial", "transformer_tuning_trial", dict(trials[0]))
         trials[0] = new_trial
     else:
         (directory / "selection.json").unlink()

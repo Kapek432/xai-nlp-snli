@@ -82,20 +82,20 @@ def main():
             }
             counts = pd.DataFrame(
                 {
-                    split: f.label.value_counts().reindex(spec.label_names, fill_value=0) # type: ignore
+                    split: f.label.value_counts().reindex(spec.label_names, fill_value=0)  # type: ignore
                     for split, f in splits.items()
                 }
             )
             percentages = counts.div(counts.sum(axis=0), axis=1) * 100
             fig, ax = plt.subplots(figsize=(8, 4.5))
-            percentages.T.rename(columns=spec.label_names).plot.bar(ax=ax, color=COLORS) # type: ignore
+            percentages.T.rename(columns=spec.label_names).plot.bar(ax=ax, color=COLORS)  # type: ignore
             ax.set_ylim(0, 105)
             ax.set_ylabel("Udział klasy (%)")
             ax.set_title(f"{spec.title} · rozkład klas")
             ax.tick_params(axis="x", rotation=0)
             ax.legend(loc="upper right")
             for container in ax.containers:
-                ax.bar_label(container, fmt="%.1f", padding=2, fontsize=8) # type: ignore
+                ax.bar_label(container, fmt="%.1f", padding=2, fontsize=8)  # type: ignore
             save(fig, out / f"{d}_class_distribution.png")
             rows = [r for r in recorded if r.dataset_id == d and r.split == "test"]
             predictions = {}
@@ -156,13 +156,13 @@ def main():
                         family="majority",
                         hypothesis_only=False,
                         split=split,
-                        accuracy=accuracy_score(f.label, pred), # type: ignore
+                        accuracy=accuracy_score(f.label, pred),  # type: ignore
                         f1_macro=f1_score(
                             f.label, pred, average="macro", labels=list(spec.label_names)
-                        ), # type: ignore
+                        ),  # type: ignore
                         f1_weighted=f1_score(
                             f.label, pred, average="weighted", labels=list(spec.label_names)
-                        ), # type: ignore
+                        ),  # type: ignore
                         n=len(f),
                         run_id=run.run_id,
                         seed=config["seed"],
@@ -228,7 +228,7 @@ def main():
                 ]
             ).set_index("split")
             f = f.reindex(["train", "val", "test"])
-            (f[["accuracy", "f1_macro"]] * 100).plot.bar(ax=ax, color=COLORS[:2]) # type: ignore
+            (f[["accuracy", "f1_macro"]] * 100).plot.bar(ax=ax, color=COLORS[:2])  # type: ignore
             ax.set_title(get_dataset(d).title)
             ax.set_ylim(0, 105)
             ax.set_xlabel("")

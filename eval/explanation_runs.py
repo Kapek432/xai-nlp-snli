@@ -224,7 +224,7 @@ def _checkpoint(request):
     proof_info = {"sha256": hashlib.sha256(proof_bytes).hexdigest(), "size": len(proof_bytes)}
     training = json.loads(proof_bytes)
     expected_kind = (
-        {"bilstm_train", f"{request.dataset_id}_bilstm_train"}
+        {"bilstm_train", f"{request.dataset_id}_bilstm_train", "bilstm_variant"}
         if request.family == "bilstm"
         else {"transformer_train"}
     )
@@ -236,6 +236,10 @@ def _checkpoint(request):
     ):
         raise ValueError("A completed matching training manifest is required")
     outputs = training.get("outputs", {})
+    if training["kind"] == "bilstm_variant" and (
+        not path.is_file() or outputs.get("model.pt") != recorded["weights"]
+    ):
+        raise ValueError("Variant checkpoint differs from the final model output")
     if path.is_dir():
         first = next(iter(recorded))
         prefixes = [
@@ -552,6 +556,20 @@ def run_explanations(
     checkpoint_inputs, checkpoint_files, checkpoint_hash, training, proof_info = _checkpoint(
         request
     )
+    if training["kind"] == "bilstm_variant":
+        experiment = training["experiment"]
+        variant = ModelVariant(**experiment["variant"])
+        if (
+            variant.dataset_id != request.dataset_id
+            or variant.family != request.family
+            or experiment["variant_id"] != variant.variant_id
+            or experiment["phase"] != "train"
+            or experiment["training_seed"] != training["seed"]
+            or experiment["parameters"]["stage"] != "final"
+        ):
+            raise ValueError("Expected a final BiLSTM variant for the requested dataset")
+        if variant.architecture == "b" and request.method == "ig" and not request.diagnostic:
+            raise ValueError("BiLSTM B research IG requires the adaptive qualification protocol")
     if training["seed"] not in config["experiment_protocol"]["training_seeds"]:
         raise ValueError("Training seed is outside the protocol")
     if request.cost_pilot:
@@ -714,6 +732,11 @@ def run_explanations(
                 load_seconds = perf_counter() - load_started
                 if model.dataset_id != request.dataset_id or model.run_id != training["run_id"]:
                     raise ValueError("Loaded model dataset/run differs from training proof")
+                if (
+                    training["kind"] == "bilstm_variant"
+                    and model.model.architecture != variant.architecture
+                ):
+                    raise ValueError("Loaded BiLSTM architecture differs from training proof")
                 if request.family != "bilstm" and model.checkpoint_role != "fine_tuned":
                     raise ValueError("Prototype checkpoints cannot become own training results")
                 _check_bound_inputs()

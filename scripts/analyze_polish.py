@@ -187,14 +187,14 @@ def main():
             }
             percentages = counts.div(counts.sum(axis=0), axis=1) * 100
             fig, ax = plt.subplots(figsize=(8, 4.5))
-            percentages.T.rename(columns=spec.label_names).plot.bar(ax=ax, color=COLORS) # type: ignore
+            percentages.T.rename(columns=spec.label_names).plot.bar(ax=ax, color=COLORS)  # type: ignore
             ax.set_ylim(0, 105)
             ax.set_ylabel("Udział klasy (%)")
             ax.set_title(f"{spec.title} · rozkład klas")
             ax.tick_params(axis="x", rotation=0)
             ax.legend(loc="upper right")
             for container in ax.containers:
-                ax.bar_label(container, fmt="%.1f", padding=2, fontsize=8) # type: ignore
+                ax.bar_label(container, fmt="%.1f", padding=2, fontsize=8)  # type: ignore
             save(fig, out / f"{d}_class_distribution.png")
             rows = [r for r in metrics if r.dataset_id == d and r.split == "test"]
             metric_chart(rows, out / f"{d}_model_comparison.png", spec.title)
@@ -266,7 +266,7 @@ def main():
                 ]
             ).set_index("split")
             frame = frame.reindex(["train", "val", "test"])
-            (frame[["accuracy", "f1_macro"]] * 100).plot.bar(ax=ax, color=COLORS[:2]) # type: ignore
+            (frame[["accuracy", "f1_macro"]] * 100).plot.bar(ax=ax, color=COLORS[:2])  # type: ignore
             ax.set_title(get_dataset(d).title)
             ax.set_ylim(0, 105)
             ax.set_xlabel("")

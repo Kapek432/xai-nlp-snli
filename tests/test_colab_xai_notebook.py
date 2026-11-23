@@ -54,9 +54,7 @@ def test_notebook_code_parses_and_export_cells_use_the_selected_dataset(tmp_path
 def test_cuda_check_cell_prepares_proof_directory_on_first_run_and_retry(tmp_path, existing):
     from common.runs import _write_json
 
-    notebook = json.loads(
-        (PROJECT_ROOT / "notebooks/06_colab_evaluate_xai.ipynb").read_text()
-    )
+    notebook = json.loads((PROJECT_ROOT / "notebooks/06_colab_evaluate_xai.ipynb").read_text())
     source = next(
         "".join(cell["source"])
         for cell in notebook["cells"]
@@ -68,23 +66,28 @@ def test_cuda_check_cell_prepares_proof_directory_on_first_run_and_retry(tmp_pat
     control = tmp_path / "results/xai_colab/sst2" / digest(manifest)
     if existing:
         control.mkdir(parents=True)
+
     # The immutable bundled runner writes atomically and requires this parent.
     def run_phase(phase):
         assert phase == "check"
         _write_json(control / "checks/proof.json", {"fixture": True})
 
     for _ in range(2):
-        exec(source, {
-            "PROJECT": tmp_path, "run_phase": run_phase,
-            "INPUT_MANIFEST": manifest, "hashlib": hashlib, "json": json,
-        })
+        exec(
+            source,
+            {
+                "PROJECT": tmp_path,
+                "run_phase": run_phase,
+                "INPUT_MANIFEST": manifest,
+                "hashlib": hashlib,
+                "json": json,
+            },
+        )
         assert json.loads((control / "checks/proof.json").read_text()) == {"fixture": True}
 
 
 def test_notebook_runs_whole_fast_and_slow_phases_by_default(tmp_path):
-    notebook = json.loads(
-        (PROJECT_ROOT / "notebooks/06_colab_evaluate_xai.ipynb").read_text()
-    )
+    notebook = json.loads((PROJECT_ROOT / "notebooks/06_colab_evaluate_xai.ipynb").read_text())
     source = next(
         "".join(cell["source"])
         for cell in notebook["cells"]
@@ -106,6 +109,8 @@ def test_notebook_runs_whole_fast_and_slow_phases_by_default(tmp_path):
     scope["run_phase"]("fast", capped=True)
     scope["run_phase"]("slow", capped=True)
     assert [command[command.index("--phase") + 1] for command in commands] == [
-        "plan", "fast", "slow"
+        "plan",
+        "fast",
+        "slow",
     ]
     assert all("--max-new-jobs" not in command for command in commands)

@@ -1,3 +1,4 @@
+import { useTourDemo } from "@/lib/tour-demo"
 import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { Loader2Icon } from "lucide-react"
@@ -15,7 +16,7 @@ import { Slider } from "@/components/ui/slider"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { DatasetInfo, Language, MethodInfo, ModelInfo, ModelInput, TaskType } from "@/lib/api"
 import { datasetsFor, modelsForDataset, predictionMatchesModel } from "@/lib/datasets"
-import { useDatasets, useMethods, useModels } from "@/lib/queries"
+import { useDatasets, useExamples, useMethods, useModels } from "@/lib/queries"
 import { runModel } from "@/lib/run"
 
 const isUsable = (model: ModelInfo) => model.status === "live" && model.available
@@ -99,9 +100,18 @@ function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: Model
     mutationFn: (args: { modelId: string; method: string | null; input: ModelInput }) =>
       runModel(args.modelId, args.input, args.method, topK),
   })
+  const { data: examples } = useExamples()
+  const example = examples?.[dataset.id]?.[0]
   const modelMethods = methods.filter(method => model && method.families.includes(model.family))
   const liveMethods = modelMethods.filter(method => method.status === "live")
   const method = liveMethods.find(item => item.id === chosenMethodId) ?? liveMethods[0] ?? null
+  useTourDemo("explorer-example", Boolean(model && isUsable(model) && example && !run.isPending), () => {
+    if (!model || !example) return
+    const demoInput = typeof example === "string" ? { text: example } : example
+    setInput(demoInput)
+    run.mutate({ modelId: model.id, method: method?.id ?? null, input: demoInput })
+  })
+
   const lockedFeature = liveMethods.length ? null :
     [...modelMethods].sort((a, b) => a.stage - b.stage)[0]?.feature ?? null
   const currentResult = run.data && model && predictionMatchesModel(run.data.prediction, model)
@@ -123,18 +133,22 @@ function ModelWorkbench({ dataset, model }: { dataset: DatasetInfo; model: Model
         {(method?.id === "lime" || method?.id === "shap") && <p className="text-sm text-muted-foreground" role="status">
           Obliczenie tej metody może potrwać dłużej.
         </p>}
-        <TextInputs task={dataset.id} value={input} onChange={setInput}
-          premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined} />
-        <Button disabled={!model || !isUsable(model) || run.isPending}
-          onClick={() => model && run.mutate({ modelId: model.id, method: method?.id ?? null, input: { ...input } })}>
-          {run.isPending && <Loader2Icon className="animate-spin" />} Wyjaśnij
-        </Button>
+        <div data-tour-target="explorer-example" className="space-y-5">
+          <TextInputs task={dataset.id} value={input} onChange={setInput}
+            premiseHint={model?.hypothesis_only ? "Ten model widzi tylko hipotezę." : undefined} />
+          <Button disabled={!model || !isUsable(model) || run.isPending}
+            onClick={() => model && run.mutate({ modelId: model.id, method: method?.id ?? null, input: { ...input } })}>
+            {run.isPending && <Loader2Icon className="animate-spin" />} Wyjaśnij
+          </Button>
+        </div>
       </CardContent></Card>
-      {run.isError && <Alert variant="destructive" className="mb-4">
+      {run.isError && <Alert data-tour-target="explorer-result" variant="destructive" className="mb-4">
         <AlertTitle>Nie udało się</AlertTitle><AlertDescription>{run.error.message}</AlertDescription>
       </Alert>}
-      {currentResult && run.data && run.variables && <ResultPanel result={run.data} input={run.variables.input}
-        hypothesisOnly={Boolean(model?.hypothesis_only)} lockedExplanationFeature={lockedFeature} />}
+      {currentResult && run.data && run.variables && <div data-tour-target="explorer-result">
+        <ResultPanel result={run.data} input={run.variables.input}
+          hypothesisOnly={Boolean(model?.hypothesis_only)} lockedExplanationFeature={lockedFeature} />
+      </div>}
     </>
   )
 }

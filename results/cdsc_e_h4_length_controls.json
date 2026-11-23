@@ -1,0 +1,2569 @@
+{
+  "dataset": "cdsc_e",
+  "training_seed": 42,
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 42
+  },
+  "interpretation": "Associations only; linear residualization of ranks, not causality.",
+  "undefined": "null for constant ranks/residuals, n<4, or residual df<3; invalid draws omitted",
+  "length_unit": "Published kind=token occurrences by segment, after model truncation",
+  "provenance_fingerprint": {
+    "sha256": "e32ebfa39b39af642824d8ebfc85a44d6c3992cc4eacf57cb92130f6c2c806ea",
+    "size": 503870
+  },
+  "records_fingerprint": {
+    "sha256": "a1b34d52da3134d03f2fbfc7d4b7bfb44f9edad51c9bea053d9d147590308bac",
+    "size": 432791
+  },
+  "conditions": [
+    {
+      "method": "random",
+      "method_seed": 102,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.498383202130434,
+        "lower": 0.4818078747596118,
+        "upper": 0.5151330889075572,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.0002628311092478749,
+        "lower": -0.006599505017277868,
+        "upper": 0.006493560401036623,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.11138981423702778,
+        "lower": -0.23991841121931576,
+        "upper": 0.007749525346182708,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.04484230374758178,
+        "lower": -0.17393360727488597,
+        "upper": 0.08564564456779823,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.02697681562905006,
+        "lower": -0.1536212158758192,
+        "upper": 0.10638932088734358,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.010847104580336105,
+        "lower": -0.14206218327580114,
+        "upper": 0.1127120252330787,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 102,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.42104755044424413,
+        "lower": 0.38743525125315936,
+        "upper": 0.45259392700483675,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.004394158281785347,
+        "lower": -0.017957762182239774,
+        "upper": 0.008862079577521617,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.4429005644811117,
+        "lower": 0.14753190059639384,
+        "upper": 0.6761613457185393,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.2746782335350828,
+        "lower": -0.04605769729381891,
+        "upper": 0.5864403536647731,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.2054928354320452,
+        "lower": -0.0955769137943346,
+        "upper": 0.4919928634234913,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.2142419254261211,
+        "lower": -0.10289811469169008,
+        "upper": 0.5006909134388913,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 102,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5162748889250734,
+        "lower": 0.4948798695409414,
+        "upper": 0.535525942699851,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.0018051683083138835,
+        "lower": -0.005898247398560689,
+        "upper": 0.009466950428082658,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.03197273519854165,
+        "lower": -0.17151181823020747,
+        "upper": 0.10063768841363718,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.12196761423248204,
+        "lower": -0.26253107315096386,
+        "upper": 0.03413993720560576,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.09332599806983109,
+        "lower": -0.23529702205925154,
+        "upper": 0.06042931954466986,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.08655437291527099,
+        "lower": -0.23544258884157082,
+        "upper": 0.06881306834657283,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 102,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5223992982013216,
+        "lower": 0.47178894269244215,
+        "upper": 0.5708012760967824,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.00369587065679481,
+        "lower": -0.036180396500504856,
+        "upper": 0.025465839874531212,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.2,
+        "lower": -0.6770514096185737,
+        "upper": 0.3364036193517662,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.2558951699490878,
+        "lower": -0.7269598302619728,
+        "upper": 0.290270529214604,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.1411764705882353,
+        "lower": -0.6143928171044202,
+        "upper": 0.3960949212893551,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.15767433837750122,
+        "lower": -0.6887450333581909,
+        "upper": 0.4045290170045784,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 103,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.49583933580719086,
+        "lower": 0.47930985126374065,
+        "upper": 0.5104170339930107,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.0022810352139953152,
+        "lower": -0.010181029898875562,
+        "upper": 0.004977851136078378,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.07071434742955886,
+        "lower": -0.1971159592102707,
+        "upper": 0.046002559186785544,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.007662458709450681,
+        "lower": -0.14626837989182195,
+        "upper": 0.11831559121423715,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.0026438823021168335,
+        "lower": -0.1287552950747028,
+        "upper": 0.1262931800458214,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.0029928655497438806,
+        "lower": -0.13607391058367832,
+        "upper": 0.11706313546863568,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 103,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.4249855555835287,
+        "lower": 0.38975102629593694,
+        "upper": 0.4601410171251637,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.0004561531425008204,
+        "lower": -0.018002586157216338,
+        "upper": 0.02054379371338789,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.2263352149370387,
+        "lower": -0.049143808629404,
+        "upper": 0.47440282978688253,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.09323947104735852,
+        "lower": -0.38649470303956057,
+        "upper": 0.20465782970333857,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.0768562744246635,
+        "lower": -0.37305027773205857,
+        "upper": 0.22732208821172514,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.08795760898752164,
+        "lower": -0.38913442204718285,
+        "upper": 0.21225399079993712,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 103,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5107582977263627,
+        "lower": 0.48900353589702955,
+        "upper": 0.5302401747394667,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.0037114228903968186,
+        "lower": -0.012439893782953366,
+        "upper": 0.005232011675470836,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.033973770216654466,
+        "lower": -0.12525688660382664,
+        "upper": 0.17981768568254047,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.02527677648221889,
+        "lower": -0.1377350306677181,
+        "upper": 0.19519372773798374,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.034139746094205295,
+        "lower": -0.10899493411342544,
+        "upper": 0.1798001210264343,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.04550843026269558,
+        "lower": -0.10041170692346234,
+        "upper": 0.19072072245645189,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 103,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5349677441678051,
+        "lower": 0.4942710919981023,
+        "upper": 0.575864433439104,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.008872575309688671,
+        "lower": -0.021283005229128415,
+        "upper": 0.04173237590575873,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.1676470588235294,
+        "lower": -0.6930359102956533,
+        "upper": 0.36991703359425954,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.16981936062711697,
+        "lower": -0.714072866927169,
+        "upper": 0.5100082149197207,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.008823529411764706,
+        "lower": -0.5248260169525355,
+        "upper": 0.5360185887708647,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.02888723132687559,
+        "lower": -0.5805472826229341,
+        "upper": 0.5210674946734609,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "grad_x_input",
+      "method_seed": null,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5336479527459623,
+        "lower": 0.5156676246241754,
+        "upper": 0.5504015845362005,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.03552758172477617,
+        "lower": 0.021544080177780853,
+        "upper": 0.04928975665445646,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.3028982863725819,
+        "lower": -0.41599187996021786,
+        "upper": -0.18893690258715107,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.16539540522663287,
+        "lower": -0.284894093839104,
+        "upper": -0.0438389640580597,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2747759804156866,
+        "lower": -0.38260723461587015,
+        "upper": -0.14819335519433266,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.18116831564476876,
+        "lower": -0.29510527770626743,
+        "upper": -0.06126290940660206,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "grad_x_input",
+      "method_seed": null,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.4095879564693485,
+        "lower": 0.37487760924707425,
+        "upper": 0.4431042897178994,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.015853752256681064,
+        "lower": -0.04527705387290858,
+        "upper": 0.013975983174120993,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.10345201910551456,
+        "lower": -0.1864041134510727,
+        "upper": 0.3884093718810281,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.13702381660469215,
+        "lower": -0.39870767714606997,
+        "upper": 0.18845586367241302,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2828918801563179,
+        "lower": -0.5025831511695505,
+        "upper": 0.00836232064196156,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.18977076078093033,
+        "lower": -0.43520631704395046,
+        "upper": 0.13000614114940218,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "grad_x_input",
+      "method_seed": null,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5672310368626167,
+        "lower": 0.548613446835906,
+        "upper": 0.5846113200482983,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.05276131624585727,
+        "lower": 0.037652240515527256,
+        "upper": 0.06608997417854738,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.08684920905034757,
+        "lower": -0.23024792086647045,
+        "upper": 0.05163762093554654,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.16878654167330295,
+        "lower": -0.29649181927184454,
+        "upper": -0.032700744942693226,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.16577353617201815,
+        "lower": -0.3101140429455979,
+        "upper": -0.022433626589348415,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.21401734513974913,
+        "lower": -0.34374836098790046,
+        "upper": -0.0723940033080114,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "grad_x_input",
+      "method_seed": null,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5154245887196965,
+        "lower": 0.470371313888113,
+        "upper": 0.5603151856539509,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.010670580138419913,
+        "lower": -0.04525788666210929,
+        "upper": 0.026333175943588954,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.45294117647058824,
+        "lower": -0.8089765141602538,
+        "upper": 0.08508925329311536,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.49084346307053167,
+        "lower": -0.8181384766791342,
+        "upper": 0.056156389271749214,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.1264705882352941,
+        "lower": -0.6019170558267884,
+        "upper": 0.3929682480188476,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.1473690703878869,
+        "lower": -0.6971241486637112,
+        "upper": 0.4434600237306806,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 101,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.4932293103733355,
+        "lower": 0.47618528645709063,
+        "upper": 0.5096415384701352,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.004891060647850594,
+        "lower": -0.012119950327599553,
+        "upper": 0.0023484594994943203,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.13256391302260834,
+        "lower": -0.25623231265981466,
+        "upper": -0.015075546656945072,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.06941489929825609,
+        "lower": -0.20835093292644322,
+        "upper": 0.07326363774454943,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.10341784668554695,
+        "lower": -0.2295583787710321,
+        "upper": 0.028209202867306084,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.06367181205514746,
+        "lower": -0.19870649801946805,
+        "upper": 0.07014072127984448,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 101,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.419129642193174,
+        "lower": 0.38261452135550156,
+        "upper": 0.4565809902753233,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.006312066532855539,
+        "lower": -0.023613233098756344,
+        "upper": 0.011377535295397655,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.4212983065566653,
+        "lower": 0.09647856525701903,
+        "upper": 0.6894218227424749,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.20757662720508802,
+        "lower": -0.13726408084000527,
+        "upper": 0.5617144100743873,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.21396005210594882,
+        "lower": -0.08106031675402563,
+        "upper": 0.4877865900382462,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.1656390016044492,
+        "lower": -0.1424741662312158,
+        "upper": 0.4983702945734983,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 101,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5121757425695517,
+        "lower": 0.4906598216334164,
+        "upper": 0.5311216806886742,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.002293978047207771,
+        "lower": -0.010074940177642353,
+        "upper": 0.005436744052604663,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.013963420035526298,
+        "lower": -0.1357553240081257,
+        "upper": 0.15368921471440172,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.02652464794456943,
+        "lower": -0.179827762825924,
+        "upper": 0.13040447753734796,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.06743749096690273,
+        "lower": -0.20197599719506423,
+        "upper": 0.08234003254585352,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.06898452391244538,
+        "lower": -0.20483794058496765,
+        "upper": 0.08006146604739801,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "random",
+      "method_seed": 101,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.4952760406328079,
+        "lower": 0.44557861224505574,
+        "upper": 0.5439597741770859,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.03081912822530857,
+        "lower": -0.06143523684894056,
+        "upper": -0.000439835049512814,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.15588235294117647,
+        "lower": -0.6264650390300613,
+        "upper": 0.5215876459986946,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.12794343599713354,
+        "lower": -0.6604106055148213,
+        "upper": 0.6154158075106716,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.01764705882352941,
+        "lower": -0.5560030207240382,
+        "upper": 0.6060607400855078,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.035835216972413576,
+        "lower": -0.6478988856932076,
+        "upper": 0.674435650212583,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 102,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5962912607581459,
+        "lower": 0.5773412861020167,
+        "upper": 0.615178911423356,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.09817088973695981,
+        "lower": 0.08115906960361617,
+        "upper": 0.11543393852783557,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.44928450055200875,
+        "lower": -0.5613745484426855,
+        "upper": -0.3248657128286625,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.3682466812208136,
+        "lower": -0.4958167300062316,
+        "upper": -0.2243142128430936,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.4745206163298612,
+        "lower": -0.5858746233279261,
+        "upper": -0.3534914854082095,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.4258995532193547,
+        "lower": -0.5508041490145453,
+        "upper": -0.28814511445632895,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 102,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.4143803744075611,
+        "lower": 0.38188296361644053,
+        "upper": 0.4470595476070222,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.011061334318468466,
+        "lower": -0.04055811297219047,
+        "upper": 0.021166434640362743,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.13612679114198875,
+        "lower": -0.4466557911908646,
+        "upper": 0.2772021361362733,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.43068052106855437,
+        "lower": -0.6831966034984537,
+        "upper": -0.04969210135530277,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.6773773339122885,
+        "lower": -0.8262170839843802,
+        "upper": -0.4567207621469264,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.6187460918739199,
+        "lower": -0.8017063247246508,
+        "upper": -0.2669397585173545,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 102,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6445263650437447,
+        "lower": 0.6267294965432887,
+        "upper": 0.6604716360573544,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.13005664442698528,
+        "lower": 0.11103248599205777,
+        "upper": 0.1459539827288468,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.1897188200793514,
+        "lower": -0.33391429281754254,
+        "upper": -0.051767661209211245,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.2716823930467819,
+        "lower": -0.4091405489495438,
+        "upper": -0.12937011354145972,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2521388043209675,
+        "lower": -0.3959879983379641,
+        "upper": -0.09578703339710193,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.2995688334272261,
+        "lower": -0.4379088456539295,
+        "upper": -0.1487857373045274,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 102,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5812908324898152,
+        "lower": 0.4691222068051919,
+        "upper": 0.6803368574335737,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.055195663631698644,
+        "lower": -0.0642985963931781,
+        "upper": 0.1601093059946101,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.21176470588235294,
+        "lower": -0.6864229614229613,
+        "upper": 0.2784760835471913,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.26248735583643046,
+        "lower": -0.756486010175536,
+        "upper": 0.3922029045001291,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.13529411764705881,
+        "lower": -0.5994872774680813,
+        "upper": 0.4031563494005382,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.22899208981255254,
+        "lower": -0.7161876606321375,
+        "upper": 0.4416417030840782,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 103,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5648912599499853,
+        "lower": 0.5461663639867226,
+        "upper": 0.5823932524513379,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.06677088892879919,
+        "lower": 0.05037078534335784,
+        "upper": 0.08275724298364986,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.3664443911102577,
+        "lower": -0.48746481766558664,
+        "upper": -0.23676226616582646,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.13489024412522208,
+        "lower": -0.2918386536555521,
+        "upper": 0.018625056570248138,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.3756052416838669,
+        "lower": -0.4990598794373045,
+        "upper": -0.2449879077590845,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.1796996263735183,
+        "lower": -0.3373702373428807,
+        "upper": -0.0248855057811609,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 103,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.36003174395540727,
+        "lower": 0.33420127321511933,
+        "upper": 0.38618851575155905,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.0654099647706222,
+        "lower": -0.09052160094049061,
+        "upper": -0.03834318639839226,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.1859531046461138,
+        "lower": -0.47397115651590477,
+        "upper": 0.19249575934251723,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.5056011160995606,
+        "lower": -0.7403990511006227,
+        "upper": -0.1403293790066464,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.6674989144594009,
+        "lower": -0.8162925766256677,
+        "upper": -0.44404751525134856,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.6190488141240238,
+        "lower": -0.810901937675371,
+        "upper": -0.2828222879979259,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 103,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.622979194620856,
+        "lower": 0.6052782994990583,
+        "upper": 0.6387739833410886,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.10850947400409663,
+        "lower": 0.0926836899897387,
+        "upper": 0.12466910557240936,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.053394812787602164,
+        "lower": -0.10534995080502195,
+        "upper": 0.21074950671233547,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.02418526178829933,
+        "lower": -0.13036250026778862,
+        "upper": 0.1943334430630005,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.012182442922480873,
+        "lower": -0.13844356919675785,
+        "upper": 0.17745242087850702,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.008489062386853555,
+        "lower": -0.16499756520424677,
+        "upper": 0.1873456992917411,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 103,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5041975673848471,
+        "lower": 0.41592702902285217,
+        "upper": 0.5822722269347229,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.02189760147326939,
+        "lower": -0.1180831146212459,
+        "upper": 0.061365942968027776,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.5323529411764706,
+        "lower": -0.7890632508309658,
+        "upper": -0.1084443680557096,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.5998366714573853,
+        "lower": -0.8861946875316123,
+        "upper": -0.048347456538509616,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.40294117647058825,
+        "lower": -0.7477832671201491,
+        "upper": 0.09693352396171866,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.5624506148352503,
+        "lower": -0.84048655129763,
+        "upper": -0.029334372914237822,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "attention_rollout",
+      "method_seed": null,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.3373635977464945,
+        "lower": 0.32762288953766683,
+        "upper": 0.3471186001358715,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.1607567732746916,
+        "lower": -0.16623068077873696,
+        "upper": -0.15504063167122203,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.09364489031824508,
+        "lower": -0.21953358649447594,
+        "upper": 0.030828898080712038,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.013198383071851769,
+        "lower": -0.11464017258933593,
+        "upper": 0.13242549214134938,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.10876858829741273,
+        "lower": -0.0025757138466272252,
+        "upper": 0.2216375534776234,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.06708679624581051,
+        "lower": -0.04924259341551795,
+        "upper": 0.19009004854977998,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "attention_rollout",
+      "method_seed": null,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.28877209623061056,
+        "lower": 0.26784461182846414,
+        "upper": 0.3083184741895215,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.136669612495419,
+        "lower": -0.1462221921248476,
+        "upper": -0.1262507846365706,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.3456361267911421,
+        "lower": 0.04203129466253734,
+        "upper": 0.5943253113017641,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.00226507036210079,
+        "lower": -0.31025136499712014,
+        "upper": 0.3320459489125022,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.3259878419452888,
+        "lower": -0.5987003132190906,
+        "upper": -0.038170987092420096,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.03408612390514765,
+        "lower": -0.39744213703647996,
+        "upper": 0.28722844053949176,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "attention_rollout",
+      "method_seed": null,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.34852786113829476,
+        "lower": 0.33571659181181773,
+        "upper": 0.35962823558135165,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.16594185947846474,
+        "lower": -0.17249762404358931,
+        "upper": -0.15883416450106874,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.039924658140976926,
+        "lower": -0.10001211545536935,
+        "upper": 0.17619099013147183,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.024450782008438962,
+        "lower": -0.11892091740811386,
+        "upper": 0.18119503371426215,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.0004018854113730774,
+        "lower": -0.13476397349998295,
+        "upper": 0.15070004067486079,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.05641209416872276,
+        "lower": -0.08332077665411103,
+        "upper": 0.1978993563023399,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "attention_rollout",
+      "method_seed": null,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.35335354036446964,
+        "lower": 0.33060497399746985,
+        "upper": 0.3808122738306069,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.17274162849364677,
+        "lower": -0.1842763195660112,
+        "upper": -0.16080544387250834,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.05,
+        "lower": -0.5737864730402044,
+        "upper": 0.5433310106096026,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.027950875117060937,
+        "lower": -0.6259387714430227,
+        "upper": 0.671901834334709,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.4323529411764706,
+        "lower": -0.20139339339339338,
+        "upper": 0.8217240792622758,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.521764473302136,
+        "lower": -0.15622233790034673,
+        "upper": 0.8376905968505094,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 101,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5684557257917116,
+        "lower": 0.549541376223329,
+        "upper": 0.5870132971804454,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.07033535477052533,
+        "lower": 0.05370917210390308,
+        "upper": 0.08631086139908635,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.33540747851965624,
+        "lower": -0.45518552722738215,
+        "upper": -0.2093392629854036,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.1238730249082319,
+        "lower": -0.28738783027799575,
+        "upper": 0.043647054778593534,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.36213046608745736,
+        "lower": -0.49078965979854805,
+        "upper": -0.2322885446085643,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.18676923081835425,
+        "lower": -0.34215141262530446,
+        "upper": -0.016349152361167178,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 101,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.35964009072662256,
+        "lower": 0.33164812231077223,
+        "upper": 0.38749041367273573,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.06580161799940697,
+        "lower": -0.09168880619137965,
+        "upper": -0.036041408480276725,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.23230568823273995,
+        "lower": -0.5108329339313921,
+        "upper": 0.12774517465460844,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.53220878411037,
+        "lower": -0.7417943505061603,
+        "upper": -0.20368527041809795,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.698871037776813,
+        "lower": -0.8265567998372144,
+        "upper": -0.4879023952639399,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.6508943209593933,
+        "lower": -0.8094601858368207,
+        "upper": -0.3421053876326404,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 101,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6251393469569235,
+        "lower": 0.6076475674586438,
+        "upper": 0.6399228183419214,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.11066962634016413,
+        "lower": 0.0950031951052247,
+        "upper": 0.12654316291642168,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.12114280918834998,
+        "lower": -0.052431186628304205,
+        "upper": 0.27779345137762385,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.10321294579239408,
+        "lower": -0.056324528208633116,
+        "upper": 0.2708959828045591,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": 0.05742672118383693,
+        "lower": -0.09438899632001452,
+        "upper": 0.21970910167120294,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": 0.06868944044084889,
+        "lower": -0.1034624383904143,
+        "upper": 0.24819591228796192,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 101,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5359555349413875,
+        "lower": 0.4439444304067143,
+        "upper": 0.6201983132452992,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.0098603660832711,
+        "lower": -0.08667152485185334,
+        "upper": 0.09674194914059338,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.611764705882353,
+        "lower": -0.8705428749794945,
+        "upper": -0.15129539707758072,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.6432558991214792,
+        "lower": -0.9037814621841628,
+        "upper": -0.07692705807426603,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.3941176470588235,
+        "lower": -0.7788244522549453,
+        "upper": 0.13386049151281249,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.5217146838703722,
+        "lower": -0.8806618427168573,
+        "upper": 0.08408643169822969,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "occlusion",
+      "method_seed": null,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.507526162514902,
+        "lower": 0.4695030945415195,
+        "upper": 0.5422943882021032,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.009405791493715886,
+        "lower": -0.028388536721214958,
+        "upper": 0.0443049515409913,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.5708232131714106,
+        "lower": -0.6639252756599945,
+        "upper": -0.4620228076085474,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.4403754379316609,
+        "lower": -0.552488688061034,
+        "upper": -0.3174373719475227,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.577395094321509,
+        "lower": -0.6729026141018007,
+        "upper": -0.4666511813144244,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.4870762525009547,
+        "lower": -0.6012907041017215,
+        "upper": -0.35871288205796376,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "occlusion",
+      "method_seed": null,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.11631764524277731,
+        "lower": 0.0504304741325567,
+        "upper": 0.1871676601166783,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.3091240634832522,
+        "lower": -0.375577900755656,
+        "upper": -0.23529403687983197,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.5691489361702129,
+        "lower": -0.7530753897514627,
+        "upper": -0.30879357177596584,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.5765199825445046,
+        "lower": -0.7754872758403989,
+        "upper": -0.2504548941099938,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.7765957446808512,
+        "lower": -0.8679138623013077,
+        "upper": -0.6271383962030698,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.738200858811828,
+        "lower": -0.8478749470206792,
+        "upper": -0.5169842487112939,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "occlusion",
+      "method_seed": null,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6148697482931715,
+        "lower": 0.5851636098355588,
+        "upper": 0.6443392648118257,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.1004000276764121,
+        "lower": 0.06828700377008876,
+        "upper": 0.13235514949908309,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.2966632321471031,
+        "lower": -0.4352799732903399,
+        "upper": -0.15741063047398227,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.3171536102329504,
+        "lower": -0.4518816385209815,
+        "upper": -0.17362518928984588,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2975229498948664,
+        "lower": -0.4390995981646137,
+        "upper": -0.15224489969641805,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.33808898852008235,
+        "lower": -0.4794224503113692,
+        "upper": -0.19089132633369976,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "occlusion",
+      "method_seed": null,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.43328252965889325,
+        "lower": 0.2922943401102926,
+        "upper": 0.5669475737128774,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.09281263919922314,
+        "lower": -0.2261028893654219,
+        "upper": 0.037585653580966875,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.2411764705882353,
+        "lower": -0.693750755226165,
+        "upper": 0.32853316875410493,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.2445810469012811,
+        "lower": -0.6986488155604327,
+        "upper": 0.38179037945779604,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2088235294117647,
+        "lower": -0.6999449466594301,
+        "upper": 0.34050912605646455,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.20920314917427993,
+        "lower": -0.7177573226672244,
+        "upper": 0.42362572628728906,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 101,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5976795271618094,
+        "lower": 0.579201104889503,
+        "upper": 0.6168767073191502,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.0995591561406232,
+        "lower": 0.08281197358198021,
+        "upper": 0.11745502347926338,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.4708026688427014,
+        "lower": -0.5776612720078333,
+        "upper": -0.35215006619370154,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.38654060005505764,
+        "lower": -0.5053762361509991,
+        "upper": -0.2554517230188707,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.4863848701579224,
+        "lower": -0.5925455392925665,
+        "upper": -0.37069133368992396,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.4394790574449863,
+        "lower": -0.5631387055424357,
+        "upper": -0.30564517567124877,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 101,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.41146915703108333,
+        "lower": 0.38303761708212897,
+        "upper": 0.4421924674749948,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.013972551694946165,
+        "lower": -0.04210838031858424,
+        "upper": 0.017175396148439902,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.13200173686495878,
+        "lower": -0.44135861308669794,
+        "upper": 0.25635707459123896,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.4721703408104361,
+        "lower": -0.6887765042769898,
+        "upper": -0.134421368239313,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.687255753365176,
+        "lower": -0.8241175601811697,
+        "upper": -0.48633229389703414,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.6218434971363086,
+        "lower": -0.8038691808221942,
+        "upper": -0.30229368080047625,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 101,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6485059452525765,
+        "lower": 0.6305086114831836,
+        "upper": 0.6641528571426195,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.13403622463581713,
+        "lower": 0.11617644625046925,
+        "upper": 0.15132934017351815,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.20749502305479536,
+        "lower": -0.34678732491902353,
+        "upper": -0.07178449369998777,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.2877886708706183,
+        "lower": -0.4187125658770438,
+        "upper": -0.14664575431542085,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2589344908130487,
+        "lower": -0.3937886806349731,
+        "upper": -0.11461492593777108,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.31302025946174916,
+        "lower": -0.4447204444770645,
+        "upper": -0.1696684569944082,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 101,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5654535272488185,
+        "lower": 0.44570983579046275,
+        "upper": 0.6692581685382784,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.03935835839070207,
+        "lower": -0.08686957830268331,
+        "upper": 0.15032034926903312,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.3558823529411765,
+        "lower": -0.7440571269369561,
+        "upper": 0.11956953092383175,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.4315421257671115,
+        "lower": -0.8181540235163997,
+        "upper": 0.19907534649839842,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.2823529411764706,
+        "lower": -0.6998629935573556,
+        "upper": 0.258027870845448,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.4106050977995558,
+        "lower": -0.7981295270828744,
+        "upper": 0.1980273141754396,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "ig",
+      "method_seed": null,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5573882715649996,
+        "lower": 0.5385650747067482,
+        "upper": 0.575011629522976,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.059267900543813465,
+        "lower": 0.0442118889279571,
+        "upper": 0.07531964039344073,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.29890385446167134,
+        "lower": -0.4185978541837426,
+        "upper": -0.17060348000451483,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.22048857781653264,
+        "lower": -0.35187616192416193,
+        "upper": -0.08379165900671257,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.3073481495703931,
+        "lower": -0.42722190469186994,
+        "upper": -0.1680176413182282,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.2543405273826591,
+        "lower": -0.3839092693987203,
+        "upper": -0.11533206473145798,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "ig",
+      "method_seed": null,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.39892807172552674,
+        "lower": 0.3622787990788815,
+        "upper": 0.4351841479185581,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.02651363700050274,
+        "lower": -0.056261809127586944,
+        "upper": 0.003687089026583307,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.08727746417716024,
+        "lower": -0.22166531124521718,
+        "upper": 0.40659633476534857,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.24657309658760326,
+        "lower": -0.5131478082123485,
+        "upper": 0.10229348716934915,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.35204081632653067,
+        "lower": -0.6026474101654415,
+        "upper": -0.05389415735933553,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.34064795045362173,
+        "lower": -0.6010928566152576,
+        "upper": 0.03449787414679241,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "ig",
+      "method_seed": null,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5921919717607417,
+        "lower": 0.5726340557534062,
+        "upper": 0.6106999327871,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.07772225114398225,
+        "lower": 0.06070786478913475,
+        "upper": 0.0954022623048233,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.07965629939064474,
+        "lower": -0.23217099048135953,
+        "upper": 0.07101898653494403,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.14627304290853724,
+        "lower": -0.3057480035791462,
+        "upper": 0.007815233579674797,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.15113036099753369,
+        "lower": -0.3093242143022297,
+        "upper": 0.00038037189097167237,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.19043102395736125,
+        "lower": -0.35145749981211877,
+        "upper": -0.03380226732211833,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "ig",
+      "method_seed": null,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6281758563079163,
+        "lower": 0.5446995171757343,
+        "upper": 0.7041753738963248,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.10208068744979992,
+        "lower": 0.011420856477144916,
+        "upper": 0.1847068173855471,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.3764705882352941,
+        "lower": -0.814201939208967,
+        "upper": 0.2049139376899086,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.40840795878727937,
+        "lower": -0.8219171868164742,
+        "upper": 0.3339873072896193,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.3,
+        "lower": -0.6777861445783132,
+        "upper": 0.25539399309891103,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.43932351457295926,
+        "lower": -0.8326708758004563,
+        "upper": 0.28361683544956673,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 103,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5983088429337893,
+        "lower": 0.5796343786487923,
+        "upper": 0.6170120582159359,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.10018847191260306,
+        "lower": 0.08332797754718016,
+        "upper": 0.11647174116371004,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.47863946623145964,
+        "lower": -0.5861064850157623,
+        "upper": -0.36527802009466875,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.4127381176173224,
+        "lower": -0.5326793883840574,
+        "upper": -0.28946667042311597,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.5189286228579656,
+        "lower": -0.6198863708599729,
+        "upper": -0.4099581684841989,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.48842635906371884,
+        "lower": -0.6018914448690893,
+        "upper": -0.36311238649934174,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 103,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.4201364056447718,
+        "lower": 0.391129045634679,
+        "upper": 0.45216328271371653,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.005305303081257752,
+        "lower": -0.032011571872126804,
+        "upper": 0.025601927897233267,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.12114633087277467,
+        "lower": -0.4346830214955439,
+        "upper": 0.28167277361138254,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.4814928621035632,
+        "lower": -0.7081123193576037,
+        "upper": -0.11829752807669577,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.7380590534085977,
+        "lower": -0.8499869158543929,
+        "upper": -0.5642704835311696,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.688719655897558,
+        "lower": -0.8390985948035515,
+        "upper": -0.39265489179331,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 103,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6467052820234314,
+        "lower": 0.6284426004988287,
+        "upper": 0.6625450368434266,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.13223556140667195,
+        "lower": 0.11557523452997927,
+        "upper": 0.14871303586469703,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.22964068087407746,
+        "lower": -0.3770066251672038,
+        "upper": -0.0940238591470168,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.3198083779052166,
+        "lower": -0.4464125326374169,
+        "upper": -0.1866995470488588,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.3263356162786903,
+        "lower": -0.45886752985429136,
+        "upper": -0.1831546842866955,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.3838417668597351,
+        "lower": -0.5104644296198935,
+        "upper": -0.24879314127344318,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "shap",
+      "method_seed": 103,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5702175503837514,
+        "lower": 0.4505874600347125,
+        "upper": 0.6751805718310484,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.04412238152563501,
+        "lower": -0.08422801541112374,
+        "upper": 0.15687129838567077,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.4,
+        "lower": -0.7608619450244754,
+        "upper": 0.08956568508807314,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.45872946186381347,
+        "lower": -0.8289260228327501,
+        "upper": 0.1516243244230786,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.25,
+        "lower": -0.6543837444669351,
+        "upper": 0.2852852852852853,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.3454432915815122,
+        "lower": -0.7712346155635781,
+        "upper": 0.28002772543286475,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 102,
+      "group": "all",
+      "excluded": 0,
+      "n": 250,
+      "expected_mass": {
+        "estimate": 0.49812037102118617,
+        "lower": 0.48351407097098453,
+        "upper": 0.5122339150261,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5604046927126833,
+        "lower": 0.5427812446982683,
+        "upper": 0.5792726768589629,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.062284321691497155,
+        "lower": 0.046222381415322165,
+        "upper": 0.07881589086985447,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.3718788460615369,
+        "lower": -0.4884450857807728,
+        "upper": -0.2450633075552989,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.16996393581177896,
+        "lower": -0.33317755509561414,
+        "upper": -0.00464698603676917,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.4111319541112657,
+        "lower": -0.5320647326310488,
+        "upper": -0.28138620587124036,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.25185644123731826,
+        "lower": -0.411244049336199,
+        "upper": -0.0815774856844249,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 102,
+      "group": "0",
+      "excluded": 0,
+      "n": 48,
+      "expected_mass": {
+        "estimate": 0.42544170872602954,
+        "lower": 0.39576562828131023,
+        "upper": 0.4532536772325811,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.3551669144519926,
+        "lower": 0.3264331551400046,
+        "upper": 0.3844144237493518,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.07027479427403689,
+        "lower": -0.09521550314621846,
+        "upper": -0.04152808969217765,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.12646547980894488,
+        "lower": -0.4294590280630492,
+        "upper": 0.2590663317423976,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.4624121007490991,
+        "lower": -0.7012917574725205,
+        "upper": -0.10559564280553492,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.6764003473729919,
+        "lower": -0.8285213182510334,
+        "upper": -0.4572153481970377,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.6111490530776044,
+        "lower": -0.8018585229827387,
+        "upper": -0.26247729616278614,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 102,
+      "group": "1",
+      "excluded": 0,
+      "n": 186,
+      "expected_mass": {
+        "estimate": 0.5144697206167593,
+        "lower": 0.49586822064297476,
+        "upper": 0.5313144906443725,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.6170351853858208,
+        "lower": 0.6009779262943911,
+        "upper": 0.6315386798998938,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": 0.10256546476906123,
+        "lower": 0.0862506749619297,
+        "upper": 0.1191419250895357,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": 0.04170563525402235,
+        "lower": -0.12183174989558396,
+        "upper": 0.2097348279095436,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": 0.01175076091135861,
+        "lower": -0.15287431728517709,
+        "upper": 0.17296310705964343,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.0303484094755442,
+        "lower": -0.19012730816723025,
+        "upper": 0.13254437218338122,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.031120368158885595,
+        "lower": -0.19636761250247384,
+        "upper": 0.148867736567913,
+        "valid_resamples": 1000
+      }
+    },
+    {
+      "method": "lime",
+      "method_seed": 102,
+      "group": "2",
+      "excluded": 0,
+      "n": 16,
+      "expected_mass": {
+        "estimate": 0.5260951688581165,
+        "lower": 0.49499233436513645,
+        "upper": 0.5617847211736079,
+        "valid_resamples": 1000
+      },
+      "hypothesis_mass": {
+        "estimate": 0.5177885501695331,
+        "lower": 0.42373782844673635,
+        "upper": 0.6013691477148017,
+        "valid_resamples": 1000
+      },
+      "excess_mass": {
+        "estimate": -0.008306618688583393,
+        "lower": -0.10359963335423282,
+        "upper": 0.07847872798273398,
+        "valid_resamples": 1000
+      },
+      "raw_spearman": {
+        "estimate": -0.5411764705882353,
+        "lower": -0.8289477450218751,
+        "upper": -0.10777226931073117,
+        "valid_resamples": 1000
+      },
+      "partial_spearman": {
+        "estimate": -0.5993645910508697,
+        "lower": -0.8958774598774596,
+        "upper": -0.022119328483345507,
+        "valid_resamples": 1000
+      },
+      "excess_spearman": {
+        "estimate": -0.4,
+        "lower": -0.7754825171086397,
+        "upper": 0.1335082458770614,
+        "valid_resamples": 1000
+      },
+      "excess_partial_spearman": {
+        "estimate": -0.5679318165833478,
+        "lower": -0.8829918182626747,
+        "upper": 0.0027074378259992183,
+        "valid_resamples": 1000
+      }
+    }
+  ]
+}

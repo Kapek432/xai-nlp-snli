@@ -35,11 +35,12 @@ def _read(path: Path, inputs: dict, expected: dict | None = None) -> bytes:
     return payload
 
 
-def load_published_job(directory: Path) -> PublishedJob:
+def load_published_job(directory: Path, *, include_attributions: bool = False) -> PublishedJob:
     """Verify committed history and reduce JSONL to ID-level scores for statistics.
 
     Args:
         directory: Job namespace containing canonical outputs and its immutable history.
+        include_attributions: Retain the validated word attributions in each example.
 
     Returns:
         Validated definition, scope, input fingerprints and one value per ID/condition.
@@ -136,6 +137,10 @@ def load_published_job(directory: Path) -> PublishedJob:
                 "target_index": target,
                 "original_target_probability": probability,
             }
+            if include_attributions:
+                examples[example["example_id"]]["attributions"] = payload["explanation"][
+                    "attributions"
+                ]
             expected.append(example)
             for row in payload["records"]:
                 if (

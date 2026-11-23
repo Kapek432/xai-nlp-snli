@@ -73,6 +73,24 @@ def test_midpoint_completeness_error_decreases_and_matches_captum():
     np.testing.assert_allclose(fine.importances(), captum.importances(), atol=1e-12)
 
 
+def test_gauss_quadrature_integrates_quartic_model_with_three_nodes():
+    result = explain_ig(
+        AnalyticalModel(power=4),
+        ["1 2"],
+        backend="captum",
+        n_steps=3,
+        integration_method="gausslegendre",
+    )[0]
+    np.testing.assert_allclose(result.importances(), [2, 32], rtol=1e-6)
+    assert abs(result.metadata["convergence_delta"]) < 1e-5
+    assert result.metadata["integration_method"] == "gausslegendre"
+
+
+def test_own_backend_rejects_unimplemented_quadrature():
+    with pytest.raises(ValueError, match="integration"):
+        explain_ig(AnalyticalModel(), ["1"], backend="own", integration_method="gausslegendre")
+
+
 @pytest.mark.parametrize("backend", ["own", "captum"])
 def test_probability_scale_and_no_grad_caller_are_supported(backend):
     model = AnalyticalModel()
@@ -160,6 +178,28 @@ def test_completeness_is_measured_before_subword_aggregation(backend, aggregatio
     assert result.importances() == [expected]
     assert result.metadata["attribution_sum"] == 6
     assert result.metadata["convergence_delta"] == 0
+
+
+def test_signed_max_keeps_coordinate_sign_without_changing_completeness():
+    class TwoCoordinates(AnalyticalModel):
+        def attribution_embeddings(self, batch):
+            actual, _ = super().attribution_embeddings(batch)
+            actual = torch.cat((actual, -2 * actual), dim=-1)
+            return actual, torch.zeros_like(actual)
+
+    options = dict(target=0, n_steps=8)
+    default = explain_ig(TwoCoordinates(), ["2 3"], **options)[0]
+    reduced = explain_ig(
+        TwoCoordinates(),
+        ["2 3"],
+        **options,
+        embedding_reduction="signed_max",
+        integration_batch_size=4,
+    )[0]
+    np.testing.assert_allclose(default.importances(), [-4, -6], atol=1e-12)
+    np.testing.assert_allclose(reduced.importances(), [-8, -12], atol=1e-12)
+    assert reduced.metadata["attribution_sum"] == default.metadata["attribution_sum"]
+    assert reduced.metadata["convergence_delta"] == 0
 
 
 @pytest.mark.parametrize("backend", ["own", "captum"])

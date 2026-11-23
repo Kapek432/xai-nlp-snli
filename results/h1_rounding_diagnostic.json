@@ -1,0 +1,69 @@
+{
+  "example_id": "polemo2:test:469",
+  "target": 0,
+  "condition": "embedding_reduction:signed_max",
+  "steps": 50,
+  "historical_top10": [
+    39,
+    0,
+    61,
+    94,
+    19,
+    2,
+    65,
+    77,
+    1,
+    18,
+    63
+  ],
+  "cpu_top10": [
+    39,
+    0,
+    61,
+    94,
+    19,
+    2,
+    65,
+    77,
+    1,
+    18,
+    63
+  ],
+  "gpu_top10": [
+    39,
+    0,
+    61,
+    94,
+    19,
+    2,
+    65,
+    77,
+    1,
+    18,
+    83
+  ],
+  "boundary_cpu_scores": {
+    "63": 0.004023263696581125,
+    "83": 0.004023256711661816
+  },
+  "boundary_gpu_scores": {
+    "63": 0.004023189190775156,
+    "83": 0.004023216664791107
+  },
+  "cpu_matches_historical": true,
+  "top20_sets_equal": true,
+  "inputs": {
+    "results/large/h1_convergence_inputs/polemo2.json": {
+      "sha256": "320561505736cf4c6c7c61f132da2496aa90321a2db0ac25dca9937f6b76ac1d",
+      "size": 6263280
+    },
+    "results/large/h1_convergence_received/20261118/full/polemo2/c61ecfa401a9746fe778bba6d3a4111b8ef3dd7664ca9489f1fde3def34a8b99/38bcc5ec9edde4c9cf98563ab8d1641a1fcbcab63ff021caa69d5d8ec0e2fa9b.json": {
+      "sha256": "eea9e8a8eb1cbcc6d0747cdaeb66688085bb6a294357a975954aea333eb50081",
+      "size": 102904
+    },
+    "scripts/diagnose_h1_rounding.py": {
+      "sha256": "044b2755239d1b4d0be7bd622739f05295396a6416020012724eb646feb0a69c",
+      "size": 3804
+    }
+  }
+}

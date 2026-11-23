@@ -1,0 +1,89 @@
+\clearpage
+\section{Zestawienie prób eksperymentalnych}\label{sec:appendix-cohorts}
+
+Liczba wejść zależy od celu eksperymentu. Jakość predykcji mierzymy na pełnych testach. Wierność metod, zgodność z zaznaczeniami ludzi i kontrolę numeryczną raportujemy na próbach opisanych poniżej. Liczba przypadków model--wejście uwzględnia powtórne użycie tego samego tekstu dla różnych modeli lub seedów.
+
+\begin{table}[H]
+\centering\small
+\caption{Próby do jakości predykcji oraz głównych porównań XAI. Kolejność liczebności dla czterech zbiorów to SST-2, SNLI, PolEmo2.0-IN i CDSC-E.}
+\label{tab:appendix-cohorts-main}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}
+\toprule
+Eksperyment & Split i liczebność & Modele i powtórzenia \\
+\midrule
+Jakość predykcji & Test: 872 / 9824 / 722 / 1000 & TF-IDF, BiLSTM i Transformery. Rozszerzone warianty: trzy treningi, seedy 42/43/44. \\
+Pierwotna wierność Transformerów & Test: 250 na zbiór & DistilBERT dla EN, HerBERT dla PL; trzy seedy treningu i trzy seedy metod losowych (101/102/103). \\
+Koszt wyjaśnień & Walidacja: 10 na zbiór & Jeden checkpoint (42), seed metod losowych 101, Tesla T4. Metryki wierności w zestawieniu kosztu pochodzą z osobnych prób testowych po 250 wejść. \\
+Pierwotne H2 & Test: 250 SST-2 i 250 SNLI & DistilBERT, seedy 42/43/44. Te same wejścia dla IG, surowej uwagi i rollout. \\
+Nietypowość perturbacji (H3) & Test: 250 na zbiór & Jeden checkpoint (42), siedem metod, seed metod losowych 101, próg 20\%. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Próby diagnostyczne i ablacyjne oraz kryteria włączenia.}
+\label{tab:appendix-cohorts-diagnostic}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\toprule
+Eksperyment & Zakres i selekcja \\
+\midrule
+Diagnostyka BiLSTM B & Pięć wariantów NLI, trzy seedy i po sześć celowo dobranych par walidacyjnych: 90 przypadków model--wejście, obejmujących 12 różnych par. IG zaakceptowano w 81 przypadkach. \\
+IG dla BiLSTM A/B & Test: po 250 par SNLI i CDSC-E, fastText, seed 42. Wspólne zaakceptowane IG: 250 par SNLI i 246 CDSC-E. Osobne porównanie LIME i SHAP obejmuje po 250 par, seed metody 101. \\
+Podmiana przesłanki (H4) & Test: po 250 par SNLI i CDSC-E; pięć podmian na parę. Analiza udziału hipotezy obejmuje trzy treningi Transformerów. Analizy według klas i grup pewności wykorzystują seed 42. \\
+Perturbacja segmentu & Te same próby NLI po 250 par, IG i checkpoint 42. Liczba zmienianych słów jest równa w przesłance i hipotezie. \\
+Pierwotne e-SNLI & Z 250 par SNLI wykluczono trzy bez dopasowania i 35 z inną predykcją niż etykieta adnotacji. Pozostało 212 par. DistilBERT, seed 42; trzy seedy metod losowych. \\
+Pierwotne H1 & Walidacja: pilotaż po dwa wejścia na klasę (24 łącznie), następnie po osiem (96 łącznie, z wejściami pilotażu). Osobna próba testowa: po osiem na klasę, 96 łącznie. Jeden checkpoint (42) na zbiór. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Próby po kontroli zbieżności Transformerów}
+
+Poniższe liczebności uzupełniają historyczne kohorty; nie zastępują ich bez wskazania kryterium selekcji. Każdy kontrast stosuje identyczne ID po obu stronach. Powtórne użycie tego samego tekstu w checkpointach nie tworzy niezależnych obserwacji.
+
+\begin{table}[H]
+\centering\small
+\caption{Wykonane kontrole i porównania na zaakceptowanych podzbiorach.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\toprule
+Eksperyment & Zakres po selekcji \\
+\midrule
+Główna kontrola IG & Cztery zbiory, trzy checkpointy, dwie skale, po 250 wejść: 6000 warunków. Akceptacja 2365/3000 logitów i 2023/3000 prawdopodobieństw; przecięcie skal 1937 przypadków checkpoint--wejście. \\
+H1 & Te same 96 testowych wejść, siedem ustawień, checkpointy 42: 672 warunki, 527 zaakceptowanych. Referencja: 16/16 SST-2, 23/24 SNLI, 15/32 PolEmo2 i 18/24 CDSC-E. Poszczególne kontrasty mają własne przecięcia akceptacji. \\
+H2 & SST-2: 249/244/249 wejść; SNLI: 234/244/228, dla checkpointów 42/43/44. Porównanie surowej uwagi i rollout z nowym logitem IG oraz ze starym IG na tych samych ID. \\
+e-SNLI & 197 par historycznie dopasowanych i poprawnie sklasyfikowanych z zaakceptowanym nowym IG logitu, checkpoint 42. Z pierwotnych 212 par odrzucono 15; wszystkie metody porównano na wspólnych 197. \\
+H4 z nowym IG & SNLI 234 i CDSC-E 218 zaakceptowanych par, checkpoint 42. Historyczne podmiany oraz wspólne ID starego i nowego IG; kontrola długości i klasy. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Konfiguracja metod wyjaśniania}\label{sec:appendix-xai-settings}
+
+Tabela~\ref{tab:appendix-xai-settings} opisuje pierwotne porównanie XAI Transformerów z IG-50. Oddzielne kontrole zbieżności i ich kohorty opisano powyżej oraz w metodologii. Wszystkie metody wyjaśniają ten sam widoczny fragment wejścia dla ustalonego checkpointu. W NLI obejmuje on oba zdania. Pozycje specjalne pomijamy przy budowie rankingu słów.
+
+\begin{table}[H]
+\centering\small
+\caption{Ustawienia metod w głównym porównaniu Transformerów.}
+\label{tab:appendix-xai-settings}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\toprule
+Metoda & Konfiguracja \\
+\midrule
+Integrated Gradients & Captum, 50 kroków reguły punktu środkowego, wynik klasy w skali logitu. Punkt odniesienia PAD na pozycjach treści; tokeny specjalne i maska uwagi pozostają ustalone. Sumowanie wymiarów embeddingu oraz wkładów podsłów danego słowa. \\
+Gradient $\times$ wejście & Gradient logitu pierwotnie przewidzianej klasy razy embedding wejścia; sumowanie wkładów do poziomu słów. \\
+Okluzja & Usunięcie pojedynczego wystąpienia słowa i pomiar spadku prawdopodobieństwa pierwotnej klasy. W diagnostyce BiLSTM B badano również okluzję z maskowaniem. \\
+LIME & 500 perturbacji przez usuwanie słów, szerokość jądra 25, regularyzacja Ridge $\alpha=1$. Wszystkie widoczne wystąpienia słów, bez selekcji cech. Seedy 101/102/103. \\
+SHAP & PermutationExplainer, budżet 2049 ewaluacji, perturbacje przez usuwanie słów; seedy 101/102/103. \\
+Attention rollout & Średnia uwaga po głowach, połączenia resztkowe i złożenie macierzy przez warstwy. Odczyt z pozycji klasyfikacyjnej; suma do poziomu słów. \\
+Ranking losowy & Seedy 101/102/103. Wspólna pula widocznych wystąpień słów i te same progi wyboru co dla pozostałych metod. \\
+Wkłady liniowe & Dla TF-IDF z regresją logistyczną dokładne $w_i x_i$ w skali logitu; osobne kodowanie cech obu segmentów NLI. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Wspólna ocena wierności.} Dla oryginalnego wejścia ustalamy przewidzianą klasę. Słowa szeregujemy według atrybucji ze znakiem i wybieramy czołowe 1, 5, 10, 20 lub 50\% widocznych wystąpień, z zaokrągleniem liczby pozycji w górę. Rankingi oceniamy przez usuwanie oraz maskowanie. Comprehensiveness mierzy spadek prawdopodobieństwa po zmianie wskazanych słów, a sufficiency po zmianie reszty wejścia. Ujemne różnice zachowujemy. Punktowe przedziały 95\% dla Transformerów korzystają z 1000 replik bootstrapu po wejściach.
+
+\paragraph{Osobne ustawienia diagnostyczne.} Adaptacyjne IG dla BiLSTM korzysta z float64 i kontroli opisanych w metodologii. W diagnostyce B wymagamy na dwóch kolejnych poziomach błędu zupełności najwyżej 0,01 logitu i maksymalnej zmiany atrybucji słowa najwyżej 0,001. Drabina Gaussa obejmuje 256/512/1024/2048/4096 punktów, z limitem 180 sekund na przypadek. Kontrola zgodności własnego IG z Captum dotyczy 256 punktów Gaussa. Historyczne ablacje H1 zmieniają po jednym ustawieniu względem PAD, logitu, 50 kroków i sumowania. Nowe H1 zachowuje te same wejścia i checkpointy, kontrolując osobno zbieżność siedmiu konfiguracji. Porównanie uwagi z IG w H2 obejmuje też ranking według wartości bezwzględnych wkładów. Dokładne historyczne wyniki H1 zawiera dodatek~\ref{sec:appendix-h1-full}, a kontrasty po kontroli zbieżności dodatek~\ref{sec:appendix-h1-converged}.
