@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { NavLink, Outlet } from "react-router-dom"
 
+import { ThemeToggle } from "@/components/ThemeToggle"
 import { StageBadge } from "@/components/StageBadge"
 import { useCapabilities, useFeature } from "@/lib/queries"
 import { cn } from "@/lib/utils"
@@ -92,9 +93,10 @@ export function Layout() {
           alt="Akademia Górniczo-Hutnicza w Krakowie"
           width={471}
           height={744}
-          className="h-[76px] w-auto shrink-0"
+          className="h-[76px] w-auto shrink-0 rounded-sm bg-white dark:px-2"
         />
         <p className="border-l pl-4 font-heading font-semibold">XAI w analizie tekstu</p>
+        <ThemeToggle />
       </header>
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <aside className={cn(
