@@ -125,23 +125,24 @@ Raport: `output/pdf/main.pdf`. Prezentacje: `report/prezentacje/` (`spotkanie2|3
 ## Struktura repozytorium
 
 ```text
-api/         FastAPI — predykcje, wyjaśnienia, metryki, capabilities
-web/         frontend React (Vite) + eksporty w public/
-baselines/   TF-IDF + regresja logistyczna
-neural/      BiLSTM i Transformery (trening, checkpointy, eksperymenty)
-explain/     metody XAI (IG, grad×input, okluzja, LIME, SHAP, attention)
-eval/        wierność, runner eksperymentów, statystyki
-common/      config, zadania, runy, wspólne typy
-data_io/     ładowanie i przygotowanie zbiorów
-configs/     config.yaml i warianty eksperymentów
-scripts/     CLI: trening, ewaluacja, paczki Colab, eksport UI
-notebooks/   Colab (XAI Drive, audyt IG, H1)
-docs/        REPRODUCTION.md, DATA.md
-report/      raport LaTeX, prezentacje, Harmonogram, motyw Beamer
-results/     podsumowania w gicie; large/experiments lokalnie
-data/        processed/ lokalnie (poza gitem)
-models/      wagi lokalnie (poza gitem)
-tests/       pytest
+.
+├── api/          # FastAPI — predykcje, wyjaśnienia, metryki
+├── baselines/    # TF-IDF + regresja logistyczna
+├── common/       # config, zadania, runy, wspólne typy
+├── configs/      # config.yaml i warianty eksperymentów
+├── data/         # processed/ lokalnie (poza gitem)
+├── data_io/      # ładowanie i przygotowanie zbiorów
+├── docs/         # REPRODUCTION.md, DATA.md
+├── eval/         # wierność, runner eksperymentów, statystyki
+├── explain/      # IG, grad×input, okluzja, LIME, SHAP, attention
+├── models/       # wagi lokalnie (poza gitem)
+├── neural/       # BiLSTM i Transformery
+├── notebooks/    # Colab: XAI Drive, audyt IG, H1
+├── report/       # raport LaTeX, prezentacje, Harmonogram
+├── results/      # podsumowania w gicie; large/ lokalnie
+├── scripts/      # CLI: trening, ewaluacja, paczki, eksport UI
+├── tests/        # pytest
+└── web/          # frontend React (Vite) + public/
 ```
 
 ## Kontrola zmian
