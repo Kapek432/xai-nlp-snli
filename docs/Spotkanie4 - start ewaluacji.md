@@ -231,7 +231,7 @@ Pilotaż zakończył się dla wszystkich czterech zbiorów. Zwiększenie liczby 
 
 W rozszerzonej próbie zwiększenie liczby kroków z 50 do 128 zmniejszyło średni błąd zupełności na wszystkich zbiorach. Efekty zmiany baseline’u z PAD na zero przy usuwaniu 20% pozycji osłabły względem pilotażu. Wyniki, porównanie prób i ograniczenia trafiły do raportu, a zakładka „Ablacje” pokazuje wszystkie warianty oraz oba sposoby perturbacji. Eksport do aplikacji odtwarza `uv run --no-sync python -m scripts.export_web_ig_ablations`.
 
-- [x] Przygotowano prezentację końcową i plan mówienia, w tym scenariusz demonstracji. Materiały są w `report/prezentacje/spotkanie4/`.
+- [x] Przygotowano prezentację końcową, w tym scenariusz demonstracji. Materiały są w `report/prezentacje/`.
 - [ ] Przećwiczyć prezentację i demonstrację.
 
 

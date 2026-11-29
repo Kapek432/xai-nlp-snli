@@ -1,6 +1,6 @@
 # Przegląd końcowy projektu - 2026-11-18
 
-Przegląd objął końcowy raport, liczby w podsumowaniach wyników, aktualność kohort, zgodność wniosków z metodologią, prezentację na spotkanie 4, plan mówienia i instrukcje odtwarzania. Nie znaleziono nowego problemu merytorycznego wymagającego zmiany wyników eksperymentów. Poprawiono niespójności opisów i odtwarzania wskazane poniżej.
+Przegląd objął końcowy raport, liczby w podsumowaniach wyników, aktualność kohort, zgodność wniosków z metodologią, prezentację na spotkanie 4 i instrukcje odtwarzania. Nie znaleziono nowego problemu merytorycznego wymagającego zmiany wyników eksperymentów. Poprawiono niespójności opisów i odtwarzania wskazane poniżej.
 
 ## Wprowadzone poprawki
 

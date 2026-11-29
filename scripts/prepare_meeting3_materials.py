@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 from eval.bilstm_figure_data import verified_comparison
 from scripts.compare_bilstm_training import paired_architectures, summarize
 
-DEST = ROOT / "report/prezentacje/spotkanie3"
+DEST = ROOT / "report/prezentacje"
 GENERATED = DEST / "generated"
 SOURCES = {}
 NAMES = {"sst2": "SST-2", "snli": "SNLI", "polemo2": "PolEmo2-IN", "cdsc_e": "CDSC-E"}

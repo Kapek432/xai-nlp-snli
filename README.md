@@ -5,7 +5,7 @@ Projekt ze Studia Projektowego bada lokalne wyjaśnienia modeli NLP w dwóch zad
 Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz Transformery DistilBERT i HerBERT. W NLI BiLSTM A koduje parę jako jeden ciąg, a BiLSTM B koduje przesłankę i hipotezę osobno tym samym enkoderem. Badane metody XAI to Integrated Gradients (IG), gradient × wejście, okluzja, LIME, SHAP i attention rollout, z losowym rankingiem jako kontrolą. Dostępność metod zależy od modelu.
 
 - [Raport końcowy LaTeX](report/main.tex) i [wnioski dla RQ1-RQ4 oraz H1-H4](report/sections/wnioski.tex)
-- [Prezentacja na spotkanie 4](report/prezentacje/spotkanie4/spotkanie4.pdf) i [plan mówienia](report/prezentacje/spotkanie4/Spotkanie4%20-%20plan%20m%C3%B3wienia.md)
+- [Prezentacja na spotkanie 4](report/prezentacje/spotkanie4.pdf)
 - [Dokumentacja eksperymentów i komendy odtwarzania](docs/Spotkanie4%20-%20start%20ewaluacji.md)
 
 Raport PDF powstaje lokalnie z aktualnych źródeł. Po zmianach w raporcie uruchom z katalogu projektu `cd report && tectonic main.tex`, a następnie otwórz `report/main.pdf` z głównego katalogu projektu.
@@ -123,10 +123,10 @@ Zapisane figury wystarczą do kompilacji raportu i prezentacji. Uruchom z katalo
 ```bash
 mkdir -p output/pdf
 (cd report && tectonic --outdir ../output/pdf main.tex)
-(cd report/prezentacje/spotkanie4 && tectonic spotkanie4.tex)
+(cd report/prezentacje && tectonic spotkanie4.tex)
 ```
 
-Raport powstaje w `output/pdf/main.pdf`. Druga komenda przebudowuje zapisany PDF prezentacji. [README prezentacji](report/prezentacje/spotkanie4/README.md) wskazuje źródła liczb i zależności potrzebne do odtworzenia figur.
+Raport powstaje w `output/pdf/main.pdf`. Druga komenda przebudowuje PDF prezentacji ze spotkania 4. Wszystkie prezentacje są w `report/prezentacje/` (`spotkanie2|3|4.tex` + wspólne `figures/` i `generated/`).
 
 ## Struktura i kontrola zmian
 

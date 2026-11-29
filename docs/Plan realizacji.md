@@ -296,7 +296,7 @@ Uruchomienie: `uv run uvicorn api.main:app --reload` oraz `npm run dev` w `web/`
 - [x] Sprint 1a: dane + TF-IDF (+ hyp-only) + lit + decyzje (2026-10-13)
 - [x] Sprint 1b: **BiLSTM** A + scratch (SST-2 + SNLI) — Etap 2 przed #2
 - [x] Sprint 1c: aplikacja React + FastAPI z nakładkami etapów (zastępuje Streamlit)
-- [x] Spotkanie 2: prezentacja (materiały: `report/prezentacje/spotkanie2/`)
+- [x] Spotkanie 2: prezentacja (materiały: `report/prezentacje/`)
 - [ ] Sprint 2: DistilBERT (start Etapu 3)
 - [ ] Sprint 3 + spotkanie 3: XAI + wierność
 - [ ] Sprint 4: pełne eksperymenty + artefakty

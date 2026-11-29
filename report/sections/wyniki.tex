@@ -78,12 +78,12 @@ W tabelach~\ref{tab:stage3-en}--\ref{tab:stage3-transformers} przedstawiamy śre
 \begin{table}[H]
 \centering\small
 \caption{BiLSTM EN: końcowa ocena testowa, średnia $\pm$ SD. Parametry obejmują embeddingi.}\label{tab:stage3-en}
-\input{prezentacje/spotkanie3/generated/bilstm_en.tex}
+\input{prezentacje/generated/bilstm_en.tex}
 \end{table}
 \begin{table}[H]
 \centering\small
 \caption{BiLSTM PL: końcowa ocena testowa, średnia $\pm$ SD.}\label{tab:stage3-pl}
-\input{prezentacje/spotkanie3/generated/bilstm_pl.tex}
+\input{prezentacje/generated/bilstm_pl.tex}
 \end{table}
 
 Dla wszystkich pięciu par konfiguracji NLI średnia różnica macro-F1 B minus A jest dodatnia: od 6,05 p.p. dla SNLI/fastText do 26,33 p.p. dla CDSC-E/fastText. Są to różnice wariantów po niezależnym doborze hiperparametrów przy wspólnym budżecie. Nie przypisujemy całej poprawy jednej operacji architektonicznej. Pretrenowane embeddingi nie wygrywają we wszystkich konfiguracjach: na CDSC-E B/scratch osiąga 84,46\% macro-F1, a B/fastText 79,17\%.
@@ -99,7 +99,7 @@ Rysunek~\ref{fig:bilstm-paired} pokazuje różnice dla poszczególnych seedów. 
 \begin{table}[H]
 \centering\small
 \caption{Transformery: końcowa ocena testowa, średnia $\pm$ SD z trzech treningów.}\label{tab:stage3-transformers}
-\input{prezentacje/spotkanie3/generated/transformers.tex}
+\input{prezentacje/generated/transformers.tex}
 \end{table}
 
 W każdym z czterech zadań Transformer uzyskuje wyższe średnie macro-F1 od wszystkich zbadanych wariantów BiLSTM. Różnica względem najwyższego raportowanego wyniku modelu bez Transformera wynosi od 5,89 p.p. na SST-2 do 9,80 p.p. na PolEmo2. Archiwa wszystkich 12 treningów końcowych zweryfikowano i zaimportowano.
@@ -162,7 +162,7 @@ Porównanie metod dla BiLSTM B obejmuje 1170 rekordów: 1080 wyjaśnień referen
 \begin{table}[H]
 \centering\small
 \caption{IG minus occlusion/delete przy $k=20\%$, w p.p. prawdopodobieństwa. BiLSTM B/fastText, seed treningu 42, po sześć wspólnych wejść walidacyjnych na zbiór. Occlusion/delete oznacza metodę wyjaśnienia, a kolumna perturbacja sposób jego oceny.}\label{tab:stage3-sensitivity}
-\input{prezentacje/spotkanie3/generated/sensitivity.tex}
+\input{prezentacje/generated/sensitivity.tex}
 \end{table}
 
 W BiLSTM B/fastText przy usuwaniu 20\% słów LIME ma najwyższe comp. na SNLI i CDSC-E (60,94 i 76,33 p.p.), a SHAP najniższe suff. ($-21{,}07$ i $-2{,}45$ p.p.). Przy maskowaniu na CDSC-E najwyższe comp. osiąga okluzja z maską (38,88 p.p.), a najniższe suff. LIME ($-5{,}57$ p.p.). W SNLI po maskowaniu prowadzą LIME w comp. (64,22 p.p.) i okluzja z maską w suff. ($-9{,}15$ p.p.). Ujemne suff. oznacza wzrost średniego prawdopodobieństwa pierwotnej klasy po zachowaniu wskazanych słów. To wyniki opisowe dla sześciu wspólnych par walidacyjnych na zbiór, treningu 42 i seeda metod losowych 101.

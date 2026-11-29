@@ -1,16 +1,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Spotkanie 2 / Etap 2 --- Fundament
 % Motyw: AGH Beamer (bez grafik z folderu img szablonu --- inny wydział).
-% Figury: ../../../results/figures/
+% Figury: ../../results/figures/
 % Kompilacja (z tego katalogu):
 %   tectonic spotkanie2.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \documentclass[aspectratio=169, polish]{beamer}
 
-% Motyw AGH leży w report/Beamer_theme_AGH__3_/
+% Motyw AGH leży w report/beamer-agh/
 \makeatletter
 \providecommand*{\input@path}{}
-\g@addto@macro\input@path{{../../Beamer_theme_AGH__3_/}}
+\g@addto@macro\input@path{{../beamer-agh/}}
 \makeatother
 
 \usetheme[nosidebar, margins=1.2em]{AGH}
@@ -28,7 +28,7 @@
   \hypersetup{pdfpagemode=FullScreen}
 }
 
-\graphicspath{{../../../results/figures/}{figures/}}
+\graphicspath{{../../results/figures/}{figures/}}
 
 % Bez logo / titlegraphic z img/ (WI) --- motyw i tak rysuje znak AGH TikZ-em.
 \titlegraphic{}
@@ -45,7 +45,7 @@
 \date[]{Spotkanie 2 $\cdot$ Etap 2 --- Fundament}
 
 \newcommand{\figornote}[2]{%
-  \IfFileExists{../../../results/figures/#1}{%
+  \IfFileExists{../../results/figures/#1}{%
     \includegraphics[width=#2\linewidth]{#1}%
   }{%
     \begin{alertblock}{Brak figury}
