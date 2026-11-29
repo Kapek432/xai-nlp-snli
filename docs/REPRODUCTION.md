@@ -21,9 +21,9 @@ Publikacje XAI wskazują rejestry `results/{dataset}_xai_import_verification.jso
 
 | Notebook | Rola |
 | --- | --- |
-| [09](../notebooks/09_colab_xai_drive_resume.ipynb) | ewaluacja XAI z wznowieniem na Drive |
-| [10](../notebooks/10_colab_transformer_ig_audit.ipynb) | audyt zbieżności IG |
-| [11](../notebooks/11_colab_h1_convergence.ipynb) | powtórzenie H1 z kontrolą zbieżności |
+| [XAI Drive](../notebooks/colab_xai_drive_resume.ipynb) | ewaluacja XAI z wznowieniem na Drive |
+| [audyt IG](../notebooks/colab_transformer_ig_audit.ipynb) | audyt zbieżności IG |
+| [H1](../notebooks/colab_h1_convergence.ipynb) | powtórzenie H1 z kontrolą zbieżności |
 
 Paczki: `scripts.package_colab_xai`, `package_transformer_ig_audit`, `package_h1_convergence`.
 

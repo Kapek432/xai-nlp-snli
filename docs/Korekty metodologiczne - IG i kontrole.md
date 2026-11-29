@@ -43,7 +43,7 @@ uv run python -m scripts.summarize_historical_ig
 
 ## Colab z GPU
 
-Notebook: `notebooks/10_colab_transformer_ig_audit.ipynb`. Paczka: `results/large/transformer_ig_audit_input.zip`. Zawiera 12 checkpointów, zamrożone kohorty, zweryfikowane referencje historyczne 156 konfiguracji i źródła obliczeń. Nie wymaga ponownego treningu ani pobierania modeli z Hugging Face.
+Notebook: `notebooks/colab_transformer_ig_audit.ipynb`. Paczka: `results/large/transformer_ig_audit_input.zip`. Zawiera 12 checkpointów, zamrożone kohorty, zweryfikowane referencje historyczne 156 konfiguracji i źródła obliczeń. Nie wymaga ponownego treningu ani pobierania modeli z Hugging Face.
 
 1. Wgraj lokalny plik `results/large/transformer_ig_audit_input.zip` do głównego folderu MyDrive albo `MyDrive/xai_ig_audit/input`, zachowując nazwę pliku.
 2. Otwórz notebook na Colabie, wybierz GPU i wykonaj komórki od początku. Pierwsza komórka kodu zamontuje Drive i kolejno sprawdzi główny folder MyDrive, `xai_ig_audit/input` i `xai_ig_audit`, kończąc po pierwszym trafieniu. Nie przeszukuje całego Drive. Dla innej lokalizacji ustaw `INPUT_PATH` lub wpisz ścieżkę względną w odpowiedzi na pytanie komórki. Google Drive przechowuje również postęp i wyniki.
