@@ -33,7 +33,7 @@ Etap 3 (19.10.2026): BiLSTM ma neutralne tryby text/pair i jawny dataset w check
 | 2026-10-13 | Lekki grid TF-IDF+LR (`C`, n-gramy, `max_features`) na val | Baseline v1 dostrojony; wynik w `baseline_tuning.json` |
 | 2026-10-13 | Przykłady wyjaśnień w `config.yaml` (curated + sample z testu) | Bez hardcode w skryptach |
 | 2026-10-13 | ~~Demo UI: Streamlit, na start tylko TF-IDF+LR~~ (zastąpione 2026-10-15) | Minimalna wersja teraz; pełne XAI w Sprint 5 |
-| 2026-10-13 | Plan 3.1: BiLSTM w S1b **przed #2** (Etap 2); DistilBERT w S2 (Etap 3) | Zgodność z `Harmonogram.tex` |
+| 2026-10-13 | Plan 3.1: BiLSTM w S1b **przed #2** (Etap 2); DistilBERT w S2 (Etap 3) | Zgodność z `report/Harmonogram.tex` |
 | 2026-10-13 | NLI BiLSTM: wariant **A** (jedna sekwencja + `<sep>`) | Zgodnie z harmonogramem; prostszy IG/LIME |
 | 2026-10-13 | BiLSTM embeddingi w S1b: **scratch**; GloVe/fastText w kolejnym sprincie | Domknięcie Etapu 2; porównanie embedów później |
 | 2026-10-13 | BiLSTM bi-encoder (**B**) odłożony do kolejnego sprintu | Porównanie z A po #2; nie blokuje spotkania |

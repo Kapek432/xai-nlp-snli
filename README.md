@@ -1,12 +1,11 @@
 # XAI w NLP - porównanie metod i artefakty NLI
 
-Projekt ze Studia Projektowego bada lokalne wyjaśnienia modeli NLP w dwóch zadaniach. Sentyment oceniamy na angielskim SST-2 i polskim PolEmo2.0-IN, a rozpoznawanie wynikania tekstowego (NLI) na angielskim SNLI i polskim CDSC-E. e-SNLI służy do osobnego porównania wyjaśnień z zaznaczeniami ludzi.
+Projekt w ramach przedmiotu Studio Projektowe - bada lokalne wyjaśnienia modeli NLP w dwóch zadaniach. Sentyment oceniamy na angielskim SST-2 i polskim PolEmo2.0-IN, a rozpoznawanie wynikania tekstowego (NLI) na angielskim SNLI i polskim CDSC-E. e-SNLI służy do osobnego porównania wyjaśnień z zaznaczeniami ludzi.
 
 Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz Transformery DistilBERT i HerBERT. W NLI BiLSTM A koduje parę jako jeden ciąg, a BiLSTM B koduje przesłankę i hipotezę osobno tym samym enkoderem. Badane metody XAI to Integrated Gradients (IG), gradient × wejście, okluzja, LIME, SHAP i attention rollout, z losowym rankingiem jako kontrolą. Dostępność metod zależy od modelu.
 
 - [Raport końcowy LaTeX](report/main.tex) i [wnioski dla RQ1-RQ4 oraz H1-H4](report/sections/wnioski.tex)
-- [Prezentacja na spotkanie 4](report/prezentacje/spotkanie4.pdf)
-- [Dokumentacja eksperymentów i komendy odtwarzania](docs/Spotkanie4%20-%20start%20ewaluacji.md)
+- [Odtwarzanie eksperymentów](docs/REPRODUCTION.md)
 
 Raport PDF powstaje lokalnie z aktualnych źródeł. Po zmianach w raporcie uruchom z katalogu projektu `cd report && tectonic main.tex`, a następnie otwórz `report/main.pdf` z głównego katalogu projektu.
 
@@ -74,7 +73,7 @@ Indeks odtwarzania: [docs/REPRODUCTION.md](docs/REPRODUCTION.md).
 
 Analizy PL: [docs/PL - analizy.md](docs/PL%20-%20analizy.md). Historia sprintów: [plan realizacji](docs/Plan%20realizacji.md).
 
-## Odtworzenie analiz ze spotkania 4
+## Odtworzenie analiz H1–H4
 
 Polecenia wykonuj z katalogu głównego. Identyfikatory zbiorów to `sst2`, `snli`, `polemo2` i `cdsc_e`. Gotowe podsumowania pozwalają sprawdzić liczby z raportu bez uruchamiania eksperymentów.
 
@@ -102,7 +101,7 @@ uv run python -m scripts.evaluate_attention_agreement
 uv run python -m scripts.evaluate_perturbation_shift
 ```
 
-**H4 - perturbacja przesłanki i hipotezy.** Wymagane są próby i publikacje XAI SNLI oraz CDSC-E, a także dwa checkpointy z seedem 42. Skrypt liczy reakcję modelu na zmianę jednego segmentu przy tej samej liczbie słów. Wynik zbiorczy to [`nli_segment_perturbation.json`](results/nli_segment_perturbation.json). Wcześniejsze porównania z podmianą całej przesłanki i modelem widzącym tylko hipotezę, a także odtworzenie e-SNLI, opisują [notatki eksperymentalne](docs/Spotkanie4%20-%20start%20ewaluacji.md).
+**H4 - perturbacja przesłanki i hipotezy.** Wymagane są próby i publikacje XAI SNLI oraz CDSC-E, a także dwa checkpointy z seedem 42. Skrypt liczy reakcję modelu na zmianę jednego segmentu przy tej samej liczbie słów. Wynik zbiorczy to [`nli_segment_perturbation.json`](results/nli_segment_perturbation.json).
 
 ```bash
 uv run python -m scripts.evaluate_nli_segment_perturbation
@@ -123,10 +122,10 @@ Zapisane figury wystarczą do kompilacji raportu i prezentacji. Uruchom z katalo
 ```bash
 mkdir -p output/pdf
 (cd report && tectonic --outdir ../output/pdf main.tex)
-(cd report/prezentacje && tectonic spotkanie4.tex)
+(cd report/prezentacje && tectonic spotkanie4.tex)  # analogicznie spotkanie2|3.tex
 ```
 
-Raport powstaje w `output/pdf/main.pdf`. Druga komenda przebudowuje PDF prezentacji ze spotkania 4. Wszystkie prezentacje są w `report/prezentacje/` (`spotkanie2|3|4.tex` + wspólne `figures/` i `generated/`).
+Raport: `output/pdf/main.pdf`. Prezentacje: `report/prezentacje/` (`spotkanie2|3|4.tex` + `figures/` i `generated/`).
 
 ## Struktura i kontrola zmian
 

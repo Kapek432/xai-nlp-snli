@@ -70,7 +70,7 @@ Dwie warstwy:
 | Para zdań w NLI    | perturbacje w obu zdaniach (potwierdzone); ablacja: sama hipoteza                                                 |
 
 
-Szczegóły pojęć, wzorów i pułapek: `docs/Harmonogram - wyjaśnienia.md`.
+Szczegóły pojęć, wzorów i pułapek: `report/Harmonogram - wyjaśnienia.md`.
 
 ## Mapowanie na harmonogram (LaTeX)
 

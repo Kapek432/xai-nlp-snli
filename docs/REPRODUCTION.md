@@ -11,7 +11,7 @@ Krótki indeks. Szczegóły H1–H4 i kontroli metodologicznych są w plikach po
 
 ## Analizy raportu (lokalnie, CPU)
 
-Komendy H1–H4: [README](../README.md#odtworzenie-analiz-ze-spotkania-4) oraz [Spotkanie 4](Spotkanie4%20-%20start%20ewaluacji.md).
+Komendy H1–H4: [README](../README.md#odtworzenie-analiz-h1h4).
 
 Podsumowania w gicie: `results/transformer_ig_test_ablations.json`, `attention_agreement.json`, `perturbation_shift.json`, `nli_segment_perturbation.json`, metryki CSV, figury `results/figures/stage3_*`.
 
