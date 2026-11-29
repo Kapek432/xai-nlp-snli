@@ -122,13 +122,29 @@ mkdir -p output/pdf
 
 Raport: `output/pdf/main.pdf`. Prezentacje: `report/prezentacje/` (`spotkanie2|3|4.tex` + `figures/` i `generated/`).
 
-## Struktura i kontrola zmian
+## Struktura repozytorium
 
-- `common/`, `data_io/`, `configs/` - interfejsy, dane, protokoły i konfiguracja
-- `baselines/`, `neural/` - trening i predykcje modeli
-- `explain/`, `eval/`, `scripts/` - atrybucje, metryki, eksperymenty i eksporty
-- `api/`, `web/` - backend i frontend demonstracji
-- `tests/`, `docs/`, `notebooks/`, `report/` - testy, instrukcje, notebooki i materiały
+```text
+api/         FastAPI — predykcje, wyjaśnienia, metryki, capabilities
+web/         frontend React (Vite) + eksporty w public/
+baselines/   TF-IDF + regresja logistyczna
+neural/      BiLSTM i Transformery (trening, checkpointy, eksperymenty)
+explain/     metody XAI (IG, grad×input, okluzja, LIME, SHAP, attention)
+eval/        wierność, runner eksperymentów, statystyki
+common/      config, zadania, runy, wspólne typy
+data_io/     ładowanie i przygotowanie zbiorów
+configs/     config.yaml i warianty eksperymentów
+scripts/     CLI: trening, ewaluacja, paczki Colab, eksport UI
+notebooks/   Colab (XAI Drive, audyt IG, H1)
+docs/        REPRODUCTION.md, DATA.md
+report/      raport LaTeX, prezentacje, Harmonogram, motyw Beamer
+results/     podsumowania w gicie; large/experiments lokalnie
+data/        processed/ lokalnie (poza gitem)
+models/      wagi lokalnie (poza gitem)
+tests/       pytest
+```
+
+## Kontrola zmian
 
 ```bash
 uv run pytest -q
