@@ -1,6 +1,6 @@
 # Etap 3 - ewaluacja XAI w Colabie
 
-Notebook ręczny: `notebooks/06_colab_evaluate_xai.ipynb`. Notebook do długich przebiegów z automatycznym wznowieniem na Google Drive: `notebooks/09_colab_xai_drive_resume.ipynb`. Przygotowano osobne wejścia `results/large/sst2_xai_input.zip`, `snli_xai_input.zip`, `polemo2_xai_input.zip` i `cdsc_e_xai_input.zip`. Każde zawiera trzy własne checkpointy 42/43/44 wraz z historiami i dowodami pochodzenia, wymagane dane, wersjonowane próby XAI oraz źródła runnera. Nie wymaga ponownego treningu. Oryginalne archiwa treningowe pozostają zachowane.
+Notebook do długich przebiegów z automatycznym wznowieniem na Google Drive: `notebooks/09_colab_xai_drive_resume.ipynb`. Przygotowano osobne wejścia `results/large/sst2_xai_input.zip`, `snli_xai_input.zip`, `polemo2_xai_input.zip` i `cdsc_e_xai_input.zip`. Każde zawiera trzy własne checkpointy 42/43/44 wraz z historiami i dowodami pochodzenia, wymagane dane, wersjonowane próby XAI oraz źródła runnera. Nie wymaga ponownego treningu. Oryginalne archiwa treningowe pozostają zachowane.
 
 Dla długich przebiegów zalecany jest notebook Drive: sam przeprowadza check, pilot i po jednym brakującym jobie badawczym, po każdym jobie zapisując zweryfikowany ZIP postępu na Drive. Po restarcie środowiska uruchamia się ponownie tylko jego komórkę automatycznego runnera. Dostępny jest też [kontroler CLI z automatycznymi kopiami na komputerze](Etap3%20-%20trwaly%20postep%20Colab%20CLI.md). Poniższa instrukcja opisuje starszy, ręczny wariant notebooka.
 

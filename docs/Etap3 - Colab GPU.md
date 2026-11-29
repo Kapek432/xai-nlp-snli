@@ -1,8 +1,8 @@
 # Etap 3 - sprawdzenie CUDA w Colabie
 
-Notebook: [04_colab_stage3_gpu.ipynb](../notebooks/04_colab_stage3_gpu.ipynb). Sprawdza gradienty BiLSTM i Integrated Gradients na czterech istniejących checkpointach SST-2, SNLI, PolEmo i CDSC-E. To kontrola poprawności, bez treningu i bez pełnej ewaluacji wierności.
+Notebook Colab stage3 GPU został usunięty. Kontrola poprawności (gradienty BiLSTM / IG na czterech checkpointach) jest historycznie udokumentowana poniżej.
 
-Stan: użytkownik wykonał notebook na Tesli T4. Archiwum wynikowe przeszło lokalną weryfikację; 77 testów zakończyło się sukcesem, bez błędów i skipów, w tym test backward CUDA. Dowody: [weryfikacja importu](../results/gpu_checks/import_verification.json), [raport IG CUDA](../results/gpu_checks/ig_verification_cuda.json) i [raport testów](../results/gpu_checks/cuda_tests.xml). Poniższa instrukcja służy odtworzeniu przebiegu.
+Stan: użytkownik wykonał przebieg na Tesli T4. Archiwum wynikowe przeszło lokalną weryfikację; 77 testów zakończyło się sukcesem, bez błędów i skipów, w tym test backward CUDA. Dowody: [weryfikacja importu](../results/gpu_checks/import_verification.json), [raport IG CUDA](../results/gpu_checks/ig_verification_cuda.json) i [raport testów](../results/gpu_checks/cuda_tests.xml). Odtworzenie lokalne: `scripts/verify_ig.py` i `scripts/package_colab_stage3.py`.
 
 ## Przygotowanie lokalne
 
@@ -14,12 +14,10 @@ Powstaje `results/large/stage3_gpu_input.zip`: kod z katalogami `explain/` i `ev
 
 ## Uruchomienie w Colabie
 
-1. Otwórz `notebooks/04_colab_stage3_gpu.ipynb` w Colabie i wybierz runtime z GPU.
-2. Uruchamiaj komórki kolejno. Gdy pojawi się upload, wgraj `stage3_gpu_input.zip`.
-3. Notebook sprawdzi CUDA i hashe plików, rozpakowuje projekt do nowego katalogu oraz instaluje zależności z `pyproject.toml`, zachowując dokładną wersję Torch dostarczoną w runtime. Nie kontynuuj po błędzie instalacji.
-4. Testy muszą przejść; `test_cuda_eval_backward_without_enabling_dropout` ma być wykonany bez skipa. Notebook zachowuje raport JUnit i log.
-5. Runner wykonuje IG own/Captum na GPU i porównuje predykcje oraz atrybucje z CPU przy tej samej klasie docelowej. Przykłady i kroki całkowania pochodzą z configu.
-6. Obejrzyj podsumowanie oraz figurę i pobierz `stage3_gpu_outputs.zip` z ostatniej komórki.
+1. W środowisku CUDA wgraj `stage3_gpu_input.zip` i rozpakuj do katalogu projektu.
+2. Zainstaluj zależności z `pyproject.toml` (zachowaj wersję Torch z runtime).
+3. Uruchom testy CUDA (w tym `test_cuda_eval_backward_without_enabling_dropout` bez skipa) oraz `scripts/verify_ig.py --device cuda --compare-cpu`.
+4. Wyeksportuj wyniki przez `scripts/package_colab_stage3.py --export`.
 
 Brak CUDA zatrzymuje pracę. Nie ma automatycznego przejścia na CPU oznaczonego jako GPU. Jeżeli runtime wygaśnie lub komórka zgłosi błąd, nie traktujemy częściowych wyników jako zakończonej kontroli.
 

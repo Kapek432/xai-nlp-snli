@@ -70,7 +70,7 @@ W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy.
 - **BiLSTM i Transformery.** [Trening i odbiór BiLSTM](docs/Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) oraz [trening i odbiór Transformerów](docs/Etap3%20-%20trening%20transformerow%20Colab.md) opisują archiwa wag i dowody importu. Dla demonstracji przywróć checkpointy do ścieżek z rejestru `app.models`.
 - **Wyniki XAI.** [Instrukcja ewaluacji i wznawiania na Colabie](docs/Etap3%20-%20ewaluacja%20XAI%20Colab.md) opisuje paczki i [notebook 09](notebooks/09_colab_xai_drive_resume.ipynb). Do analiz lokalnych potrzebne są wersjonowane próby `data/processed/xai/full_v1/<dataset>` i publikacje XAI w układzie wskazanym przez `results/*_xai_import_verification.json`.
 
-Notebook [prototypu SST-2](notebooks/00_prototype.ipynb) pokazuje krótką demonstrację Captum IG i LIME. Starsze wyniki i ich odtwarzanie opisują [materiały EN](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników) i [analizy PL](docs/PL%20-%20analizy.md). Kolejne etapy dokumentuje [plan realizacji](docs/Plan%20realizacji.md).
+Starsze wyniki i ich odtwarzanie opisują [materiały EN](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników) i [analizy PL](docs/PL%20-%20analizy.md). Kolejne etapy dokumentuje [plan realizacji](docs/Plan%20realizacji.md). Notebooki Colab: [09](notebooks/09_colab_xai_drive_resume.ipynb) (XAI), [10](notebooks/10_colab_transformer_ig_audit.ipynb) (audyt IG), [11](notebooks/11_colab_h1_convergence.ipynb) (H1).
 
 ## Odtworzenie analiz ze spotkania 4
 

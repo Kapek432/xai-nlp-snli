@@ -1,6 +1,5 @@
 """Stage 3 GPU bundles contain exact sources/checkpoints and export verified results."""
 
-import ast
 import hashlib
 import json
 import os
@@ -174,24 +173,6 @@ def test_export_refuses_incomplete_or_modified_evidence(tmp_path, change):
     path.write_text(json.dumps(report))
     with pytest.raises(ValueError):
         export_results(root, tmp_path / "out.zip")
-
-
-def test_stage3_notebook_has_valid_python_and_explicit_cuda_check():
-    path = Path("notebooks/04_colab_stage3_gpu.ipynb")
-    notebook = json.loads(path.read_text())
-    assert notebook["nbformat"] == 4
-    code = []
-    for cell in notebook["cells"]:
-        if cell["cell_type"] == "code":
-            source = "".join(cell["source"])
-            ast.parse(source)
-            assert cell["outputs"] == [] and cell["execution_count"] is None
-            code.append(source)
-    combined = "\n".join(code)
-    assert "torch.cuda.is_available()" in combined
-    assert "--device" in combined and "cuda" in combined
-    assert "--compare-cpu" in combined and "--junitxml" in combined
-    assert "--export" in combined
 
 
 def test_local_test_helpers_are_not_shadowed_by_installed_tests_package(tmp_path):

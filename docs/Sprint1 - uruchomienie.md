@@ -78,11 +78,10 @@ Scratch embeddings; SNLI = jedna sekwencja z `<sep>`. Hiperparametry: `bilstm:` 
 Grid: `embed_dim × hidden_size × lr × dropout` (16 trialów / task, 4 epoki w searchu) — `bilstm.tuning` w configu.
 
 ```bash
-# lokalnie z GPU albo w Colabie (notebook poniżej):
+# lokalnie z GPU albo w Colabie:
 uv run python scripts/tune_bilstm.py --tasks sst2,snli
 ```
 
-Notebook Colab: `notebooks/02_colab_tune_bilstm.ipynb`  
 Zapis: `results/bilstm_tuning.json`.
 
 ### Pełny trening (po tuningu wczyta best params)
@@ -99,13 +98,9 @@ Powstaje:
 
 Orientacyjnie: tuning na T4 — rzędu godzinę na obie taski; sam retrain lokalnie CPU/MPS ~20–30 min.
 
-## 5. Notebook na prezentację
+## 5. Prezentacja
 
-```bash
-uv run jupyter notebook notebooks/01_sprint1_presentation.ipynb
-```
-
-Notebook **nie trenuje** modeli od zera — ładuje zapisane artefakty (szybkie demo na zajęciach).
+Do demo na zajęciach wystarczą zapisane artefakty (`results/*_metrics.csv`, `results/*_hparams.json`) oraz aplikacja z README. Starszy notebook prezentacyjny został usunięty.
 
 ## 5b. Aplikacja (React + FastAPI)
 

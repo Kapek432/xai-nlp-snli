@@ -2,7 +2,7 @@
 
 ## Pakiet do pełnych treningów
 
-Nowy ZIP: `results/large/bilstm_training_durable_2019c109.zip` (71186029 bajtów, około 71 MB). Identyfikator: `41462daecf32ee5a688cdb97b98e01936e2d944d4a55c1ff1f907dc210dab48a`. Notebook: [08_colab_bilstm_training.ipynb](../notebooks/08_colab_bilstm_training.ipynb). Stary ZIP i notebook 07 zachowują swój zakres pilota; do pełnych treningów używamy nowego ZIP z kontrolerem.
+Nowy ZIP: `results/large/bilstm_training_durable_2019c109.zip` (71186029 bajtów, około 71 MB). Identyfikator: `41462daecf32ee5a688cdb97b98e01936e2d944d4a55c1ff1f907dc210dab48a`. Notebook treningowy Colab został usunięty; lokalnie: `scripts/run_colab_bilstm_training.py` / kontroler backupów. Stary ZIP pilota zachowuje swój zakres; do pełnych treningów używamy nowego ZIP z kontrolerem.
 
 W paczce zachowano importowany, zgodny pilot CUDA 15/15 jako `resources/bilstm_cuda_readiness.json`. Jego fingerprinty danych, konfiguracji, modeli i ścieżki gradientowej zgadzają się z nową paczką. Dodanie kontrolera backupów nie zmieniło tych obliczeń, dlatego nie wymagamy ponowienia pilota tylko z powodu nowego mechanizmu zapisu. Przed treningiem kontroler sprawdza GPU, torch/CUDA i zgodność tych wejść. Modelowe pomiary T4 pozostają w [raporcie pilota](Etap3%20-%20odbior%20pilota%20CUDA%20BiLSTM.md).
 

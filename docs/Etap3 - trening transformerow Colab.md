@@ -1,6 +1,6 @@
 # Etap 3 - trening transformerów w Colabie
 
-Notebook: [05_colab_train_transformers.ipynb](../notebooks/05_colab_train_transformers.ipynb). Paczka wejściowa: `results/large/transformer_training_input.zip`. Obsługujemy główne przygotowane splity SST-2, SNLI, PolEmo2.0-IN i CDSC-E; jeden zbiór na przebieg notebooka. Najpierw uruchomić SST-2, następnie pozostałe zbiory. Notebook wymaga GPU i nie przełącza treningu po cichu na CPU.
+Notebook treningowy Colab został usunięty. Paczka wejściowa: `results/large/transformer_training_input.zip`. Obsługujemy główne przygotowane splity SST-2, SNLI, PolEmo2.0-IN i CDSC-E; lokalnie: `scripts/train_transformers.py` / `scripts/package_colab_transformers.py`. Wymaga GPU.
 
 Paczka korzysta z obecnej wersji przygotowania danych. Liczebności train/val/test: SST-2 60610/6739/872, SNLI 50000/9842/9824, PolEmo 5783/723/722, CDSC-E 8000/1000/1000. W szczególności SNLI ma projektowy limit 50000 przykładów treningowych; ocena obejmuje cały przygotowany test. Raport integralności wejścia: `results/transformer_training_bundle_verification.json`.
 

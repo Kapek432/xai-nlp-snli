@@ -14,12 +14,7 @@ Powstaje `results/large/polish_colab_input.zip`: aktualny kod, konfiguracja i zw
 
 ## Colab
 
-1. Otwórz `notebooks/03_colab_train_polish_bilstm.ipynb` w Google Colab (File -> Upload notebook).
-2. Runtime -> Change runtime type -> GPU.
-3. Uruchom komórki kolejno. W komórce upload wgraj `polish_colab_input.zip`.
-4. Notebook sprawdza GPU i fingerprinty, trenuje oba datasety, pokazuje historię oraz metryki, następnie pobiera `polish_bilstm_outputs.zip`.
-
-Notebook wykonał użytkownik w Colabie; lokalnie sprawdzono dostarczone manifesty, zgodność danych i źródeł oraz odtworzono metryki testowe z checkpointów na CPU. Sesja Colab może wymagać ponownego uruchomienia po instalacji zależności; wtedy uruchom komórki ponownie.
+Notebook treningowy PL został usunięty z repo. Odtworzenie: lokalnie `uv run python scripts/train_bilstm.py` (po przygotowanych danych) albo ponowne użycie historycznej paczki `polish_colab_input.zip` / `polish_bilstm_outputs.zip`, jeśli nadal masz archiwa. Lokalnie sprawdzono manifesty, zgodność danych i źródeł oraz odtworzono metryki testowe z checkpointów na CPU.
 
 ## Protokół
 
