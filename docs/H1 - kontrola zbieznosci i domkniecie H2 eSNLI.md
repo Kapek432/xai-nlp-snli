@@ -9,7 +9,7 @@ uv run python -m scripts.analyze_ig_audit_agreement --task esnli
 
 ## Zależności odtwarzania H2 i e-SNLI
 
-Do odtworzenia potrzebne są odebrane wyniki głównego audytu w `results/large/ig_audit_received/20261118/full`, referencje `results/large/transformer_ig_audit_inputs/{sst2,snli}.json`, wersjonowane kohorty `data/processed/xai/full_v1/{sst2,snli}` i komplet historycznych publikacji XAI wskazany przez `results/{sst2,snli}_xai_import_verification.json`. H2 wymaga sześciu checkpointów DistilBERT 42/43/44 dla SST-2 i SNLI, z dokładnych ścieżek `app.models` w konfiguracji. e-SNLI wymaga też `results/large/esnli_agreement/report.json`, zawierającego historyczne dopasowania, zaznaczenia i wybory metod. Sam eksport z `web/public` lub paczka zasobów UI nie zastępuje tych historii i adnotacji. Ich przywrócenie opisuje instrukcja „Etap3 - ewaluacja XAI Colab.md”.
+Do odtworzenia potrzebne są odebrane wyniki głównego audytu w `results/large/ig_audit_received/20261118/full`, referencje `results/large/transformer_ig_audit_inputs/{sst2,snli}.json`, wersjonowane kohorty `data/processed/xai/full_v1/{sst2,snli}` i komplet historycznych publikacji XAI wskazany przez `results/{sst2,snli}_xai_import_verification.json`. H2 wymaga sześciu checkpointów DistilBERT 42/43/44 dla SST-2 i SNLI, z dokładnych ścieżek `app.models` w konfiguracji. e-SNLI wymaga też `results/large/esnli_agreement/report.json`, zawierającego historyczne dopasowania, zaznaczenia i wybory metod. Sam eksport z `web/public` lub paczka zasobów UI nie zastępuje tych historii i adnotacji. Ich przywrócenie opisuje [REPRODUCTION.md](REPRODUCTION.md) oraz notebook [09](../notebooks/09_colab_xai_drive_resume.ipynb).
 
 ## Nowy przebieg H1
 

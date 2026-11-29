@@ -66,11 +66,13 @@ Po imporcie uruchom backend i frontend zgodnie z wcześniejszą instrukcją. Mod
 
 W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy. Przetworzone dane, wagi oraz pełne historie treningów i ewaluacji są w lokalnych katalogach `data/processed/`, `models/`, `results/experiments/` i `results/large/`. Do odtworzenia raportowanych wyników przywróć wersje danych i artefaktów z odpowiadających im archiwów. Odtworzenie plików przez ponowny trening tworzy nowy przebieg.
 
-- **Dane i modele bazowe.** [Instrukcja EN](docs/Sprint1%20-%20uruchomienie.md) obejmuje SST-2, SNLI i trening baseline'ów. [Instrukcja PL](docs/PL%20-%20przygotowanie%20danych.md) opisuje przypięte rewizje PolEmo2.0-IN i CDSC-E oraz kierunek par CDSC-E. W SST-2 podział grupuje identyczne teksty. Wykonany audyt pochodzenia fraz wykazał wspólne zdania źródłowe train/val; szczegóły i ograniczenia opisują kontrole metodologiczne poniżej.
-- **BiLSTM i Transformery.** [Trening i odbiór BiLSTM](docs/Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) oraz [trening i odbiór Transformerów](docs/Etap3%20-%20trening%20transformerow%20Colab.md) opisują archiwa wag i dowody importu. Dla demonstracji przywróć checkpointy do ścieżek z rejestru `app.models`.
-- **Wyniki XAI.** [Instrukcja ewaluacji i wznawiania na Colabie](docs/Etap3%20-%20ewaluacja%20XAI%20Colab.md) opisuje paczki i [notebook 09](notebooks/09_colab_xai_drive_resume.ipynb). Do analiz lokalnych potrzebne są wersjonowane próby `data/processed/xai/full_v1/<dataset>` i publikacje XAI w układzie wskazanym przez `results/*_xai_import_verification.json`.
+Indeks odtwarzania: [docs/REPRODUCTION.md](docs/REPRODUCTION.md).
 
-Starsze wyniki i ich odtwarzanie opisują [materiały EN](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników) i [analizy PL](docs/PL%20-%20analizy.md). Kolejne etapy dokumentuje [plan realizacji](docs/Plan%20realizacji.md). Notebooki Colab: [09](notebooks/09_colab_xai_drive_resume.ipynb) (XAI), [10](notebooks/10_colab_transformer_ig_audit.ipynb) (audyt IG), [11](notebooks/11_colab_h1_convergence.ipynb) (H1).
+- **Dane.** [EN](docs/Sprint1%20-%20uruchomienie.md), [PL](docs/PL%20-%20przygotowanie%20danych.md). Audyt fraz SST-2 i kontrole: sekcja poniżej.
+- **Modele.** Checkpointy w ścieżkach `app.models` (`configs/config.yaml`); paczka UI: `export_ui_assets` / `import_ui_assets`.
+- **XAI.** Rejestry `results/{dataset}_xai_import_verification.json` wskazują lokalne publikacje. Colab: [09](notebooks/09_colab_xai_drive_resume.ipynb), [10](notebooks/10_colab_transformer_ig_audit.ipynb), [11](notebooks/11_colab_h1_convergence.ipynb).
+
+Analizy PL: [docs/PL - analizy.md](docs/PL%20-%20analizy.md). Historia sprintów: [plan realizacji](docs/Plan%20realizacji.md).
 
 ## Odtworzenie analiz ze spotkania 4
 

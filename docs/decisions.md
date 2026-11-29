@@ -1,6 +1,6 @@
 # Dziennik decyzji metodologicznych
 
-Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu (sentyment i NLI, te same rodziny modeli i metody XAI; pełne ablacje, pierwotne rozmiary prób i kilka seedów). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej. Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11, 23.11.2026. Szczegóły: [plan rozszerzenia PL](Plan%20rozszerzenia%20PL.md).
+Aktualizacja 2026-10-19: na prośbę użytkownika język polski wchodzi do zakresu (sentyment i NLI, te same rodziny modeli i metody XAI; pełne ablacje, pierwotne rozmiary prób i kilka seedów). Ta decyzja zastępuje historyczne „Polski poza zakresem” poniżej. Polski sentyment zachowuje cztery klasy. Terminy robocze spotkań: 26.10, 09.11, 23.11.2026. Szczegóły zakresu PL: [przygotowanie danych](PL%20-%20przygotowanie%20danych.md) oraz tabela poniżej.
 
 Etap 1 implementacji: katalog datasetów, adaptery PolEmo2.0-IN i CDSC-E, osobne przygotowanie danych PL oraz metadane API.
 

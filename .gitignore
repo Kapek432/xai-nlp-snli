@@ -62,3 +62,6 @@ report/main.pdf
 # AI agents
 docs/superpowers/**
 !docs/superpowers/.gitkeep
+
+# Local scratch
+sandbox/
