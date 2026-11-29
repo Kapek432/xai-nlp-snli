@@ -37,7 +37,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/artefakty", label: "Artefakty NLI", featureId: "artifacts", icon: ScaleIcon },
   { to: "/esnli", label: "Zgodność e-SNLI", featureId: "esnli_agreement", icon: HighlighterIcon },
   { to: "/ablacje", label: "Ablacje", featureId: "ablations", icon: FlaskConicalIcon },
-  { to: "/postep", label: "Postęp", featureId: "progress", icon: MapIcon },
+  { to: "/postep", label: "Zakres", featureId: "progress", icon: MapIcon },
 ]
 
 function NavEntry({ item, compact }: { item: NavItem; compact: boolean }) {
@@ -74,11 +74,18 @@ function CurrentStage() {
   if (isError) {
     return <p className="text-xs text-red-200">API niedostępne</p>
   }
-  const current = data?.stages.find((stage) => stage.status === "current")
-  if (!current) return null
+  if (!data?.stages.length) return null
+  const current = data.stages.find((stage) => stage.status === "current")
+  if (current) {
+    return (
+      <p className="text-xs text-sidebar-foreground">
+        W toku: {current.title}
+      </p>
+    )
+  }
   return (
     <p className="text-xs text-sidebar-foreground">
-      Obecnie: Etap {current.id} ({current.title})
+      Projekt ukończony
     </p>
   )
 }

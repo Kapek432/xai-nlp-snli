@@ -197,7 +197,7 @@ app:
     - {id: 2, title: Fundament, meeting: "Spotkanie 2", status: done}
     - {id: 3, title: Metody XAI, meeting: "Spotkanie 3", status: done}
     - {id: 4, title: Wyniki, meeting: "przed spotkaniem 4", status: done}
-    - {id: 5, title: Oddanie, meeting: "Spotkanie 4", status: planned}
+    - {id: 5, title: Oddanie, meeting: "Spotkanie 4", status: done}
   features:
     - id: explorer
       stage: 2
@@ -212,8 +212,8 @@ app:
     - id: progress
       stage: 2
       status: live
-      title: Postęp
-      description: Mapa etapów projektu i funkcji odblokowanych na spotkaniach.
+      title: Zakres
+      description: "Ukończony zakres projektu: dane EN/PL, modele, metody XAI i widoki aplikacji."
     - id: pair_vs_hyponly
       stage: 2
       status: live
@@ -228,7 +228,7 @@ app:
       stage: 2
       status: live
       title: BiLSTM
-      description: BiLSTM scratch dla obu zadań EN/PL; warianty embeddingów i bi-encoder w kolejnym etapie.
+      description: BiLSTM dla obu zadań EN/PL, w tym warianty z embeddingami i bi-encoderem B.
     - id: model_distilbert_sst2
       stage: 3
       status: live

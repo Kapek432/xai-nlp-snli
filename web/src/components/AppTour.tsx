@@ -39,8 +39,8 @@ export const TOUR_STEPS = [
     description: "Zmień próg wyboru słów i porównaj w tabeli, jak różne ustawienia Integrated Gradients wpływają na wyniki comp/suff.",
   },
   {
-    path: "/postep", target: "project-stages", title: "Zobacz etapy projektu",
-    description: "Przejrzyj etapy projektu i sprawdź, jakie funkcje są dostępne w aplikacji.",
+    path: "/postep", target: "project-stages", title: "Zobacz zakres projektu",
+    description: "Przejrzyj ukończony zakres: dane, modele, metody XAI i widoki aplikacji.",
   },
 ] as const
 
