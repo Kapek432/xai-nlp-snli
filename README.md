@@ -65,13 +65,10 @@ Po imporcie uruchom backend i frontend zgodnie z wcześniejszą instrukcją. Mod
 
 W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy. Przetworzone dane, wagi oraz pełne historie treningów i ewaluacji są w lokalnych katalogach `data/processed/`, `models/`, `results/experiments/` i `results/large/`. Do odtworzenia raportowanych wyników przywróć wersje danych i artefaktów z odpowiadających im archiwów. Odtworzenie plików przez ponowny trening tworzy nowy przebieg.
 
-Indeks odtwarzania: [docs/REPRODUCTION.md](docs/REPRODUCTION.md).
+Indeks: [docs/REPRODUCTION.md](docs/REPRODUCTION.md). Dane i trening od zera: [docs/DATA.md](docs/DATA.md).
 
-- **Dane.** [EN](docs/Sprint1%20-%20uruchomienie.md), [PL](docs/PL%20-%20przygotowanie%20danych.md). Audyt fraz SST-2 i kontrole: sekcja poniżej.
-- **Modele.** Checkpointy w ścieżkach `app.models` (`configs/config.yaml`); paczka UI: `export_ui_assets` / `import_ui_assets`.
-- **XAI.** Rejestry `results/{dataset}_xai_import_verification.json` wskazują lokalne publikacje. Colab: [XAI Drive](notebooks/colab_xai_drive_resume.ipynb), [audyt IG](notebooks/colab_transformer_ig_audit.ipynb), [H1](notebooks/colab_h1_convergence.ipynb).
-
-Analizy PL: [docs/PL - analizy.md](docs/PL%20-%20analizy.md). Historia sprintów: [plan realizacji](docs/Plan%20realizacji.md).
+- **Modele.** Checkpointy w `app.models` (`configs/config.yaml`); paczka UI: `export_ui_assets` / `import_ui_assets`.
+- **XAI.** Rejestry `results/{dataset}_xai_import_verification.json`. Colab: [XAI Drive](notebooks/colab_xai_drive_resume.ipynb), [audyt IG](notebooks/colab_transformer_ig_audit.ipynb), [H1](notebooks/colab_h1_convergence.ipynb).
 
 ## Odtworzenie analiz H1–H4
 
@@ -111,9 +108,7 @@ Szczegółowe wyniki wszystkich tych przebiegów trafiają do `results/large/`. 
 
 ## Kontrole metodologiczne
 
-[Domknięcie H1, H2 i e-SNLI](docs/H1%20-%20kontrola%20zbieznosci%20i%20domkniecie%20H2%20eSNLI.md) opisuje wykonane powtórzenia H1/H2/e-SNLI oraz [notebook H1](notebooks/colab_h1_convergence.ipynb) odtwarzający kontrasty H1 na GPU. Wyniki wszystkich kontroli zostały odebrane i uwzględnione w raporcie, z jawną selekcją numeryczną i ograniczeniami.
-
-[Wyniki kontroli i instrukcja Colaba](docs/Korekty%20metodologiczne%20-%20IG%20i%20kontrole.md) opisują korektę długości H4, audyt fraz SST-2 i diagnostykę historycznego IG. Notebook [audyt IG](notebooks/colab_transformer_ig_audit.ipynb) przygotowano do pełnej kontroli zbieżności IG na GPU. Pełne przeliczenie GPU ukończono i zweryfikowano: wyniki kontroli numerycznej, porównania skal oraz H4 na zaakceptowanych podzbiorach zawiera raport. Wykluczenia są systematyczne, więc nowe porównania nie reprezentują automatycznie pełnych kohort.
+Powtórzenia H1/H2/e-SNLI i audyt IG są w raporcie oraz notebookach [H1](notebooks/colab_h1_convergence.ipynb) i [audyt IG](notebooks/colab_transformer_ig_audit.ipynb). Wyniki przyjęto z jawną selekcją numeryczną; wykluczenia są systematyczne i nie reprezentują automatycznie pełnych kohort.
 
 ## Kompilacja materiałów
 
