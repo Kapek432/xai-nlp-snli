@@ -33,24 +33,33 @@ def main():
         r"\section{Pełne kontrasty H1 po kontroli zbieżności}\label{sec:appendix-h1-converged}",
         "",
         (
-            "Wszystkie tabele pochodzą z \\path{results/h1_convergence_summary.json}. "
-            "Podajemy różnice w p.p. przy progu 20\\% słów wraz z punktowymi przedziałami "
-            "95\\% z 1000 losowań sparowanego bootstrapu. Checkpoint ma seed 42. Każdy "
-            "kontrast korzysta z przecięcia akceptacji danej konfiguracji i referencji, "
-            "więc liczebności oraz ID mogą się różnić między wierszami. Wykluczenia "
-            "pozostają jawne w podsumowaniu. Nie skorygowano przedziałów za "
-            "wielokrotność. Zaokrąglenie do 0,1 p.p. może dawać 0,0 dla niewielkich "
-            "niezerowych wartości."
+            "Podajemy sparowane różnice comp. i suff. w p.p. przy progu 20\\% słów, "
+            "dla modeli z seeda 42. Punktowe przedziały 95\\% pochodzą z 1000 losowań "
+            "wejść z powtórzeniami, bez korekty za wielokrotne porównania. Po zaokrągleniu "
+            "mała różnica może wyglądać jak 0,0. Dane i listy wykluczeń zawiera "
+            "\\path{results/h1_convergence_summary.json}."
         ),
         "",
         (
-            "Pierwsza tabela dla każdego zbioru pokazuje wariant minus referencja po "
-            "osobnej kontroli zbieżności obu stron. Druga porównuje nowe IG z "
-            "odtworzonymi 50 krokami midpoint przy tych samych ustawieniach i na tych "
-            "samych ID. Ten drugi kontrast zmienia zarówno regułę całkowania, jak i "
-            "budżet; nie izoluje samej liczby punktów. Zupełność kontroluje pełny "
-            "tensor. Średnia lub maksimum podsłów oraz wybór najsilniejszego wymiaru nie "
-            "zachowują na ogół sumowania ważności słów do różnicy wyjść."
+            "Pierwsza tabela dla każdego zbioru pokazuje, co zmienia ustawienie IG, "
+            "np. wektor zerowy zamiast PAD. Od wyniku wariantu odejmujemy wynik ustawienia "
+            "odniesienia (PAD, logit i sumowanie wkładów) po kontroli zbieżności obu obliczeń. "
+            "W drugiej tabeli dla tego samego ustawienia odejmujemy wynik odtworzonego "
+            "IG-50 od wyniku adaptacyjnego IG. Zmienia się zarówno reguła całkowania "
+            "(punkt środkowy na Gaussa), jak i liczba punktów."
+        ),
+        "",
+        (
+            "Dla każdego wariantu obie tabele wykorzystują te same $n$ wejść z akceptacją "
+            "wariantu i ustawienia odniesienia. Na PolEmo2.0-IN kontrolę przeszło 15 wejść "
+            "dla ustawienia odniesienia i 14 dla najsilniejszego wymiaru. Wspólnych jest 13. "
+            "Również odtworzone IG-50 dla tego wariantu oceniamy na tych 13 wejściach."
+        ),
+        "",
+        (
+            "Zupełność sprawdzamy przed redukcją wymiarów i agregacją podsłów. Po wyborze "
+            "najsilniejszego wymiaru, średniej lub maksimum podsłów suma atrybucji słów "
+            "może odbiegać od zmiany wyjścia modelu."
         ),
     ]
     for ds in TITLES:
@@ -60,22 +69,28 @@ def main():
             lines.append(r"\clearpage")
         lines.append(r"\subsection{" + TITLES[ds] + "}")
         for kind, caption in [
-            ("condition_minus_reference", "Wariant minus referencja"),
-            ("converged_minus_fixed50", "Nowe IG minus 50 kroków midpoint"),
+            (
+                "condition_minus_reference",
+                "Zmiana ustawienia IG. Wariant minus ustawienie odniesienia",
+            ),
+            ("converged_minus_fixed50", "Przeliczenie IG. Adaptacyjne IG minus odtworzone IG-50"),
         ]:
             lines += [
                 "",
                 r"\begin{table}[H]",
-                r"\centering\scriptsize",
+                r"\centering\small",
                 r"\caption{"
                 + TITLES[ds]
-                + ": "
+                + ". "
                 + caption
-                + r". Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}",
+                + r". Różnice w p.p. dla $n$ wspólnych wejść.}",
                 r"\setlength{\tabcolsep}{3pt}",
                 r"\begin{tabular}{@{}lrrrrr@{}}",
                 r"\toprule",
-                r"Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\",
+                r"& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\",
+                r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+                r"Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. "
+                r"& $\Delta$ Comp. & $\Delta$ Suff. \\",
                 r"\midrule",
             ]
             for c in group["conditions"]:

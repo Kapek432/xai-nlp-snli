@@ -1,0 +1,35 @@
+\clearpage
+\section{Pierwotna ocena zgodności z e-SNLI}\label{sec:esnli-historical}
+
+Z 250 wspólnych par SNLI trzy nie miały dokładnego dopasowania w e-SNLI. Dla kolejnych 35 DistilBERT przewidział klasę inną niż ta, której dotyczyły zaznaczenia ludzi. Wszystkie 13 konfiguracji porównujemy na pozostałych 212 parach (77 przypadków wynikania, 62 neutralności i 73 sprzeczności).
+
+\begin{table}[H]
+\centering\small
+\caption{Pierwotna ocena z IG-50 na $212$ parach, DistilBERT z seeda 42. Wybieramy $20\%$ pozycji z całej pary, pomijając kropki dołączone do końca słów. Średnie w procentach, przedziały $95\%$ dla IoU.}
+\label{tab:esnli-agreement}
+\begin{tabular}{lrrrrl}
+\toprule
+Metoda & Seed metody & Precision & Recall & IoU & Przedział 95\% \\
+\midrule
+Integrated Gradients & n/d & 32,3 & 44,7 & 21,9 & [19,8; 24,1] \\
+Gradient $\times$ wejście & n/d & 24,4 & 27,1 & 14,6 & [12,8; 16,6] \\
+Okluzja & n/d & 41,7 & 57,2 & 29,6 & [27,4; 31,9] \\
+LIME & 101 & 40,5 & 56,7 & 28,8 & [26,2; 31,1] \\
+LIME & 102 & 42,0 & 58,6 & 30,1 & [27,7; 32,3] \\
+LIME & 103 & 40,7 & 57,1 & 29,0 & [26,6; 31,1] \\
+SHAP & 101 & 40,1 & 57,0 & 28,9 & [26,4; 31,3] \\
+SHAP & 102 & 41,5 & 58,4 & 29,7 & [27,3; 32,0] \\
+SHAP & 103 & 41,7 & 58,9 & 29,9 & [27,7; 32,3] \\
+Attention rollout & n/d & 37,6 & 54,6 & 26,7 & [24,6; 28,9] \\
+Ranking losowy & 101 & 19,3 & 20,6 & 11,3 & [9,6; 13,2] \\
+Ranking losowy & 102 & 19,8 & 21,4 & 11,6 & [10,1; 13,3] \\
+Ranking losowy & 103 & 21,6 & 23,2 & 12,7 & [10,9; 14,4] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Najwyższe średnie IoU osiągnęło LIME z seedem 102 (30,1\%). Wśród trzech seedów LIME uzyskało od 28,8 do 30,1\%, SHAP od 28,9 do 29,9\%, a ranking losowy od 11,3 do 12,7\%. Przedziały w tabeli opisują niepewność pojedynczych średnich. Do oceny różnic między metodami potrzebne byłyby przedziały dla sparowanych kontrastów.
+
+IG-50 uzyskało $21{,}9\%$ IoU na $212$ parach. W końcowym porównaniu obie wersje IG uzyskały po $21{,}1\%$ na tych samych $197$ parach (podrozdz.~\ref{sec:esnli-converged}). To drugie zestawienie pozwala ocenić wpływ przeliczenia IG przy tej samej próbie.
+
+Dla attention rollout średnie IoU wyniosło $10{,}1\%$ w przesłance ($n=182$) i $36{,}4\%$ w hipotezie ($n=212$). W $30$ przesłankach człowiek i rollout pozostawili zdanie bez zaznaczeń, więc nie można było wyznaczyć IoU. Wyniki dla obu zdań pochodzą z jednego rankingu pary i zależą też od tego, ile pozycji z puli $20\%$ przypadło na każde zdanie.

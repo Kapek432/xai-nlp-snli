@@ -1,105 +1,188 @@
 \section{Metodologia i dane}\label{sec:metodologia}
 
-Protokół obejmuje dobór danych i modeli, ocenę jakości predykcji, porównanie wyjaśnień oraz diagnostykę zależności modeli NLI od hipotezy. Ustawienia modeli i metod dobieramy na zbiorach treningowych i walidacyjnych; zbiory testowe służą końcowej ocenie. Zestawienie prób znajduje się w dodatku~\ref{sec:appendix-cohorts}, a zbiorcza konfiguracja metod XAI w dodatku~\ref{sec:appendix-xai-settings}.
+Modele uczymy na danych treningowych, a hiperparametry dobieramy na podstawie wyników na zbiorach walidacyjnych. Po wyborze konfiguracji jakość predykcji oceniamy na pełnych zbiorach testowych. Do głównego porównania metod XAI używamy wspólnych prób wydzielonych z testu. Czas obliczeń oraz część diagnostyki BiLSTM badamy na osobnych próbach walidacyjnych. Liczebności i kryteria doboru prób zestawiamy w dodatku~\ref{sec:appendix-cohorts}, a ustawienia metod XAI w dodatku~\ref{sec:appendix-xai-settings}.
 
 \subsection{Zbiory danych}
 
-\paragraph{SST-2.} Korzystamy z binarnego wariantu Stanford Sentiment Treebank udostępnionego w benchmarku GLUE \cite{socher2013}. Ponieważ etykiety oficjalnego testu GLUE nie są publiczne, rolę testu pełni oficjalny zbiór walidacyjny. Własny zbiór walidacyjny wydzielamy z treningu w proporcji 10\%, z zachowaniem proporcji klas. Identyczne teksty grupujemy przed podziałem, aby ta sama treść nie trafiła do różnych części danych. Kontrola ta nie rozstrzyga rozłączności względem oryginalnych zdań, z których pochodzą frazy SST. Różne frazy tego samego zdania mogą trafić do treningu i własnej walidacji, co ogranicza niezależność tych części danych i interpretację wyników strojenia. Nie jest to stwierdzenie przenikania danych do lokalnego testu.
+\paragraph{SST-2.} Korzystamy z binarnej wersji Stanford Sentiment Treebank \cite{socher2013} udostępnionej w benchmarku GLUE. Etykiety oficjalnego testu GLUE są ukryte, dlatego naszym testem jest oficjalny zbiór walidacyjny. Własną walidację wydzielamy z oficjalnego treningu. Grupujemy identyczne teksty i wybieramy około $10\%$ grup, z uwzględnieniem najczęstszej etykiety w każdej grupie. Wszystkie wystąpienia danego tekstu trafiają razem, a ich pierwotne etykiety pozostają w danych. Różne frazy z tego samego zdania źródłowego mogą trafić do treningu i własnej walidacji, co ogranicza niezależność tych części danych przy strojeniu.
 
-\paragraph{SNLI i e-SNLI.} SNLI zawiera pary przesłanka--hipoteza z etykietami wynikania, neutralności i sprzeczności \cite{bowman2015}. Odrzucamy przykłady bez etykiety, a modele trenujemy na stratyfikowanym podzbiorze 50\,000 par. Ludzki punkt odniesienia dla ważności słów pochodzi z e-SNLI w wariancie ERASER \cite{camburu2018,deyoung2020}. Analiza rozróżnia zaznaczenia w przesłance i hipotezie oraz uwzględnia etykietę relacji.
+\paragraph{SNLI i e-SNLI.} SNLI zawiera pary zdań z etykietami wynikania, neutralności i sprzeczności \cite{bowman2015}. Odrzucamy pary bez etykiety. Po tym filtrowaniu z oficjalnego treningu losujemy $50\,000$ par z zachowaniem proporcji klas, a oficjalną walidację i test wykorzystujemy w całości. Zaznaczenia ludzi pobieramy z e-SNLI w wersji ERASER \cite{camburu2018,deyoung2020}. Zgodność z nimi oceniamy na dopasowanych parach, z uwzględnieniem etykiety relacji i pochodzenia słów z przesłanki lub hipotezy.
 
-\paragraph{PolEmo2.0-IN.} Polski sentyment reprezentuje wariant PolEmo2.0-IN z benchmarku KLEJ \cite{kocon2019polemo,rybak2020klej}. Zachowujemy oficjalny podział na 5783 opinie treningowe, 723 walidacyjne i 722 testowe oraz cztery klasy: negatywną, pozytywną, neutralną i ambiwalentną. Etykieta dotyczy całej opinii, często wielozdaniowej; jednostka analizy różni się zatem od zdania lub frazy w SST-2.
+\paragraph{PolEmo2.0-IN.} Korzystamy z wariantu PolEmo2.0-IN z benchmarku KLEJ \cite{kocon2019polemo,rybak2020klej}. Zachowujemy oficjalny podział na $5783$ opinie treningowe, $723$ walidacyjne i $722$ testowe. Każda opinia ma jedną z czterech etykiet: negatywną, pozytywną, neutralną lub ambiwalentną. Etykieta dotyczy całej opinii, często złożonej z kilku zdań. W SST-2 etykietowane jednostki to zdania lub krótsze frazy.
 
-\paragraph{CDSC-E.} Zbiór CDSC-E obejmuje pary polskich zdań w oficjalnym podziale 8000/1000/1000. Kierunek relacji przyjmujemy zgodnie z definicją w publikacji źródłowej: zdanie B jest przesłanką, a zdanie A hipotezą \cite[str.~788]{wroblewska2017cdsc}. Klasy odpowiadają wynikaniu, neutralności i sprzeczności. Neutralność stanowi 74,4\% testu, dlatego obok trafności raportujemy macro-F1 i wyniki klasowe, a modele porównujemy z klasyfikatorem większościowym.
+\paragraph{CDSC-E.} Korzystamy z oficjalnego podziału na $8000$ par treningowych, $1000$ walidacyjnych i $1000$ testowych. Zgodnie z kierunkiem relacji podanym w publikacji źródłowej \texttt{sentence\_B} jest przesłanką, a \texttt{sentence\_A} hipotezą \cite[str.~788]{wroblewska2017cdsc}. Klasy obejmują wynikanie, neutralność i sprzeczność. Pary neutralne to $74{,}4\%$ testu. Dlatego obok \emph{accuracy} raportujemy macro-F1 i wyniki dla poszczególnych klas, a jako punkt odniesienia uwzględniamy klasyfikator większościowy.
 
-\paragraph{Kontrola danych i próby do wyjaśnień.} Sprawdzamy kompletność tekstów, poprawność etykiet oraz brak identycznych wejść w różnych częściach danych; dla NLI wejściem jest cała para. Nie oznacza to rozłączności pojedynczych zdań ani obrazów źródłowych. Utrwalone pełne próby do wyjaśnień obejmują do 1000 przykładów na zbiór: SST-2 (872), SNLI (1000), PolEmo (722) i CDSC-E (1000). Porównanie wszystkich metod XAI Transformerów wykonano na wspólnej, zagnieżdżonej próbie 250 wejść testowych w każdym zbiorze. Próby dobrano z uwzględnieniem proporcji klas. Dla SST-2 część metod oceniono dodatkowo na całym teście.
+\paragraph{Kontrola podziałów.} Sprawdzamy, czy pola tekstowe są niepuste, etykiety należą do dozwolonych klas, a pełne wejścia są rozłączne między treningiem, walidacją i testem. W zadaniach NLI pełnym wejściem jest para zdań. To samo zdanie może wystąpić w różnych parach.
 
-\paragraph{Odtwarzalność.} Utrwalamy podziały danych, konfiguracje eksperymentów i stany wytrenowanych modeli. Każdy eksperyment jest powiązany z wersjami danych i źródeł, ustawieniami losowości oraz wynikami. Sumy kontrolne umożliwiają sprawdzenie zgodności użytych materiałów i odtworzenie obliczeń.
-
-\subsection{Modele}
-
-Porównanie obejmuje trzy poziomy złożoności:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{TF-IDF z regresją logistyczną} --- model liniowy i punkt odniesienia o znanych wkładach cech. W NLI reprezentacje przesłanki i hipotezy rozróżniają, z którego zdania pochodzi cecha. Dodatkowy model otrzymuje wyłącznie hipotezę, co pozwala ocenić informację o etykiecie dostępną bez przesłanki \cite{poliak2018}.
-  \item \textbf{BiLSTM} --- model sekwencyjny z embeddingami 300D: uczonymi od zera, inicjalizowanymi GloVe dla EN lub fastText dla EN/PL. Zrealizowano kodowanie pary jako jednego ciągu z separatorem (wariant~A) oraz osobne kodowanie zdań współdzielonym enkoderem (wariant~B). W wariancie~B klasyfikator otrzymuje $[u;v;|u-v|;u\odot v]$, gdzie $u$ i $v$ są reprezentacjami zdań. Wpływ embeddingów badamy przy ustalonej architekturze, a warianty kodowania porównujemy przy tym samym rodzaju embeddingów i protokole oceny.
-  \item \textbf{Transformery} --- dostrojone modele DistilBERT dla EN \cite{sanh2019} i HerBERT dla PL \cite{mroczkowski2021herbert}, osobno dla sentymentu i NLI. Odmienne architektury i dane pretreningu ograniczają interpretację różnic między językami.
-\end{enumerate}
-
-\paragraph{Dobór modeli i długości wejścia.} Ustawienia modeli EN wybierano na podstawie trafności walidacyjnej; w BiLSTM PL kryterium wyboru było macro-F1, uwzględniające nierówne liczebności klas. Trening BiLSTM przerywano, gdy jakość walidacyjna przestawała się poprawiać. Długość wejścia ustalano na danych treningowych i walidacyjnych. Teksty przekraczające limit tokenów są skracane na wejściu do modelu, ale pozostają w ocenie testowej. Wybór konfiguracji nie korzysta z wyników testu.
-
-\subsection{Metody wyjaśniania}
-
-Zaimplementowano Integrated Gradients, LIME, SHAP w wariancie PermutationExplainer oraz attention rollout dla transformerów; ich podstawy opisano w podrozdz.~\ref{sec:metody}. Punkty odniesienia stanowią losowe ważności, usuwanie pojedynczych słów, gradient $\times$ wejście i dokładne wkłady cech modelu liniowego $a_i=w_i x_i$, obliczane w skali logitu.
-
-W NLI perturbacje obejmują łącznie oba zdania, dzięki czemu otrzymujemy jedno wyjaśnienie pary. W dodatkowej ablacji NLI perturbujemy pojedynczy segment przy takim samym budżecie słów dla przesłanki i hipotezy. Dla IG punktem odniesienia są embeddingi dopełnienia na pozycjach tokenów treści; tokeny specjalne pozostają bez zmian. W badaniu Transformerów IG korzysta z 50 kroków w Captum, ze schematem punktów środkowych. Kontrolę zbieżności opisujemy osobno w podrozdz.~\ref{sec:ig-gpu-results}. IG i gradient $\times$ wejście wyjaśniają logit, a wkłady podsłów sumujemy na poziomie słów. LIME, SHAP i okluzja wyjaśniają prawdopodobieństwo. Główne zestawienie porównuje zatem całe konfiguracje metod, skali wyjścia i perturbacji; nie izoluje wpływu samego algorytmu. Prawdopodobieństwo klasy zależy także od wyników pozostałych klas, więc nie jest równoważne pojedynczemu logitowi. Ablacja skali oraz osobna kontrola numeryczna IG służą sprawdzeniu tej decyzji. LIME wykorzystuje 500 próbek, a SHAP ma budżet 2049 ewaluacji. Okluzja, LIME i SHAP tworzą wyjaśnienia z użyciem usuwania słów. Gotowe rankingi wszystkich metod oceniamy osobno przez usuwanie i maskowanie.
-
-\subsection{Metryki oceny wyjaśnień}
-
-Wierność oceniamy miarami \emph{comprehen\-siveness} i \emph{suffi\-ciency} z ERASER \cite{deyoung2020}. Dla każdej miary uwzględniamy progi $k$ równe 1, 5, 10, 20 i 50\%. Widoczne wystąpienia słów porządkujemy malejąco według atrybucji ze znakiem i wybieramy $\lceil kn/100\rceil$ pozycji, gdzie $n$ oznacza liczbę widocznych wystąpień słów w danym wejściu. Dla krótkich wejść różne progi mogą wskazać ten sam zestaw słów. Cel pozostaje klasą przewidzianą na oryginalnym wejściu. Stosujemy usunięcie słów (delete) oraz zastąpienie ich znacznikiem modelu (mask, w BiLSTM \texttt{<unk>}). Zachowujemy również ujemne różnice prawdopodobieństwa. W każdym z czterech zbiorów dla Transformerów punktowe przedziały 95\% otrzymujemy bootstrapem percentylowym z 1000 powtórzeń na poziomie wejść. Są warunkowe względem checkpointu i seeda metody. Dla celowo dobranej próby diagnostycznej BiLSTM B raportujemy statystyki opisowe. Mierzymy także czas obliczenia wyjaśnienia. Wyniki zgodności z ludzkimi zaznaczeniami raportujemy osobno.
-
-\paragraph{Zgodność z ludzkimi zaznaczeniami.} Wspólną próbę testową SNLI łączymy z testem ERASER e-SNLI na podstawie dokładnej sekwencji tokenów oddzielonych białymi znakami w obu zdaniach. Przedziały tokenów przeliczamy na pozycje znaków, a następnie przypisujemy do pokrywających się wystąpień słów. Używamy zapisanych atrybucji DistilBERT z seedem treningu 42. Uwzględniamy pary z jednoznacznym dopasowaniem, pełną widocznością słów i predykcją zgodną z etykietą adnotacji.
-
-Z ludzkich zaznaczeń i z puli pozycji dla metod usuwamy kropki stojące bez odstępu na końcu tokenu ze słowem, np.\ kropkę w \emph{snow.} Z pozostałych $n$ pozycji całej pary wybieramy $\lceil 0{,}2n\rceil$ pozycji o najwyższych atrybucjach ze znakiem. Miary \emph{precision} i \emph{recall} opisują odpowiednio udział trafień wśród pozycji wskazanych przez metodę oraz udział trafień wśród pozycji zaznaczonych przez ludzi. IoU to stosunek liczby wspólnych pozycji do liczby pozycji w sumie obu zbiorów. Te same wybory filtrujemy do przesłanki lub hipotezy. Średnie liczymy po parach z określoną wartością miary, pomijając przypadki z zerowym mianownikiem. Raport zapisuje liczebności i wyniki także według klas. Punktowe przedziały 95\% wyznaczamy z 1000 losowań par z powtórzeniami.
-
-\paragraph{Powtórzenia i analiza wrażliwości.} XAI Transformerów wykonano dla trzech niezależnych treningów na zbiór i trzech seedów każdej metody losowej na checkpoint. Metody deterministyczne obliczano raz na checkpoint. Zmienność treningów i metod uwzględniamy przez porównanie osobnych ustawień. W osobnych ablacjach zmieniamy agregację podsłów, punkt odniesienia IG, skalę wyjścia i liczbę kroków IG. Na niezależnej próbie testowej powtarzamy te porównania i dodatkowo zmieniamy redukcję wymiarów embeddingu.
-
-\paragraph{Ablacje IG na teście (H1).}
-Z każdego zbioru testowego losujemy po osiem wejść z każdej klasy (seed 42), odrębnie od wcześniej badanych wejść walidacyjnych. Używamy jednego checkpointu na zbiór (seed treningu 42). Powtarzamy jednoczynnikowe kontrasty walidacyjne i dodajemy osobny wariant redukcji wymiarów embeddingu. Zamiast sumy składowych wektora IG tokenu wybieramy składową o największej wartości bezwzględnej wraz z jej znakiem. Dopiero potem łączymy wyniki podsłów w słowa. W obu wariantach błąd zupełności pochodzi z pełnego tensora IG. Suma zachowuje zupełność podczas redukcji, natomiast wybór najsilniejszej składowej jej nie zachowuje; tę drugą operację traktujemy jako heurystykę tworzenia rankingu. Porównania wierności są sparowane względem wejścia i pierwotnej klasy modelu. Liczymy punktowe przedziały bootstrap z 1000 powtórzeń.
-
-\paragraph{Powtórzenie H1 z kontrolą zbieżności.} Na tych samych 96 testowych wejściach i checkpointach 42 wykonano 672 warunki: siedem ustawień razy 96 wejść. Obejmują one referencję PAD/logit/sumę, dwa alternatywne baseline'y, średnią i maksimum podsłów, prawdopodobieństwo oraz signed-max wymiarów embeddingu. Każdy wariant przechodzi osobną drabinę Gaussa i kryteria numeryczne z kontroli głównej próby, niezależnie od comp./suff. Pełne wektory słów przechowywano na każdym poziomie. Zmienione agregacje i signed-max nie zachowują zupełności po redukcji; błąd sumy dotyczy pełnego tensora. Historyczna siatka 16/32/64/128 pozostaje diagnostyką stałej liczby kroków, a nowa drabina służy sprawdzeniu kontrastów po operacyjnej akceptacji. Dodatkowo każde ustawienie odtworzono z 50 krokami midpoint na GPU. Kontrast nowe minus 50 zmienia regułę i budżet; nie izoluje wyłącznie liczby punktów. Wszystkie porównania wariant minus referencja oraz nowe minus 50 wykorzystują te same wspólnie zaakceptowane ID. Przedziały są punktowe, warunkowe względem jednego checkpointu i bez korekty za wielokrotność. Wyniki dotyczą podzbiorów po selekcji, z jawnymi wykluczeniami (podrozdz.~\ref{sec:h1-converged}).
-
-\paragraph{Odchylenie od rozkładu tekstów treningowych (H3).}
-Zgodnie z motywacją \cite{hase2021} sprawdzamy, czy zmiana rodzaju perturbacji zwiększa nietypowość tekstu i czy większe odchylenie wiąże się z większą zmianą predykcji. Na oryginalnych tekstach treningowych każdego zbioru dopasowujemy słowny model bigramowy. Normalizujemy wielkość liter, zachowujemy interpunkcję i wspólny symbol maski, a słowa o częstości poniżej dwóch zamieniamy na symbol nieznanego słowa. Prawdopodobieństwa bigramów wygładzamy rozkładem unigramów (waga 10, dodanie jednego do liczników unigramów). Segmenty par NLI mają osobne granice. Odchylenie to wzrost średniego ujemnego logarytmu prawdopodobieństwa tokenów względem widocznego dla klasyfikatora fragmentu tekstu oryginalnego, w natach na token.
-
-Odtwarzamy zapisane perturbacje dla 250 wspólnych wejść każdego zbioru, siedmiu metod, seedu treningu 42 i seedu metod losowych 101. Ustalamy próg 20\%, analizujemy osobno comp. i suff. Na każdym wejściu obliczamy dla każdej metody różnicę odchylenia mask minus delete oraz różnicę bezwzględnych zmian prawdopodobieństwa pierwotnej klasy mask minus delete. Mierzymy korelację Spearmana tych różnic pomiędzy metodami wewnątrz wejścia, po czym uśredniamy korelacje. Dodatkowo analizujemy pary metod, dla których kolejność wyników odwraca się między delete i mask. Sprawdzamy, czy metoda o wyższej wartości comp. lub suff. po maskowaniu miała również większy wzrost nietypowości. Remisy pomijamy, a odsetki uśredniamy po wejściach z co najmniej jednym takim odwróceniem. Punktowe przedziały 95\% wyznaczamy z 1000 losowań wejść z powtórzeniami.
-
-\paragraph{Zgodność uwagi z IG (H2).}
-Dla DistilBERT porównujemy surową uwagę i rollout z IG osobno na 250 wspólnych wejściach testowych SST-2 i 250 parach SNLI, dla seedów treningu 42, 43 i 44. Surową uwagę definiujemy jako średnią po głowach w ostatniej warstwie, odczytaną z wiersza \texttt{[CLS]}. Rollout składa macierze kolejnych warstw z uwzględnieniem połączeń resztkowych \cite{abnar2020}. Obie metody opisują uwagę niezależnie od klasy. IG liczymy dla logitu klasy przewidzianej przez dany checkpoint, z baseline'em \texttt{[PAD]} i 50 punktami całkowania (Captum). Wykorzystujemy opublikowane wyniki IG i rollout. Surową uwagę wyznaczamy z tych samych wag, sprawdzając zgodność odtworzonego rollout z zapisanymi wynikami. Porównujemy te same widoczne wystąpienia słów po zsumowaniu wkładów podsłów i pominięciu znaczników specjalnych.
-
-Na każdym wejściu mierzymy korelację rang Spearmana oraz indeks Jaccarda dwóch zbiorów najwyżej ocenionych 20\% słów (liczba słów zaokrąglona w górę). Podstawowy ranking IG sortuje wkłady ze znakiem, od największych. Dodatkowy ranking według wartości bezwzględnej sprawdza zgodność co do siły wkładu niezależnie od jego kierunku. Raportujemy średnie po wejściach i różnice rollout minus surowa uwaga. Przedziały 95\% otrzymujemy z 1000 replik sparowanego bootstrapu po wejściach osobno dla każdego checkpointu. Wszystkie 250 korelacji na checkpoint było określonych. Nie przyjęto progów równoważności dla opisu małej różnicy.
-
-\subsection{Testy poprawności implementacji}
-
-Dla RQ2 protokół obejmuje trzy kontrole: odtworzenie wkładów $w_i x_i$ w modelu liniowym na cechach bez normalizacji lub cechach binarnych, sprawdzenie zupełności IG w funkcji liczby kroków całkowania oraz porównanie własnej implementacji IG z Captum przy identycznych embeddingach i punkcie odniesienia. Kontrole te służą poprawności obliczeń, a nie ocenie jakości wyjaśnień.
-
-
-\paragraph{Zrealizowane powtórzenia i zakres diagnostyki.} Dla 15 wariantów BiLSTM wykonano po 16 prób doboru hiperparametrów i trzy treningi końcowe (seedy 42, 43, 44), łącznie 240 prób strojenia oraz 45 treningów końcowych. Dla czterech konfiguracji Transformerów wykonano po osiem prób strojenia i trzy treningi końcowe. Porównanie A/B ma wspólny budżet doboru, lecz niezależnie wybrane hiperparametry i różne głowice; nie izoluje wyłącznie sposobu połączenia zdań. Średnie jakości testowej podajemy z odchyleniem standardowym między trzema treningami, bez wyboru zwycięskiego seeda na teście.
-
-\paragraph{Diagnostyka numeryczna wariantu B.} Próba obejmuje pięć wariantów modeli NLI, trzy seedy treningu i po sześć celowo dobranych wejść walidacyjnych, łącznie 90 przypadków model--wejście. Obejmują one 12 różnych par zdań: sześć z SNLI i sześć z CDSC-E. IG obliczano w float64 dla ustalonego logitu i punktu odniesienia PAD, z zachowaniem struktury pary. Drabina Gaussa obejmuje 256, 512, 1024, 2048 i 4096 punktów. Na dwóch ostatnich poziomach błąd zupełności ma wynosić najwyżej 0,01 logitu, a maksymalna zmiana atrybucji słowa między poziomami najwyżej 0,001; najwcześniejsza akceptacja następuje przy 1024 punktach. Obowiązuje limit 180 sekund na przypadek. Kontrola własnej implementacji względem Captum dotyczy osobnego, identycznego schematu Gaussa z 256 punktami. Nie oznacza ona sprawdzenia Captum na całej drabinie.
-
-\paragraph{Porównanie metod na próbie B.} Uwzględniono IG, gradient $\times$ wejście, occlusion/delete, occlusion/mask oraz random, LIME i SHAP z seedami 101, 102, 103; daje to 13 warunków na model i wejście. LIME wykorzystuje 500 próbek, a SHAP 2049 ewaluacji. Wierność mierzono natywnymi prawdopodobieństwami modelu FP32. Zestawienia z IG korzystają wyłącznie z tych samych zaakceptowanych wejść dla wszystkich metod danego modelu. Mała, celowo dobrana próba walidacyjna służy diagnostyce, a nie oszacowaniu średniej w populacji testowej.
-
-\subsection{Analiza artefaktów hipotezy}
-
-Na wspólnej próbie 250 par testowych na zbiór podmieniamy przesłankę na pięć różnych przesłanek z tego samego zbioru. Zachowujemy hipotezę i tę samą listę podmian dla wszystkich modeli i seedów. Od prawdopodobieństwa pierwotnie przewidzianej klasy odejmujemy średnie prawdopodobieństwo tej klasy po podmianach. Zachowujemy ujemne różnice. TF-IDF widzący tylko hipotezę służy jako kontrola techniczna.
-
-Udział hipotezy $M_H$ to suma bezwzględnych atrybucji słów hipotezy podzielona przez sumę bezwzględnych atrybucji słów obu zdań. Wykluczamy pozycje specjalne, a przy zerowej sumie pomijamy wynik. Korelację rang Spearmana między $M_H$ i reakcją na podmianę liczymy osobno dla każdej konfiguracji XAI. Dla seeda treningu 42 analizujemy też rzeczywiste klasy oraz grupy wyznaczone przez medianę maksymalnego prawdopodobieństwa modelu widzącego tylko hipotezę. Przedziały 95\% pochodzą z 1000 losowań par z powtórzeniami metodą percentylową przy ustalonym checkpointcie i ustalonych podmianach.
-
-Dla seeda 42 porównujemy też trzy najwyżej ocenione słowa hipotezy w rankingach bezwzględnych atrybucji Transformera i bezwzględnych współczynników TF-IDF dla klasy przewidzianej przez Transformera. Wspólna pula obejmuje pełne słowa hipotezy występujące w słowniku unigramów TF-IDF. Wymagamy co najmniej czterech słów, a przy powtórzeniach używamy największej bezwzględnej atrybucji.
-
-\paragraph{Kontrola długości w H4.} Na oryginalnych próbach po 250 par, dla checkpointów 42 i wszystkich 13 konfiguracji metod, liczymy widoczne wystąpienia słów po skróceniu wejścia przez model. Udział odniesienia wynosi $L_H=n_H/(n_H+n_P)$, a nadwyżka masy $E_H=M_H-L_H$. Jest to odniesienie przy jednakowej bezwzględnej ważności każdego słowa, a nie hipoteza przyczynowa. Częściową korelację Spearmana obliczamy jako korelację reszt rang $M_H$ i spadku prawdopodobieństwa po regresji na rangi obu długości oraz zmienne wskaźnikowe prawdziwej klasy. Analizujemy też nadwyżkę i osobne klasy. W każdym z 1000 losowań bootstrap całych sparowanych wejść ponownie obliczamy rangi i dopasowujemy regresje. Stałe rangi lub reszty dają wynik nieokreślony. Przedziały są punktowe i warunkowe względem checkpointu oraz ustalonych podmian przesłanki.
-
-\paragraph{Kontrola numeryczna głównej próby Transformerów.} Zapisane metadane pozwalają ocenić błąd zupełności historycznego IG z 50 krokami dla wszystkich 12 checkpointów, po 250 wspólnych wejść. Ta kontrola nie sprawdza stabilności wektora atrybucji. Osobno wykonano wznawialne przeliczenie GPU dla logitu i prawdopodobieństwa: regułę Gaussa z 32, 64, 128, 256, 512, 1024 i 2048 punktami, stałym baseline'em PAD oraz historyczną klasą docelową. Akceptacja wymaga na dwóch kolejnych poziomach błędu bezwzględnego najwyżej 0,01 logitu lub 0,001 prawdopodobieństwa i względnego najwyżej 1\%, z mianownikiem $\max(|F(x)-F(x')|,0{,}01)$. Maksymalna zmiana ważności słowa ma nie przekraczać $0{,}001+0{,}01\max_i|a_i|$ dla logitu lub $0{,}0001+0{,}01\max_i|a_i|$ dla prawdopodobieństwa, a zbiory top-$k$ muszą być identyczne dla wszystkich pięciu progów. Są to operacyjne kryteria numeryczne, a nie dowód dokładności całki. Kontrasty wykorzystują wspólne zaakceptowane wejścia, z jawnym wykazem wykluczeń. Wykonano wszystkie 6000 warunków wejście--checkpoint--skala na Tesla T4, Python 3.13.16, Torch 2.14.1+cu130, Captum 0.9.0 i Transformers 5.22.1. Historyczne metryki IG odtworzono bez różnic. Ukończenie wszystkich warunków nie oznacza akceptacji numerycznej wszystkich wejść. Wyniki kontroli i porównań na zaakceptowanych podzbiorach przedstawiono w podrozdz.~\ref{sec:ig-gpu-results}.
-
-\subsection{Decyzje metodologiczne}
+\paragraph{Próby do wyjaśnień.} Szersza pula XAI obejmuje do $1000$ przykładów z testu. W każdym zbiorze wybieramy z niej $250$ przykładów do głównego porównania wszystkich metod XAI dla transformerów. W doborze prób uwzględniamy proporcje klas. Dla danego zbioru każda z porównywanych metod korzysta z tych samych $250$ wejść. Na SST-2 część metod oceniamy też na całym teście.
 
 \begin{table}[H]
 \centering
-\caption{Główne elementy protokołu badawczego.}
-\label{tab:decyzje}
-\footnotesize
-\begin{tabular}{@{}p{0.28\textwidth}p{0.62\textwidth}@{}}
+\caption{Liczebności pełnych testów i prób do wyjaśnień. W NLI jednostką jest para zdań.}
+\label{tab:liczebnosci-danych-xai}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Obszar & Decyzja \\
+Zbiór & Pełny test & Szersza pula XAI & Wspólna próba XAI \\
 \midrule
-Zadania i języki & Sentyment i NLI w EN oraz PL \\
-Modele & TF-IDF z regresją logistyczną, BiLSTM, DistilBERT i HerBERT \\
-Kontrola NLI & Dodatkowy model otrzymujący wyłącznie hipotezę \\
-Kodowanie NLI & Wspólne i osobne kodowanie zdań w BiLSTM \\
-Embeddingi & Uczone od zera, GloVe dla EN, fastText dla EN/PL \\
-Perturbacje & Usuwanie i maskowanie tokenów; oba zdania NLI oraz każdy segment osobno w ablacji \\
-Ocena wyjaśnień & Wierność, koszt obliczeń oraz zgodność z zaznaczeniami e-SNLI \\
-Analiza wrażliwości & Agregacja, punkt odniesienia, skala wyjścia i liczba kroków IG \\
+SST-2 & 872 & 872 & 250 \\
+SNLI & 9824 & 1000 & 250 \\
+PolEmo2.0-IN & 722 & 722 & 250 \\
+CDSC-E & 1000 & 1000 & 250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Odtwarzalność.} Przechowujemy wykorzystane podziały i próby, konfiguracje eksperymentów oraz stany wytrenowanych modeli. Powiązanie wyników z wersjami danych i ustawieniami losowości pozwala odtworzyć eksperymenty. Sumy kontrolne pozwalają sprawdzić, czy używamy tych samych plików.
+
+\subsection{Modele}
+
+\paragraph{TF-IDF z regresją logistyczną.} Model liniowy służy jako punkt odniesienia o znanych wkładach cech. W NLI model rozróżnia cechy przesłanki i hipotezy, dzięki czemu to samo słowo może mieć inny wkład zależnie od tego, z którego zdania pochodzi. Dodatkowy model liniowy trenujemy tylko na hipotezach, aby sprawdzić, na ile samo to zdanie pozwala przewidzieć etykietę \cite{poliak2018}.
+
+\paragraph{BiLSTM.} Używamy embeddingów 300-wymiarowych uczonych od zera lub inicjalizowanych z GloVe dla języka angielskiego i fastText dla obu języków. W wariancie A dla NLI BiLSTM odczytuje parę jako jedną sekwencję rozdzieloną znacznikiem. W wariancie B ten sam enkoder przetwarza osobno przesłankę i hipotezę. Głowica otrzymuje wektor $[u;v;|u-v|;u\odot v]$, gdzie $u$ i $v$ to reprezentacje zdań. Bezwzględna różnica pokazuje, gdzie wartości w odpowiadających sobie wymiarach się rozchodzą, a iloczyn elementowy pozwala głowicy uwzględnić interakcje między tymi wartościami. Warianty A i B porównujemy przy tym samym rodzaju embeddingów i tym samym budżecie strojenia. Hiperparametry dobieramy osobno dla każdego wariantu. Porównanie dotyczy całych konfiguracji, w tym głowic klasyfikacji.
+
+\paragraph{Transformery.} DistilBERT wykorzystujemy w zadaniach angielskich \cite{sanh2019}, a HerBERT w polskich \cite{mroczkowski2021herbert}. Dla każdego zbioru osobno dostrajamy model do etykiet danego zadania. Wyniki w obu językach interpretujemy w kontekście różnic architektury i danych pretreningowych.
+
+\paragraph{Strojenie i powtórzenia.} W rozszerzonym porównaniu stroimy BiLSTM i transformery na walidacji według \emph{accuracy} dla SST-2 i SNLI oraz macro-F1 dla PolEmo2.0-IN i CDSC-E. Dla każdego z $15$ wariantów BiLSTM sprawdzamy po $16$ ustawień, a dla każdej z czterech konfiguracji transformerów po osiem. Dla każdego wybranego ustawienia wykonujemy trzy treningi końcowe z seedami ($42$, $43$, $44$). Daje to $240$ prób strojenia i $45$ treningów końcowych BiLSTM oraz $32$ próby i $12$ treningów końcowych transformerów. Stosujemy wcześniejsze zatrzymanie treningu na podstawie metryki walidacyjnej i zachowujemy stan z najlepszej epoki. Dla testu raportujemy średnią oraz odchylenie standardowe z trzech treningów.
+
+\paragraph{Długość wejścia.} W rozszerzonych BiLSTM limit tokenów jest ustalony dla każdego zbioru, a dla transformerów wybieramy go podczas strojenia. Gdy tekst przekracza limit, model dostaje skrócone wejście. Taki przykład nadal liczy się w ocenie testowej.
+
+\subsection{Metody wyjaśniania}
+
+\paragraph{Wyjaśniany wynik.} W pierwotnym porównaniu IG i gradient $\times$ wejście przypisują ważności na podstawie logitu klasy przewidzianej dla oryginalnego tekstu. LIME, SHAP i okluzja korzystają z prawdopodobieństwa tej samej klasy. Attention rollout tworzy mapę niezależną od klasy, a ranking losowy służy jako punkt odniesienia. Dla TF-IDF z regresją logistyczną obliczamy dokładne wkłady $a_i=w_i x_i$ w skali logitu. Ponieważ prawdopodobieństwo klasy zależy również od wyników pozostałych klas, w głównym porównaniu wyniki odnosimy do pełnych konfiguracji metod, w tym do wybranej skali wyjścia.
+
+\paragraph{Pierwotne IG-50.} W pierwotnej ocenie transformerów obliczamy IG w Captum przy 50 punktach całkowania metodą punktu środkowego. Jako punkt odniesienia na pozycjach treści podstawiamy embedding tokenu \texttt{[PAD]}. Tokeny specjalne i maskę uwagi zachowujemy w postaci użytej dla oryginalnego wejścia. W IG i gradiencie $\times$ wejście sumujemy wkłady wymiarów embeddingu, a następnie wkłady podsłów należących do tego samego słowa. Osobne przeliczenie IG dla logitu i prawdopodobieństwa, z kontrolą zbieżności, opisujemy w podrozdz.~\ref{sec:metodologia-kontrola-ig}.
+
+\paragraph{Tworzenie rankingów przez perturbacje.} W głównym porównaniu LIME, SHAP i okluzja wyznaczają ważność przez usuwanie słów. LIME dopasowuje regresję lokalną na $500$ próbkach, wliczając oryginalny tekst. SHAP korzysta z algorytmu \texttt{PermutationExplainer} z budżetem $2049$ ewaluacji. Jego wejściem jest wektor obecności wystąpień słów, a wektor zerowy jako tło oznacza pominięcie wszystkich wystąpień podlegających ocenie. W NLI każdy ranking obejmuje oba zdania i zachowujemy informację, z którego z nich pochodzi dane słowo.
+
+\paragraph{Ocena gotowych rankingów.} Każdy ranking oceniamy dwiema strategiami: usuwaniem słów oraz zastępowaniem ich znacznikiem maski. W dodatkowym teście NLI porównujemy reakcję modelu po zmianie tej samej liczby słów w przesłance lub w hipotezie, za każdym razem modyfikując jedno zdanie. Definicje metod opisano w podrozdz.~\ref{sec:metody}, a pełne ustawienia zebrano w dodatku~\ref{sec:appendix-xai-settings}.
+
+\subsection{Metryki oceny wyjaśnień}
+
+\subsubsection{Wierność i przedziały ufności}
+
+Stosujemy \emph{comprehen\-siveness} i \emph{suffi\-ciency} w ujęciu ERASER \cite{deyoung2020}, opisane w podrozdz.~\ref{sec:ocena}. Dla progów $k\%$, gdzie $k \in \{1, 5, 10, 20, 50\}$, porządkujemy widoczne wystąpienia słów malejąco według atrybucji ze znakiem i wybieramy $\lceil kn/100\rceil$ pozycji, gdzie $n$ to liczba widocznych wystąpień. Po zaokrągleniu różne progi mogą wskazywać ten sam zestaw w krótkich tekstach. Dla każdego progu oceniamy usuwanie (\emph{delete}) i maskowanie (\emph{mask}). W BiLSTM do maskowania służy znacznik \texttt{<unk>}. Po modyfikacji śledzimy prawdopodobieństwo klasy przewidzianej dla pełnego wejścia i zachowujemy ujemne różnice.
+
+W pierwotnym porównaniu transformerów używamy po $250$ wspólnych wejść testowych z każdego zbioru. Metody losowe uruchamiamy z seedami 101, 102 i 103 dla każdego z trzech treningów modelu. Metody deterministyczne obliczamy raz na zestaw wag. Punktowe przedziały $95\%$ dla danej konfiguracji i progu wyznaczamy z $1000$ losowań wejść z powtórzeniami, przy ustalonym treningu modelu i seedzie metody. Gdy porównujemy wyniki metod na tych samych wejściach, w bootstrapie losujemy wspólne wejścia i na każdej powtórce obliczamy różnicę między metodami. Dla celowo dobranej próby diagnostycznej BiLSTM B raportujemy statystyki opisowe.
+
+\subsubsection{Zgodność z ludzkimi zaznaczeniami w e-SNLI}
+
+Zaczynamy od wspólnej próby $250$ par testowych SNLI i wyników DistilBERT z seeda treningu 42. Parę łączymy z testem e-SNLI w ERASER po dokładnej zgodności sekwencji tokenów oddzielonych białymi znakami w obu zdaniach. Uwzględniamy jednoznacznie dopasowane pary z pełną widocznością słów i predykcją zgodną z etykietą adnotacji. Trzy pary odpadają przy dopasowaniu, a 35 z powodu różnicy między predykcją a etykietą. Pierwotna ocena obejmuje zatem $212$ par. Po kontroli zbieżności IG dla logitu z tej puli odpada kolejnych $15$ par. Końcowe porównanie wszystkich metod wykonujemy na tych samych $197$ parach (podrozdz.~\ref{sec:esnli-converged}).
+
+Zakresy zaznaczonych tokenów z ERASER przeliczamy na pozycje znaków i przypisujemy do pokrywających się wystąpień słów. Z ludzkich zaznaczeń i z puli pozycji dla metod wyłączamy kropki stojące bezpośrednio po słowie na końcu tokenu, np.~kropkę w \emph{snow.} W całej parze z pozostałych $n$ pozycji wybieramy $\lceil 0{,}2n\rceil$ pozycji o najwyższych atrybucjach ze znakiem. Wyniki osobne dla przesłanki i hipotezy obliczamy na podstawie tych samych zaznaczeń po ograniczeniu ich do danego zdania.
+
+\emph{Precision} oznacza udział trafień wśród pozycji wskazanych przez metodę, a \emph{recall} udział trafień wśród pozycji zaznaczonych przez ludzi. IoU to stosunek liczby pozycji wskazanych przez obie strony do liczby pozycji wskazanych przez co najmniej jedną. Jeśli część wspólna obejmuje dwie pozycje, a łącznie wskazano cztery różne pozycje, IoU wynosi $50\%$. Dla każdej miary uśredniamy wyniki po parach z niezerowym mianownikiem. Wyniki i liczebności podajemy także według klas. Punktowe przedziały $95\%$ wyznaczamy z $1000$ losowań par z powtórzeniami.
+
+\subsubsection{Czas obliczania wyjaśnień}
+
+Czas mierzymy na Tesli T4. Z każdego zbioru walidacyjnego wybieramy $10$ wejść o różnych długościach. Bierzemy równomiernie rozłożone pozycje z listy uporządkowanej według liczby słów, przed skróceniem wejść przez model. Dla każdego zbioru używamy modelu z seeda treningu 42, a dla metod losowych seeda 101.
+
+Przed pomiarem wykonujemy predykcję rozgrzewkową i synchronizujemy pracę GPU przed oraz po każdym wyjaśnieniu. Czas wyjaśnienia obejmuje narzut pierwszego wywołania danej metody. Ładowanie modelu, rozgrzewkę i liczenie miar wierności rejestrujemy osobno. W zestawieniu czasu z wiernością metryki comp.~i suff.~pochodzą z osobnej próby testowej obejmującej $250$ wejść na zbiór.
+
+\subsubsection{Dodatkowe analizy H1-H3}\label{sec:metodologia-dodatkowe-analizy}
+
+\paragraph{Zmiana ustawień IG (H1).} Na walidacji zmieniamy po jednym ustawieniu IG. Zamiast PAD stosujemy wektor zerowy lub średni embedding tokenów treści z treningu. Zamiast sumy wkładów podsłów obliczamy średnią lub wybieramy wkład o największej wartości bezwzględnej z zachowaniem znaku. Sprawdzamy także prawdopodobieństwo zamiast logitu oraz $16$, $32$, $64$ i $128$ kroków zamiast $50$. Każdy wariant porównujemy z IG-50 na tych samych wejściach i dla tej samej pierwotnie przewidzianej klasy.
+
+Na teście losujemy po osiem wejść z każdej klasy (seed 42) i używamy jednego modelu na zbiór, z seeda treningu 42. Powtarzamy kontrasty walidacyjne i dodatkowo sprawdzamy redukcję wymiarów embeddingu. W tym wariancie dla każdego tokenu wybieramy składową o największej wartości bezwzględnej wraz z jej znakiem i dopiero potem łączymy wyniki podsłów. Suma wymiarów zachowuje całkowity wkład, a wybór najsilniejszej składowej służy do utworzenia alternatywnego rankingu. Błąd zupełności w obu wariantach obliczamy z pełnego tensora IG, przed redukcją.
+
+\paragraph{Porównanie po kontroli zbieżności (H1).} Na tych samych $96$ wejściach testowych przeliczamy siedem ustawień, czyli $672$ warunki. Ustawienie odniesienia to PAD, logit i sumowanie wkładów. Pozostałe warunki zmieniają jeden element: punkt odniesienia na wektor zerowy lub średni embedding, agregację podsłów na średnią lub maksimum, skalę wyjścia na prawdopodobieństwo albo redukcję wymiarów na wybór najsilniejszej składowej ze znakiem. Dla każdego ustawienia osobno sprawdzamy zbieżność na kolejnych poziomach reguły Gaussa. Zapisujemy atrybucje wszystkich słów na każdym poziomie. Kryteria akceptacji dotyczą dokładności numerycznej obliczeń IG (podrozdz.~\ref{sec:metodologia-kontrola-ig}).
+
+Pierwotna siatka $16/32/64/128$ punktów służy do diagnostyki przy zadanych budżetach. W osobnym porównaniu odtwarzamy wszystkie siedem wariantów na GPU przy $50$ punktach reguły punktu środkowego. Zestawienie tych wyników z nowym IG zmienia zarówno regułę, jak i budżet całkowania. Każdą różnicę wyznaczamy dla tego samego wejścia i tej samej klasy. W porównaniach po kontroli zbieżności używamy wspólnie zaakceptowanych wejść. Raportujemy punktowe przedziały $95\%$ z $1000$ powtórzeń bootstrapu, przy ustalonym modelu dla danego zbioru i bez korekty za wielokrotność porównań. Liczebności i wykluczenia podajemy w podrozdz.~\ref{sec:h1-converged}.
+
+\paragraph{Zgodność surowej uwagi i rollout z IG (H2).} Sprawdzamy, czy połączenie uwagi z wielu warstw daje ranking bliższy IG niż uwaga z ostatniej warstwy. W pierwotnym porównaniu używamy IG-50 dla logitu na próbach obejmujących po $250$ wejść testowych z SST-2 i SNLI. Badamy model DistilBERT po trzech treningach z seedami 42, 43 i 44. Surową uwagę wyznaczamy jako średnią po głowach z wiersza \texttt{[CLS]} ostatniej warstwy. Do jej wyznaczenia używamy tych samych wag, z których obliczono zapisany rollout. Sprawdzamy zgodność odtworzonego rollout z zapisem. Porównujemy te same widoczne pozycje, po zsumowaniu wkładów podsłów i pominięciu znaczników specjalnych.
+
+Dla każdego wejścia liczymy korelację rang Spearmana dla całego rankingu oraz indeks Jaccarda dla zbiorów najwyżej ocenionych $20\%$ słów, z zaokrągleniem liczby pozycji w górę. Atrybucje IG szeregujemy malejąco ze znakiem, a dodatkowo sprawdzamy ranking według wartości bezwzględnych. Podajemy średnią zgodność po wejściach i różnicę rollout minus surowa uwaga. Przedziały $95\%$ wyznaczamy przez $1000$ sparowanych losowań wejść z powtórzeniami, osobno dla każdego zestawu wag. W końcowym porównaniu dla każdego treningu bierzemy wspólne wejścia z zaakceptowanym nowym IG dla logitu i określonymi wartościami obu miar. Na tych samych podzbiorach (dodatek~\ref{sec:appendix-cohorts}) ponownie liczymy wyniki dla IG-50 (podrozdz.~\ref{sec:ig-h2-historical}).
+
+\paragraph{Nietypowość zmienionego tekstu (H3).} Badamy, czy usuwanie i maskowanie różnią się pod względem nietypowości tekstu oraz czy większej nietypowości towarzyszy silniejsza reakcja modelu \cite{hase2021}. Do danych treningowych każdego zbioru dopasowujemy słowny model bigramowy, który ocenia wystąpienia kolejnych par słów. Normalizujemy wielkość liter, zachowujemy interpunkcję i wspólny symbol maski, a słowa o częstości poniżej dwóch zastępujemy symbolem nieznanego słowa. Prawdopodobieństwa bigramów wygładzamy rozkładem unigramów (waga 10, dodanie jednego do liczników unigramów). Przesłankę i hipotezę rozpatrujemy jako osobne ciągi. Odchylenie obliczamy jako różnicę średniego ujemnego logarytmu prawdopodobieństwa tokenów między zmienionym tekstem a widocznym dla klasyfikatora fragmentem oryginału, w natach na token.
+
+Odtwarzamy perturbacje dla $250$ wejść testowych z każdego zbioru, sześciu metod XAI i rankingu losowego. Używamy seeda treningu 42, seeda metod losowych 101 i progu $20\%$. Osobno dla comp.~i suff.~obliczamy różnicę nietypowości między maskowaniem a usuwaniem oraz różnicę modułów zmian prawdopodobieństwa pierwotnej klasy w tej samej kolejności. Korelację Spearmana między tymi różnicami liczymy dla wszystkich metod na danym wejściu, a następnie uśredniamy po wejściach. Dodatnia korelacja oznacza, że większej różnicy nietypowości między maskowaniem a usuwaniem zwykle towarzyszy większa różnica reakcji modelu.
+
+W dodatkowym zestawieniu bierzemy pary metod, które zamieniają się kolejnością między usuwaniem a maskowaniem. Sprawdzamy, czy metoda o wyższej wartości danej miary po maskowaniu wykazuje także większy wzrost nietypowości. Pomijamy remisy i uśredniamy odsetki po wejściach z co najmniej jednym odwróceniem. Punktowe przedziały $95\%$ wyznaczamy z $1000$ losowań wejść z powtórzeniami.
+
+\subsection{Testy implementacji i kontrola numeryczna IG}
+
+\subsubsection{Testy ze znanym rozwiązaniem}\label{sec:metodologia-testy-xai}
+
+Pytanie RQ2 sprawdzamy na przypadkach, dla których można wyznaczyć oczekiwane wyniki:
+\begin{description}[leftmargin=*]
+  \item[IG.] Przy zerowym punkcie odniesienia znamy wkłady $w_i x_i$ modelu liniowego na cechach bez renormalizacji lub cechach binarnych. Sprawdzamy ich odtworzenie i zupełność, a na prostym modelu nieliniowym obserwujemy błąd zupełności przy zwiększaniu liczby punktów. Porównujemy też własną implementację z Captum przy tych samych embeddingach, punkcie odniesienia i schemacie całkowania.
+  \item[LIME.] Porównujemy współczynnik wyjaśnienia dla jednego słowa z analitycznym rozwiązaniem ważonej regresji Ridge.
+  \item[SHAP.] Sprawdzamy odtworzenie znanych wkładów w modelu addytywnym oraz równy podział wkładu symetrycznej interakcji między dwie cechy.
+\end{description}
+
+Wyniki tych testów podajemy w podrozdz.~\ref{sec:wyniki-testy-xai}. W kolejnych częściach kontrolujemy dokładność konkretnych obliczeń IG dla wytrenowanych modeli.
+
+\subsubsection{Diagnostyka IG dla wariantu B BiLSTM}
+
+Próba obejmuje sześć celowo dobranych par walidacyjnych z SNLI i sześć z CDSC-E. Każdy z pięciu wariantów modelu sprawdzamy na sześciu parach z jego zbioru danych, dla trzech seedów treningu. Daje to $5 \times 3 \times 6 = 90$ przypadków model--wejście z udziałem $12$ różnych par.
+
+IG liczymy w precyzji \texttt{float64} dla logitu klasy przewidzianej na oryginalnym wejściu, z punktem odniesienia PAD i zachowaniem struktury pary. Zwiększamy liczbę punktów reguły Gaussa kolejno do $256$, $512$, $1024$, $2048$ i $4096$. Na dwóch kolejnych poziomach wymagamy błędu zupełności najwyżej $0{,}01$ logitu na każdym z nich i maksymalnej zmiany atrybucji tokenu między nimi najwyżej $0{,}001$. Stabilność sprawdzamy na pozycjach tokenów enkodera, przed mapowaniem wkładów na słowa. Akceptacja jest możliwa najwcześniej przy $1024$ punktach. Na jeden przypadek przeznaczamy do $180$ sekund.
+
+Dodatkowo sprawdzamy zgodność oryginalnego logitu w precyzjach \texttt{float32} i \texttt{float64}, porównujemy wybrane pochodne z różnicami skończonymi oraz porównujemy surowe atrybucje własnego IG i Captum w tej samej regule Gaussa przy $256$ punktach. Jeśli dostępne jest zaakceptowane obliczenie metodą Simpsona, uwzględniamy także jego zgodność z bieżącym wynikiem.
+
+\paragraph{Porównanie metod na próbie B.} Dla każdego przypadku zestawiamy IG, gradient $\times$ wejście, dwa warianty okluzji oraz LIME, SHAP i ranking losowy z seedami 101, 102 i 103. Daje to $13$ ustawień. LIME korzysta z $500$ próbek, a SHAP z budżetu $2049$ ewaluacji. Wierność mierzymy na prawdopodobieństwach z modelu w \texttt{float32}. Dla danego modelu wszystkie metody porównujemy na tej samej części próby, dla której IG przeszło kontrolę numeryczną. Zestawienie ma charakter diagnostyczny i opisuje celowo dobrane pary walidacyjne.
+
+\subsubsection{Kontrola numeryczna IG dla transformerów}\label{sec:metodologia-kontrola-ig}
+
+W pierwszym kroku na podstawie zapisanych metadanych oceniamy błąd zupełności pierwotnego IG-50 dla logitu. Obejmuje to cztery zbiory, trzy treningi na zbiór i po $250$ wejść dla każdego treningu. Następnie dla tych samych wejść i modeli przeliczamy IG zarówno dla logitu, jak i dla prawdopodobieństwa pierwotnie przewidzianej klasy. Używamy stałego punktu odniesienia PAD oraz reguły Gaussa z $32$, $64$, $128$, $256$, $512$, $1024$ i $2048$ punktami. Wykonujemy łącznie $4 \times 3 \times 250 \times 2 = 6000$ obliczeń wejście--model--skala wyjścia.
+
+Wynik akceptujemy, gdy na dwóch kolejnych poziomach błąd bezwzględny zupełności nie przekracza $0{,}01$ dla logitu lub $0{,}001$ dla prawdopodobieństwa, a błąd względny nie przekracza $1\%$. Względny błąd liczymy względem $\max(|F(x)-F(x')|,0{,}01)$, gdzie $x'$ to punkt odniesienia. Maksymalna zmiana atrybucji słowa pomiędzy poziomami może wynosić najwyżej $0{,}001+0{,}01\max_i|a_i|$ dla logitu lub $0{,}0001+0{,}01\max_i|a_i|$ dla prawdopodobieństwa. Wymagamy także zgodności zbiorów najwyżej ocenionych słów dla wszystkich pięciu progów.
+
+Przeliczenie wykonujemy na Tesli T4 w środowisku Python 3.13.16, Torch 2.14.1+cu130, Captum 0.9.0 i Transformers 5.22.1. Odtworzone metryki IG-50 służą jako punkt odniesienia. Każde obliczenie ma osobny wynik kontroli zbieżności, a porównania metod po tej kontroli opieramy na wspólnych zaakceptowanych wejściach. Liczebności i wykluczenia raportujemy w podrozdz.~\ref{sec:ig-gpu-results}.
+
+\subsection{Analiza artefaktów hipotezy}
+
+\subsubsection{Reakcja modelu na podmianę przesłanki}
+
+Korzystamy z tych samych prób po $250$ par testowych SNLI i CDSC-E. Dla każdej pary $x$ zachowujemy hipotezę i losujemy pięć różnych przesłanek z tego samego zbioru, pomijając oryginalną. Zapisany dobór podmian stosujemy do wszystkich modeli i seedów. Oznaczamy zmienione pary przez $x^{(j)}$, a klasę przewidzianą dla oryginalnej pary przez $\hat{y}$. Reakcję mierzymy jako:
+\begin{equation}
+  \Delta_P = p(\hat{y} \mid x) - \frac{1}{5}\sum_{j=1}^{5} p(\hat{y} \mid x^{(j)}).
+\end{equation}
+Przykładowo spadek z $80\%$ na pełnej parze do średnio $50\%$ po podmianach daje $\Delta_P = 30$~p.p. Zachowujemy także ujemne różnice. Model TF-IDF czytający wyłącznie hipotezę służy jako kontrola techniczna. Ponieważ jego wejście pozostaje takie samo, oczekujemy zmiany bliskiej zeru.
+
+\subsubsection{Udział hipotezy w wyjaśnieniu}
+
+Udział hipotezy $M_H$ to suma bezwzględnych atrybucji jej słów podzielona przez sumę bezwzględnych atrybucji obu zdań. Jeśli na hipotezę przypada sześć z dziesięciu jednostek atrybucji, $M_H$ wynosi $60\%$. Pomijamy pozycje specjalne i pary o zerowej sumie wkładów. Dla każdej konfiguracji XAI obliczamy korelację rang Spearmana między $M_H$ a $\Delta_P$. Ujemna korelacja oznacza, że w badanych parach większemu udziałowi hipotezy zwykle towarzyszył mniejszy spadek prawdopodobieństwa po podmianie.
+
+Dla seeda treningu 42 powtarzamy analizę według rzeczywistej klasy oraz według pewności modelu czytającego samą hipotezę. Granicę pomiędzy dwiema grupami pewności wyznacza mediana maksymalnego prawdopodobieństwa tego modelu. Punktowe przedziały $95\%$ wyznaczamy z $1000$ losowań par z powtórzeniami metodą percentylową, przy ustalonych wagach modelu i podmianach.
+
+\paragraph{Kontrola długości i klasy (H4).} Dla modeli z seeda treningu 42 na pierwotnych próbach po $250$ par sprawdzamy wszystkie $13$ konfiguracji XAI. Jeśli $n_H$ i $n_P$ oznaczają liczby widocznych wystąpień słów po skróceniu wejścia przez model, udział hipotezy przy równych wagach słów wynosi $L_H=n_H/(n_H+n_P)$. Różnica $E_H=M_H-L_H$ mówi, jak bardzo udział w atrybucjach odbiega od udziału w długości pary.
+
+Aby uwzględnić długość i klasę, osobno dopasowujemy regresje dla rang $M_H$ i $\Delta_P$. W każdej używamy jako zmiennych objaśniających rang obu długości oraz rzeczywistej klasy zakodowanej zmiennymi wskaźnikowymi. Następnie korelujemy reszty tych dwóch regresji, czyli to, co pozostało po uwzględnieniu długości i klasy. Badamy również $E_H$ oraz grupy według klasy. W każdym z $1000$ losowań całych par ponownie obliczamy rangi i dopasowujemy regresje. Stałe rangi lub reszty dają wynik nieokreślony. Dla IG po kontroli zbieżności powtarzamy analizę na wspólnych zaakceptowanych podzbiorach, przy tych samych podmianach i etykietach (podrozdz.~\ref{sec:h4-length-control}).
+
+\subsubsection{Dodatkowe porównania słów i segmentów}
+
+\paragraph{Zgodność z rankingiem TF-IDF.} Dla treningu 42 porównujemy trzy najwyżej ocenione słowa hipotezy według bezwzględnych atrybucji transformera i bezwzględnych współczynników TF-IDF dla klasy przewidzianej przez transformera. Wspólna pula obejmuje pełne, widoczne słowa hipotezy występujące w słowniku unigramów TF-IDF. Wymagamy co najmniej czterech różnych słów i zróżnicowanych wartości w obu rankingach. Dla powtórzonych słów w rankingu wyjaśnienia używamy największej bezwzględnej atrybucji. Wynik to liczba wspólnych słów podzielona przez trzy. Punktem odniesienia są rankingi losowe na tej samej puli.
+
+\paragraph{Modyfikacja słów w jednym zdaniu.} Dla seeda treningu 42 i tych samych $250$ par w każdym zbiorze wybieramy słowa najwyżej ocenione przez IG-50 osobno w przesłance i w hipotezie. Liczba zmienianych słów wynosi $20\%$ widocznych wystąpień w całej parze, zaokrąglone w górę i ograniczone liczbą słów w krótszym widocznym zdaniu. Dla każdej pary wykonujemy zmianę raz w przesłance, a raz w hipotezie, z takim samym budżetem przy usuwaniu i maskowaniu. Porównujemy spadki prawdopodobieństwa tej samej pierwotnej klasy. Sparowaną różnicę liczymy jako spadek dla hipotezy minus spadek dla przesłanki.
+
+\pagebreak
+\subsection{Mapa eksperymentów}
+
+Tabela~\ref{tab:decyzje} łączy główne eksperymenty z próbami i miarami. Szczegółowe liczebności i kryteria włączenia dla poszczególnych porównań zebrano w dodatku~\ref{sec:appendix-cohorts}.
+
+\begin{table}[H]
+\centering
+\caption{Główne eksperymenty, próby i porównania.}
+\label{tab:decyzje}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+\toprule
+Co sprawdzamy & Na jakiej próbie & Co porównujemy \\
+\midrule
+Jakość klasyfikacji & Pełne testy czterech zbiorów & Accuracy i macro-F1 modeli liniowych, BiLSTM i transformerów. \\
+Wierność wyjaśnień & Po 250 wejść testowych na zbiór w głównym porównaniu & Comp. i suff. dla usuwania i maskowania, przy tych samych progach. \\
+Czas wyjaśnienia & Po 10 wejść walidacyjnych na zbiór & Czas obliczania atrybucji na Tesli T4. \\
+Testy metod XAI & Modele i przykłady o znanym rozwiązaniu & Oczekiwane wkłady IG, LIME i SHAP oraz zgodność własnego IG z Captum. \\
+Diagnostyka IG w BiLSTM B & 12 par walidacyjnych, 90 przypadków model--wejście & Zbieżność atrybucji i wyniki metod na wspólnych zaakceptowanych parach. \\
+Wyjaśnienia BiLSTM A i B & Po 250 par testowych SNLI i CDSC-E, po kontroli IG odpowiednio 250 i 246 & Wierność IG, LIME i SHAP dla wariantów A i B z fastText. \\
+Kontrola IG w transformerach & 250 wejść na zbiór, po trzy treningi i dwie skale wyjścia & Zbieżność i wierność IG na zaakceptowanych podzbiorach. \\
+Ablacje IG (H1) & Walidacja i 96 wejść testowych & Wpływ ustawień IG na atrybucje oraz ocenę wierności. \\
+Zgodność uwagi z IG (H2) & Po 250 wejść testowych SST-2 i SNLI, potem podzbiory po kontroli IG & Zgodność całych rankingów i zbiorów najważniejszych słów. \\
+Nietypowość wejść (H3) & Po 250 wejść testowych na zbiór & Różnice maskowanie minus usuwanie w nietypowości tekstu oraz reakcji modelu. \\
+Artefakty hipotezy (H4) & Po 250 par testowych SNLI i CDSC-E & Reakcja na podmianę przesłanki i na zmianę słów w jednym zdaniu oraz udział hipotezy w atrybucjach. \\
+Zgodność z ludźmi & 212 par e-SNLI pierwotnie, 197 w końcowym porównaniu & Precision, recall i IoU dla zaznaczeń metod i ludzi. \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -32,4 +32,6 @@ Paczki: `scripts.package_colab_xai`, `package_transformer_ig_audit`, `package_h1
 (cd report/prezentacje && tectonic spotkanie4.tex)
 ```
 
+Tabele końcowego e-SNLI i czasów na SNLI oraz wykres perturbacji segmentów i krzywe wierności można odtworzyć z zapisanych podsumowań przez `uv run python -m report.analysis.final_report_artifacts` z katalogu głównego projektu.
+
 Harmonogram projektu: `report/Harmonogram.tex`.

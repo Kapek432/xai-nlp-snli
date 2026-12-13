@@ -2,19 +2,25 @@
 \clearpage
 \section{Pełne kontrasty H1 po kontroli zbieżności}\label{sec:appendix-h1-converged}
 
-Wszystkie tabele pochodzą z \path{results/h1_convergence_summary.json}. Podajemy różnice w p.p. przy progu 20\% słów wraz z punktowymi przedziałami 95\% z 1000 losowań sparowanego bootstrapu. Checkpoint ma seed 42. Każdy kontrast korzysta z przecięcia akceptacji danej konfiguracji i referencji, więc liczebności oraz ID mogą się różnić między wierszami. Wykluczenia pozostają jawne w podsumowaniu. Nie skorygowano przedziałów za wielokrotność. Zaokrąglenie do 0,1 p.p. może dawać 0,0 dla niewielkich niezerowych wartości.
+Podajemy sparowane różnice comp. i suff. w p.p. przy progu 20\% słów, dla modeli z seeda 42. Punktowe przedziały 95\% pochodzą z 1000 losowań wejść z powtórzeniami, bez korekty za wielokrotne porównania. Po zaokrągleniu mała różnica może wyglądać jak 0,0. Dane i listy wykluczeń zawiera \path{results/h1_convergence_summary.json}.
 
-Pierwsza tabela dla każdego zbioru pokazuje wariant minus referencja po osobnej kontroli zbieżności obu stron. Druga porównuje nowe IG z odtworzonymi 50 krokami midpoint przy tych samych ustawieniach i na tych samych ID. Ten drugi kontrast zmienia zarówno regułę całkowania, jak i budżet; nie izoluje samej liczby punktów. Zupełność kontroluje pełny tensor. Średnia lub maksimum podsłów oraz wybór najsilniejszego wymiaru nie zachowują na ogół sumowania ważności słów do różnicy wyjść.
+Pierwsza tabela dla każdego zbioru pokazuje, co zmienia ustawienie IG, np. wektor zerowy zamiast PAD. Od wyniku wariantu odejmujemy wynik ustawienia odniesienia (PAD, logit i sumowanie wkładów) po kontroli zbieżności obu obliczeń. W drugiej tabeli dla tego samego ustawienia odejmujemy wynik odtworzonego IG-50 od wyniku adaptacyjnego IG. Zmienia się zarówno reguła całkowania (punkt środkowy na Gaussa), jak i liczba punktów.
+
+Dla każdego wariantu obie tabele wykorzystują te same $n$ wejść z akceptacją wariantu i ustawienia odniesienia. Na PolEmo2.0-IN kontrolę przeszło 15 wejść dla ustawienia odniesienia i 14 dla najsilniejszego wymiaru. Wspólnych jest 13. Również odtworzone IG-50 dla tego wariantu oceniamy na tych 13 wejściach.
+
+Zupełność sprawdzamy przed redukcją wymiarów i agregacją podsłów. Po wyborze najsilniejszego wymiaru, średniej lub maksimum podsłów suma atrybucji słów może odbiegać od zmiany wyjścia modelu.
 
 \subsection{SST-2}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{SST-2: Wariant minus referencja. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{SST-2. Zmiana ustawienia IG. Wariant minus ustawienie odniesienia. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Zero & 16 & 14,9 [-7,7; 38,2] & -4,2 [-15,5; 2,0] & 15,4 [-0,3; 33,1] & 1,3 [-12,1; 15,4] \\
 Śr. embedding & 16 & 11,8 [-11,2; 34,3] & 0,9 [-15,7; 18,2] & 15,7 [-0,5; 33,9] & -3,6 [-13,6; 2,3] \\
@@ -27,12 +33,14 @@ Najsilniejszy wymiar & 16 & -24,1 [-49,4; 0,9] & 27,9 [3,1; 51,8] & -21,4 [-44,0
 \end{table}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{SST-2: Nowe IG minus 50 kroków midpoint. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{SST-2. Przeliczenie IG. Adaptacyjne IG minus odtworzone IG-50. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Referencja & 16 & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] \\
 Zero & 16 & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] \\
@@ -49,12 +57,14 @@ Najsilniejszy wymiar & 16 & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0
 \subsection{SNLI}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{SNLI: Wariant minus referencja. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{SNLI. Zmiana ustawienia IG. Wariant minus ustawienie odniesienia. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Zero & 22 & -24,3 [-49,5; 4,9] & -9,9 [-34,0; 12,7] & -20,8 [-46,1; 9,4] & 7,3 [-11,8; 25,2] \\
 Śr. embedding & 23 & -4,7 [-27,7; 20,1] & -10,6 [-28,0; 5,7] & 1,9 [-24,1; 26,9] & -11,1 [-22,6; -1,8] \\
@@ -67,12 +77,14 @@ Najsilniejszy wymiar & 23 & -23,4 [-46,3; 2,1] & 5,3 [-18,7; 28,4] & -19,2 [-41,
 \end{table}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{SNLI: Nowe IG minus 50 kroków midpoint. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{SNLI. Przeliczenie IG. Adaptacyjne IG minus odtworzone IG-50. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Referencja & 23 & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] \\
 Zero & 22 & 0,0 [0,0; 0,0] & -0,0 [-0,0; 0,0] & 0,0 [0,0; 0,0] & -0,1 [-0,3; 0,0] \\
@@ -89,12 +101,14 @@ Najsilniejszy wymiar & 23 & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0,0 [0,0; 0,0] & 0
 \subsection{PolEmo2.0-IN}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{PolEmo2.0-IN: Wariant minus referencja. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{PolEmo2.0-IN. Zmiana ustawienia IG. Wariant minus ustawienie odniesienia. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Zero & 10 & 9,1 [-1,6; 23,9] & -0,7 [-1,9; 0,0] & 3,8 [-0,3; 11,0] & -4,7 [-12,7; 0,1] \\
 Śr. embedding & 11 & -15,8 [-39,0; -0,4] & 8,3 [-19,0; 43,1] & -0,3 [-26,8; 21,3] & 5,3 [-23,8; 34,3] \\
@@ -107,12 +121,14 @@ Najsilniejszy wymiar & 13 & -34,3 [-58,9; -11,3] & 24,3 [3,7; 47,0] & -33,1 [-62
 \end{table}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{PolEmo2.0-IN: Nowe IG minus 50 kroków midpoint. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{PolEmo2.0-IN. Przeliczenie IG. Adaptacyjne IG minus odtworzone IG-50. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Referencja & 15 & -5,8 [-15,0; -0,3] & 0,5 [-0,0; 1,5] & -16,2 [-34,3; -1,8] & -2,0 [-6,8; 1,2] \\
 Zero & 10 & 11,9 [1,0; 28,9] & 0,0 [-0,0; 0,2] & 6,2 [0,1; 16,0] & -2,3 [-5,1; 0,1] \\
@@ -129,12 +145,14 @@ Najsilniejszy wymiar & 13 & 6,0 [-0,0; 17,9] & 2,1 [-0,1; 5,6] & 0,8 [-0,0; 2,3]
 \subsection{CDSC-E}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{CDSC-E: Wariant minus referencja. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{CDSC-E. Zmiana ustawienia IG. Wariant minus ustawienie odniesienia. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Zero & 18 & -3,0 [-19,2; 11,3] & -2,2 [-20,7; 15,9] & -6,2 [-20,3; 6,9] & -5,3 [-22,2; 10,0] \\
 Śr. embedding & 18 & -2,8 [-19,8; 16,1] & 5,8 [-19,1; 30,0] & -12,7 [-31,6; 5,3] & -1,5 [-24,9; 21,0] \\
@@ -147,12 +165,14 @@ Najsilniejszy wymiar & 18 & -18,4 [-38,0; 0,1] & 31,7 [12,3; 50,2] & -25,1 [-50,
 \end{table}
 
 \begin{table}[H]
-\centering\scriptsize
-\caption{CDSC-E: Nowe IG minus 50 kroków midpoint. Różnice comp./suff. w p.p.; liczba wspólnie zaakceptowanych wejść $n$.}
+\centering\small
+\caption{CDSC-E. Przeliczenie IG. Adaptacyjne IG minus odtworzone IG-50. Różnice w p.p. dla $n$ wspólnych wejść.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Wariant & $n$ & Comp. delete & Suff. delete & Comp. mask & Suff. mask \\
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Wariant & $n$ & $\Delta$ Comp. & $\Delta$ Suff. & $\Delta$ Comp. & $\Delta$ Suff. \\
 \midrule
 Referencja & 18 & 0,6 [0,0; 1,4] & -3,6 [-12,0; 1,3] & 4,5 [0,0; 10,4] & -0,6 [-1,4; -0,0] \\
 Zero & 18 & -6,4 [-18,6; 2,3] & -7,5 [-24,0; 10,2] & -3,1 [-12,4; 2,9] & -9,7 [-20,5; -1,1] \\

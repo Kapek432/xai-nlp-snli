@@ -1,19 +1,18 @@
 \section{Pełne krzywe wierności wyjaśnień Transformerów}\label{sec:xai-curves}
 
-Poniższe krzywe dotyczą pierwotnych konfiguracji metod, w tym IG z 50 krokami. Kontrolę zbieżności i porównania na zaakceptowanych podzbiorach przedstawiono osobno w podrozdz.~\ref{sec:ig-gpu-results}; nie zastępują one tych historycznych krzywych bez wskazania innej kohorty.
+Krzywe pokazują wyniki pierwotnego porównania, w którym IG obliczono w 50 krokach. Średnie i punktowe przedziały ufności $95\%$ wyznaczono na tych samych $250$ wejściach testowych dla wszystkich metod w danym zbiorze, przy ustalonych seedach. Wyniki po kontroli zbieżności IG podano w podrozdz.~\ref{sec:ig-gpu-results}.
 
-Krzywe pokazują średnie na 250 wspólnych wejściach testowych danego zbioru dla treningu 42 i seeda metod losowych 101. Pasma oznaczają punktowe warunkowe przedziały bootstrap 95\%. Na każdym rysunku górny rząd pokazuje usuwanie słów, a dolny maskowanie. W obu rzędach po lewej jest comp., a po prawej suff.
+Górny rząd pokazuje usuwanie słów, a dolny maskowanie. Przy progu $20\%$ comp. (po lewej) mierzy spadek prawdopodobieństwa przewidzianej klasy po zmianie wskazanych $20\%$ słów. Większy spadek oznacza wyższe comp. i przemawia za rankingiem. Suff. (po prawej) mierzy spadek po zmianie pozostałych słów. Mniejszy spadek jest korzystniejszy, bo zachowane słowa lepiej podtrzymują predykcję. Pasma pokazują przedziały ufności z bootstrapu po wejściach, a wszystkie wykresy mają tę samą skalę pionową.
 
-\newcommand{\xaiCurves}[2]{%
+\newcommand{\xaiCurves}[3]{%
   \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{prezentacje/figures/slides/#1_delete.pdf}\par
-  \includegraphics[width=\linewidth]{prezentacje/figures/slides/#1_mask.pdf}
-  \caption{#2. Usuwanie (góra) i maskowanie (dół).}
+  \includegraphics[width=\linewidth]{analysis/figures/faithfulness_#1.pdf}
+  \caption{#2, #3. Pierwotne porównanie z IG-50 na $250$ wejściach testowych. Każda krzywa dotyczy jednego treningu modelu (seed 42). Dla metod losowych użyto seeda 101.}
   \end{figure}%
 }
 
-\xaiCurves{sst2}{SST-2}
-\xaiCurves{polemo2}{PolEmo2}
-\xaiCurves{snli}{SNLI}
-\xaiCurves{cdsc_e}{CDSC-E}
+\xaiCurves{sst2}{SST-2}{DistilBERT}
+\xaiCurves{polemo2}{PolEmo2.0-IN}{HerBERT}
+\xaiCurves{snli}{SNLI}{DistilBERT}
+\xaiCurves{cdsc_e}{CDSC-E}{HerBERT}
