@@ -10,19 +10,19 @@ interface StageBadgeProps {
   className?: string
 }
 
-export function StageBadge({ stage, status, className }: StageBadgeProps) {
+export function StageBadge({ status, className }: StageBadgeProps) {
   if (status === "live") {
     return (
       <Badge variant="secondary" className={cn("gap-1", className)}>
         <CheckIcon className="size-3" />
-        Etap {stage}
+        dostępne
       </Badge>
     )
   }
   return (
     <Badge variant="outline" className={cn("gap-1 text-muted-foreground", className)}>
       <LockIcon className="size-3" />
-      Etap {stage}
+      niedostępne
     </Badge>
   )
 }

@@ -105,7 +105,7 @@ def main():
         _write_json(index_path, index)
     if len(figures) != 23:
         raise ValueError("Expected 23 paired raster/vector figures")
-    presentation = ROOT / "report/prezentacje/spotkanie3/figures" / analysis_id
+    presentation = ROOT / "report/prezentacje/figures" / analysis_id
     presentation.mkdir(parents=True, exist_ok=True)
     primary = [
         directory / name for f in figures if f["kind"] == "meeting" for name in f["paths"]

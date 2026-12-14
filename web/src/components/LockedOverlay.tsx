@@ -13,8 +13,7 @@ interface LockedOverlayProps {
 }
 
 /**
- * Renders a feature's view; while the feature is locked the view (filled with
- * sample data) is blurred and covered with "available in stage X".
+ * Renders a feature's view; while locked, blurs sample content and shows a notice.
  */
 export function LockedOverlay({ featureId, children, className, title }: LockedOverlayProps) {
   const feature = useFeature(featureId)
@@ -39,7 +38,7 @@ export function LockedOverlay({ featureId, children, className, title }: LockedO
             <LockIcon className="size-5 text-muted-foreground" />
           </div>
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Dostępne w Etapie {feature.stage}
+            Funkcja niedostępna
           </p>
           <p className="mt-1 font-heading text-base font-semibold">{title ?? feature.title}</p>
           {!title && <p className="mt-1 text-sm text-muted-foreground">{feature.description}</p>}

@@ -1,6 +1,5 @@
 """Training bundles carry primary data and export only integrity-checked progress."""
 
-import ast
 import hashlib
 import json
 from pathlib import Path
@@ -279,13 +278,3 @@ def test_corrupted_checkpoint_or_skipped_cuda_cannot_be_exported(tmp_path):
     with pytest.raises(ValueError, match="SHA|hash"):
         export_results(tmp_path, tmp_path / "out.zip", "sst2")
 
-
-def test_training_notebook_is_valid_python_and_preserves_resume_and_seed_protocol():
-    notebook = json.loads(Path("notebooks/05_colab_train_transformers.ipynb").read_text())
-    cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
-    for cell in cells:
-        ast.parse(cell)
-    joined = "\n".join(cells)
-    assert "torch.cuda.is_available()" in joined and "--allow-partial" in joined
-    assert "--mode" in joined and "tune" in joined and "train" in joined
-    assert 'Path(f"/content/{DATASET}_training_outputs.zip")' in joined

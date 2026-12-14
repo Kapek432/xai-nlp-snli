@@ -8,7 +8,7 @@ from common.config import PROJECT_ROOT
 
 def test_drive_notebook_parses_and_checkpoints_each_completed_job():
     """Require a single automatic runner with Drive restore and job boundaries."""
-    path = PROJECT_ROOT / "notebooks/09_colab_xai_drive_resume.ipynb"
+    path = PROJECT_ROOT / "notebooks/colab_xai_drive_resume.ipynb"
     notebook = json.loads(path.read_text())
     assert notebook["nbformat"] == 4
     roles = {

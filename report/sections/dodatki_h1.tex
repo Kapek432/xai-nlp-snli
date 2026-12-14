@@ -1,15 +1,35 @@
 % Generated from results/transformer_ig_test_ablations.json.
 \clearpage
-\section{Pełne wyniki ablacji IG na teście}\label{sec:appendix-h1-full}
+\section{Pierwotne wyniki ablacji IG na teście}\label{sec:appendix-h1-full}
 
-Porównanie obejmuje 11 ustawień na niezależnych od walidacji próbach testowych zbalansowanych według klas. Używamy po osiem wejść na klasę oraz jednego checkpointu z seedem 42 na zbiór. Referencja wykorzystuje punkt odniesienia PAD, logit, 50 kroków, sumowanie wymiarów embeddingu i sumowanie podsłów. Każdy wariant zmienia jedną z tych decyzji. „Maksimum podsłów” wybiera najsilniejszy wkład podsłowa ze znakiem. „Najsilniejszy wymiar” wybiera najsilniejszą składową wektora IG tokenu ze znakiem przed zsumowaniem podsłów.
+Badamy jedenaście ustawień IG na niezależnej próbie testowej, po osiem wejść na klasę i jeden trening na zbiór (seed 42). Ustawienie odniesienia to PAD, logit, $50$ kroków oraz sumowanie wkładów wymiarów embeddingu i podsłów. Każdy wariant zmienia jedno ustawienie. Maksimum podsłów wybiera wkład podsłowa o największej wartości bezwzględnej, z jego znakiem. Wybór najsilniejszego wymiaru stosuje tę samą zasadę do wymiarów embeddingu przed zsumowaniem wkładów podsłów.
 
-W tabelach podajemy różnicę wariant minus referencja, w p.p., przy progu 20\% słów. Dodatnia różnica comp. oznacza większy spadek prawdopodobieństwa po usunięciu lub zamaskowaniu ważnych słów. Ujemna różnica suff. oznacza mniejszy spadek po zachowaniu ważnych słów. Nawiasy zawierają punktowe przedziały 95\% z 1000 replik sparowanego bootstrapu po wejściach, bez korekty wielokrotnych porównań. Wszystkie oszacowania opisują ustalony checkpoint i badaną próbę.
+Przy progu $20\%$ słów podajemy różnice wariant minus ustawienie odniesienia w p.p. Wyższe comp. i niższe suff. przemawiają za wariantem. Punktowe przedziały $95\%$ pochodzą z $1000$ sparowanych losowań wejść z powtórzeniami, przy ustalonych wagach i bez korekty za wielokrotne porównania. Po zaokrągleniu mała różnica może wyglądać jak $0{,}0$. Dane pochodzą z \path{results/transformer_ig_test_ablations.json}.
 
-Źródłem tabel jest zapisane podsumowanie \path{results/transformer_ig_test_ablations.json}. Każda komórka odpowiada zapisanemu kontrastowi względem referencji. Zaokrąglamy do 0,1 p.p.; zapis 0,0 może oznaczać niewielką niezerową różnicę.
+\subsection{Wpływ redukcji wymiarów}
+
+Na PolEmo2.0-IN po zastąpieniu sumy wkładów najsilniejszym wymiarem comp. przy usuwaniu spadło z $48{,}5$ do $8{,}1$~p.p. Różnica w tabeli wynosi więc $-40{,}4$~p.p.
+
+\begin{table}[H]
+\centering\small
+\caption{Pierwotne IG-50, $96$ wejść. Najsilniejszy wymiar minus suma, w p.p. Kolumna „Zmiana słów” podaje, w ilu wejściach zmienił się zestaw najważniejszych $20\%$ słów.}
+\label{tab:embedding-reduction-test}
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Usuwanie} & \multicolumn{2}{c}{Maskowanie} \\
+Zbiór & Zmiana słów & Comp. & Suff. & Comp. & Suff. \\
+\midrule
+SST-2 & 15/16 & $-24{,}1$ & $+27{,}9$ & $-21{,}4$ & $+27{,}5$ \\
+SNLI & 23/24 & $-22{,}7$ & $+5{,}2$ & $-22{,}5$ & $-0{,}4$ \\
+PolEmo2.0-IN & 32/32 & $-40{,}4$ & $+24{,}6$ & $-41{,}4$ & $+26{,}1$ \\
+CDSC-E & 24/24 & $-33{,}4$ & $+42{,}2$ & $-35{,}0$ & $+33{,}8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Błąd zupełności dla wszystkich ustawień}
 
-Błąd jest średnią bezwzględnej różnicy między sumą pełnych wkładów IG a zmianą wyjaśnianego wyniku klasy. Dla wariantu „Prawdopodobieństwo” dotyczy skali prawdopodobieństwa, a dla pozostałych wariantów skali logitu. Warianty agregacji podsłów i redukcji wymiarów korzystają z tego samego pełnego tensora IG, więc nie zmieniają tej kontroli.
+Błąd mierzymy przed łączeniem wkładów, jako bezwzględną różnicę między ich sumą a zmianą wyjścia modelu. Na SST-2 zwiększenie budżetu z $50$ do $128$ kroków zmniejszyło średni błąd z $0{,}0260$ do $0{,}0050$ logitu. Comp. przy usuwaniu pozostało takie samo, więc dokładniejsze całkowanie dało tu ten sam wynik oceny wierności.
 
 \begin{table}[H]
 \centering\small
@@ -18,17 +38,20 @@ Błąd jest średnią bezwzględnej różnicy między sumą pełnych wkładów I
 \toprule
 Wariant & SST-2 & SNLI & PolEmo2.0-IN & CDSC-E \\
 \midrule
+\multicolumn{5}{@{}l}{\emph{Błąd w skali logitu}} \\
 Referencja & 0,0260 & 0,1513 & 1,7255 & 1,2963 \\
 Punkt odniesienia: zero & 0,0096 & 0,1190 & 1,9290 & 1,9678 \\
 Średni embedding & 0,0245 & 0,0591 & 0,5108 & 0,1091 \\
 Średnia podsłów & 0,0260 & 0,1513 & 1,7255 & 1,2963 \\
 Maksimum podsłów & 0,0260 & 0,1513 & 1,7255 & 1,2963 \\
-Prawdopodobieństwo & 0,0223 & 0,1528 & 0,5052 & 0,3261 \\
 16 kroków & 0,2364 & 1,0955 & 5,3045 & 3,7251 \\
 32 kroki & 0,0539 & 0,2501 & 3,6353 & 2,9231 \\
 64 kroki & 0,0116 & 0,0945 & 1,1661 & 0,8712 \\
 128 kroków & 0,0050 & 0,0223 & 0,2290 & 0,3719 \\
 Najsilniejszy wymiar & 0,0260 & 0,1513 & 1,7255 & 1,2963 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Błąd w skali prawdopodobieństwa}} \\
+Prawdopodobieństwo & 0,0223 & 0,1528 & 0,5052 & 0,3261 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -39,7 +62,7 @@ Najsilniejszy wymiar & 0,0260 & 0,1513 & 1,7255 & 1,2963 \\
 Próba testowa obejmuje 16 wejść.
 \begin{table}[H]
 \centering\small
-\caption{SST-2 / DistilBERT. Usuwanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{SST-2 / DistilBERT. Usuwanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 54,1, suff. 4,8.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -58,11 +81,10 @@ Najsilniejszy wymiar & -24,1 [-49,4; 0,9] & 27,9 [3,1; 51,8] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 54,1 p.p.; suff. 4,8 p.p.
 
 \begin{table}[H]
 \centering\small
-\caption{SST-2 / DistilBERT. Maskowanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{SST-2 / DistilBERT. Maskowanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 51,9, suff. 4,5.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -81,7 +103,6 @@ Najsilniejszy wymiar & -21,4 [-44,0; 0,5] & 27,5 [3,2; 51,7] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 51,9 p.p.; suff. 4,5 p.p.
 
 \clearpage
 \subsection{SNLI / DistilBERT}
@@ -89,7 +110,7 @@ Najsilniejszy wymiar & -21,4 [-44,0; 0,5] & 27,5 [3,2; 51,7] \\
 Próba testowa obejmuje 24 wejść.
 \begin{table}[H]
 \centering\small
-\caption{SNLI / DistilBERT. Usuwanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{SNLI / DistilBERT. Usuwanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 66,8, suff. 47,0.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -108,11 +129,10 @@ Najsilniejszy wymiar & -22,7 [-45,1; 0,9] & 5,2 [-16,2; 28,1] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 66,8 p.p.; suff. 47,0 p.p.
 
 \begin{table}[H]
 \centering\small
-\caption{SNLI / DistilBERT. Maskowanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{SNLI / DistilBERT. Maskowanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 63,0, suff. 42,6.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -131,7 +151,6 @@ Najsilniejszy wymiar & -22,5 [-46,8; -0,7] & -0,4 [-16,0; 14,2] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 63,0 p.p.; suff. 42,6 p.p.
 
 \clearpage
 \subsection{PolEmo2.0-IN / HerBERT}
@@ -139,7 +158,7 @@ Najsilniejszy wymiar & -22,5 [-46,8; -0,7] & -0,4 [-16,0; 14,2] \\
 Próba testowa obejmuje 32 wejść.
 \begin{table}[H]
 \centering\small
-\caption{PolEmo2.0-IN / HerBERT. Usuwanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{PolEmo2.0-IN / HerBERT. Usuwanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 48,5, suff. 11,9.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -158,11 +177,10 @@ Najsilniejszy wymiar & -40,4 [-56,1; -25,3] & 24,6 [10,8; 40,2] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 48,5 p.p.; suff. 11,9 p.p.
 
 \begin{table}[H]
 \centering\small
-\caption{PolEmo2.0-IN / HerBERT. Maskowanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{PolEmo2.0-IN / HerBERT. Maskowanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 45,0, suff. 20,3.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -181,7 +199,6 @@ Najsilniejszy wymiar & -41,4 [-57,3; -25,2] & 26,1 [12,8; 40,6] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 45,0 p.p.; suff. 20,3 p.p.
 
 \clearpage
 \subsection{CDSC-E / HerBERT}
@@ -189,7 +206,7 @@ Najsilniejszy wymiar & -41,4 [-57,3; -25,2] & 26,1 [12,8; 40,6] \\
 Próba testowa obejmuje 24 wejść.
 \begin{table}[H]
 \centering\small
-\caption{CDSC-E / HerBERT. Usuwanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{CDSC-E / HerBERT. Usuwanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 67,3, suff. 20,4.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -208,11 +225,10 @@ Najsilniejszy wymiar & -33,4 [-54,1; -14,1] & 42,2 [25,6; 59,3] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 67,3 p.p.; suff. 20,4 p.p.
 
 \begin{table}[H]
 \centering\small
-\caption{CDSC-E / HerBERT. Maskowanie przy progu 20\%. Różnice względem referencji w p.p.}
+\caption{CDSC-E / HerBERT. Maskowanie przy progu 20\%. Różnice w p.p. Comp. odniesienia 62,7, suff. 33,8.}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Wariant & $\Delta$ Comp. [95\% PU] & $\Delta$ Suff. [95\% PU] \\
@@ -231,4 +247,3 @@ Najsilniejszy wymiar & -35,0 [-57,8; -14,3] & 33,8 [16,8; 51,2] \\
 \bottomrule
 \end{tabular}
 \end{table}
-Średnie referencji: comp. 62,7 p.p.; suff. 33,8 p.p.

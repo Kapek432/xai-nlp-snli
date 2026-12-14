@@ -9,7 +9,7 @@ Liczba wejść zależy od celu eksperymentu. Jakość predykcji mierzymy na peł
 \label{tab:appendix-cohorts-main}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}
 \toprule
-Eksperyment & Split i liczebność & Modele i powtórzenia \\
+Eksperyment & Podział i liczebność & Modele i powtórzenia \\
 \midrule
 Jakość predykcji & Test: 872 / 9824 / 722 / 1000 & TF-IDF, BiLSTM i Transformery. Rozszerzone warianty: trzy treningi, seedy 42/43/44. \\
 Pierwotna wierność Transformerów & Test: 250 na zbiór & DistilBERT dla EN, HerBERT dla PL; trzy seedy treningu i trzy seedy metod losowych (101/102/103). \\
@@ -41,49 +41,96 @@ Pierwotne H1 & Walidacja: pilotaż po dwa wejścia na klasę (24 łącznie), nas
 \clearpage
 \subsection{Próby po kontroli zbieżności Transformerów}
 
-Poniższe liczebności uzupełniają historyczne kohorty; nie zastępują ich bez wskazania kryterium selekcji. Każdy kontrast stosuje identyczne ID po obu stronach. Powtórne użycie tego samego tekstu w checkpointach nie tworzy niezależnych obserwacji.
+Warunek to obliczenie IG dla danego wejścia, zestawu wag i ustawienia. To samo wejście można więc policzyć w kilku warunkach. W każdym porównaniu obie strony obejmują te same wejścia.
 
 \begin{table}[H]
 \centering\small
-\caption{Wykonane kontrole i porównania na zaakceptowanych podzbiorach.}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\caption{Liczebności przed kontrolą zbieżności IG, po akceptacji i w porównaniach.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
 \toprule
-Eksperyment & Zakres po selekcji \\
+Eksperyment & Próba początkowa & Po kontroli zbieżności & Próba do porównania \\
 \midrule
-Główna kontrola IG & Cztery zbiory, trzy checkpointy, dwie skale, po 250 wejść: 6000 warunków. Akceptacja 2365/3000 logitów i 2023/3000 prawdopodobieństw; przecięcie skal 1937 przypadków checkpoint--wejście. \\
-H1 & Te same 96 testowych wejść, siedem ustawień, checkpointy 42: 672 warunki, 527 zaakceptowanych. Referencja: 16/16 SST-2, 23/24 SNLI, 15/32 PolEmo2 i 18/24 CDSC-E. Poszczególne kontrasty mają własne przecięcia akceptacji. \\
-H2 & SST-2: 249/244/249 wejść; SNLI: 234/244/228, dla checkpointów 42/43/44. Porównanie surowej uwagi i rollout z nowym logitem IG oraz ze starym IG na tych samych ID. \\
-e-SNLI & 197 par historycznie dopasowanych i poprawnie sklasyfikowanych z zaakceptowanym nowym IG logitu, checkpoint 42. Z pierwotnych 212 par odrzucono 15; wszystkie metody porównano na wspólnych 197. \\
-H4 z nowym IG & SNLI 234 i CDSC-E 218 zaakceptowanych par, checkpoint 42. Historyczne podmiany oraz wspólne ID starego i nowego IG; kontrola długości i klasy. \\
+Główna kontrola IG & 6000 warunków (4 zbiory, 250 wejść na zbiór, po 3 treningi, 2 skale wyjścia). & 2365 z 3000 obliczeń dla logitu, 2023 z 3000 dla prawdopodobieństwa. & Do porównania skal użyto 1937 par (model, wejście) z akceptacją w obu skalach. \\[2pt]
+H1 & 96 wejść testowych i 7 ustawień (672 warunki, seed treningu 42). & 527 warunków. Dla ustawienia odniesienia odpowiednio 16/16, 23/24, 15/32 i 18/24. & W każdym kontraście tylko wejścia z akceptacją obu porównywanych ustawień. \\[2pt]
+H2 & Po 250 wejść SST-2 i SNLI dla seedów treningu 42/43/44. & SST-2: 249/244/249. SNLI: 234/244/228. & Te same wejścia dla surowej uwagi i rollout oraz obu wersji IG dla logitu. \\[2pt]
+e-SNLI & 250 par SNLI, z czego 212 dopasowano i poprawnie sklasyfikowano (seed 42). & 197 par z zaakceptowanym IG dla logitu. & 197 wspólnych par dla wszystkich metod. \\[2pt]
+H4 z nowym IG & Po 250 par z SNLI i CDSC-E (seed treningu 42). & 234 pary SNLI i 218 par CDSC-E dla IG z logitem. & Te same pary i podmiany przesłanek dla obu wersji IG, z kontrolą długości i klasy. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Liczebności H1 dla ustawienia odniesienia podano w kolejności SST-2, SNLI, PolEmo2.0-IN i CDSC-E. Dokładne liczebności poszczególnych kontrastów zawiera dodatek~\ref{sec:appendix-h1-converged}.
+
+\subsection{Pierwotne porównanie uwagi z IG-50}
+
+Wyniki dotyczą pełnych prób pierwotnej analizy H2. Porównanie obu wersji IG na wspólnych zaakceptowanych wejściach opisano w podrozdz.~\ref{sec:ig-h2-historical}.
+
+\begin{table}[H]
+\centering\small
+\caption{Pierwotne IG-50. Średnia korelacja rang Spearmana z IG ze znakiem dla pełnego rankingu. $\Delta$ oznacza rollout minus surowa uwaga. Każdy wiersz obejmuje $250$ tych samych wejść w obrębie zbioru.}\label{tab:h2-attention}
+\begin{tabular}{lrrrrl}
+\toprule
+Zbiór & Seed & Surowa uwaga & Rollout & $\Delta$ & Przedział 95\% dla $\Delta$ \\
+\midrule
+SST-2 & 42 & 0,180 & 0,173 & $-0{,}008$ & $[-0{,}049;\;0{,}031]$ \\
+SST-2 & 43 & 0,237 & 0,201 & $-0{,}035$ & $[-0{,}078;\;0{,}004]$ \\
+SST-2 & 44 & 0,292 & 0,175 & $-0{,}117$ & $[-0{,}156;\;-0{,}081]$ \\
+SNLI  & 42 & 0,086 & 0,115 & $+0{,}029$ & $[0{,}005;\;0{,}052]$ \\
+SNLI  & 43 & 0,135 & 0,122 & $-0{,}012$ & $[-0{,}044;\;0{,}020]$ \\
+SNLI  & 44 & 0,134 & 0,127 & $-0{,}007$ & $[-0{,}037;\;0{,}023]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Wybieramy po $20\%$ najważniejszych słów. Indeks Jaccarda to udział słów wskazanych przez obie metody wśród słów wskazanych przez co najmniej jedną z nich. Między rollout a IG-50 ze znakiem średnio wynosił od $0{,}226$ do $0{,}246$. Rollout osiągnął wyższą średnią niż surowa uwaga tylko na SNLI przy seedzie 42. Dla IG-50 według bezwzględnej siły wkładu różnica średnich korelacji Spearmana wynosiła od $0{,}062$ do $0{,}076$ na SNLI i od $-0{,}121$ do $-0{,}012$ na SST-2.
+
+\clearpage
+\subsection{Weryfikacja przeliczeń IG}\label{sec:appendix-ig-verification}
+
+\paragraph{Ablacje ustawień IG (H1).} Na każdym poziomie obliczeń zapisano pełne wektory atrybucji słów. Po imporcie z tych wektorów ponownie wyznaczono miary użyte do akceptacji. Przy odtworzeniu IG-50 i progu $20\%$ zestawy słów zgadzały się z pierwotnymi we wszystkich konfiguracjach. Największa różnica w comp. lub suff. wyniosła $0{,}0013$~p.p.
+
+Przy diagnostycznym progu $10\%$, w jednym przykładzie PolEmo2.0-IN i przy wyborze najsilniejszego wymiaru, dwie atrybucje różniły się na GPU o około $2{,}7\cdot10^{-8}$ i zamieniły się kolejnością na granicy wyboru. Powtórzenie na CPU odtworzyło pierwotny zestaw słów. Zmiana zestawu dała różnicę w comp. lub suff. sięgającą $33{,}10$~p.p. To przykład wrażliwości rankingu na precyzję obliczeń, gdy dwa słowa mają niemal ten sam wynik. Główne porównania H1 korzystają z progu $20\%$ i odtwarzają IG-50 w tym samym przebiegu GPU.
+
+\paragraph{Przeliczenie IG na głównej próbie.} Sprawdzono sumy kontrolne, zgodność paczki z jej plikami odniesienia, kompletność prób, obliczenie błędu zupełności i zastosowanie reguły akceptacji. Odtworzone metryki IG-50 zgadzały się dokładnie z pierwotnymi dla wszystkich modeli. Dla poziomów pośrednich zapisano maksymalne zmiany wektora atrybucji i zgodność zestawów najważniejszych słów. Ich weryfikacja polegała na sprawdzeniu spójności zapisanych wartości, ponieważ pełne wektory pośrednie nie były dostępne. W archiwum zachowano końcowe atrybucje i przypadki odrzucone przez kontrolę.
+
+\subsection{Audyt zdań źródłowych SST-2}\label{sec:appendix-sst2-audit}
+
+Dopasowaliśmy teksty z lokalnych podziałów do pełnych zdań i fraz z poddrzew SST, po normalizacji nawiasów, wielkości liter i białych znaków. W czasie audytu oficjalne archiwum Stanford było niedostępne, więc użyliśmy kopii AllenNLP. Wyniki i sumy kontrolne zapisano w \path{results/sst2_source_audit.json}.
+
+Frazy z lokalnego treningu i walidacji pasowały do $5204$ wspólnych drzew oryginalnego zbioru treningowego. Dla $3821$ drzew każda z tych dwóch części zawierała co najmniej jedną frazę, która pasowała tylko do tego drzewa w całej kopii. Bez dopasowania pozostało $222$ fraz treningowych i $17$ walidacyjnych. Rozdzielenie podziałów według zdań źródłowych wymagałoby ponownego strojenia i treningu modeli SST-2.
+
+Wszystkie $872$ wejścia lokalnego testu odpowiadały pełnym zdaniom oryginalnego podziału \texttt{dev}. W sprawdzonej kopii żadne z tych wejść nie pasowało do drzewa ani poddrzewa z oryginalnego \texttt{train}.
+
 \clearpage
 \section{Konfiguracja metod wyjaśniania}\label{sec:appendix-xai-settings}
 
-Tabela~\ref{tab:appendix-xai-settings} opisuje pierwotne porównanie XAI Transformerów z IG-50. Oddzielne kontrole zbieżności i ich kohorty opisano powyżej oraz w metodologii. Wszystkie metody wyjaśniają ten sam widoczny fragment wejścia dla ustalonego checkpointu. W NLI obejmuje on oba zdania. Pozycje specjalne pomijamy przy budowie rankingu słów.
+W pierwotnym porównaniu wszystkie metody szeregują te same widoczne słowa. W NLI pula obejmuje przesłankę i hipotezę. Pozycje specjalne pomijamy.
 
 \begin{table}[H]
 \centering\small
 \caption{Ustawienia metod w głównym porównaniu Transformerów.}
 \label{tab:appendix-xai-settings}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.66\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
 \toprule
-Metoda & Konfiguracja \\
+Metoda & Podstawa rankingu & Konfiguracja \\
 \midrule
-Integrated Gradients & Captum, 50 kroków reguły punktu środkowego, wynik klasy w skali logitu. Punkt odniesienia PAD na pozycjach treści; tokeny specjalne i maska uwagi pozostają ustalone. Sumowanie wymiarów embeddingu oraz wkładów podsłów danego słowa. \\
-Gradient $\times$ wejście & Gradient logitu pierwotnie przewidzianej klasy razy embedding wejścia; sumowanie wkładów do poziomu słów. \\
-Okluzja & Usunięcie pojedynczego wystąpienia słowa i pomiar spadku prawdopodobieństwa pierwotnej klasy. W diagnostyce BiLSTM B badano również okluzję z maskowaniem. \\
-LIME & 500 perturbacji przez usuwanie słów, szerokość jądra 25, regularyzacja Ridge $\alpha=1$. Wszystkie widoczne wystąpienia słów, bez selekcji cech. Seedy 101/102/103. \\
-SHAP & PermutationExplainer, budżet 2049 ewaluacji, perturbacje przez usuwanie słów; seedy 101/102/103. \\
-Attention rollout & Średnia uwaga po głowach, połączenia resztkowe i złożenie macierzy przez warstwy. Odczyt z pozycji klasyfikacyjnej; suma do poziomu słów. \\
-Ranking losowy & Seedy 101/102/103. Wspólna pula widocznych wystąpień słów i te same progi wyboru co dla pozostałych metod. \\
-Wkłady liniowe & Dla TF-IDF z regresją logistyczną dokładne $w_i x_i$ w skali logitu; osobne kodowanie cech obu segmentów NLI. \\
+Integrated Gradients & Logit & Captum, 50 kroków metodą punktu środkowego. Punkt odniesienia PAD na pozycjach treści. Zachowujemy tokeny specjalne i maskę uwagi. Sumujemy wkłady wymiarów embeddingu i podsłów. \\[2pt]
+Gradient $\times$ wejście & Logit & Iloczyn gradientu i embeddingu wejścia. Sumujemy wkłady do poziomu słów. \\[2pt]
+Okluzja & Prawdopodobieństwo & Spadek po usunięciu pojedynczego wystąpienia słowa. \\[2pt]
+LIME & Prawdopodobieństwo & 500 próbek, w tym oryginalny tekst, perturbacja przez usuwanie słów. Szerokość jądra 25, Ridge z $\alpha=1$, bez selekcji cech. Seedy 101/102/103. \\[2pt]
+SHAP & Prawdopodobieństwo & \texttt{PermutationExplainer}, budżet 2049 ewaluacji. Nieobecne słowa usuwamy. Tło to zerowy wektor obecności. Seedy 101/102/103. \\[2pt]
+Attention rollout & Uwaga niezależna od klasy & Uwaga uśredniona po głowach, połączenia resztkowe i złożenie macierzy przez warstwy. Odczyt z pozycji klasyfikacyjnej i sumowanie do poziomu słów. \\[2pt]
+Ranking losowy & Losowanie & Seedy 101/102/103. Ta sama pula widocznych słów i te same progi wyboru. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Wspólna ocena wierności.} Dla oryginalnego wejścia ustalamy przewidzianą klasę. Słowa szeregujemy według atrybucji ze znakiem i wybieramy czołowe 1, 5, 10, 20 lub 50\% widocznych wystąpień, z zaokrągleniem liczby pozycji w górę. Rankingi oceniamy przez usuwanie oraz maskowanie. Comprehensiveness mierzy spadek prawdopodobieństwa po zmianie wskazanych słów, a sufficiency po zmianie reszty wejścia. Ujemne różnice zachowujemy. Punktowe przedziały 95\% dla Transformerów korzystają z 1000 replik bootstrapu po wejściach.
+\paragraph{Budowa rankingu.} Metody zależne od klasy wyjaśniają klasę przewidzianą na pełnym wejściu. Okluzja wyznacza ważność przez usuwanie słów po jednym. Słowa szeregujemy malejąco według atrybucji ze znakiem. Wybieramy $1$, $5$, $10$, $20$ lub $50\%$ widocznych wystąpień, zaokrąglając ich liczbę w górę.
 
-\paragraph{Osobne ustawienia diagnostyczne.} Adaptacyjne IG dla BiLSTM korzysta z float64 i kontroli opisanych w metodologii. W diagnostyce B wymagamy na dwóch kolejnych poziomach błędu zupełności najwyżej 0,01 logitu i maksymalnej zmiany atrybucji słowa najwyżej 0,001. Drabina Gaussa obejmuje 256/512/1024/2048/4096 punktów, z limitem 180 sekund na przypadek. Kontrola zgodności własnego IG z Captum dotyczy 256 punktów Gaussa. Historyczne ablacje H1 zmieniają po jednym ustawieniu względem PAD, logitu, 50 kroków i sumowania. Nowe H1 zachowuje te same wejścia i checkpointy, kontrolując osobno zbieżność siedmiu konfiguracji. Porównanie uwagi z IG w H2 obejmuje też ranking według wartości bezwzględnych wkładów. Dokładne historyczne wyniki H1 zawiera dodatek~\ref{sec:appendix-h1-full}, a kontrasty po kontroli zbieżności dodatek~\ref{sec:appendix-h1-converged}.
+\paragraph{Ocena gotowego rankingu.} Każdy ranking oceniamy przez usuwanie i przez maskowanie. Comp. mierzy spadek prawdopodobieństwa pierwotnej klasy po zmianie wskazanych słów, a suff. po zmianie reszty wejścia. Zachowujemy ujemne różnice. Punktowe przedziały $95\%$ dla transformerów pochodzą z $1000$ losowań wejść z powtórzeniami.
+
+\paragraph{TF-IDF i BiLSTM.} W regresji logistycznej wkłady cech TF-IDF to $w_i x_i$ w skali logitu. Cechy przesłanki i hipotezy kodujemy osobno. W diagnostyce BiLSTM B badamy też okluzję z maskowaniem. Adaptacyjne IG liczymy w \texttt{float64} dla $256$, $512$, $1024$, $2048$ lub $4096$ punktów Gaussa, z limitem $180$ sekund na przypadek. Wymagamy błędu zupełności do $0{,}01$ logitu na dwóch kolejnych poziomach i maksymalnej zmiany atrybucji tokenu do $0{,}001$ między nimi. Zgodność z Captum sprawdzamy przy $256$ punktach.
+
+\paragraph{Ablacje IG i zgodność z uwagą.} W H1 zmieniamy po jednym ustawieniu IG. Pierwotne wyniki zawiera dodatek~\ref{sec:appendix-h1-full}, a porównanie siedmiu ustawień po kontroli zbieżności na tych samych wejściach i wagach dodatek~\ref{sec:appendix-h1-converged}. W H2 badamy też zgodność uwagi z rankingiem według bezwzględnej siły wkładu IG.
+
+\paragraph{Pliki testowe.} Testy z podrozdz.~\ref{sec:wyniki-testy-xai} znajdują się w \mbox{\path{tests/test_ig_diagnostics.py}} dla IG, \mbox{\path{tests/test_lime_expl.py}} dla LIME i \mbox{\path{tests/test_shap_expl.py}} dla SHAP.

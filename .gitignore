@@ -58,7 +58,3 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
 report/main.pdf
-
-# AI agents
-docs/superpowers/**
-!docs/superpowers/.gitkeep

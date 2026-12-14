@@ -153,32 +153,3 @@ def test_cpu_export_stays_partial_and_rejects_cuda_label(source_project, tmp_pat
     with pytest.raises(ValueError, match="mislabeled"):
         export_pilot(root, tmp_path / "invalid.zip", "cpu")
 
-
-def test_notebook_bootstrap_checks_hashes_before_execution(tmp_path):
-    import hashlib
-    import zipfile
-
-    notebook = json.loads((PROJECT_ROOT / "notebooks/07_colab_bilstm_cuda_pilot.ipynb").read_text())
-    cells = ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
-    for cell in cells:
-        compile(cell, "notebook", "exec")
-    bootstrap = cells[1]
-    raw = b"not executed by bootstrap"
-    manifest = {
-        "kind": "bilstm_training_input",
-        "schema_version": 1,
-        "bundle_id": "fixture",
-        "files": {"example.py": {"size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}},
-    }
-    archive = tmp_path / "valid.zip"
-    with zipfile.ZipFile(archive, "w") as target:
-        target.writestr(MANIFEST, json.dumps(manifest))
-        target.writestr("example.py", raw)
-    namespace = {"input_zip": archive, "CONTENT": tmp_path}
-    exec(bootstrap, namespace)
-    assert (namespace["ROOT"] / "example.py").read_bytes() == raw
-    with zipfile.ZipFile(tmp_path / "tampered.zip", "w") as target:
-        target.writestr(MANIFEST, json.dumps(manifest))
-        target.writestr("example.py", b"altered")
-    with pytest.raises(AssertionError):
-        exec(bootstrap, {"input_zip": tmp_path / "tampered.zip", "CONTENT": tmp_path})

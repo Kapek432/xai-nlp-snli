@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "report/prezentacje/spotkanie3"
+DEST = ROOT / "report/prezentacje"
 DATASETS = ["sst2", "snli", "polemo2", "cdsc_e"]
 NAMES = {"sst2": "SST-2", "snli": "SNLI", "polemo2": "PolEmo2-IN", "cdsc_e": "CDSC-E"}
 METRIC_FILES = [

@@ -1,12 +1,11 @@
 # XAI w NLP - porównanie metod i artefakty NLI
 
-Projekt ze Studia Projektowego bada lokalne wyjaśnienia modeli NLP w dwóch zadaniach. Sentyment oceniamy na angielskim SST-2 i polskim PolEmo2.0-IN, a rozpoznawanie wynikania tekstowego (NLI) na angielskim SNLI i polskim CDSC-E. e-SNLI służy do osobnego porównania wyjaśnień z zaznaczeniami ludzi.
+Projekt w ramach przedmiotu Studio Projektowe - bada lokalne wyjaśnienia modeli NLP w dwóch zadaniach. Sentyment oceniamy na angielskim SST-2 i polskim PolEmo2.0-IN, a rozpoznawanie wynikania tekstowego (NLI) na angielskim SNLI i polskim CDSC-E. e-SNLI służy do osobnego porównania wyjaśnień z zaznaczeniami ludzi.
 
 Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz Transformery DistilBERT i HerBERT. W NLI BiLSTM A koduje parę jako jeden ciąg, a BiLSTM B koduje przesłankę i hipotezę osobno tym samym enkoderem. Badane metody XAI to Integrated Gradients (IG), gradient × wejście, okluzja, LIME, SHAP i attention rollout, z losowym rankingiem jako kontrolą. Dostępność metod zależy od modelu.
 
 - [Raport końcowy LaTeX](report/main.tex) i [wnioski dla RQ1-RQ4 oraz H1-H4](report/sections/wnioski.tex)
-- [Prezentacja na spotkanie 4](report/prezentacje/spotkanie4/spotkanie4.pdf) i [plan mówienia](report/prezentacje/spotkanie4/Spotkanie4%20-%20plan%20m%C3%B3wienia.md)
-- [Dokumentacja eksperymentów i komendy odtwarzania](docs/Spotkanie4%20-%20start%20ewaluacji.md)
+- [Odtwarzanie eksperymentów](docs/REPRODUCTION.md)
 
 Raport PDF powstaje lokalnie z aktualnych źródeł. Po zmianach w raporcie uruchom z katalogu projektu `cd report && tectonic main.tex`, a następnie otwórz `report/main.pdf` z głównego katalogu projektu.
 
@@ -66,13 +65,12 @@ Po imporcie uruchom backend i frontend zgodnie z wcześniejszą instrukcją. Mod
 
 W Git są kod, konfiguracja, podsumowania, eksporty aplikacji i wybrane wykresy. Przetworzone dane, wagi oraz pełne historie treningów i ewaluacji są w lokalnych katalogach `data/processed/`, `models/`, `results/experiments/` i `results/large/`. Do odtworzenia raportowanych wyników przywróć wersje danych i artefaktów z odpowiadających im archiwów. Odtworzenie plików przez ponowny trening tworzy nowy przebieg.
 
-- **Dane i modele bazowe.** [Instrukcja EN](docs/Sprint1%20-%20uruchomienie.md) obejmuje SST-2, SNLI i trening baseline'ów. [Instrukcja PL](docs/PL%20-%20przygotowanie%20danych.md) opisuje przypięte rewizje PolEmo2.0-IN i CDSC-E oraz kierunek par CDSC-E. W SST-2 podział grupuje identyczne teksty. Wykonany audyt pochodzenia fraz wykazał wspólne zdania źródłowe train/val; szczegóły i ograniczenia opisują kontrole metodologiczne poniżej.
-- **BiLSTM i Transformery.** [Trening i odbiór BiLSTM](docs/Etap3%20-%20trwaly%20postep%20treningow%20BiLSTM.md) oraz [trening i odbiór Transformerów](docs/Etap3%20-%20trening%20transformerow%20Colab.md) opisują archiwa wag i dowody importu. Dla demonstracji przywróć checkpointy do ścieżek z rejestru `app.models`.
-- **Wyniki XAI.** [Instrukcja ewaluacji i wznawiania na Colabie](docs/Etap3%20-%20ewaluacja%20XAI%20Colab.md) opisuje paczki i [notebook 09](notebooks/09_colab_xai_drive_resume.ipynb). Do analiz lokalnych potrzebne są wersjonowane próby `data/processed/xai/full_v1/<dataset>` i publikacje XAI w układzie wskazanym przez `results/*_xai_import_verification.json`.
+Indeks: [docs/REPRODUCTION.md](docs/REPRODUCTION.md). Dane i trening od zera: [docs/DATA.md](docs/DATA.md).
 
-Notebook [prototypu SST-2](notebooks/00_prototype.ipynb) pokazuje krótką demonstrację Captum IG i LIME. Starsze wyniki i ich odtwarzanie opisują [materiały EN](docs/Sprint1%20-%20uruchomienie.md#odtwarzalność-i-interpretacja-wyników) i [analizy PL](docs/PL%20-%20analizy.md). Kolejne etapy dokumentuje [plan realizacji](docs/Plan%20realizacji.md).
+- **Modele.** Checkpointy w `app.models` (`configs/config.yaml`); paczka UI: `export_ui_assets` / `import_ui_assets`.
+- **XAI.** Rejestry `results/{dataset}_xai_import_verification.json`. Colab: [XAI Drive](notebooks/colab_xai_drive_resume.ipynb), [audyt IG](notebooks/colab_transformer_ig_audit.ipynb), [H1](notebooks/colab_h1_convergence.ipynb).
 
-## Odtworzenie analiz ze spotkania 4
+## Odtworzenie analiz H1–H4
 
 Polecenia wykonuj z katalogu głównego. Identyfikatory zbiorów to `sst2`, `snli`, `polemo2` i `cdsc_e`. Gotowe podsumowania pozwalają sprawdzić liczby z raportu bez uruchamiania eksperymentów.
 
@@ -100,7 +98,7 @@ uv run python -m scripts.evaluate_attention_agreement
 uv run python -m scripts.evaluate_perturbation_shift
 ```
 
-**H4 - perturbacja przesłanki i hipotezy.** Wymagane są próby i publikacje XAI SNLI oraz CDSC-E, a także dwa checkpointy z seedem 42. Skrypt liczy reakcję modelu na zmianę jednego segmentu przy tej samej liczbie słów. Wynik zbiorczy to [`nli_segment_perturbation.json`](results/nli_segment_perturbation.json). Wcześniejsze porównania z podmianą całej przesłanki i modelem widzącym tylko hipotezę, a także odtworzenie e-SNLI, opisują [notatki eksperymentalne](docs/Spotkanie4%20-%20start%20ewaluacji.md).
+**H4 - perturbacja przesłanki i hipotezy.** Wymagane są próby i publikacje XAI SNLI oraz CDSC-E, a także dwa checkpointy z seedem 42. Skrypt liczy reakcję modelu na zmianę jednego segmentu przy tej samej liczbie słów. Wynik zbiorczy to [`nli_segment_perturbation.json`](results/nli_segment_perturbation.json).
 
 ```bash
 uv run python -m scripts.evaluate_nli_segment_perturbation
@@ -110,9 +108,7 @@ Szczegółowe wyniki wszystkich tych przebiegów trafiają do `results/large/`. 
 
 ## Kontrole metodologiczne
 
-[Domknięcie H1, H2 i e-SNLI](docs/H1%20-%20kontrola%20zbieznosci%20i%20domkniecie%20H2%20eSNLI.md) opisuje wykonane powtórzenia H1/H2/e-SNLI oraz [notebook 11](notebooks/11_colab_h1_convergence.ipynb) odtwarzający kontrasty H1 na GPU. Wyniki wszystkich kontroli zostały odebrane i uwzględnione w raporcie, z jawną selekcją numeryczną i ograniczeniami.
-
-[Wyniki kontroli i instrukcja Colaba](docs/Korekty%20metodologiczne%20-%20IG%20i%20kontrole.md) opisują korektę długości H4, audyt fraz SST-2 i diagnostykę historycznego IG. Notebook [10](notebooks/10_colab_transformer_ig_audit.ipynb) przygotowano do pełnej kontroli zbieżności IG na GPU. Pełne przeliczenie GPU ukończono i zweryfikowano: wyniki kontroli numerycznej, porównania skal oraz H4 na zaakceptowanych podzbiorach zawiera raport. Wykluczenia są systematyczne, więc nowe porównania nie reprezentują automatycznie pełnych kohort.
+Powtórzenia H1/H2/e-SNLI i audyt IG są w raporcie oraz notebookach [H1](notebooks/colab_h1_convergence.ipynb) i [audyt IG](notebooks/colab_transformer_ig_audit.ipynb). Wyniki przyjęto z jawną selekcją numeryczną; wykluczenia są systematyczne i nie reprezentują automatycznie pełnych kohort.
 
 ## Kompilacja materiałów
 
@@ -121,18 +117,35 @@ Zapisane figury wystarczą do kompilacji raportu i prezentacji. Uruchom z katalo
 ```bash
 mkdir -p output/pdf
 (cd report && tectonic --outdir ../output/pdf main.tex)
-(cd report/prezentacje/spotkanie4 && tectonic spotkanie4.tex)
+(cd report/prezentacje && tectonic spotkanie4.tex)  # analogicznie spotkanie2|3.tex
 ```
 
-Raport powstaje w `output/pdf/main.pdf`. Druga komenda przebudowuje zapisany PDF prezentacji. [README prezentacji](report/prezentacje/spotkanie4/README.md) wskazuje źródła liczb i zależności potrzebne do odtworzenia figur.
+Raport: `output/pdf/main.pdf`. Prezentacje: `report/prezentacje/` (`spotkanie2|3|4.tex` + `figures/` i `generated/`).
 
-## Struktura i kontrola zmian
+## Struktura repozytorium
 
-- `common/`, `data_io/`, `configs/` - interfejsy, dane, protokoły i konfiguracja
-- `baselines/`, `neural/` - trening i predykcje modeli
-- `explain/`, `eval/`, `scripts/` - atrybucje, metryki, eksperymenty i eksporty
-- `api/`, `web/` - backend i frontend demonstracji
-- `tests/`, `docs/`, `notebooks/`, `report/` - testy, instrukcje, notebooki i materiały
+```text
+.
+├── api/          # FastAPI — predykcje, wyjaśnienia, metryki
+├── baselines/    # TF-IDF + regresja logistyczna
+├── common/       # config, zadania, runy, wspólne typy
+├── configs/      # config.yaml i warianty eksperymentów
+├── data/         # processed/ lokalnie (poza gitem)
+├── data_io/      # ładowanie i przygotowanie zbiorów
+├── docs/         # REPRODUCTION.md, DATA.md
+├── eval/         # wierność, runner eksperymentów, statystyki
+├── explain/      # IG, grad×input, okluzja, LIME, SHAP, attention
+├── models/       # wagi lokalnie (poza gitem)
+├── neural/       # BiLSTM i Transformery
+├── notebooks/    # Colab: XAI Drive, audyt IG, H1
+├── report/       # raport LaTeX, prezentacje, Harmonogram
+├── results/      # podsumowania w gicie; large/ lokalnie
+├── scripts/      # CLI: trening, ewaluacja, paczki, eksport UI
+├── tests/        # pytest
+└── web/          # frontend React (Vite) + public/
+```
+
+## Kontrola zmian
 
 ```bash
 uv run pytest -q

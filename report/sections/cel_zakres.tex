@@ -1,25 +1,48 @@
 \section{Cel i zakres badań}\label{sec:cel-zakres}
 
 \subsection{Cel}
-Porównujemy lokalne wyjaśnienia modeli sentymentu i NLI w zadaniach angielskich i polskich. Wspólny protokół pozwala porównać obserwacje między zadaniami i zbiorami, lecz różnice domen, liczby klas i modeli nie pozwalają izolować przyczynowego wpływu języka.
+Celem pracy jest ustalenie, które metody wyjaśniające wskazują słowa istotne dla decyzji badanego modelu oraz kiedy kolejność metod zależy od sposobu oceny. Dla danego modelu porównujemy rankingi na tych samych przykładach. Sprawdzamy, czy zmiana wskazanych słów osłabia predykcję pierwotnej klasy i na ile wybrane słowa podtrzymują tę predykcję po zmianie pozostałych. Porównujemy reakcje na usuwanie i maskowanie. Wybrane implementacje sprawdzamy na przypadkach o znanym wyniku, a dla Integrated Gradients oceniamy też zbieżność atrybucji.
+
+W analizie sentymentu badamy ważność słów w pojedynczym tekście. W NLI decyzja dotyczy relacji między dwoma zdaniami, więc możemy też sprawdzić, czy większemu udziałowi hipotezy w wyjaśnieniu towarzyszy słabsza reakcja na podmianę przesłanki. Oba zadania badamy na zbiorach angielskich i polskich, aby ustalić, które obserwacje powtarzają się w różnych konfiguracjach. Zestawienie ma charakter opisowy. Wyniki odnosimy do badanych zbiorów i modeli, uwzględniając różnice domen oraz liczby klas.
 
 \subsection{Pytania badawcze}\label{sec:rq}
 
 \begin{enumerate}[leftmargin=*, label=\textbf{RQ\arabic*}.]
-  \item Która metoda XAI jest najbardziej wierna dla którego modelu i zadania, i jak bardzo wynik zależy od sposobu usuwania słów w metryce wierności?
-  \item Czy implementacje metod są poprawne? Weryfikujemy to na modelu liniowym o znanych atrybucjach, testem zupełności własnej implementacji Integrated Gradients oraz zgodnością z biblioteką Captum.
-  \item Czy udział hipotezy w wyjaśnieniach NLI przewiduje, że model ignoruje przesłankę?
-  \item Czy rankingi wierności metod i diagnostyka zależności od hipotezy powtarzają się w polskich zadaniach, po uwzględnieniu różnic danych i modeli?
+  \item Jak wypadają poszczególne metody według \emph{comprehensiveness} i \emph{sufficiency} dla badanych modeli i zbiorów? Czy ich kolejność zmienia się między usuwaniem a maskowaniem słów?
+  \item Czy IG, LIME i SHAP odtwarzają oczekiwane wyniki w testach kontrolnych i czy własna implementacja IG jest zgodna z Captum przy tych samych ustawieniach?
+  \item Czy większemu udziałowi hipotezy w atrybucjach NLI towarzyszy słabsza reakcja na podmianę przesłanki?
+  \item Które wzorce wierności i reakcji na zmianę przesłanki powtarzają się w badanych konfiguracjach angielskich i polskich, a które się różnią?
 \end{enumerate}
 
 \paragraph{Hipotezy robocze.}
 Przegląd literatury (rozdz.~\ref{sec:stan-wiedzy}) prowadzi do czterech hipotez roboczych. Ich ocenę po zakończeniu eksperymentów przedstawiamy w rozdziale~\ref{sec:wnioski}.
 \begin{enumerate}[label=\textbf{H\arabic*.}, widest=H4., leftmargin=*]
-  \item (RQ1) Wyniki IG zależą wyraźnie od baseline'u \cite{enguehard2023,bastings2022}, a przez analogię do metod gradientowych \cite{atanasova2020,bastings2022} także od agregacji po wymiarze embeddingu. Wcześniejsze wyniki dotyczą klasyfikacji pojedynczych tekstów, więc sprawdzamy, czy utrzymuje się to dla DistilBERT i dla NLI.
-  \item (RQ1) Na DistilBERT rollout jest słabo zgodny z IG i niewiele lepszy od surowego attention. Abnar i~Zuidema \cite{abnar2020} zaobserwowali wyższą zgodność rollout niż surowej uwagi z gradientami wejścia w SST-2. Sprawdzamy analogiczną zależność dla IG na SST-2 i SNLI.
-  \item (RQ1) Rankingi metod z metryk usuwania zależą od sposobu usuwania słów, bo usunięcie lub zamaskowanie słów daje wejścia spoza rozkładu treningowego \cite{hooker2019,bastings2020}, a perturbacje LIME i SHAP bywają rozpoznawalne jako takie \cite{slack2020}.
-  \item (RQ3) W NLI udział hipotezy w wyjaśnieniach (liczony osobno w każdej klasie) jest tym wyższy, im mniej model korzysta z przesłanki. Artefakty hipotezy w danych dokumentują \cite{poliak2018,gururangan2018}, a wpływ na model bywa mniejszy, niż wynika z korelacji w danych \cite{belinkov2019}.
+  \item (RQ1) Przewidujemy, że zmiana punktu odniesienia IG lub sposobu łączenia wkładów z wymiarów embeddingu zmieni zestaw najwyżej ocenionych słów oraz wyniki oceny wierności. Wcześniejsze badania pokazały wrażliwość metod gradientowych na te ustawienia w klasyfikacji pojedynczych tekstów \cite{enguehard2023,atanasova2020,bastings2022}. Sprawdzamy tę zależność w analizie sentymentu i NLI.
+  \item \emph{Hipoteza pomocnicza dotycząca zgodności rankingów.} Dla DistilBERT przewidujemy słabą zgodność attention rollout z rankingiem IG opartym na atrybucjach ze znakiem. Oczekujemy, że ta zgodność będzie wyższa niż dla rankingu opartego na uwadze z ostatniej warstwy. Abnar i~Zuidema zaobserwowali taką zależność dla gradientów wejścia w SST-2 \cite{abnar2020}. Sprawdzamy ją dla IG na SST-2 i SNLI.
+  \item (RQ1) Przewidujemy, że usuwanie i maskowanie słów dadzą różne rankingi metod w ocenie wierności. Obie strategie mogą tworzyć teksty odbiegające od danych treningowych \cite{bastings2020,hase2021}. Osobno sprawdzamy, czy większej nietypowości zmienionego tekstu towarzyszy większa bezwzględna zmiana prawdopodobieństwa pierwotnej klasy.
+  \item (RQ3) Przewidujemy, że w NLI większy udział hipotezy w atrybucjach wiąże się z mniejszym spadkiem prawdopodobieństwa pierwotnej klasy po podmianie przesłanki. Badamy także, czy zależność utrzymuje się po uwzględnieniu klasy i długości obu zdań. Artefakty hipotezy w danych dokumentują \cite{poliak2018,gururangan2018}, a wpływ na model bywa mniejszy, niż wynika z korelacji w danych \cite{belinkov2019}.
 \end{enumerate}
 
+\pagebreak
 \subsection{Zakres i założenia}
-Badanie obejmuje SST-2 i SNLI dla języka angielskiego oraz PolEmo2.0-IN i CDSC-E dla języka polskiego. Porównujemy TF-IDF z regresją logistyczną, BiLSTM oraz modele transformerowe: DistilBERT i HerBERT. Analiza BiLSTM uwzględnia wspólne i osobne kodowanie zdań NLI oraz embeddingi uczone od zera, GloVe dla EN i fastText dla EN/PL. Metody XAI stosujemy do modeli, dla których są zdefiniowane. PolEmo zachowuje cztery klasy, a oba zbiory NLI --- trzy. Ocenę zgodności z zaznaczeniami e-SNLI przeprowadzamy dla angielskiego zadania NLI. Porównanie obejmuje analizę wrażliwości na parametry metod oraz powtórzenia treningów i metod losowych.
+
+Analizę sentymentu i NLI badamy na czterech zbiorach danych, po jednym dla każdego połączenia zadania i języka (tab.~\ref{tab:zakres-danych}).
+
+\begin{table}[H]
+\centering
+\caption{Zbiory danych i modele transformerowe według języka i zadania.}
+\label{tab:zakres-danych}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Język & Sentyment & NLI & Transformer \\
+\midrule
+Angielski & SST-2 (2 klasy) & SNLI (3 klasy) & DistilBERT \\
+Polski & PolEmo2.0-IN (4 klasy) & CDSC-E (3 klasy) & HerBERT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Modele.} TF-IDF z regresją logistyczną jest liniowym punktem odniesienia. W BiLSTM porównujemy embeddingi uczone od zera, GloVe dla angielskiego oraz fastText dla obu języków. W zadaniach NLI badamy dwa sposoby reprezentacji pary w BiLSTM. Wariant A koduje oba zdania razem, a wariant B koduje je osobno tym samym enkoderem. DistilBERT i HerBERT dostrajamy osobno do każdego zadania w danym języku. Attention rollout stosujemy dla tych dwóch modeli.
+
+\paragraph{Zakres ocen.} Jakość predykcji oceniamy na zbiorach testowych. Porównanie sześciu metod XAI oraz rankingu losowego dla transformerów obejmuje po 250 wejść testowych z każdego zbioru. Osobne analizy obejmują wyjaśnienia BiLSTM dla wybranych konfiguracji NLI oraz zgodność z ludzkimi zaznaczeniami na parach SNLI dopasowanych do e-SNLI. W analizie wrażliwości zmieniamy wybrane ustawienia metod, a wyniki modeli neuronowych i metod losowych sprawdzamy w powtórzeniach. Dobór prób i konfiguracje opisujemy w rozdziale~\ref{sec:metodologia}.

@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 from common.config import PROJECT_ROOT
 
-OUT = PROJECT_ROOT / "report/prezentacje/spotkanie4/figures"
+OUT = PROJECT_ROOT / "report/prezentacje/figures"
 RESULTS = PROJECT_ROOT / "results/large"
 COLORS = ("#00663c", "#a31b37", "#375c8b", "#8d5d16")
 

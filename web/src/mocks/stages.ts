@@ -1,5 +1,4 @@
-// Sample data for locked views (stages 3-5). Shapes match the planned results,
-// values are illustrative only and must never be presented as findings.
+// Sample attributions for locked/placeholder UI. Illustrative only — not findings.
 import type { Attribution } from "@/lib/api"
 
 const WORDS = ["Not", "a", "bad", "film", ",", "but", "it", "never", "quite", "takes", "off", "."]

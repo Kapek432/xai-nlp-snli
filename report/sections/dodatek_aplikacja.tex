@@ -1,0 +1,82 @@
+\section{Repozytorium i aplikacja demonstracyjna}\label{sec:appendix-app}
+
+Aplikacja pozwala obejrzeć wyniki eksperymentów oraz porównać wyjaśnienia predykcji dla własnego tekstu lub pary zdań. Zawiera też przewodnik uruchamiany przyciskiem „Oprowadź mnie”.
+
+\subsection{Co jest w repozytorium}
+
+Repozytorium projektu na GitHubie
+
+\noindent\url{https://github.com/Kapek432/xai-nlp-snli}
+
+\begin{table}[H]
+\centering\small
+\caption{Katalogi przydatne przy uruchamianiu aplikacji i sprawdzaniu wyników.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\toprule
+Katalog & Zawartość \\
+\midrule
+\path{web/}, \path{api/} & Interfejs użytkownika oraz serwer udostępniający predykcje, wyjaśnienia i wyniki modeli. \\
+\path{explain/}, \path{eval/}, \path{tests/} & Implementacje metod XAI, protokoły ewaluacji i testy. \\
+\path{results/}, \path{web/public/} & Zapisane podsumowania eksperymentów i dane używane w zakładkach z wynikami. \\
+\path{report/}, \path{docs/} & Źródła raportu i prezentacji oraz instrukcje odtworzenia eksperymentów. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Liczebności prób i odwołania do plików z wynikami znajdują się w dodatku~\ref{sec:appendix-cohorts}.
+
+\subsection{Uruchomienie lokalne}
+
+Potrzebne są Git, Python 3.12 (zalecany), \texttt{uv}, Node.js w wersji co najmniej 22.12 oraz \texttt{npm}. Sklonuj repozytorium i użyj wersji kodu odpowiadającej otrzymanym materiałom projektu.
+
+\begin{verbatim}
+git clone https://github.com/Kapek432/xai-nlp-snli.git
+cd xai-nlp-snli
+uv sync --locked --group dev --python 3.12
+uv run uvicorn api.main:app --host 127.0.0.1 --port 8000
+\end{verbatim}
+
+W drugim terminalu przejdź do katalogu \path{xai-nlp-snli} i uruchom interfejs.
+
+\begin{verbatim}
+cd web
+npm ci
+npm run dev
+\end{verbatim}
+
+Otwórz \url{http://localhost:5173/} lub adres podany w terminalu. Po uruchomieniu można przeglądać zapisane wyniki w zakładkach „Wierność”, „Artefakty NLI”, „Zgodność z e-SNLI” i „Ablacje”. Do obliczeń na własnym tekście potrzebne są wagi wybranego modelu. Jeśli otrzymałeś paczkę \path{ui_assets.zip}, zaimportuj ją z katalogu głównego projektu.
+
+\begin{verbatim}
+uv run python scripts/import_ui_assets.py /sciezka/do/ui_assets.zip
+\end{verbatim}
+
+Dostępność modeli można sprawdzić pod \url{http://127.0.0.1:8000/api/models} w polu \texttt{available}. Szczegóły uruchomienia opisuje \href{https://github.com/Kapek432/xai-nlp-snli\#uruchomienie-aplikacji}{README}, a odtwarzanie eksperymentów plik \mbox{\path{docs/REPRODUCTION.md}}.
+
+\clearpage
+\subsection{Przykładowe widoki aplikacji}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ui/ui-porownanie.png}
+\caption{Porównanie metod dla jednego tekstu w DistilBERT SST-2 (seed 42). Po wpisaniu tekstu i wybraniu metod aplikacja pokazuje wspólną predykcję, dodatnie i ujemne wkłady IG oraz niezależną od klasy mapę attention rollout.}
+\label{fig:app-method-comparison}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ui/ui-wiernosc.png}
+\caption{Zakładka „Wierność”. Zmiana zbioru, seedów lub strategii oceny przełącza zapisane wyniki. Pokazano maskowanie dla DistilBERT na $250$ wejściach SST-2, z seedem treningu 42 i seedem metod losowych 101.}
+\label{fig:app-faithfulness}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/ui/ui-esnli.png}
+\caption{Zakładka „Zgodność z e-SNLI”. Można wybrać parę testową i zestawić zaznaczenia człowieka z wybranymi metodami. Widok pochodzi z pierwotnej próby $212$ par (dodatek~\ref{sec:esnli-historical}). W pokazanej parze SHAP wskazuje \emph{summertime} i \emph{snow} jak człowiek, a LIME wskazuje \emph{beach} zamiast \emph{summertime}.}
+\label{fig:app-esnli}
+\end{figure}
+
+W „Eksploratorze” można wyjaśnić pojedynczą predykcję i odczytać ważności słów. „Wyniki modeli” pokazują zapisane accuracy, macro-F1 i dostępne wykresy. „Artefakty NLI” pozwalają sprawdzić, jak model reaguje na zmianę przesłanki, a „Ablacje” pokazują wyniki dla różnych ustawień IG.
+
+\clearpage
