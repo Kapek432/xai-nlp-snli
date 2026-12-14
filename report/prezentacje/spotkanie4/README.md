@@ -30,7 +30,7 @@ Wykres podmiany wymaga lokalnych podsumowań w `results/large/premise_attributio
 - Slajd 18 używa `results/transformer_ig_audit_h2.json` dla zaakceptowanych nowych logitów IG; slajd 19 zachowuje historyczną diagnostykę H3 z `results/perturbation_shift.json`.
 - Slajdy 20-22 korzystają z `results/large/bilstm_ab_ig_full/{snli,cdsc_e}/faithfulness.json` oraz zestawień LIME i SHAP w notatkach na spotkanie 4.
 - Slajd 23 korzysta z `results/xai_cost_vs_faithfulness.csv`. Czas i wierność odnoszą się do różnych prób wskazanych na slajdzie.
-- Slajdy 24-25 pokazują, jak zbadać własny tekst i do czego służą poszczególne zakładki. Końcowe kontrole zbieżności opisano w raporcie.
+- Slajd 24 przedstawia zakładki aplikacji, a slajd 25 pokazuje, jak zbadać własny tekst. Końcowe kontrole zbieżności opisano w raporcie.
 - Slajd 26 otwiera część z odpowiedziami na pytania badawcze. Slajdy 27-30 podsumowują H1-H4 zgodnie z sekcją „Wnioski” raportu.
 
 ## Końcowa kontrola materiałów

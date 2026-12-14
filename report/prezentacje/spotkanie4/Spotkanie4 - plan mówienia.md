@@ -148,17 +148,17 @@ Przy wyborze metody liczy się również czas oczekiwania na wyjaśnienie. W tym
 
 Comp. i suff. pochodzą z osobnego pomiaru na 250 parach testowych, przy usuwaniu i progu 20%. LIME daje największy spadek po usunięciu wskazanych słów, około 92 p.p. według comp. SHAP najlepiej podtrzymuje wynik po zachowaniu wskazanych słów, ze spadkiem około 8 p.p. według suff. Okluzja wygrywa czasem, LIME w comp., a SHAP w suff. W tym ustawieniu wybór zależy od tego, na której z tych właściwości nam zależy.
 
-### 24. Od własnego tekstu do wyjaśnienia
+### 24. Co można zrobić w aplikacji?
 
-Aplikacja pozwala najpierw sprawdzić własne wejście. W Eksploratorze wybieram model, wpisuję opinię albo parę zdań i dostaję predykcję oraz wyjaśnienie. W Porównaniu metod mogę zobaczyć, czy różne wyjaśnienia wyróżniają te same słowa. Mogę też zmienić strategię usuwania lub maskowania i zobaczyć, jak wynik modelu reaguje na modyfikację tekstu.
-
-Przykładowo mogę wpisać opinię o hotelu, sprawdzić, jaki sentyment przewiduje model, a potem zobaczyć, czy różne metody przypisują największą ważność tym samym słowom. Do takich obliczeń na żywo potrzebujemy uruchomionego backendu i wag wybranego modelu.
-
-### 25. Co można zrobić w aplikacji?
-
-Aplikacja pozwala przejść od pojedynczego przykładu do wyników całego eksperymentu. W Eksploratorze i Porównaniu metod badamy własny tekst. W Wynikach modeli porównujemy accuracy, macro-F1 i wykresy dla wybranego zbioru. W zakładce Wierność możemy sprawdzić, jak metody wypadają w comp. i suff. przy usuwaniu i maskowaniu, oraz zobaczyć zapisane pomiary czasu.
+W aplikacji możemy przeglądać zapisane wyniki eksperymentów i sprawdzać własne przykłady. W Eksploratorze i Porównaniu metod badamy własny tekst. W Wynikach modeli porównujemy accuracy, macro-F1 i wykresy dla wybranego zbioru. W zakładce Wierność możemy sprawdzić, jak metody wypadają w comp. i suff. przy usuwaniu i maskowaniu, oraz zobaczyć zapisane pomiary czasu.
 
 Pozostałe widoki odpowiadają na pytania, które pojawiły się w prezentacji. Artefakty NLI pokazują reakcję na podmianę przesłanki. W Zgodności e-SNLI wybieramy parę i porównujemy podświetlenia człowieka z metodami. W Ablacjach można zobaczyć, jak ustawienia IG wpływają na wierność i błąd obliczeń. Aplikacja pokazuje tam zapisane wyniki walidacyjne, a końcowe kontrole zbieżności są w raporcie. Zakładka Postęp zbiera zakres projektu, a interaktywny przewodnik pokazuje, jak korzystać z poszczególnych widoków.
+
+### 25. Od własnego tekstu do wyjaśnienia
+
+Weźmy opinię o hotelu. W Eksploratorze wybieram model do analizy sentymentu, wpisuję opinię i sprawdzam przewidzianą klasę oraz słowa wskazane w wyjaśnieniu. W Porównaniu metod mogę zobaczyć, czy różne wyjaśnienia wyróżniają te same słowa. Mogę też zmienić strategię usuwania lub maskowania i zobaczyć, jak wynik modelu reaguje na modyfikację tekstu.
+
+Do obliczeń na żywo potrzebujemy uruchomionego backendu i wag wybranego modelu.
 
 ### 26. Odpowiedzi na pytania badawcze
 
